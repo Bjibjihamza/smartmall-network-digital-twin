@@ -345,6 +345,79 @@ def tree_per_window(changes, windows):
     return out
 
 
+def predict_tree(spec, priorities=None, failed_links=(), failed_nodes=()):
+    """Offline prediction of the RSTP steady-state tree (802.1D-2004 priority vectors).
+
+    Each connected group of surviving bridges elects the lowest bridge ID (priority, system
+    ID from ``rstp_address``) as root. Every other bridge picks as root port the port with the
+    lowest (root path cost, designated bridge ID, designated port ID); port IDs only matter
+    for parallel links (absent in the project topologies; ties then fall to link order).
+    Port costs come from the declared bandwidth (``path_cost``), as configured by RSTPBridge.
+
+    A PREDICTION: it must be validated against measured trees (LARGE Phase 4A did so for
+    every tree measured in Phases 2 and 3) before being used for expectations.
+    Returns {"roots": [...], "active_links": [...], "blocked_links": [...], "down_links": [...]}.
+    """
+    cfg, _ = bridge_config(spec, priorities)
+    bid = {s: (c["priority"], c["address"]) for s, c in cfg.items()}
+    links = topo.links_by_id(spec)
+    failed_links, failed_nodes = set(failed_links), set(failed_nodes)
+    types = topo.node_types(spec)
+    down = sorted((l for l, v in links.items() if l in failed_links
+                   or v["source"] in failed_nodes or v["target"] in failed_nodes), key=topo._link_sort_key)
+    alive = [s for s in bid if s not in failed_nodes]
+    sw_links = [l for l, v in links.items() if l not in down
+                and types[v["source"]] == "switch" and types[v["target"]] == "switch"]
+    adj = {s: [] for s in alive}
+    for l in sw_links:
+        a, b = links[l]["source"], links[l]["target"]
+        adj[a].append((b, l))
+        adj[b].append((a, l))
+    # components of surviving bridges
+    comp_of, comps = {}, []
+    for s in sorted(alive, key=lambda x: bid[x]):
+        if s in comp_of:
+            continue
+        stack, comp = [s], []
+        comp_of[s] = len(comps)
+        while stack:
+            x = stack.pop()
+            comp.append(x)
+            for y, _ in adj[x]:
+                if y not in comp_of:
+                    comp_of[y] = len(comps)
+                    stack.append(y)
+        comps.append(comp)
+    roots = [min(c, key=lambda x: bid[x]) for c in comps]
+    order = {l["id"]: i for i, l in enumerate(spec["links"])}
+    best = {}                      # bridge -> (root path cost, designated bridge id, link order, via link)
+    for r in roots:
+        best[r] = (0, bid[r], -1, None)
+    changed = True
+    while changed:                 # Bellman-Ford on priority vectors (small graphs)
+        changed = False
+        for s in alive:
+            if s in roots:
+                continue
+            cand = []
+            for nb, l in adj[s]:
+                if nb not in best:
+                    continue
+                cost = best[nb][0] + path_cost(links[l]["bandwidth_mbps"])
+                cand.append((cost, bid[nb], order[l], l))
+            if cand:
+                c = min(cand)
+                if best.get(s) != c:
+                    best[s] = c
+                    changed = True
+    root_port_links = {v[3] for v in best.values() if v[3] is not None}
+    host_links = [l for l, v in links.items() if l not in down
+                  and (types[v["source"]] == "host" or types[v["target"]] == "host")]
+    active = sorted(root_port_links | set(host_links), key=topo._link_sort_key)
+    blocked = sorted(set(sw_links) - root_port_links, key=topo._link_sort_key)
+    return {"roots": sorted(roots), "active_links": active, "blocked_links": blocked, "down_links": down}
+
+
 # --------------------------------------------------------------------------- storm detection
 def storm_check(prev, cur, dt, max_pps=DEFAULT_MAX_PPS):
     """Interfaces whose rx or tx packet rate exceeds ``max_pps`` between two counter samples.

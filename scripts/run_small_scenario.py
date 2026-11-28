@@ -573,6 +573,8 @@ class Experiment:
             "experiment_id": self.exp_id, "protocol_version": plan["protocol_version"],
             "topology_id": self.spec["topology_id"], "campaign_id": args.campaign_id,
             "repetition": args.repetition, "seed": args.seed, "status": "running",
+            **({"condition": {"condition_id": args.condition_id, "flow_id": args.flow_id}}
+               if args.condition_id else {}),
             "started_at_utc": utc_now(),
             "scenario": self.sc,
             "topology_file": X.relative(self.spec_path),
@@ -869,6 +871,9 @@ def build_parser():
                         "as reconvergence (default 0 = strict, as validated on SMALL)")
     p.add_argument("--seed", type=int, default=0, help="Recorded for lineage; sets iperf3 port block")
     p.add_argument("--campaign-id", default=None)
+    p.add_argument("--condition-id", default=None,
+                   help="experimental condition (campaign design); recorded in incident.json")
+    p.add_argument("--flow-id", default=None, help="named traffic flow of the campaign design")
     p.add_argument("--repetition", type=int, default=None)
     p.add_argument("--raw-root", default=None,
                    help="Output root for the experiment folder (default data/raw/<topology_id>; "

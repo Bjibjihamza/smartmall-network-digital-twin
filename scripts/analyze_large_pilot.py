@@ -42,6 +42,13 @@ from smartmall.audit import audit_experiment, auditor_version  # noqa: E402
 from smartmall.paths import resolve  # noqa: E402
 
 RTT_SHIFT_MS = 2.0          # same threshold as the auditor's path-delay checks
+# predicted probe observability (campaign_design) -> acceptable measured classes (this script)
+DESIGN_TO_MEASURED = {
+    "probe_disruption": {"disruption"},
+    "probe_visible": {"probe_degradation", "disruption"},     # congestion can tail-drop all echoes
+    "probe_marginal": {"probe_degradation", "interface_only", "flow_only"},
+    "probe_invisible": {"interface_only", "flow_only", "unobservable"},
+}
 FLOW_TOL = 0.05             # receiver goodput change considered visible
 
 
@@ -208,10 +215,38 @@ def analyse(folder):
     }
 
 
+def predict_for(folder):
+    """Predicted probe observability for one experiment, from its incident and topology."""
+    from smartmall import campaign_design as CD
+    from smartmall import forwarding as F
+    gt = json.loads((folder / "incident.json").read_text(encoding="utf-8"))
+    spec = json.loads((folder / "topology.json").read_text(encoding="utf-8"))
+    pol = dict(gt["protocol"]["forwarding"])
+    pol.pop("path_model", None)
+    bring = (gt.get("bringup") or {}).get("config", {}).get("bridges", {})
+    names = T.mininet_names(spec)
+    by_mn = {v: k for k, v in names.items()}
+    prio = {by_mn[b]: int(v["rstp_priority"]) for b, v in bring.items()
+            if v.get("rstp_priority") and int(v["rstp_priority"]) != 32768}
+    if pol.get("mode") == "rstp" and prio:
+        pol["bridge_priorities"] = prio
+    fwd = F.normalize_forwarding(spec, pol)
+    pairs = [tuple(p) for p in gt["protocol"]["probe_pairs"]]
+    fpath = (gt["traffic"].get("flow_relation") or {}).get("flow_path_links")
+    sig = CD.probe_signature(spec, fwd, gt["scenario"], pairs, gt["traffic"]["offered_mbps"], fpath)
+    return CD.observability(sig)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("campaigns", nargs="+")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--compare-design", type=Path, default=None,
+                    help="design_check.json (check_large_campaign_design.py): compare measured with "
+                         "PREDICTED probe observability per condition")
+    ap.add_argument("--compare-prediction", action="store_true",
+                    help="predict each experiment's probe observability from its own incident "
+                         "(campaign_design + validated RSTP tree predictor) and compare")
     args = ap.parse_args()
     rows = []
     for c in args.campaigns:
@@ -224,14 +259,44 @@ def main():
                 continue
             r = analyse(resolve(run["raw_relative_path"]))
             r["campaign"] = cdir.name
+            r["condition"] = run.get("condition") or {}
+            r["raw_relative_path"] = run["raw_relative_path"]
             rows.append(r)
             print(f"{r['experiment_id']} {r['fault_type']:16s} {str(r['target']):12s} {json.dumps(r['params']):34s} "
                   f"load={r['load_mbps']:>2} audit={'PASS' if r['audit_passed'] else 'FAIL ' + ','.join(r['audit_failed_checks'])} "
                   f"obs={r['observability']} unreach={r['connectivity']['unreachable_failed']}/{r['expected']['disrupted']} "
                   f"tree_moved={r['forwarding']['tree_moved_in_failed_windows']}")
+    comparison = None
+    if args.compare_design or args.compare_prediction:
+        pred = {}
+        if args.compare_design:
+            design = json.loads(args.compare_design.read_text(encoding="utf-8"))
+            pred = {c["condition_id"]: c["predicted_probe_observability"] for c in design["conditions"]}
+        comparison = []
+        for r in rows:
+            if "experiment_id" not in r:
+                continue
+            cid = (r.get("condition") or {}).get("condition_id")
+            if cid in pred:
+                p_ = pred[cid]
+            elif args.compare_prediction:
+                p_ = predict_for(resolve(r["raw_relative_path"]))     # from the incident itself
+            else:
+                continue
+            m = r.get("observability")
+            comparison.append({"experiment_id": r["experiment_id"], "condition_id": cid,
+                               "fault": f"{r['fault_type']} {r['target']} {json.dumps(r['params'])}",
+                               "predicted": p_, "measured": m, "agrees": m in DESIGN_TO_MEASURED[p_]})
+        agree = sum(c["agrees"] for c in comparison)
+        print(f"design comparison: {agree}/{len(comparison)} experiments agree with the predicted class")
+        for c in comparison:
+            if not c["agrees"]:
+                print(f"  DISAGREE {c['experiment_id']} {c['condition_id']}: predicted {c['predicted']}, "
+                      f"measured {c['measured']}")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps({"auditor_sha256": auditor_version(), "campaigns": args.campaigns,
-                                    "experiments": rows}, indent=1, default=str) + "\n", encoding="utf-8")
+                                    "experiments": rows, "design_comparison": comparison},
+                                   indent=1, default=str) + "\n", encoding="utf-8")
     print(f"-> {args.out}")
 
 

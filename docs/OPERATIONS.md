@@ -173,6 +173,8 @@ Each campaign:
 | `configs/large_phase2_smoke.json` | 2 | ~5 min (LARGE runner smoke test, `rstp`; use outside the evidence tree) |
 | `configs/large_phase3_applicability.json` | 6 | 10.3 min (LARGE Phase 3 applicability pilot) |
 | `configs/large_phase3_pilot.json` | 18 | 31.6 min (LARGE Phase 3 main pilot) |
+| `configs/large_phase4_precheck.json` | 16 | ~29 min (LARGE Phase 4 pre-campaign check; NOT run) |
+| `configs/large_phase4_dataset.json` | 225 | ~6.9 h, run as `--tranche K/5` (one replicate each, ~82 min); NOT run |
 
 Optional campaign keys `topology`, `traffic`, `probe`, `forwarding` (with `bridge_priorities`
 for `rstp`) and protocol `transient_grace_windows` mirror the runner options above. Configs
@@ -227,6 +229,19 @@ conda run -n cenv python scripts/catalog_small_data.py            # re-catalogue
 sudo -n ovs-vsctl list-br          # should print nothing
 sudo mn -c                         # [root] only if bridges or stale namespaces remain
 ```
+
+### 2.13 LARGE dataset campaign design (Phase 4A)
+
+```powershell
+conda run -n cenv python scripts/check_large_campaign_design.py configs/large_phase4_dataset.json --out data/validation/large_phase4/design_check.json
+conda run -n cenv python scripts/run_small_scenario_campaign.py configs/large_phase4_dataset.json --dry-run --tranche 1/5
+conda run -n cenv python scripts/archive_evidence.py data/campaigns/<campaign_id>            # dry run; --execute copies + verifies, never deletes
+```
+
+Multi-flow configs use top-level `flows` (named source/target) and a `flow` per scenario entry;
+each (fault, target, params, flow, load) gets a stable `condition_id` recorded in the manifest and
+the incident. `--tranche K/N` runs the repetitions r with (r-1) % N == K-1 (with N = repeats: one
+full replicate per tranche); seeds and order numbers stay those of the full plan.
 
 ### 2.12 LARGE pilot observability analysis (Phase 3)
 

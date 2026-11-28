@@ -1,0 +1,78 @@
+{
+  "campaign_name": "LARGE_phase4_dataset",
+  "description": "LARGE Phase 4 dataset campaign (DESIGN, dry-run validated only). 45 experimental conditions x 5 independent repetitions on the RSTP-validated LARGE topology; five named flows; deterministic access_coverage probes; forwarding block identical to Phase 2/3. Rationale, observability classes and exclusions: docs/LARGE_PHASE4_DATASET_DESIGN.md. Run in tranches (--tranche K/5); never as one process.",
+  "seed": 2026112901,
+  "repeats": 5,
+  "topology": "topologies/large.json",
+  "probe": {"policy": "access_coverage"},
+  "forwarding": {"mode": "rstp", "bridge_priorities": {"DSW-1": 4096, "DSW-2": 8192},
+                 "blocked_links": ["L2", "L5", "L10", "L15", "L20", "L25", "L30", "L35", "L40"]},
+  "protocol": {"rounds": 3, "window_s": 4.0, "packets": 3},
+  "flows": {
+    "F1": {"source": "PC-SHOP-01", "target": "SRV-WEB", "region": "retail-A -> services (DSW-1, DSW-2)"},
+    "F2": {"source": "CAMERA-01", "target": "NVR-01", "region": "security, local (one access switch)"},
+    "F3": {"source": "PC-SHOP-03", "target": "PC-ADM-01", "region": "retail-B -> admin (DSW-2, DSW-1)"},
+    "F4": {"source": "CAMERA-02", "target": "SRV-MONITOR", "region": "security -> services (DSW-2 subtree)"},
+    "F5": {"source": "HVAC-CONTROLLER", "target": "PC-ADM-02", "region": "IoT -> admin (DSW-1 subtree)"}
+  },
+  "design": {
+    "version": "phase4a-1",
+    "repetitions_per_condition": 5,
+    "tranches": 5,
+    "exclusions": [
+      "LINK_LOSS > 5 % on inter-switch links (BPDU loss; 50 % moved the tree in Phase 3, 20 % validated by one run only)",
+      "LINK_BANDWIDTH congestion on inter-switch links (tail drop of BPDUs moved the tree in Phase 3)",
+      "NODE_FAILURE / SWITCH_BLACKHOLE of the root DSW-1 (root re-election not validated; pre-campaign item)"
+    ]
+  },
+  "scenarios": [
+    {"fault_type": "NONE", "loads_mbps": [0], "condition": {"family": "healthy", "study": "idle control"}},
+    {"fault_type": "NONE", "loads_mbps": [5, 40], "flow": "F1", "condition": {"family": "healthy", "study": "control per flow/load"}},
+    {"fault_type": "NONE", "loads_mbps": [5, 40], "flow": "F2", "condition": {"family": "healthy", "study": "control per flow/load"}},
+    {"fault_type": "NONE", "loads_mbps": [5, 40], "flow": "F3", "condition": {"family": "healthy", "study": "control per flow/load"}},
+    {"fault_type": "NONE", "loads_mbps": [5], "flow": "F4", "condition": {"family": "healthy", "study": "control per flow/load"}},
+    {"fault_type": "NONE", "loads_mbps": [5], "flow": "F5", "condition": {"family": "healthy", "study": "control per flow/load"}},
+
+    {"fault_type": "LINK_FAILURE", "target": "L9", "loads_mbps": [5], "flow": "F1", "condition": {"family": "link_failure_reroute", "study": "DSW-1 uplink, +2 ms detour"}},
+    {"fault_type": "LINK_FAILURE", "target": "L4", "loads_mbps": [5], "flow": "F3", "condition": {"family": "link_failure_reroute", "study": "DSW-1 uplink, +2 ms detour"}},
+    {"fault_type": "LINK_FAILURE", "target": "L39", "loads_mbps": [5], "flow": "F1", "condition": {"family": "link_failure_reroute", "study": "DSW-2 uplink, long detour"}},
+    {"fault_type": "LINK_FAILURE", "target": "L24", "loads_mbps": [5], "flow": "F4", "condition": {"family": "link_failure_reroute", "study": "DSW-2 uplink, long detour"}},
+    {"fault_type": "LINK_FAILURE", "target": "L14", "loads_mbps": [5], "flow": "F3", "condition": {"family": "link_failure_reroute", "study": "DSW-2 uplink, long detour"}},
+    {"fault_type": "LINK_FAILURE", "target": "L1", "loads_mbps": [5], "flow": "F1", "condition": {"family": "link_failure_reroute", "study": "distribution link, equal-length detour"}},
+    {"fault_type": "LINK_FAILURE", "target": "L10", "loads_mbps": [5], "flow": "F1", "condition": {"family": "link_failure_standby", "study": "blocked link"}},
+    {"fault_type": "LINK_FAILURE", "target": "L40", "loads_mbps": [5], "flow": "F4", "condition": {"family": "link_failure_standby", "study": "blocked link"}},
+    {"fault_type": "LINK_FAILURE", "target": "L11", "loads_mbps": [5], "flow": "F1", "condition": {"family": "access_link_failure", "study": "flow source isolated"}},
+    {"fault_type": "LINK_FAILURE", "target": "L28", "loads_mbps": [5], "flow": "F2", "condition": {"family": "access_link_failure", "study": "flow target isolated (local flow)"}},
+    {"fault_type": "LINK_FAILURE", "target": "L43", "loads_mbps": [5], "flow": "F4", "condition": {"family": "access_link_failure", "study": "pair with host failure SRV-MONITOR"}},
+    {"fault_type": "LINK_FAILURE", "target": "L8", "loads_mbps": [5], "flow": "F5", "condition": {"family": "access_link_failure", "study": "pair with host failure PRINTER-ADM; flow not affected"}},
+
+    {"fault_type": "NODE_FAILURE", "target": "DSW-2", "loads_mbps": [5], "flow": "F1", "condition": {"family": "switch_failure", "study": "transit switch, equal-length reroute"}},
+    {"fault_type": "NODE_FAILURE", "target": "DSW-3", "loads_mbps": [5], "flow": "F1", "condition": {"family": "switch_failure", "study": "standby-only switch"}},
+    {"fault_type": "NODE_FAILURE", "target": "SW-RETAIL-A", "loads_mbps": [5], "flow": "F1", "condition": {"family": "switch_failure", "study": "access switch, flow source isolated"}},
+    {"fault_type": "NODE_FAILURE", "target": "SW-SECURITY", "loads_mbps": [5], "flow": "F2", "condition": {"family": "switch_failure", "study": "access switch; pair with black hole SW-SECURITY"}},
+    {"fault_type": "NODE_FAILURE", "target": "SRV-MONITOR", "loads_mbps": [5], "flow": "F4", "condition": {"family": "host_failure", "study": "pair with access link L43"}},
+    {"fault_type": "NODE_FAILURE", "target": "PRINTER-ADM", "loads_mbps": [5], "flow": "F5", "condition": {"family": "host_failure", "study": "pair with access link L8"}},
+    {"fault_type": "NODE_FAILURE", "target": "PC-SHOP-02", "loads_mbps": [5], "flow": "F1", "condition": {"family": "host_failure", "study": "host not on any flow"}},
+
+    {"fault_type": "SWITCH_BLACKHOLE", "target": "DSW-2", "loads_mbps": [5], "flow": "F1", "condition": {"family": "silent_switch", "study": "transit switch, no reroute"}},
+    {"fault_type": "SWITCH_BLACKHOLE", "target": "SW-SECURITY", "loads_mbps": [5], "flow": "F2", "condition": {"family": "silent_switch", "study": "pair with node failure SW-SECURITY"}},
+    {"fault_type": "SWITCH_BLACKHOLE", "target": "DSW-3", "loads_mbps": [5], "flow": "F1", "condition": {"family": "silent_switch", "study": "standby-only switch (invisible)"}},
+
+    {"fault_type": "LINK_DELAY", "target": "L39", "params": {"added_delay_ms": 10}, "loads_mbps": [5], "flow": "F1", "condition": {"family": "latency", "study": "uplink, low intensity"}},
+    {"fault_type": "LINK_DELAY", "target": "L39", "params": {"added_delay_ms": 40}, "loads_mbps": [5], "flow": "F1", "condition": {"family": "latency", "study": "uplink, high intensity"}},
+    {"fault_type": "LINK_DELAY", "target": "L1", "params": {"added_delay_ms": 20}, "loads_mbps": [5], "flow": "F3", "condition": {"family": "latency", "study": "distribution link"}},
+    {"fault_type": "LINK_DELAY", "target": "L28", "params": {"added_delay_ms": 20}, "loads_mbps": [5], "flow": "F2", "condition": {"family": "latency", "study": "access link"}},
+    {"fault_type": "LINK_DELAY", "target": "L29", "params": {"added_delay_ms": 20}, "loads_mbps": [5], "flow": "F5", "condition": {"family": "latency", "study": "DSW-1 uplink"}},
+
+    {"fault_type": "LINK_LOSS", "target": "L39", "params": {"loss_pct": 2}, "loads_mbps": [5], "flow": "F4", "condition": {"family": "packet_loss", "study": "inter-switch, low"}},
+    {"fault_type": "LINK_LOSS", "target": "L14", "params": {"loss_pct": 5}, "loads_mbps": [5], "flow": "F3", "condition": {"family": "packet_loss", "study": "inter-switch, validated maximum"}},
+    {"fault_type": "LINK_LOSS", "target": "L29", "params": {"loss_pct": 5}, "loads_mbps": [5], "flow": "F5", "condition": {"family": "packet_loss", "study": "inter-switch, validated maximum"}},
+    {"fault_type": "LINK_LOSS", "target": "L28", "params": {"loss_pct": 5}, "loads_mbps": [5], "flow": "F2", "condition": {"family": "packet_loss", "study": "access link"}},
+    {"fault_type": "LINK_LOSS", "target": "L42", "params": {"loss_pct": 20}, "loads_mbps": [5], "flow": "F1", "condition": {"family": "packet_loss", "study": "access link, high (edge port: BPDUs irrelevant)"}},
+
+    {"fault_type": "LINK_BANDWIDTH", "target": "L28", "params": {"bw_mbps": 10, "queue_pkts": 100}, "loads_mbps": [40], "flow": "F2", "condition": {"family": "congestion", "study": "access link, genuine congestion"}},
+    {"fault_type": "LINK_BANDWIDTH", "target": "L42", "params": {"bw_mbps": 10, "queue_pkts": 100}, "loads_mbps": [40], "flow": "F1", "condition": {"family": "congestion", "study": "access link, genuine congestion"}},
+    {"fault_type": "LINK_BANDWIDTH", "target": "L6", "params": {"bw_mbps": 20, "queue_pkts": 100}, "loads_mbps": [40], "flow": "F3", "condition": {"family": "congestion", "study": "access link, genuine congestion (2x)"}},
+    {"fault_type": "LINK_BANDWIDTH", "target": "L42", "params": {"bw_mbps": 50, "queue_pkts": 100}, "loads_mbps": [5], "flow": "F1", "condition": {"family": "capacity_not_binding", "study": "cap above offered load (unobservable control)"}}
+  ]
+}

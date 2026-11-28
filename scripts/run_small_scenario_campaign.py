@@ -45,7 +45,9 @@ EST_KB_IDLE, EST_KB_LOAD = 110, 230
 # sampling commands per window (ip/tc before+after) at ~12 ms; zero for SMALL.
 EST_S_PER_EXTRA_INTF_WINDOW = 4 * 0.012
 CAMPAIGN_KEYS = {"campaign_name", "description", "seed", "repeats", "loads_mbps", "protocol",
-                 "scenarios", "topology", "traffic", "probe", "forwarding"}
+                 "scenarios", "topology", "traffic", "probe", "forwarding", "flows", "design"}
+# Keys of a scenario entry in a multi-flow ("flows") campaign (validated; legacy configs untouched)
+ENTRY_KEYS = {"fault_type", "target", "params", "loads_mbps", "protocol", "flow", "condition"}
 
 
 def now():
@@ -62,18 +64,51 @@ def expand_plan(config, spec):
         raise X.ConfigError(f"unknown campaign keys {sorted(unknown)}")
     proto = config.get("protocol", {})
     traffic = config.get("traffic", {})
+    flows = config.get("flows")
+    if flows is not None and traffic:
+        raise X.ConfigError("use either 'traffic' (one flow) or 'flows' (named flows), not both")
     runs = []
+    seen_conditions = set()
     for entry in config["scenarios"]:
         loads = entry.get("loads_mbps", config.get("loads_mbps", [0]))
         params = entry.get("params", {})
+        flow_id = None
+        if flows is not None:
+            bad = set(entry) - ENTRY_KEYS
+            if bad:
+                raise X.ConfigError(f"unknown scenario keys {sorted(bad)} in {entry}")
+            flow_id = entry.get("flow")
+            if flow_id is not None and flow_id not in flows:
+                raise X.ConfigError(f"unknown flow {flow_id!r}; defined: {sorted(flows)}")
+            src, dst = (flows[flow_id]["source"], flows[flow_id]["target"]) if flow_id else (None, None)
+        else:
+            src, dst = traffic.get("flow_source"), traffic.get("flow_target")
         for load in loads:
             run_proto = {**proto, **entry.get("protocol", {})}
+            if flows is not None and int(load) > 0 and flow_id is None:
+                raise X.ConfigError(f"load {load} needs a 'flow' in {entry}")
             plan = X.build_plan(spec, entry["fault_type"], entry.get("target"), params, int(load),
-                                traffic.get("flow_source"), traffic.get("flow_target"),
+                                src if int(load) > 0 or flows is None else None,
+                                dst if int(load) > 0 or flows is None else None,
                                 config.get("probe"), config.get("forwarding"), run_proto)
+            condition = None
+            if flows is not None:
+                key = json.dumps([plan["scenario"]["fault_type"], plan["scenario"]["target"],
+                                  plan["scenario"]["params"], flow_id if int(load) > 0 else None, int(load)],
+                                 sort_keys=True)
+                cid = "c_" + hashlib.sha256(key.encode("utf-8")).hexdigest()[:10]
+                if cid in seen_conditions:
+                    raise X.ConfigError(f"duplicate experimental condition {key}")
+                seen_conditions.add(cid)
+                condition = {"condition_id": cid, "flow_id": flow_id if int(load) > 0 else None,
+                             **(entry.get("condition") or {})}
             for rep in range(1, config.get("repeats", 1) + 1):
-                runs.append({"scenario": plan["scenario"], "load_mbps": int(load), "repetition": rep,
-                             "protocol": run_proto, "plan": plan})
+                run = {"scenario": plan["scenario"], "load_mbps": int(load), "repetition": rep,
+                       "protocol": run_proto, "plan": plan}
+                if condition is not None:
+                    run["condition"] = condition
+                    run["flow"] = {"source": plan["flow_source"], "target": plan["flow_target"]}
+                runs.append(run)
     rng = random.Random(config["seed"])
     rng.shuffle(runs)
     for index, run in enumerate(runs, 1):
@@ -91,6 +126,12 @@ def estimate(run):
     if run["load_mbps"] > 0:
         secs += 3 * p.get("warmup_s", 2.0) + 8
     kb = EST_KB_LOAD if run["load_mbps"] > 0 else EST_KB_IDLE
+    if extra_intf and (run["plan"]["forwarding"] or {}).get("mode") == "rstp":
+        # Calibrated on the 24 LARGE Phase 3 runs (rstp, 86 interfaces): about 780 KB per run
+        # whatever the load; link/node failures add ~13 s of RSTP timer wait after restore.
+        kb = 9.1 * run["plan"]["inventory"]["interfaces"]
+        if run["scenario"]["fault_type"] in ("LINK_FAILURE", "NODE_FAILURE"):
+            secs += 13.0
     return secs, kb
 
 
@@ -107,6 +148,12 @@ def runner_cmd(run, campaign_id, config=None):
     traffic = config.get("traffic") or {}
     if traffic:
         cmd += ["--flow-source", traffic["flow_source"], "--flow-target", traffic["flow_target"]]
+    if run.get("flow") and run["flow"]["source"]:
+        cmd += ["--flow-source", run["flow"]["source"], "--flow-target", run["flow"]["target"]]
+    if run.get("condition"):
+        cmd += ["--condition-id", run["condition"]["condition_id"]]
+        if run["condition"].get("flow_id"):
+            cmd += ["--flow-id", run["condition"]["flow_id"]]
     probe = config.get("probe") or {}
     if probe:
         cmd += ["--probe-policy", probe["policy"]]
@@ -140,6 +187,10 @@ def main():
     ap.add_argument("config", type=Path)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--stop-on-fail", action="store_true")
+    ap.add_argument("--tranche", default=None,
+                    help="K/N: run only the repetitions r with (r-1) %% N == K-1 (with N = repeats, "
+                         "tranche K is one complete replicate of the design). Seeds and order numbers "
+                         "are those of the full plan, so tranches compose exactly")
     args = ap.parse_args()
     config = json.loads(args.config.read_text(encoding="utf-8"))
     spec_path = X.topology_path(config.get("topology"))
@@ -148,6 +199,17 @@ def main():
         runs = expand_plan(config, spec)
     except (OSError, topo.TopologyError, X.ConfigError) as exc:
         ap.error(str(exc))
+    planned_total = len(runs)
+    tranche = None
+    if args.tranche:
+        try:
+            k, n = (int(x) for x in args.tranche.split("/"))
+            assert 1 <= k <= n
+        except (ValueError, AssertionError):
+            ap.error("--tranche must be K/N with 1 <= K <= N")
+        runs = [r for r in runs if (r["repetition"] - 1) % n == k - 1]
+        tranche = {"k": k, "n": n, "runs": len(runs), "of_planned": planned_total}
+        print(f"Tranche {k}/{n}: {len(runs)} of {planned_total} planned runs")
     total_s = sum(estimate(r)[0] for r in runs)
     total_kb = sum(estimate(r)[1] for r in runs)
     print(f"Campaign '{config['campaign_name']}': {len(runs)} runs, seed={config['seed']}")
@@ -161,15 +223,19 @@ def main():
         print(f"Protocol {first['protocol_version']}; probes: {first['probe_policy']['policy']} "
               f"({first['probe_policy']['n_pairs']}/{first['probe_policy']['n_all_host_pairs']} pairs); "
               f"forwarding: {first['forwarding']['mode']} (path model {first['forwarding']['path_model']}); "
-              f"flow: {first['flow_source']} -> {first['flow_target']}")
+              + (f"flows: {len(config['flows'])} named ({', '.join(sorted(config['flows']))})" if config.get("flows")
+                 else f"flow: {first['flow_source']} -> {first['flow_target']}"))
     blocked = [r for r in runs if not r["plan"]["emulation_ready"]["ready"]]
     if blocked:
         print(f"Emulation NOT ready for {len(blocked)}/{len(runs)} runs: "
               f"{blocked[0]['plan']['emulation_ready']['reason']}")
     for r in runs:
         sc = r["scenario"]
+        extra = (f" flow={r['condition']['flow_id'] or '-'} {r['condition']['condition_id']}"
+                 if r.get("condition") else "")
         print(f"  #{r['order']:03d} {sc['fault_type']:16s} {sc['target'] or '-':9s} "
-              f"{json.dumps(sc['params']) if sc['params'] else '':40s} load={r['load_mbps']:>2} rep={r['repetition']}")
+              f"{json.dumps(sc['params']) if sc['params'] else '':40s} load={r['load_mbps']:>2} "
+              f"rep={r['repetition']}{extra}")
     if args.dry_run:
         print("DRY RUN: nothing executed")
         return
@@ -184,7 +250,7 @@ def main():
     manifest = {"campaign_id": campaign_id, "protocol_version": runs[0]["plan"]["protocol_version"],
                 "config_file": str(args.config).replace("\\", "/"), "config_sha256": sha256(args.config),
                 "seed": config["seed"], "started_at_utc": now(), "status": "running",
-                "planned_runs": len(runs),
+                "planned_runs": len(runs), "tranche": tranche,
                 "estimate": {"minutes": round(total_s / 60, 1), "raw_mb": round(total_kb / 1024, 1)},
                 "topology_file": X.relative(spec_path),
                 "source_sha256": {p: sha256(ROOT / p) for p in (
@@ -194,7 +260,8 @@ def main():
                     "src/smartmall/iperf_receiver.py", "src/smartmall/experiment.py",
                     "src/smartmall/forwarding.py", "src/smartmall/probes.py",
                     "src/smartmall/emulation.py", "src/smartmall/l2safety.py",
-                    "src/smartmall/collector.py", X.relative(spec_path))},
+                    "src/smartmall/collector.py", "src/smartmall/campaign_design.py",
+                    X.relative(spec_path))},
                 "runs": []}
     write = lambda: (folder / "manifest.json").write_text(  # noqa: E731
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
@@ -214,6 +281,7 @@ def main():
         record = {"order": r["order"], "fault_type": sc["fault_type"], "target": sc["target"],
                   "params": sc["params"], "load_mbps": r["load_mbps"], "repetition": r["repetition"],
                   "run_seed": r["run_seed"], "returncode": proc.returncode,
+                  **({"condition": r["condition"]} if r.get("condition") else {}),
                   "elapsed_s": round(time.time() - t0, 1),
                   "experiment_id": raw.name if raw else None,
                   "raw_relative_path": str(raw.relative_to(ROOT)).replace("\\", "/") if raw else None}

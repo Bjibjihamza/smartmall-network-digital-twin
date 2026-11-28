@@ -1,0 +1,561 @@
+{
+ "config": "configs/large_phase4_precheck.json",
+ "seed": 2026112902,
+ "runs": 16,
+ "n_conditions": 16,
+ "validated_tree_predictor": "l2safety.predict_tree reproduced all 60 trees measured in LARGE Phases 2-3",
+ "predicted_startup_blocked": [
+  "L2",
+  "L5",
+  "L10",
+  "L15",
+  "L20",
+  "L25",
+  "L30",
+  "L35",
+  "L40"
+ ],
+ "problems": [],
+ "notes": [],
+ "families": {
+  "capacity_not_binding": {
+   "conditions": 1,
+   "runs": 1
+  },
+  "congestion": {
+   "conditions": 2,
+   "runs": 2
+  },
+  "healthy": {
+   "conditions": 4,
+   "runs": 4
+  },
+  "host_failure": {
+   "conditions": 1,
+   "runs": 1
+  },
+  "latency": {
+   "conditions": 1,
+   "runs": 1
+  },
+  "link_failure_reroute": {
+   "conditions": 3,
+   "runs": 3
+  },
+  "packet_loss": {
+   "conditions": 2,
+   "runs": 2
+  },
+  "silent_switch": {
+   "conditions": 1,
+   "runs": 1
+  },
+  "switch_failure": {
+   "conditions": 1,
+   "runs": 1
+  }
+ },
+ "predicted_probe_observability_runs": {
+  "probe_invisible": 7,
+  "probe_visible": 6,
+  "probe_disruption": 2,
+  "probe_marginal": 1
+ },
+ "flow_runs": {
+  "F1": 4,
+  "F2": 3,
+  "F3": 6,
+  "F4": 2,
+  "F5": 1
+ },
+ "probe_ambiguity_groups": [
+  [
+   "LINK_BANDWIDTH L42 {\"bw_mbps\": 50.0, \"queue_pkts\": 100}",
+   "LINK_FAILURE L1",
+   "NODE_FAILURE DSW-3"
+  ]
+ ],
+ "probe_invisible_faults": [
+  "LINK_BANDWIDTH L42 {\"bw_mbps\": 50.0, \"queue_pkts\": 100}",
+  "LINK_FAILURE L1",
+  "NODE_FAILURE DSW-3"
+ ],
+ "tranches": {
+  "1/1": {
+   "healthy": 4,
+   "congestion": 2,
+   "packet_loss": 2,
+   "silent_switch": 1,
+   "capacity_not_binding": 1,
+   "host_failure": 1,
+   "link_failure_reroute": 3,
+   "latency": 1,
+   "switch_failure": 1
+  }
+ },
+ "estimate": {
+  "hours": 0.48,
+  "raw_mb": 12.2,
+  "windows": 144,
+  "icmp_rows": 5184,
+  "interface_window_rows": 12384,
+  "port_sample_rows": 24768
+ },
+ "conditions": [
+  {
+   "condition_id": "c_10237aada8",
+   "family": "capacity_not_binding",
+   "study": "predicted invisible",
+   "fault_type": "LINK_BANDWIDTH",
+   "target": "L42",
+   "target_role": "access",
+   "params": {
+    "bw_mbps": 50.0,
+    "queue_pkts": 100
+   },
+   "flow_id": "F1",
+   "load_mbps": 5,
+   "repetitions": 1,
+   "flow_relation": "flow_impaired",
+   "flow_path": [
+    "L11",
+    "L9",
+    "L1",
+    "L39",
+    "L42"
+   ],
+   "expected_disrupted_pairs": 0,
+   "expected_impaired_pairs": 3,
+   "predicted_rerouted_pairs": 0,
+   "predicted_rtt_shifts": [],
+   "predicted_failed_tree_blocked": null,
+   "predicted_probe_observability": "probe_invisible"
+  },
+  {
+   "condition_id": "c_770d20a5c5",
+   "family": "congestion",
+   "study": "local flow congestion",
+   "fault_type": "LINK_BANDWIDTH",
+   "target": "L28",
+   "target_role": "access",
+   "params": {
+    "bw_mbps": 10.0,
+    "queue_pkts": 100
+   },
+   "flow_id": "F2",
+   "load_mbps": 40,
+   "repetitions": 1,
+   "flow_relation": "flow_impaired",
+   "flow_path": [
+    "L26",
+    "L28"
+   ],
+   "expected_disrupted_pairs": 0,
+   "expected_impaired_pairs": 3,
+   "predicted_rerouted_pairs": 0,
+   "predicted_rtt_shifts": [],
+   "predicted_failed_tree_blocked": null,
+   "predicted_probe_observability": "probe_visible"
+  },
+  {
+   "condition_id": "c_0660f54872",
+   "family": "congestion",
+   "study": "2x overload",
+   "fault_type": "LINK_BANDWIDTH",
+   "target": "L6",
+   "target_role": "access",
+   "params": {
+    "bw_mbps": 20.0,
+    "queue_pkts": 100
+   },
+   "flow_id": "F3",
+   "load_mbps": 40,
+   "repetitions": 1,
+   "flow_relation": "flow_impaired",
+   "flow_path": [
+    "L16",
+    "L14",
+    "L1",
+    "L4",
+    "L6"
+   ],
+   "expected_disrupted_pairs": 0,
+   "expected_impaired_pairs": 3,
+   "predicted_rerouted_pairs": 0,
+   "predicted_rtt_shifts": [],
+   "predicted_failed_tree_blocked": null,
+   "predicted_probe_observability": "probe_visible"
+  },
+  {
+   "condition_id": "c_c6cb9f1c9a",
+   "family": "healthy",
+   "study": "new flow",
+   "fault_type": "NONE",
+   "target": null,
+   "target_role": null,
+   "params": {},
+   "flow_id": "F4",
+   "load_mbps": 5,
+   "repetitions": 1,
+   "flow_relation": "no_fault",
+   "flow_path": [
+    "L27",
+    "L24",
+    "L39",
+    "L43"
+   ],
+   "expected_disrupted_pairs": 0,
+   "expected_impaired_pairs": 0,
+   "predicted_rerouted_pairs": 0,
+   "predicted_rtt_shifts": [],
+   "predicted_failed_tree_blocked": null,
+   "predicted_probe_observability": "probe_invisible"
+  },
+  {
+   "condition_id": "c_96f7601aa8",
+   "family": "healthy",
+   "study": "new flow at congestion load",
+   "fault_type": "NONE",
+   "target": null,
+   "target_role": null,
+   "params": {},
+   "flow_id": "F3",
+   "load_mbps": 40,
+   "repetitions": 1,
+   "flow_relation": "no_fault",
+   "flow_path": [
+    "L16",
+    "L14",
+    "L1",
+    "L4",
+    "L6"
+   ],
+   "expected_disrupted_pairs": 0,
+   "expected_impaired_pairs": 0,
+   "predicted_rerouted_pairs": 0,
+   "predicted_rtt_shifts": [],
+   "predicted_failed_tree_blocked": null,
+   "predicted_probe_observability": "probe_invisible"
+  },
+  {
+   "condition_id": "c_6af09f4f7c",
+   "family": "healthy",
+   "study": "new flow",
+   "fault_type": "NONE",
+   "target": null,
+   "target_role": null,
+   "params": {},
+   "flow_id": "F5",
+   "load_mbps": 5,
+   "repetitions": 1,
+   "flow_relation": "no_fault",
+   "flow_path": [
+    "L33",
+    "L29",
+    "L4",
+    "L7"
+   ],
+   "expected_disrupted_pairs": 0,
+   "expected_impaired_pairs": 0,
+   "predicted_rerouted_pairs": 0,
+   "predicted_rtt_shifts": [],
+   "predicted_failed_tree_blocked": null,
+   "predicted_probe_observability": "probe_invisible"
+  },
+  {
+   "condition_id": "c_629024bdc6",
+   "family": "healthy",
+   "study": "new flow at congestion load",
+   "fault_type": "NONE",
+   "target": null,
+   "target_role": null,
+   "params": {},
+   "flow_id": "F2",
+   "load_mbps": 40,
+   "repetitions": 1,
+   "flow_relation": "no_fault",
+   "flow_path": [
+    "L26",
+    "L28"
+   ],
+   "expected_disrupted_pairs": 0,
+   "expected_impaired_pairs": 0,
+   "predicted_rerouted_pairs": 0,
+   "predicted_rtt_shifts": [],
+   "predicted_failed_tree_blocked": null,
+   "predicted_probe_observability": "probe_invisible"
+  },
+  {
+   "condition_id": "c_2280c49ce7",
+   "family": "host_failure",
+   "study": "first host failure on LARGE",
+   "fault_type": "NODE_FAILURE",
+   "target": "SRV-MONITOR",
+   "target_role": "host",
+   "params": {},
+   "flow_id": "F4",
+   "load_mbps": 5,
+   "repetitions": 1,
+   "flow_relation": "flow_disconnected",
+   "flow_path": [
+    "L27",
+    "L24",
+    "L39",
+    "L43"
+   ],
+   "expected_disrupted_pairs": 3,
+   "expected_impaired_pairs": 0,
+   "predicted_rerouted_pairs": 0,
+   "predicted_rtt_shifts": [],
+   "predicted_failed_tree_blocked": null,
+   "predicted_probe_observability": "probe_disruption"
+  },
+  {
+   "condition_id": "c_1852690a50",
+   "family": "latency",
+   "study": "distribution link, 15 pairs",
+   "fault_type": "LINK_DELAY",
+   "target": "L1",
+   "target_role": "distribution_active",
+   "params": {
+    "added_delay_ms": 20.0
+   },
+   "flow_id": "F3",
+   "load_mbps": 5,
+   "repetitions": 1,
+   "flow_relation": "flow_impaired",
+   "flow_path": [
+    "L16",
+    "L14",
+    "L1",
+    "L4",
+    "L6"
+   ],
+   "expected_disrupted_pairs": 0,
+   "expected_impaired_pairs": 15,
+   "predicted_rerouted_pairs": 0,
+   "predicted_rtt_shifts": [],
+   "predicted_failed_tree_blocked": null,
+   "predicted_probe_observability": "probe_visible"
+  },
+  {
+   "condition_id": "c_9a453c20a3",
+   "family": "link_failure_reroute",
+   "study": "predicted invisible (equal length)",
+   "fault_type": "LINK_FAILURE",
+   "target": "L1",
+   "target_role": "distribution_active",
+   "params": {},
+   "flow_id": "F1",
+   "load_mbps": 5,
+   "repetitions": 1,
+   "flow_relation": "flow_on_failed_path",
+   "flow_path": [
+    "L11",
+    "L9",
+    "L1",
+    "L39",
+    "L42"
+   ],
+   "expected_disrupted_pairs": 0,
+   "expected_impaired_pairs": 0,
+   "predicted_rerouted_pairs": 0,
+   "predicted_rtt_shifts": [],
+   "predicted_failed_tree_blocked": [
+    "L5",
+    "L10",
+    "L14",
+    "L20",
+    "L24",
+    "L30",
+    "L35",
+    "L39"
+   ],
+   "predicted_probe_observability": "probe_invisible"
+  },
+  {
+   "condition_id": "c_b1e707671b",
+   "family": "link_failure_reroute",
+   "study": "predicted +4 ms on 2 pairs",
+   "fault_type": "LINK_FAILURE",
+   "target": "L14",
+   "target_role": "active_uplink",
+   "params": {},
+   "flow_id": "F3",
+   "load_mbps": 5,
+   "repetitions": 1,
+   "flow_relation": "flow_on_failed_path",
+   "flow_path": [
+    "L16",
+    "L14",
+    "L1",
+    "L4",
+    "L6"
+   ],
+   "expected_disrupted_pairs": 0,
+   "expected_impaired_pairs": 0,
+   "predicted_rerouted_pairs": 2,
+   "predicted_rtt_shifts": [
+    "+4.0ms"
+   ],
+   "predicted_failed_tree_blocked": [
+    "L2",
+    "L5",
+    "L10",
+    "L20",
+    "L25",
+    "L30",
+    "L35",
+    "L40"
+   ],
+   "predicted_probe_observability": "probe_visible"
+  },
+  {
+   "condition_id": "c_afcd675700",
+   "family": "link_failure_reroute",
+   "study": "predicted +/-2 ms",
+   "fault_type": "LINK_FAILURE",
+   "target": "L4",
+   "target_role": "active_uplink",
+   "params": {},
+   "flow_id": "F3",
+   "load_mbps": 5,
+   "repetitions": 1,
+   "flow_relation": "flow_on_failed_path",
+   "flow_path": [
+    "L16",
+    "L14",
+    "L1",
+    "L4",
+    "L6"
+   ],
+   "expected_disrupted_pairs": 0,
+   "expected_impaired_pairs": 0,
+   "predicted_rerouted_pairs": 7,
+   "predicted_rtt_shifts": [
+    "+2.0ms",
+    "-2.0ms"
+   ],
+   "predicted_failed_tree_blocked": [
+    "L2",
+    "L10",
+    "L15",
+    "L20",
+    "L25",
+    "L30",
+    "L35",
+    "L40"
+   ],
+   "predicted_probe_observability": "probe_marginal"
+  },
+  {
+   "condition_id": "c_8cb0fbdcb8",
+   "family": "packet_loss",
+   "study": "second inter-switch link at 5 %",
+   "fault_type": "LINK_LOSS",
+   "target": "L14",
+   "target_role": "active_uplink",
+   "params": {
+    "loss_pct": 5.0
+   },
+   "flow_id": "F3",
+   "load_mbps": 5,
+   "repetitions": 1,
+   "flow_relation": "flow_impaired",
+   "flow_path": [
+    "L16",
+    "L14",
+    "L1",
+    "L4",
+    "L6"
+   ],
+   "expected_disrupted_pairs": 0,
+   "expected_impaired_pairs": 7,
+   "predicted_rerouted_pairs": 0,
+   "predicted_rtt_shifts": [],
+   "predicted_failed_tree_blocked": null,
+   "predicted_probe_observability": "probe_visible"
+  },
+  {
+   "condition_id": "c_dfb7b630f6",
+   "family": "packet_loss",
+   "study": "access link, high",
+   "fault_type": "LINK_LOSS",
+   "target": "L42",
+   "target_role": "access",
+   "params": {
+    "loss_pct": 20.0
+   },
+   "flow_id": "F1",
+   "load_mbps": 5,
+   "repetitions": 1,
+   "flow_relation": "flow_impaired",
+   "flow_path": [
+    "L11",
+    "L9",
+    "L1",
+    "L39",
+    "L42"
+   ],
+   "expected_disrupted_pairs": 0,
+   "expected_impaired_pairs": 3,
+   "predicted_rerouted_pairs": 0,
+   "predicted_rtt_shifts": [],
+   "predicted_failed_tree_blocked": null,
+   "predicted_probe_observability": "probe_visible"
+  },
+  {
+   "condition_id": "c_59ef0419af",
+   "family": "silent_switch",
+   "study": "access-switch black hole",
+   "fault_type": "SWITCH_BLACKHOLE",
+   "target": "SW-SECURITY",
+   "target_role": "switch",
+   "params": {},
+   "flow_id": "F2",
+   "load_mbps": 5,
+   "repetitions": 1,
+   "flow_relation": "flow_disconnected",
+   "flow_path": [
+    "L26",
+    "L28"
+   ],
+   "expected_disrupted_pairs": 8,
+   "expected_impaired_pairs": 0,
+   "predicted_rerouted_pairs": 0,
+   "predicted_rtt_shifts": [],
+   "predicted_failed_tree_blocked": null,
+   "predicted_probe_observability": "probe_disruption"
+  },
+  {
+   "condition_id": "c_f95d16c62c",
+   "family": "switch_failure",
+   "study": "predicted invisible",
+   "fault_type": "NODE_FAILURE",
+   "target": "DSW-3",
+   "target_role": "switch",
+   "params": {},
+   "flow_id": "F1",
+   "load_mbps": 5,
+   "repetitions": 1,
+   "flow_relation": "flow_not_on_fault_path",
+   "flow_path": [
+    "L11",
+    "L9",
+    "L1",
+    "L39",
+    "L42"
+   ],
+   "expected_disrupted_pairs": 0,
+   "expected_impaired_pairs": 0,
+   "predicted_rerouted_pairs": 0,
+   "predicted_rtt_shifts": [],
+   "predicted_failed_tree_blocked": [
+    "L5",
+    "L20",
+    "L35"
+   ],
+   "predicted_probe_observability": "probe_invisible"
+  }
+ ]
+}
