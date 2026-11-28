@@ -27,6 +27,7 @@ import json
 import statistics
 from pathlib import Path
 
+from . import l2safety as L2
 from . import topology as topo
 from .telemetry import window_receiver_bytes
 
@@ -148,6 +149,23 @@ def audit_experiment(folder):
                    rstp_rec.get("restored_to_startup_tree") is True, str(rstp_rec))
         guard = (gt.get("cleanup") or {}).get("storm_guard") or {}
         checks.add("storm_guard_never_tripped", "tripped" in guard and guard["tripped"] is None, str(guard))
+        timeline = gt.get("rstp_timeline")
+        if timeline is not None:                      # continuous RSTP monitoring (LARGE Phase 3)
+            per_win = L2.tree_per_window(timeline.get("changes") or [], windows)
+            unstable = {w: len(v) for w, v in per_win.items() if len(v) != 1}
+            checks.add("rstp_forwarding_constant_within_windows", not unstable,
+                       f"windows with forwarding changes or no state: {unstable}")
+            start_obs = (gt.get("bringup") or {}).get("convergence", {}).get("observed") or {}
+            start_sig = L2.forwarding_signature(start_obs)
+            off = [w["window_id"] for w in windows if w["phase"] in ("healthy", "recovered")
+                   and per_win.get(w["window_id"]) != [start_sig]]
+            checks.add("rstp_startup_tree_in_healthy_and_recovered_windows", not off, f"{off}")
+            if ft in ("NONE", "LINK_DELAY", "LINK_LOSS", "LINK_BANDWIDTH", "SWITCH_BLACKHOLE"):
+                # these faults must not move the forwarding tree (the expectations assume it)
+                moved = [w["window_id"] for w in windows if w["phase"] == "failed"
+                         and per_win.get(w["window_id"]) != [start_sig]]
+                checks.add("rstp_tree_unchanged_by_fault", not moved,
+                           f"failed windows on another tree: {moved}")
     wid_phase = {w["window_id"]: w["phase"] for w in windows}
     wins = {w["window_id"]: w for w in windows}
     last_h = windows[rounds - 1]["end_utc"]
@@ -244,8 +262,19 @@ def audit_experiment(folder):
                    seen == inventory and all(v == inventory for v in per_window.values()),
                    f"{len(seen)} sampled vs {len(inventory)} topology interfaces")
     checks.add("no_counter_resets", all(r["counter_reset"] == "0" for r in deltas))
-    ok_dur = all(window_s - 0.2 <= float(r["duration_s"]) <= window_s + 1.6 for r in deltas)
-    checks.add("delta_durations", ok_dur)
+    timed = {w["window_id"]: w["timing"] for w in windows if "timing" in w}
+    if timed and len(timed) == len(windows):
+        # Measured window timing (batched sampler, LARGE Phase 3): each interface's counter
+        # interval is t_after - t_before with t_before in [t0, t0 + before_collect_s] and
+        # t_after >= t0 + window_s, so the bound follows from the MEASURED collection time.
+        bad = [f"{r['window_id']}:{r['interface_name']}={r['duration_s']}" for r in deltas
+               if not (window_s - max(0.15, timed[r["window_id"]].get("before_collect_s", 0.15)) - 0.05
+                       <= float(r["duration_s"])
+                       <= window_s + 1.6)]
+        checks.add("delta_durations", not bad, "; ".join(bad[:5]))
+    else:
+        ok_dur = all(window_s - 0.2 <= float(r["duration_s"]) <= window_s + 1.6 for r in deltas)
+        checks.add("delta_durations", ok_dur)
     state_ok, state_detail = _check_port_states(ft, sc["target"], spec, deltas, wid_phase)
     checks.add("interface_states_match_mechanism", state_ok, state_detail)
 
@@ -421,6 +450,7 @@ def _check_traffic(checks, gt, traffic, windows, rounds):
     offered = gt["traffic"]["offered_mbps"]
     wire = udp_wire_factor(gt["traffic"].get("payload_bytes") or 1200)
     relation = gt["traffic"]["flow_relation"]["relation"]
+    reconverging = (gt["protocol"].get("forwarding") or {}).get("mode") == "rstp"
     segs = {s["segment_id"]: s for s in gt["traffic"]["segments"]}
     checks.add("traffic_segments_present", set(segs) == {"seg1", "seg2"}, str(sorted(segs)))
     # Background flow must OVERLAP every measurement window (except where aborted by fault).
@@ -463,6 +493,11 @@ def _check_traffic(checks, gt, traffic, windows, rounds):
             ok &= n < 0.05 * offered            # nothing of the flow reaches the destination NIC
         elif relation in ("flow_not_on_fault_path",):
             cause = "unaffected"
+            ok &= abs(n - offered * wire) / (offered * wire) <= NIC_TOL
+        elif relation == "flow_on_failed_path" and reconverging:
+            # redundant topology: the failure is on the flow path but RSTP reroutes it; the
+            # FAILED windows start after settle_s, so the flow must arrive at the full rate
+            cause = "rerouted"
             ok &= abs(n - offered * wire) / (offered * wire) <= NIC_TOL
         else:
             cause = relation                      # degradation: judged by observed_effects

@@ -311,6 +311,40 @@ def compare_trees(spec, observed, declared_blocked=None, declared_root=None):
     }
 
 
+def forwarding_signature(observed_or_change):
+    """What decides where frames go: root, forwarding links, down links.
+
+    Ports still waiting for the forward-delay timer (transitional links facing an Alternate
+    port, which carry no traffic) and the blocked set are deliberately excluded, so a timer
+    completing after a restore is not counted as a forwarding change.
+    """
+    o = observed_or_change
+    root = o.get("root_bridges", o.get("root"))
+    active = o.get("active_links", o.get("active"))
+    down = o.get("down_links", o.get("down"))
+    return (tuple(root or ()), tuple(active or ()), tuple(down or ()))
+
+
+def tree_per_window(changes, windows):
+    """Forwarding signatures in effect during each window, from a timeline of changes.
+
+    changes: chronological [{"t": unix, "root", "active", "down", ...}] (first entry = state at
+    the start of monitoring); windows: [{"window_id", "start_unix", "end_unix"}].
+    Returns {window_id: [signature, ...]} (one entry = constant during the window).
+    """
+    out = {}
+    for w in windows:
+        before = [c for c in changes if c["t"] <= w["start_unix"]]
+        inside = [c for c in changes if w["start_unix"] < c["t"] <= w["end_unix"]]
+        sigs = []
+        for c in (before[-1:] + inside):
+            s = forwarding_signature(c)
+            if not sigs or sigs[-1] != s:
+                sigs.append(s)
+        out[w["window_id"]] = sigs
+    return out
+
+
 # --------------------------------------------------------------------------- storm detection
 def storm_check(prev, cur, dt, max_pps=DEFAULT_MAX_PPS):
     """Interfaces whose rx or tx packet rate exceeds ``max_pps`` between two counter samples.

@@ -29,7 +29,9 @@ the features.
   the bridge-creating transaction, bounded convergence and clean-up); the spanning tree, paths,
   failover, telemetry cost and traffic were measured. See
   [`docs/LARGE_PHASE2_EMULATION_VALIDATION.md`](docs/LARGE_PHASE2_EMULATION_VALIDATION.md).
-- No LARGE fault campaign has been run yet; MEDIUM has not been emulated.
+- LARGE Phase 3 (controlled pilot, 24 experiments) is done: fault applicability, observability and
+  audit behaviour per case. See [`docs/LARGE_PHASE3_PILOT_VALIDATION.md`](docs/LARGE_PHASE3_PILOT_VALIDATION.md).
+- No LARGE dataset campaign has been run yet; MEDIUM has not been emulated.
 - No ML model is trained in this repository yet.
 
 ## Repository layout
@@ -113,7 +115,7 @@ sudo /usr/bin/python3 scripts/run_small_scenario.py --fault-type LINK_FAILURE --
 ## Tests and audits
 
 ```powershell
-conda run -n cenv python -m unittest discover -s tests                     # 120 tests, no root (5 need Mininet)
+conda run -n cenv python -m unittest discover -s tests                     # 130 tests, no root (5 need Mininet)
 conda run -n cenv python scripts/audit_small_scenario.py --quiet --campaign data/campaigns/campaign_B_full_20261125T155024Z_bef001
 ```
 
@@ -126,5 +128,6 @@ conda run -n cenv python scripts/audit_small_scenario.py --quiet --campaign data
 - [ ] **LARGE**:
   - [x] Phase 1: topology-independent engine and offline LARGE preparation.
   - [x] Phase 2: safe RSTP emulation; measured tree, connectivity, failover and telemetry.
-  - [ ] LARGE campaigns.
+  - [x] Phase 3: controlled pilot (applicability, observability, audit).
+  - [ ] LARGE dataset campaign (after review).
 - [ ] Data Engineering and GNN phase, on top of `src/smartmall/graph_loader.py`.

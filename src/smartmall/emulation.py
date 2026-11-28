@@ -252,6 +252,67 @@ class StormGuard(threading.Thread):
                 "tripped": self.tripped}
 
 
+class RstpTimeline(threading.Thread):
+    """Polls rstp/show every ``period_s`` for a whole experiment; keeps every tree change.
+
+    Each change: unix time, root, forwarding / blocked / down / transitional links, stable flag.
+    The first entry is the state when monitoring started. Changes shorter than one polling
+    period can be missed (documented limitation).
+    """
+
+    def __init__(self, spec, names, period_s=0.25):
+        super().__init__(daemon=True, name="rstp-timeline")
+        self.spec, self.names, self.period_s = spec, names, period_s
+        self.changes = []
+        self.polls = 0
+        self.errors = 0
+        self.poll_s = []
+        self._halt = threading.Event()
+
+    def run(self):
+        last = None
+        while not self._halt.is_set():
+            t0 = time.time()
+            try:
+                t, _raw, parsed = rstp_snapshot()
+                obs = L2.observe_tree(self.spec, parsed, self.names)
+            except Exception:            # recorded; a failed poll is not a tree change
+                self.errors += 1
+                self._halt.wait(self.period_s)
+                continue
+            self.polls += 1
+            self.poll_s.append(time.time() - t0)
+            sig = L2.tree_signature(obs)
+            if sig != last:
+                self.changes.append({"t": round(t, 4), "stable": obs["stable"], "root": obs["root_bridges"],
+                                     "active": obs["active_links"], "blocked": obs["blocked_links"],
+                                     "down": obs["down_links"], "transitional": obs["transitional_links"]})
+                last = sig
+            self._halt.wait(max(0.0, self.period_s - (time.time() - t0)))
+
+    def stop(self):
+        self._halt.set()
+        if self.is_alive():
+            self.join(timeout=5)
+
+    def report(self):
+        d = sorted(self.poll_s)
+        return {"period_s": self.period_s, "polls": self.polls, "poll_errors": self.errors,
+                "poll_median_s": round(d[len(d) // 2], 4) if d else None,
+                "poll_max_s": round(d[-1], 4) if d else None, "changes": self.changes}
+
+
+def bpdu_stats(ports):
+    """OVSDB rstp_statistics (BPDU rx/tx/error counters, refreshed by OVS every ~5 s) per port."""
+    rows = json.loads(_run(["ovs-vsctl", "-f", "json", "--columns=name,rstp_statistics", "list", "Port"]))
+    out = {}
+    for name, stats in rows["data"]:
+        if name in ports:
+            s = _ovs_map(stats)
+            out[name] = {k.replace("rstp_", ""): int(v) for k, v in s.items()}
+    return {"time_unix": round(time.time(), 4), "ports": out}
+
+
 def emergency_stop_bridges(bridges):
     """Delete the given OVS bridges in one transaction (stops all forwarding at once)."""
     if not bridges:

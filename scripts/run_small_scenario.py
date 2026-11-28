@@ -152,6 +152,34 @@ class Lab:
         if self.guard is not None and self.guard.tripped:
             raise RuntimeError(f"storm guard tripped (bridges deleted): {self.guard.tripped}")
 
+    def start_timeline(self, period_s=0.25):
+        from smartmall.emulation import RstpTimeline
+        self.timeline = RstpTimeline(self.spec, self.names, period_s=period_s)
+        self.timeline.start()
+
+    def stop_timeline(self):
+        tl = getattr(self, "timeline", None)
+        if tl is None:
+            return None
+        tl.stop()
+        self.timeline = None
+        return tl.report()
+
+    def target_switch_ports(self, scenario):
+        """Switch-side interfaces of the fault target (BPDU evidence)."""
+        target = scenario.get("target")
+        if not target:
+            return []
+        if target in self.links:
+            return [p["interface_name"] for p in self.port_map
+                    if p["link_id"] == target and p["node_name"] in self.switch_names]
+        return [p["interface_name"] for p in self.port_map
+                if target in (p["node_id"], p["peer_node_id"]) and p["node_name"] in self.switch_names]
+
+    def bpdu(self, ports):
+        from smartmall.emulation import bpdu_stats
+        return bpdu_stats(set(ports))
+
     def rstp_state(self, ref_unix):
         """Measured RSTP tree now (evidence for fault-phase ground truth)."""
         from smartmall import l2safety as L2
@@ -593,6 +621,11 @@ class Experiment:
                 gt["bringup"] = {k: v for k, v in lab.bringup.items() if k != "rstp_show_at_convergence"}
                 (self.folder / "rstp_show_at_start.txt").write_text(
                     lab.bringup["rstp_show_at_convergence"], encoding="utf-8")
+                lab.start_timeline()
+                self.bpdu_ports = lab.target_switch_ports(self.sc)
+                gt["bpdu_stats"] = {"ports": self.bpdu_ports,
+                                    "refresh_note": "OVSDB rstp_statistics, refreshed by OVS about every 5 s",
+                                    "at_start": lab.bpdu(self.bpdu_ports)}
             self.baseline_tc = lab.tc_config_signature()
             if lab.net.pingAll() != 0:
                 raise RuntimeError("Baseline pingAll not fully connected")
@@ -620,6 +653,7 @@ class Experiment:
             self._phase(lab, files, "failed", segment)
             if self.fwd["mode"] == "rstp":
                 gt["rstp_end_of_failed_phase"] = lab.rstp_state(injector.applied_unix)
+                gt["bpdu_stats"]["end_of_failed_phase"] = lab.bpdu(self.bpdu_ports)
             injector.restore()
             gt["restored_at_utc"] = iso(injector.reverted_unix)
             gt["restored_at_unix"] = round(injector.reverted_unix, 4)
@@ -634,6 +668,7 @@ class Experiment:
                 # RECOVERED windows start only once the spanning tree is stable again and equal
                 # to the start-up tree (restored designated ports wait for RSTP timers, ~20 s)
                 gt["recovery"]["rstp"] = lab.wait_tree_restored(timeout_s=60.0)
+                gt["bpdu_stats"]["after_recovery"] = lab.bpdu(self.bpdu_ports)
                 if not gt["recovery"]["rstp"]["restored_to_startup_tree"]:
                     raise RuntimeError(f"RSTP tree not restored: {gt['recovery']['rstp']}")
 
@@ -674,6 +709,9 @@ class Experiment:
             for handle in files.values():
                 handle.close()
             if started:
+                tl = lab.stop_timeline()
+                if tl is not None:
+                    gt["rstp_timeline"] = tl
                 if lab.guard is not None:
                     gt["cleanup"]["storm_guard"] = lab.guard.report()
                 lab.stop()

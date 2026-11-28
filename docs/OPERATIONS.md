@@ -171,6 +171,8 @@ Each campaign:
 | `configs/small_stageD_full.json` | 48 | 43 min |
 | `configs/large_phase1_dryrun.json` | 16 | dry run only (LARGE Phase 1, declared `stp`; refused for emulation) |
 | `configs/large_phase2_smoke.json` | 2 | ~5 min (LARGE runner smoke test, `rstp`; use outside the evidence tree) |
+| `configs/large_phase3_applicability.json` | 6 | 10.3 min (LARGE Phase 3 applicability pilot) |
+| `configs/large_phase3_pilot.json` | 18 | 31.6 min (LARGE Phase 3 main pilot) |
 
 Optional campaign keys `topology`, `traffic`, `probe`, `forwarding` (with `bridge_priorities`
 for `rstp`) and protocol `transient_grace_windows` mirror the runner options above. Configs
@@ -225,6 +227,16 @@ conda run -n cenv python scripts/catalog_small_data.py            # re-catalogue
 sudo -n ovs-vsctl list-br          # should print nothing
 sudo mn -c                         # [root] only if bridges or stale namespaces remain
 ```
+
+### 2.12 LARGE pilot observability analysis (Phase 3)
+
+```powershell
+conda run -n cenv python scripts/analyze_large_pilot.py data/campaigns/<campaign_id> --out data/validation/large_phase3/<name>.json
+```
+
+Re-audits each experiment (read-only) and classifies its observability (disruption,
+probe_degradation, flow_only, interface_only, unobservable) per channel. With `rstp`, incidents also
+carry `rstp_timeline` (tree polled every 0.25 s) and `bpdu_stats` (BPDU counters of the target's ports).
 
 ### 2.11 LARGE forwarding validation (Phase 2)
 
