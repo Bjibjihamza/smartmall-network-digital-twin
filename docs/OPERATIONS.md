@@ -71,6 +71,9 @@ python3 -m unittest discover -s tests
 conda run -n cenv python scripts/validate_topology.py topologies/small.json
 conda run -n cenv python scripts/visualize_topology.py topologies/small.json   # overwrites docs/topology_small.png
 ```
+
+`run_small_mininet.py --topology <json>` accepts other topologies, but refuses any topology with
+Layer-2 cycles (MEDIUM, LARGE) until loop prevention is validated in LARGE Phase 2.
 ```bash
 sudo /usr/bin/python3 scripts/run_small_mininet.py           # [root] start SMALL, pingAll, stop
 sudo /usr/bin/python3 scripts/run_small_mininet.py --cli     # [root] interactive Mininet CLI
@@ -99,15 +102,33 @@ Fault types and their parameters are listed below. See `--help` for timing optio
 | Fault type | Target | Parameters |
 |---|---|---|
 | `NONE` | — | — |
-| `LINK_FAILURE` | `L1`–`L6` | — |
+| `LINK_FAILURE` | link (SMALL: `L1`–`L6`) | — |
 | `LINK_DELAY` | link | `--added-delay-ms` |
 | `LINK_LOSS` | link | `--loss-pct` |
 | `LINK_BANDWIDTH` | link | `--bw-mbps`, `--queue-pkts` |
 | `NODE_FAILURE` | switch or host | — |
 | `SWITCH_BLACKHOLE` | switch | — |
 
-Without `--raw-root`, the experiment folder is created in `data/raw/small_v1/`, which is the
-evidence tree. Use that only for runs intended as evidence.
+Without `--raw-root`, the experiment folder is created in `data/raw/<topology_id>/` (SMALL:
+`data/raw/small_v1/`), which is the evidence tree. Use that only for runs intended as evidence.
+
+**Other topologies** (LARGE Phase 1; see `docs/LARGE_PHASE1_ENGINE_GENERALIZATION.md`).
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--topology` | `topologies/small.json` | topology JSON; targets and endpoints are validated against it |
+| `--flow-source`, `--flow-target` | SMALL: `PC-SHOP`, `SRV-LOCAL` | background-flow hosts (required with a load on other topologies) |
+| `--probe-policy` | `all_pairs` | `all_pairs`, `explicit` (with `--probe-pairs A~B,C~D`), `access_coverage` |
+| `--forwarding` | `tree` | `tree` (loop-free only), `static_tree`, `stp`, `rstp` (with `--blocked-links`) |
+| `--transient-grace-windows` | `0` | FAILED windows in which extra unreachability is tolerated (reconvergence) |
+
+Only `tree` can be instantiated in Phase 1. The others are dry-run only:
+
+```bash
+python3 scripts/run_small_scenario.py --topology topologies/large.json --forwarding stp \
+    --blocked-links L2,L5,L10,L15,L20,L25,L30,L35,L40 --probe-policy access_coverage \
+    --flow-source PC-SHOP-01 --flow-target SRV-WEB --fault-type LINK_FAILURE --target L9 --load-mbps 5 --dry-run
+```
 
 ### 2.5 Campaign from configuration
 
@@ -132,6 +153,11 @@ Each campaign:
 | `configs/small_stageC_full.json` | 36 | 31 min |
 | `configs/small_stageD_pilot.json` | 4 | ~4 min |
 | `configs/small_stageD_full.json` | 48 | 43 min |
+| `configs/large_phase1_dryrun.json` | 16 | dry run only (LARGE Phase 1; refused for emulation) |
+
+Optional campaign keys `topology`, `traffic`, `probe`, `forwarding` and protocol
+`transient_grace_windows` mirror the runner options above. Configs without them behave exactly
+as before.
 
 ### 2.6 Audit existing experiments (offline, read-only on raw data)
 

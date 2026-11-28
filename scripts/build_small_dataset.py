@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Build + quality-audit the consolidated SMALL dataset (Stage E). Offline, read-only on raw data.
+"""Build + quality-audit a consolidated dataset (SMALL Stage E). Offline, read-only on raw data.
+
+--topology selects the topology (default topologies/small.json); every experiment must have
+been recorded on it. Expected rows per window are derived per experiment (recorded probe
+pairs, 2 interfaces per link); check names keep the count when it is the same everywhere
+(SMALL: pair_rows_per_window_6, interface_rows_per_window_12).
 
     python scripts/build_small_dataset.py --v2-campaigns data/campaigns/campaign_B_full_* ... \
         --v1-campaigns data/campaigns/campaign_20261125T134916Z_249a1c data/campaigns/campaign_20261125T140815Z_f24de3 \
@@ -82,8 +87,16 @@ def quality(spec, exps, pair, intf, flow, labels):
     kset = set(keys)
     per = lambda rows: Counter((r["experiment_id"], r["window_id"]) for r in rows)  # noqa: E731
     pc, ic, fc = per(pair), per(intf), per(flow)
-    check("pair_rows_per_window_6", all(pc[k] == 6 for k in kset) and set(pc) == kset)
-    check("interface_rows_per_window_12", all(ic[k] == 12 for k in kset) and set(ic) == kset)
+    n_pairs = {e["experiment_id"]: e["_n_pairs"] for e in exps}
+    n_intf = {e["experiment_id"]: e["_n_interfaces"] for e in exps}
+
+    def count_name(prefix, values):
+        values = set(values.values())
+        return f"{prefix}_{values.pop()}" if len(values) == 1 else f"{prefix}_expected"
+    check(count_name("pair_rows_per_window", n_pairs),
+          all(pc[k] == n_pairs[k[0]] for k in kset) and set(pc) == kset)
+    check(count_name("interface_rows_per_window", n_intf),
+          all(ic[k] == n_intf[k[0]] for k in kset) and set(ic) == kset)
     check("flow_rows_per_window_1", all(fc[k] == 1 for k in kset) and set(fc) == kset)
     check("experiments_referenced_consistently",
           {k[0] for k in kset} == set(ids), "label experiments == experiment table")
@@ -196,7 +209,8 @@ def quality(spec, exps, pair, intf, flow, labels):
     q["stats"]["leakage_localization_from_admin_state"] = {
         "windows": loc_n, "exact_target_recovered": loc_hits,
         "rule": "link faults: set of links with a down interface; node faults: nodes with admin-down interfaces"}
-    order = Counter((r["window_id"][-2:], r["phase"]) for r in labels if proto[r["experiment_id"]] == "small_scenario_v2")
+    order = Counter((r["window_id"][-2:], r["phase"]) for r in labels
+                    if proto[r["experiment_id"]] in ("small_scenario_v2", "scenario_v3"))
     q["stats"]["leakage_window_id_vs_phase_v2"] = {f"{w}->{p}": n for (w, p), n in sorted(order.items())}
     q["passed"] = all(c["pass"] for c in q["checks"])
     return q
@@ -208,9 +222,16 @@ def main():
     ap.add_argument("--v1-campaigns", nargs="*", type=resolve, default=[])
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--report", type=Path, default=None)
+    ap.add_argument("--topology", default="topologies/small.json",
+                    help="Topology all experiments were recorded on (default topologies/small.json)")
     args = ap.parse_args()
-    spec = topo.load_spec(ROOT / "topologies" / "small.json")
+    spec_path = ROOT / args.topology if not Path(args.topology).is_absolute() else Path(args.topology)
+    spec = topo.load_topology(spec_path)
+    spec_rel = spec_path.resolve().relative_to(ROOT).as_posix()
     exps, pair, intf, flow, labels, excluded = collect(args)
+    mixed = sorted({e["_topology_id"] for e in exps} - {spec["topology_id"]})
+    if mixed:
+        ap.error(f"experiments recorded on {mixed}, not {spec['topology_id']}: one dataset per topology")
     D.assign_folds(exps)
     args.out.mkdir(parents=True, exist_ok=True)
     D.write_csv(args.out / "experiments.csv", D.EXP_FIELDS, sorted(exps, key=lambda e: e["experiment_id"]))
@@ -230,7 +251,8 @@ def main():
                   "identifier" if c in ("experiment_id", "campaign_id", "raw_relative_path", "run_seed") else
                   "split" if c == "split_fold" else "ground_truth" if c in ("scenario_key", "fault_family", "fault_target")
                   else "condition", "model_input": "no", "description": "Experiment-level metadata"} for c in D.EXP_FIELDS])
-    (args.out / "graph_schema.json").write_text(json.dumps(D.graph_schema(spec), indent=2) + "\n", encoding="utf-8")
+    (args.out / "graph_schema.json").write_text(
+        json.dumps(D.graph_schema(spec, [e["_flow"] for e in exps]), indent=2) + "\n", encoding="utf-8")
     q = quality(spec, exps, pair, intf, flow, labels)
     (args.out / "quality_report.json").write_text(json.dumps(q, indent=2) + "\n", encoding="utf-8")
     manifest = {"built_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -238,7 +260,7 @@ def main():
                 "experiments": len(exps), "windows": len(labels), "excluded": excluded,
                 "source_sha256": {p: D.sha256(ROOT / p) for p in (
                     "scripts/build_small_dataset.py", "src/smartmall/dataset.py", "src/smartmall/audit.py",
-                    "src/smartmall/graph_loader.py", "topologies/small.json")},
+                    "src/smartmall/graph_loader.py", spec_rel)},
                 "quality_passed": q["passed"]}
     (args.out / "build_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(f"Dataset: {len(exps)} experiments, {len(labels)} windows, {len(pair)} pair rows, "

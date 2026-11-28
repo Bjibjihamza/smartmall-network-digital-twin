@@ -1,68 +1,61 @@
-"""Mininet-specific SMALL emulation helpers (imported ONLY on Ubuntu/WSL2 with Mininet).
+"""Mininet-specific emulation helpers (imported ONLY on Ubuntu/WSL2 with Mininet).
 
-Moved verbatim from scripts/run_small_mininet.py (SmartMallSmall) and the legacy
-v1 collector scripts/legacy/collect_small_with_ports.py (read_interface,
-map_interfaces), so that the official v2 pipeline no longer imports a legacy
-script. Never import this module from offline tools or unit tests that must run
-without Mininet.
+SmartMallTopo builds any validated topology JSON (smartmall.topology.validate_spec) with
+the stable naming of smartmall.topology.mininet_names (switches s1.., hosts h1.., file
+order) and per-link TCLink bandwidth/delay. It was generalised from the SMALL-only
+SmartMallSmall (moved from scripts/run_small_mininet.py); for SMALL it adds the same nodes
+and links in the same order, so names, addresses and interface numbering are unchanged.
+SmartMallSmall remains as an alias.
+
+Building the Topo object is harmless (pure description). Creating the Mininet network is
+not: build_network() first checks the forwarding policy (smartmall.forwarding) and refuses
+topologies with Layer-2 cycles until loop prevention has been validated (Phase 2).
+Never import this module from offline tools or unit tests that must run without Mininet.
 """
 
 import json
 
 from mininet.topo import Topo
 
+from . import forwarding as F
+from . import topology as T
 
-class SmartMallSmall(Topo):
+
+class SmartMallTopo(Topo):
     """Translate component IDs to Mininet-safe switch and host names."""
 
     def build(self, spec):
-        self.component_to_mininet = {}
-        self.host_addresses = {}
-        host_index = 0
-        switch_index = 0
-
-        if spec.get("family") != "small":
-            raise ValueError("This first runner only supports the SMALL topology.")
-
+        T.validate_spec(spec)
+        self.component_to_mininet = T.mininet_names(spec)
+        self.host_addresses = T.host_addresses(spec)
         for component in spec["nodes"]:
-            component_id = component["id"]
-            if component_id in self.component_to_mininet:
-                raise ValueError(f"Duplicate component ID: {component_id}")
-
+            node_name = self.component_to_mininet[component["id"]]
             if component["type"] == "switch":
-                switch_index += 1
-                node_name = f"s{switch_index}"
                 self.addSwitch(node_name)
-            elif component["type"] == "host":
-                host_index += 1
-                node_name = f"h{host_index}"
-                ip_address = f"10.42.0.{10 + host_index}/24"
-                self.addHost(node_name, ip=ip_address)
-                self.host_addresses[component_id] = (node_name, ip_address)
             else:
-                raise ValueError(f"Unsupported node type: {component['type']}")
-
-            self.component_to_mininet[component_id] = node_name
-
-        seen_links = set()
+                self.addHost(node_name, ip=self.host_addresses[component["id"]][1])
         for link in spec["links"]:
-            source = link["source"]
-            target = link["target"]
-            if source not in self.component_to_mininet or target not in self.component_to_mininet:
-                raise ValueError(f"Unknown endpoint in {link['id']}")
-            if source == target:
-                raise ValueError(f"Self-loop in {link['id']}")
-            pair = frozenset((source, target))
-            if pair in seen_links:
-                raise ValueError(f"Parallel link in {link['id']}; not supported by this runner")
-            seen_links.add(pair)
-
             self.addLink(
-                self.component_to_mininet[source],
-                self.component_to_mininet[target],
+                self.component_to_mininet[link["source"]],
+                self.component_to_mininet[link["target"]],
                 bw=float(link["bandwidth_mbps"]),
                 delay=f"{float(link['delay_ms']):g}ms",
             )
+
+
+SmartMallSmall = SmartMallTopo      # backward-compatible name (SMALL scripts)
+
+
+def build_network(spec, forwarding=None):
+    """Return (topo, net) for a topology, after the loop-safety check. net is not started."""
+    from mininet.link import TCLink
+    from mininet.net import Mininet
+    from mininet.node import OVSBridge
+    fwd = forwarding if isinstance(forwarding, dict) and "path_model" in forwarding         else F.normalize_forwarding(spec, forwarding)
+    F.assert_emulation_safe(spec, fwd)          # raises BEFORE any namespace or bridge exists
+    topo = SmartMallTopo(spec=spec)
+    net = Mininet(topo=topo, controller=None, switch=OVSBridge, link=TCLink)
+    return topo, net
 
 
 def read_interface(net, node_name, interface_name):

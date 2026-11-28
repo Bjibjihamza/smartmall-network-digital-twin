@@ -1,14 +1,22 @@
-"""Scenario (fault / impairment) specifications for SMALL — pure Python.
+"""Scenario (fault / impairment) specifications — pure Python, topology-independent.
 
 A scenario is ground truth. Nothing produced here may be written into
 telemetry files; it belongs to incident.json only.
+
+Targets are validated against the selected topology. Expectations depend on the
+forwarding policy (smartmall.forwarding): in a loop-free topology the path between two
+hosts is unique (SMALL); in a redundant topology a failed link does not necessarily
+disconnect anything, and which pairs a degradation affects depends on the active tree.
 """
 
 from __future__ import annotations
 
+from . import forwarding as F
 from . import topology as topo
 
-PROTOCOL_VERSION = "small_scenario_v2"
+PROTOCOL_VERSION = "small_scenario_v2"      # SMALL, all host pairs, loop-free (validated protocol)
+GENERIC_PROTOCOL_VERSION = "scenario_v3"    # any other topology / probe policy / forwarding mode
+DEGRADATIONS = ("LINK_DELAY", "LINK_LOSS", "LINK_BANDWIDTH")
 
 FAULT_FAMILIES = {
     "NONE": {
@@ -101,44 +109,64 @@ def validate_scenario(spec, fault_type, target=None, params=None):
             "category": family["category"], "mechanism": family["mechanism"]}
 
 
-def expected_effects(spec, scenario):
-    """Ground-truth expectations used ONLY by audits (never as features)."""
+def expected_effects(spec, scenario, forwarding=None, pairs=None):
+    """Ground-truth expectations used ONLY by audits (never as features).
+
+    ``forwarding``: normalised policy (default: loop-free 'tree'). ``pairs``: the probed
+    pair universe (default: all host pairs). For SMALL (tree, all pairs) the three legacy
+    keys are identical to protocol small_scenario_v2. A value of None means the expectation
+    cannot be derived offline (path model undetermined) and must not be audited as known.
+    """
+    fwd = forwarding or F.normalize_forwarding(spec, None)
+    universe = topo.host_pairs(spec) if pairs is None else [tuple(p) for p in pairs]
     ft, target = scenario["fault_type"], scenario["target"]
     failed_links, failed_nodes = [], []
     if ft == "LINK_FAILURE":
         failed_links = [target]
     elif ft in ("NODE_FAILURE", "SWITCH_BLACKHOLE"):
         failed_nodes = [target]
-    disrupted = sorted(topo.disrupted_pairs(spec, failed_links, failed_nodes))
-    if ft in ("LINK_DELAY", "LINK_LOSS", "LINK_BANDWIDTH"):
-        affected_links = [target]
-    elif ft == "LINK_FAILURE":
+    reach = F.reachability_links(fwd, ft)
+    if reach == "undetermined":
+        disrupted = None
+    else:
+        disrupted = sorted(topo.disrupted_pairs(spec, failed_links, failed_nodes, universe, reach))
+    if ft in DEGRADATIONS or ft == "LINK_FAILURE":
         affected_links = [target]
     elif ft in ("NODE_FAILURE", "SWITCH_BLACKHOLE"):
         affected_links = topo.incident_links(spec, target)
     else:
         affected_links = []
-    pairs_through = sorted(
-        (a, b) for a, b in topo.host_pairs(spec)
-        if set(topo.path_links(spec, a, b) or []) & set(affected_links)
-    ) if ft in ("LINK_DELAY", "LINK_LOSS", "LINK_BANDWIDTH") else []
+    if ft not in DEGRADATIONS:
+        impaired = []
+    elif fwd["path_model"] == "undetermined":
+        impaired = None
+    else:
+        impaired = sorted((a, b) for a, b in universe
+                          if set(F.path_links_for(spec, fwd, a, b) or []) & set(affected_links))
     return {
-        "disrupted_pairs_failed_phase": [list(p) for p in disrupted],
+        "disrupted_pairs_failed_phase": None if disrupted is None else [list(p) for p in disrupted],
         "affected_links": affected_links,
-        "impaired_pairs": [list(p) for p in pairs_through],
+        "impaired_pairs": None if impaired is None else [list(p) for p in impaired],
+        "path_model": fwd["path_model"],
     }
 
 
-def flow_affected(spec, scenario, flow_source, flow_target):
+def flow_affected(spec, scenario, flow_source, flow_target, forwarding=None):
     """How the injected scenario relates to the background flow path (ground truth)."""
-    path = topo.path_links(spec, flow_source, flow_target) or []
-    effects = expected_effects(spec, scenario)
+    fwd = forwarding or F.normalize_forwarding(spec, None)
+    determined = fwd["path_model"] != "undetermined"
+    path = F.path_links_for(spec, fwd, flow_source, flow_target)
+    path = (path or []) if determined else None
     ft = scenario["fault_type"]
     if ft == "NONE":
         return {"flow_path_links": path, "relation": "no_fault"}
-    if [flow_source, flow_target] in effects["disrupted_pairs_failed_phase"] or \
-            [flow_target, flow_source] in effects["disrupted_pairs_failed_phase"]:
+    effects = expected_effects(spec, scenario, fwd, [topo.canonical_pair(flow_source, flow_target)])
+    if effects["disrupted_pairs_failed_phase"] is None:
+        relation = "flow_path_undetermined"
+    elif effects["disrupted_pairs_failed_phase"]:
         relation = "flow_disconnected"
+    elif path is None:
+        relation = "flow_path_undetermined"
     elif set(path) & set(effects["affected_links"]):
         relation = "flow_impaired" if scenario["category"] == "degradation" else "flow_on_failed_path"
     else:
@@ -146,11 +174,11 @@ def flow_affected(spec, scenario, flow_source, flow_target):
     endpoint_isolated = None
     if relation == "flow_disconnected":
         # Which endpoint loses its own attachment? Determines iperf3 client behaviour.
-        src_link = path[0] if path else None
-        dst_link = path[-1] if path else None
+        # Hosts are single-homed, so a host's attachment is its only incident link.
         if ft == "LINK_FAILURE":
-            endpoint_isolated = ("source" if scenario["target"] == src_link else
-                                 "destination" if scenario["target"] == dst_link else "none")
+            endpoint_isolated = ("source" if scenario["target"] in topo.incident_links(spec, flow_source) else
+                                 "destination" if scenario["target"] in topo.incident_links(spec, flow_target)
+                                 else "none")
         elif ft in ("NODE_FAILURE",):
             endpoint_isolated = ("source" if scenario["target"] == flow_source else
                                  "destination" if scenario["target"] == flow_target else "none")

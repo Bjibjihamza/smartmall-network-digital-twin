@@ -1,4 +1,7 @@
-"""Consolidated SMALL dataset: window-level telemetry tables + separate ground truth.
+"""Consolidated dataset: window-level telemetry tables + separate ground truth.
+
+Built for SMALL (Stage E); topology-independent since LARGE Phase 1: row counts, graph
+schema and paths are derived from each experiment's incident.json and topology.json.
 
 Design rules (Stage E):
 * Feature tables (pair_window, interface_window, flow_window) never contain labels.
@@ -186,7 +189,12 @@ def convert_v2(folder, campaign_id, audit):
            "offered_mbps": gt["traffic"]["offered_mbps"], "repetition": gt.get("repetition") or "",
            "run_seed": gt.get("seed", ""), "audit": "PASS" if audit["passed"] else "FAIL",
            "n_windows": len(gt["windows"]), "window_s_nominal": gt["protocol"]["window_s"],
-           "probe_mode": "concurrent", "raw_relative_path": f"data/raw/small_v1/{exp_id}"}
+           "probe_mode": "concurrent", "raw_relative_path": f"data/raw/{gt['topology_id']}/{exp_id}"}
+    # Builder-internal keys (not written: write_csv only emits EXP_FIELDS).
+    exp["_topology_id"] = gt["topology_id"]
+    exp["_n_pairs"] = len(gt["protocol"]["probe_pairs"])
+    exp["_n_interfaces"] = 2 * len(spec["links"])
+    exp["_flow"] = (gt["traffic"].get("flow_source"), gt["traffic"].get("flow_target"))
     return exp, pair, intf, flow, labels
 
 
@@ -247,6 +255,11 @@ def convert_v1(folder, campaign_id, repetition):
            "repetition": repetition, "run_seed": "", "audit": "PASS(v1 campaign audit)",
            "n_windows": len(g["snapshots"]), "window_s_nominal": "", "probe_mode": "sequential",
            "raw_relative_path": f"data/raw/small_v1/{exp_id}"}
+    spec = json.loads((folder / "topology.json").read_text(encoding="utf-8-sig"))
+    exp["_topology_id"] = spec["topology_id"]
+    exp["_n_pairs"] = len(topo.host_pairs(spec))
+    exp["_n_interfaces"] = 2 * len(spec["links"])
+    exp["_flow"] = (None, None)
     return exp, pair, intf, flow, labels
 
 
@@ -271,7 +284,18 @@ def write_csv(path, fields, rows):
             w.writerow({k: r.get(k, "") for k in fields})
 
 
-def graph_schema(spec):
+def flow_description(flows):
+    """Text for graph_schema.flow_features_from from the experiments' (source, target) flows."""
+    flows = {f for f in flows if f and f[0]}
+    if len(flows) == 1:
+        src, dst = next(iter(flows))
+        return f"flow_window (single background flow {src}->{dst})"
+    if not flows:
+        return "flow_window (no background flow)"
+    return "flow_window (one background flow per experiment; endpoints in incident.json traffic)"
+
+
+def graph_schema(spec, flows=None):
     nodes = [n["id"] for n in spec["nodes"]]
     return {
         "topology_id": spec["topology_id"],
@@ -285,7 +309,7 @@ def graph_schema(spec):
         "sample_unit": "(experiment_id, window_id) -> one graph snapshot",
         "edge_features_from": "interface_window (two directed interface rows per link: node_id->peer)",
         "pair_features_from": "pair_window (host-pair end-to-end probes; candidate hyper-edges / path features)",
-        "flow_features_from": "flow_window (single background flow PC-SHOP->SRV-LOCAL)",
+        "flow_features_from": flow_description(flows or []),
         "default_excluded_columns": [d[1] for d in FEATURE_DICTIONARY if d[4] in ("no", "restricted")],
         "label_tasks": {
             "detection": "labels_window.fault_active (window-level binary)",

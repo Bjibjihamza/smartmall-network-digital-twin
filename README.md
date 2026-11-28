@@ -21,7 +21,11 @@ the features.
 **Status**:
 
 - SMALL is complete and validated. See [`docs/SMALL_FINAL_VALIDATION.md`](docs/SMALL_FINAL_VALIDATION.md).
-- MEDIUM and LARGE topologies are defined but have not been emulated yet.
+- LARGE Phase 1 is done: the engine is topology-independent (configuration, construction, probing,
+  expectations, audit, dataset), SMALL is unchanged, and LARGE validates and dry-runs. Topologies
+  with Layer-2 cycles are refused for emulation until loop prevention is validated (Phase 2). See
+  [`docs/LARGE_PHASE1_ENGINE_GENERALIZATION.md`](docs/LARGE_PHASE1_ENGINE_GENERALIZATION.md).
+- MEDIUM and LARGE have not been emulated yet.
 - No ML model is trained in this repository yet.
 
 ## Repository layout
@@ -29,13 +33,16 @@ the features.
 ```
 src/smartmall/            reusable library (stdlib only, no Mininet), except emulation.py
   iperf_receiver.py       receiver-side iperf3 UDP extraction (Stage A fix)
-  topology.py             reachability, paths, expected fault signatures
+  topology.py             validation, naming, interface inventory, reachability, paths
+  forwarding.py           Layer-2 forwarding policy, loop safety, path model
+  probes.py               deterministic probe-pair selection (all_pairs, explicit, access_coverage)
+  experiment.py           one validated experiment plan for any topology
   telemetry.py            ping/tc parsing, counter deltas, receiver-window allocation
   scenarios.py            fault families, validation, ground-truth expectations
   audit.py                per-experiment auditor (versioned by its SHA-256)
   dataset.py              consolidated dataset, folds, feature dictionary
   graph_loader.py         per-window graph snapshots (pure Python)
-  emulation.py            Mininet topology builder and interface helpers (WSL/Mininet only)
+  emulation.py            generic Mininet topology builder, loop-safe network creation (WSL/Mininet only)
 scripts/                  official command-line entry points (see docs/OPERATIONS.md)
   diagnostics/            supported one-off diagnostic tools
   legacy/                 frozen v1 scripts that produced the historical evidence
@@ -110,5 +117,8 @@ conda run -n cenv python scripts/audit_small_scenario.py --quiet --campaign data
   load; degradations; node failures; dataset; final validation).
 - [ ] **MEDIUM**: generalise the topology builder, flow endpoints and per-window row counts; choose a
   probe-selection policy; enable STP if the topology has loops. See section 12 of the final report.
-- [ ] **LARGE**: the same, plus a runtime budget estimated with the campaign dry run.
+- [ ] **LARGE**:
+  - [x] Phase 1: topology-independent engine and offline LARGE preparation.
+  - [ ] Phase 2: loop prevention (STP/RSTP), convergence and path validation.
+  - [ ] LARGE campaigns.
 - [ ] Data Engineering and GNN phase, on top of `src/smartmall/graph_loader.py`.

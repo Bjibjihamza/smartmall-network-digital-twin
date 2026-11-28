@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
-"""SmartMall SMALL — one scenario experiment (protocol small_scenario_v2).
+"""SmartMall — one scenario experiment on any supported topology.
 
 HEALTHY -> FAILED (fault/impairment active) -> RECOVERED, fixed-duration windows,
-optional background UDP flow PC-SHOP -> SRV-LOCAL that genuinely spans the injection.
+optional background UDP flow that genuinely spans the injection.
+
+The historical file name is kept; the engine is topology-independent since LARGE Phase 1.
+--topology selects the JSON (default topologies/small.json). With the SMALL defaults (all
+host pairs, loop-free 'tree' forwarding, flow PC-SHOP -> SRV-LOCAL) the run is protocol
+small_scenario_v2, exactly as validated; any other topology/probe/forwarding choice is
+recorded as scenario_v3. Topologies with Layer-2 cycles are prepared by --dry-run only:
+instantiating them is refused until loop prevention is validated (LARGE Phase 2).
 
 Ubuntu / WSL2, project root:
     sudo /usr/bin/python3 scripts/run_small_scenario.py --fault-type LINK_FAILURE --target L2 --load-mbps 5 --dry-run
@@ -11,8 +18,11 @@ Ubuntu / WSL2, project root:
     sudo /usr/bin/python3 scripts/run_small_scenario.py --fault-type LINK_BANDWIDTH --target L5 --bw-mbps 10 --queue-pkts 100 --load-mbps 40
     sudo /usr/bin/python3 scripts/run_small_scenario.py --fault-type NODE_FAILURE --target SW-COM
     sudo /usr/bin/python3 scripts/run_small_scenario.py --fault-type SWITCH_BLACKHOLE --target DSW-1
+    python3 scripts/run_small_scenario.py --topology topologies/large.json --forwarding stp \
+        --blocked-links L2,L5,L10,L15,L20,L25,L30,L35,L40 --probe-policy access_coverage \
+        --flow-source PC-SHOP-01 --flow-target SRV-WEB --fault-type LINK_FAILURE --target L9 --dry-run
 
-Output: data/raw/small_v1/<experiment_id>/ (new folder; never overwrites)
+Output: data/raw/<topology_id>/<experiment_id>/ (new folder; never overwrites)
   icmp_probes.csv        concurrent ICMP probes per window          (telemetry, no labels)
   port_samples.csv       cumulative interface counters/states       (telemetry, no labels)
   port_window_deltas.csv per-window counter deltas (derived from port_samples.csv)
@@ -34,16 +44,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC_PATH = ROOT / "topologies" / "small.json"
-RAW_ROOT = ROOT / "data" / "raw" / "small_v1"
 sys.path.insert(0, str(ROOT / "src"))
 
+from smartmall import experiment as X  # noqa: E402
+from smartmall import forwarding as F  # noqa: E402
 from smartmall import scenarios as S  # noqa: E402
 from smartmall import telemetry as T  # noqa: E402
 from smartmall import topology as topo  # noqa: E402
 from smartmall.iperf_receiver import receiver_interval_rows, receiver_udp_stats, sender_udp_stats  # noqa: E402
 
-FLOW_SOURCE, FLOW_TARGET = "PC-SHOP", "SRV-LOCAL"
 PAYLOAD = 1200
 ICMP_FIELDS = ["experiment_id", "window_id", "source_node_id", "target_node_id",
                "probe_start_utc", "probe_end_utc", "packets_sent", "packets_received",
@@ -77,26 +86,23 @@ def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def source_hashes():
-    files = [SPEC_PATH, Path(__file__)]
+def source_hashes(spec_path):
+    files = [Path(spec_path), Path(__file__)]
     files += sorted((ROOT / "src" / "smartmall").glob("*.py"))
-    return {str(p.relative_to(ROOT)).replace("\\", "/"): sha256(p) for p in files}
+    return {X.relative(p): sha256(p) for p in files}
 
 
 # --------------------------------------------------------------------------- Mininet layer
 class Lab:
-    """Mininet SMALL instance with interface map, sampling and fault primitives."""
+    """Mininet instance of a topology with interface map, sampling and fault primitives."""
 
-    def __init__(self, spec):
-        from mininet.link import TCLink
-        from mininet.net import Mininet
-        from mininet.node import OVSBridge
-        from smartmall.emulation import SmartMallSmall, map_interfaces
+    def __init__(self, spec, fwd):
+        from smartmall.emulation import build_network, map_interfaces
         self.spec = spec
         self.links = topo.links_by_id(spec)
-        self.topo = SmartMallSmall(spec=spec)
+        self.topo, self.net = build_network(spec, fwd)     # loop-safety check first
         self.names = self.topo.component_to_mininet
-        self.net = Mininet(topo=self.topo, controller=None, switch=OVSBridge, link=TCLink)
+        self.switch_names = {self.names[s] for s in topo.switches(spec)}
         self._map_interfaces = map_interfaces
         self.port_map = []
         self.intf_obj = {}
@@ -106,6 +112,8 @@ class Lab:
         self.port_map = self._map_interfaces(self.net, self.spec, self.names)
         if len(self.port_map) != 2 * len(self.spec["links"]):
             raise RuntimeError("Interface map incomplete")
+        if self.port_map != topo.interface_inventory(self.spec):
+            raise RuntimeError("Mininet interfaces differ from the topology-derived inventory")
         for link in self.net.links:
             for intf in (link.intf1, link.intf2):
                 self.intf_obj[intf.name] = intf
@@ -118,7 +126,7 @@ class Lab:
 
     # ---------------- sampling
     def read_ports(self):
-        """All 12 interfaces; one `ip -j -s link` per namespace (switches share root ns)."""
+        """Every link interface (2 per link); one `ip -j -s link` per namespace (switches share root ns)."""
         by_node = {}
         for port in self.port_map:
             by_node.setdefault(port["node_name"], []).append(port)
@@ -126,7 +134,7 @@ class Lab:
         root_cache = None
         for node_name, ports in by_node.items():
             node = self.net.get(node_name)
-            is_switch = node_name.startswith("s")
+            is_switch = node_name in self.switch_names
             if is_switch and root_cache is not None:
                 data, stamp = root_cache
             else:
@@ -305,15 +313,16 @@ class Injector:
 
 # --------------------------------------------------------------------------- traffic
 class FlowSegment:
-    def __init__(self, lab, seg_id, rate_mbps, duration_s, port, out_dir):
+    def __init__(self, lab, seg_id, rate_mbps, duration_s, port, out_dir, source, target):
         self.lab, self.seg_id, self.rate, self.duration = lab, seg_id, rate_mbps, duration_s
         self.port, self.out_dir = port, out_dir
+        self.source, self.target = source, target
         self.server = self.client = None
         self.meta = {"segment_id": seg_id, "offered_mbps": rate_mbps, "duration_s": duration_s,
                      "port": port}
 
     def start(self):
-        snd, rcv = self.lab.node(FLOW_SOURCE), self.lab.node(FLOW_TARGET)
+        snd, rcv = self.lab.node(self.source), self.lab.node(self.target)
         self.server = rcv.popen(["iperf3", "-s", "-1", "-J", "-i", "0.5", "-p", str(self.port)],
                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         time.sleep(0.4)
@@ -405,12 +414,15 @@ class FlowSegment:
 
 # --------------------------------------------------------------------------- experiment
 class Experiment:
-    def __init__(self, args, spec, scenario):
-        self.args, self.spec, self.sc = args, spec, scenario
+    def __init__(self, args, spec, plan, spec_path):
+        self.args, self.spec, self.plan, self.sc = args, spec, plan, plan["scenario"]
+        self.spec_path = Path(spec_path)
+        self.fwd = plan["forwarding"]
+        self.flow_source, self.flow_target = plan["flow_source"], plan["flow_target"]
         self.exp_id = ("scn_" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
                        + "_" + uuid.uuid4().hex[:6])
         self.folder = Path(args.raw_root) / self.exp_id
-        self.pairs = topo.host_pairs(spec)
+        self.pairs = plan["probe_pairs"]
         self.window_counter = 0
         self.receiver_rows = []
         self.windows = []
@@ -419,27 +431,32 @@ class Experiment:
         args = self.args
         self.folder.mkdir(parents=True, exist_ok=False)
         (self.folder / "traffic").mkdir()
-        (self.folder / "topology.json").write_bytes(SPEC_PATH.read_bytes())
+        (self.folder / "topology.json").write_bytes(self.spec_path.read_bytes())
+        plan = self.plan
         gt = {
-            "experiment_id": self.exp_id, "protocol_version": S.PROTOCOL_VERSION,
+            "experiment_id": self.exp_id, "protocol_version": plan["protocol_version"],
             "topology_id": self.spec["topology_id"], "campaign_id": args.campaign_id,
             "repetition": args.repetition, "seed": args.seed, "status": "running",
             "started_at_utc": utc_now(),
             "scenario": self.sc,
-            "expected": S.expected_effects(self.spec, self.sc),
-            "traffic": {"offered_mbps": args.load_mbps, "flow_source": FLOW_SOURCE,
-                        "flow_target": FLOW_TARGET, "payload_bytes": PAYLOAD,
-                        "flow_relation": S.flow_affected(self.spec, self.sc, FLOW_SOURCE, FLOW_TARGET),
+            "topology_file": X.relative(self.spec_path),
+            "expected": plan["expected"],
+            "traffic": {"offered_mbps": args.load_mbps, "flow_source": self.flow_source,
+                        "flow_target": self.flow_target, "payload_bytes": PAYLOAD,
+                        "flow_relation": plan["flow_relation"],
                         "segments": []},
             "protocol": {"rounds_per_phase": args.rounds, "window_s": args.window_s,
                          "icmp_packets": args.packets, "icmp_interval_s": args.ping_interval,
                          "icmp_wait_s": args.ping_wait, "probe_pairs": [list(p) for p in self.pairs],
                          "probe_mode": "concurrent (all pairs launched together each window)",
-                         "switch_mode": "OVSBridge standalone", "warmup_s": args.warmup_s,
+                         "probe_policy": plan["probe_policy"],
+                         "forwarding": {k: self.fwd[k] for k in ("mode", "blocked_links", "path_model")},
+                         "transient_grace_windows": args.transient_grace_windows,
+                         "switch_mode": self.fwd["switch_mode"], "warmup_s": args.warmup_s,
                          "settle_s": args.settle_s},
             "injected_at_utc": None, "restored_at_utc": None, "recovery": None,
             "injector_evidence": {}, "cleanup": {}, "windows": [],
-            "source_sha256": source_hashes(),
+            "source_sha256": source_hashes(self.spec_path),
             "tool_versions": {"iperf3": subprocess.run(["iperf3", "--version"], capture_output=True,
                                                        text=True).stdout.splitlines()[0],
                               "python": sys.version.split()[0]},
@@ -452,7 +469,7 @@ class Experiment:
         self.gt = gt
         print(f"Experiment {self.exp_id}: {self.sc['fault_type']} {self.sc['target'] or ''} "
               f"{self.sc['params'] or ''} load={args.load_mbps} Mb/s", flush=True)
-        lab = Lab(self.spec)
+        lab = Lab(self.spec, self.fwd)
         injector = Injector(lab, self.sc)
         segment = None
         started = False
@@ -471,7 +488,8 @@ class Experiment:
                 # Generous: sampling overhead lengthens windows; coverage is audited afterwards.
                 dur = int(round(args.warmup_s + 2 * args.rounds * (args.window_s + 1.0)
                                 + args.settle_s + 4))
-                segment = FlowSegment(lab, "seg1", args.load_mbps, dur, port_base, self.folder / "traffic")
+                segment = FlowSegment(lab, "seg1", args.load_mbps, dur, port_base, self.folder / "traffic",
+                                      self.flow_source, self.flow_target)
                 segment.start()
                 time.sleep(args.warmup_s)
             self._phase(lab, files, "healthy", segment)
@@ -498,7 +516,7 @@ class Experiment:
             if args.load_mbps > 0:
                 dur = int(round(args.warmup_s + args.rounds * (args.window_s + 1.0) + 3))
                 segment = FlowSegment(lab, "seg2", args.load_mbps, dur, port_base + 1,
-                                      self.folder / "traffic")
+                                      self.folder / "traffic", self.flow_source, self.flow_target)
                 segment.start()
                 time.sleep(args.warmup_s)
             self._phase(lab, files, "recovered", segment)
@@ -640,13 +658,23 @@ class Experiment:
 
 def build_parser():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--topology", default=X.DEFAULT_TOPOLOGY,
+                   help="Topology JSON (default topologies/small.json)")
     p.add_argument("--fault-type", required=True, choices=sorted(S.FAULT_FAMILIES))
     p.add_argument("--target", default=None, help="Link ID or node ID")
     p.add_argument("--added-delay-ms", type=float, default=None)
     p.add_argument("--loss-pct", type=float, default=None)
     p.add_argument("--bw-mbps", type=float, default=None)
     p.add_argument("--queue-pkts", type=int, default=None)
-    p.add_argument("--load-mbps", type=int, default=0, choices=range(0, 81), metavar="0..80")
+    p.add_argument("--load-mbps", type=int, default=0, choices=range(0, X.MAX_LOAD_MBPS + 1), metavar="0..80")
+    p.add_argument("--flow-source", default=None, help="Background-flow sender host (default: topology default)")
+    p.add_argument("--flow-target", default=None, help="Background-flow receiver host")
+    p.add_argument("--probe-policy", default="all_pairs", choices=["all_pairs", "explicit", "access_coverage"])
+    p.add_argument("--probe-pairs", default=None, help="explicit policy: 'HOST_A~HOST_B,HOST_C~HOST_D'")
+    p.add_argument("--forwarding", default="tree", choices=list(F.MODES),
+                   help="Layer-2 forwarding policy (only 'tree' can be instantiated in Phase 1)")
+    p.add_argument("--blocked-links", default=None,
+                   help="static_tree / declared stp tree: comma-separated link IDs that do not forward")
     p.add_argument("--rounds", type=int, default=3, help="Windows per phase (default 3)")
     p.add_argument("--window-s", type=float, default=4.0, help="Window duration (default 4 s)")
     p.add_argument("--packets", type=int, default=3, help="ICMP requests per probe (default 3)")
@@ -654,17 +682,20 @@ def build_parser():
     p.add_argument("--ping-wait", type=float, default=2.0)
     p.add_argument("--warmup-s", type=float, default=2.0)
     p.add_argument("--settle-s", type=float, default=1.0)
+    p.add_argument("--transient-grace-windows", type=int, default=0,
+                   help="FAILED windows (from the first) in which unexpected unreachability is tolerated "
+                        "as reconvergence (default 0 = strict, as validated on SMALL)")
     p.add_argument("--seed", type=int, default=0, help="Recorded for lineage; sets iperf3 port block")
     p.add_argument("--campaign-id", default=None)
     p.add_argument("--repetition", type=int, default=None)
-    p.add_argument("--raw-root", default=str(RAW_ROOT),
-                   help="Output root for the experiment folder (default data/raw/small_v1; "
+    p.add_argument("--raw-root", default=None,
+                   help="Output root for the experiment folder (default data/raw/<topology_id>; "
                         "use a temporary directory for smoke tests)")
     p.add_argument("--dry-run", action="store_true")
     return p
 
 
-def scenario_from_args(spec, args):
+def params_from_args(args):
     params = {}
     if args.added_delay_ms is not None:
         params["added_delay_ms"] = args.added_delay_ms
@@ -674,33 +705,55 @@ def scenario_from_args(spec, args):
         params["bw_mbps"] = args.bw_mbps
     if args.queue_pkts is not None:
         params["queue_pkts"] = args.queue_pkts
-    return S.validate_scenario(spec, args.fault_type, args.target, params)
+    return params
+
+
+def plan_from_args(spec, args):
+    probe = {"policy": args.probe_policy}
+    if args.probe_policy == "explicit":
+        probe["pairs"] = X.parse_pairs(args.probe_pairs)
+    elif args.probe_pairs:
+        raise X.ConfigError("--probe-pairs requires --probe-policy explicit")
+    fwd = {"mode": args.forwarding}
+    if args.blocked_links:
+        fwd["blocked_links"] = [x.strip() for x in args.blocked_links.split(",") if x.strip()]
+    protocol = {"rounds": args.rounds, "window_s": args.window_s, "packets": args.packets,
+                "ping_interval": args.ping_interval, "ping_wait": args.ping_wait,
+                "warmup_s": args.warmup_s, "settle_s": args.settle_s,
+                "transient_grace_windows": args.transient_grace_windows}
+    return X.build_plan(spec, args.fault_type, args.target, params_from_args(args), args.load_mbps,
+                        args.flow_source, args.flow_target, probe, fwd, protocol)
 
 
 def main():
     parser = build_parser()
     args = parser.parse_args()
-    if not 1 <= args.rounds <= 10 or not 2.5 <= args.window_s <= 30 or not 1 <= args.packets <= 20:
-        parser.error("rounds 1..10, window-s 2.5..30, packets 1..20")
-    if args.packets * args.ping_interval + args.ping_wait + 0.5 > args.window_s:
-        parser.error("ICMP probe duration would exceed the window")
-    spec = topo.load_spec(SPEC_PATH)
+    spec_path = X.topology_path(args.topology)
     try:
-        scenario = scenario_from_args(spec, args)
-    except ValueError as exc:
+        spec = topo.load_topology(spec_path)
+        plan = plan_from_args(spec, args)
+    except (OSError, topo.TopologyError, X.ConfigError) as exc:
         parser.error(str(exc))
-    plan = {"scenario": scenario, "load_mbps": args.load_mbps,
-            "expected": S.expected_effects(spec, scenario),
-            "flow_relation": S.flow_affected(spec, scenario, FLOW_SOURCE, FLOW_TARGET),
-            "windows": 3 * args.rounds,
-            "approx_duration_s": round(25 + 3 * args.rounds * args.window_s + 3 * args.warmup_s, 1)}
-    print(json.dumps(plan, indent=1))
+    if args.raw_root is None:
+        args.raw_root = str(ROOT / "data" / "raw" / spec["topology_id"])
+    printed = {"scenario": plan["scenario"], "load_mbps": args.load_mbps,
+               "expected": plan["expected"], "flow_relation": plan["flow_relation"],
+               "windows": 3 * args.rounds,
+               "approx_duration_s": round(25 + 3 * args.rounds * args.window_s + 3 * args.warmup_s, 1),
+               "topology": {"file": X.relative(spec_path), **topo.summary(spec)},
+               "protocol_version": plan["protocol_version"],
+               "flow": {"source": plan["flow_source"], "target": plan["flow_target"]},
+               "probe_policy": plan["probe_policy"], "forwarding": plan["forwarding"],
+               "inventory": plan["inventory"], "emulation_ready": plan["emulation_ready"]}
+    print(json.dumps(printed, indent=1))
     if args.dry_run:
         print("DRY RUN: no Mininet, no files")
         return
+    if not plan["emulation_ready"]["ready"]:
+        parser.error("refusing to run: " + plan["emulation_ready"]["reason"])
     from mininet.log import setLogLevel
     setLogLevel("error")
-    Experiment(args, spec, scenario).run()
+    Experiment(args, spec, plan, spec_path).run()
 
 
 if __name__ == "__main__":

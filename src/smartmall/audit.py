@@ -1,7 +1,23 @@
-"""Audit of one small_scenario_v2 experiment folder (pure Python, no Mininet).
+"""Audit of one scenario experiment folder (pure Python, no Mininet; any topology).
 
 The audit compares raw telemetry with ground truth (incident.json). Ground
 truth is used here ONLY to verify the laboratory, never to build features.
+
+Every expected count is derived from the experiment itself: the probe pairs recorded in
+incident.json, the windows, and the interface inventory of the recorded topology.json
+(2 interfaces per link). Nothing assumes a particular topology size.
+
+Generalisation (LARGE Phase 1). Incidents written by the generalised runner record a
+probe policy, a forwarding policy and a path model; for them the audit also checks the
+interface inventory against the topology and handles redundancy:
+* a failure does not have to disconnect anything (expected pairs come from the
+  forwarding model, not from "every failed link cuts the tree");
+* ``transient_grace_windows`` FAILED windows (from the first) may show unexpected
+  unreachability (reconvergence), reported as a warning; default 0 = strict;
+* an expectation that could not be derived (path model undetermined) FAILS the audit
+  instead of being treated as known.
+Archived small_scenario_v2 incidents carry none of these fields and are audited exactly as
+by auditor 993a4b44e694 (same checks, same verdicts, same details).
 """
 
 from __future__ import annotations
@@ -24,7 +40,14 @@ EXPECTED_COLUMNS = {
     "port_samples.csv": None, "port_window_deltas.csv": None, "tc_samples.csv": None,
     "receiver_intervals.csv": None,
 }
-UDP_WIRE_FACTOR = (1200 + 8 + 20 + 14) / 1200.0
+UDP_HEADERS = 8 + 20 + 14      # UDP + IPv4 + Ethernet bytes per datagram
+
+
+def udp_wire_factor(payload_bytes=1200):
+    return (payload_bytes + UDP_HEADERS) / float(payload_bytes)
+
+
+UDP_WIRE_FACTOR = udp_wire_factor(1200)
 RATE_TOL = 0.10          # healthy-window receiver rate tolerance vs offered
 NIC_TOL = 0.10           # NIC vs receiver x wire-factor tolerance
 
@@ -75,6 +98,8 @@ def audit_experiment(folder):
     window_s = proto["window_s"]
     pairs = [tuple(p) for p in proto["probe_pairs"]]
     n_ports = 2 * len(spec["links"])
+    generalized = "probe_policy" in proto        # written by the topology-independent runner
+    grace = int(proto.get("transient_grace_windows", 0) or 0)
     result = {"experiment_id": gt["experiment_id"], "fault_type": ft, "target": sc["target"],
               "params": sc["params"], "offered_mbps": gt["traffic"]["offered_mbps"],
               "campaign_id": gt.get("campaign_id"), "repetition": gt.get("repetition"),
@@ -149,7 +174,19 @@ def audit_experiment(folder):
             status_ok = False
     checks.add("icmp_status_semantics", status_ok,
                "route_unreachable => 0 sent & undefined loss; icmp_stats => defined loss")
-    expected_disrupted = {tuple(p) for p in gt["expected"]["disrupted_pairs_failed_phase"]}
+    if generalized:
+        probed = {tuple(p) for p in pairs}
+        observed_pairs = {(r["source_node_id"], r["target_node_id"]) for r in icmp}
+        checks.add("icmp_pairs_match_probe_policy", observed_pairs == probed,
+                   f"{len(observed_pairs)} observed vs {len(probed)} configured pairs")
+        undetermined = [k for k in ("disrupted_pairs_failed_phase", "impaired_pairs")
+                        if gt["expected"].get(k) is None]
+        checks.add("expectations_determined", not undetermined,
+                   f"undetermined: {undetermined} (path model {gt['expected'].get('path_model')})")
+    expected_disrupted = {tuple(p) for p in gt["expected"]["disrupted_pairs_failed_phase"] or []}
+    failed_ids = [w["window_id"] for w in windows if w["phase"] == "failed"]
+    grace_ids = set(failed_ids[:grace])
+    transients = {}
     observed = {}
     sig_ok = True
     for wid, rows in by_window.items():
@@ -163,21 +200,38 @@ def audit_experiment(folder):
         if (ft == "LINK_LOSS" or congested) and wid_phase[wid] == "failed":
             # Random loss or tail-drop can discard all echoes of an impaired pair; judged
             # by observed_effects instead. Pairs NOT through the target must stay reachable.
-            impaired = {tuple(p) for p in gt["expected"]["impaired_pairs"]}
+            impaired = {tuple(p) for p in gt["expected"]["impaired_pairs"] or []}
             if dis - impaired:
                 sig_ok = False
+            continue
+        if wid in grace_ids and exp <= dis:
+            # Reconvergence allowance: extra unreachable pairs tolerated, expected ones required.
+            if dis - exp:
+                transients[wid] = sorted(dis - exp)
             continue
         if dis != exp:
             sig_ok = False
     checks.add("connectivity_signature_matches_expectation", sig_ok,
                json.dumps({k: v for k, v in observed.items() if v}))
     result["observed_disrupted_pairs"] = observed
+    if generalized:
+        result["transient_unreachable_pairs"] = transients
 
     # ---------------- ports
     samples = tables["port_samples.csv"]
     deltas = tables["port_window_deltas.csv"]
     checks.add("port_sample_count", len(samples) == len(windows) * n_ports * 2, f"{len(samples)}")
     checks.add("port_delta_count", len(deltas) == len(windows) * n_ports, f"{len(deltas)}")
+    if generalized:
+        inventory = {(l["id"], end, peer) for l in spec["links"]
+                     for end, peer in ((l["source"], l["target"]), (l["target"], l["source"]))}
+        seen = {(r["link_id"], r["node_id"], r["peer_node_id"]) for r in samples}
+        per_window = {}
+        for r in deltas:
+            per_window.setdefault(r["window_id"], set()).add((r["link_id"], r["node_id"], r["peer_node_id"]))
+        checks.add("interface_inventory_matches_topology",
+                   seen == inventory and all(v == inventory for v in per_window.values()),
+                   f"{len(seen)} sampled vs {len(inventory)} topology interfaces")
     checks.add("no_counter_resets", all(r["counter_reset"] == "0" for r in deltas))
     ok_dur = all(window_s - 0.2 <= float(r["duration_s"]) <= window_s + 1.6 for r in deltas)
     checks.add("delta_durations", ok_dur)
@@ -200,9 +254,12 @@ def audit_experiment(folder):
     for name, ok, detail in effects.get("checks", []):
         checks.add(name, ok, detail)
 
+    warnings = effects.get("warnings", [])
+    if transients:
+        warnings = warnings + [f"reconvergence grace: extra unreachable pairs in {sorted(transients)}"]
     result.update(passed=checks.passed, checks=checks.items,
                   failed_checks=[c["check"] for c in checks.failures()],
-                  warnings=effects.get("warnings", []))
+                  warnings=warnings)
     return result
 
 
@@ -351,6 +408,7 @@ def _traffic_windows(gt, rx_rows, deltas, windows):
 
 def _check_traffic(checks, gt, traffic, windows, rounds):
     offered = gt["traffic"]["offered_mbps"]
+    wire = udp_wire_factor(gt["traffic"].get("payload_bytes") or 1200)
     relation = gt["traffic"]["flow_relation"]["relation"]
     segs = {s["segment_id"]: s for s in gt["traffic"]["segments"]}
     checks.add("traffic_segments_present", set(segs) == {"seg1", "seg2"}, str(sorted(segs)))
@@ -377,7 +435,7 @@ def _check_traffic(checks, gt, traffic, windows, rounds):
         elif r is None or abs(r - offered) / offered > RATE_TOL:
             bad.append(f"{t['window_id']} receiver {r}")
         n = t["dst_nic_rx_mbps"]
-        if n is None or abs(n - offered * UDP_WIRE_FACTOR) / (offered * UDP_WIRE_FACTOR) > NIC_TOL:
+        if n is None or abs(n - offered * wire) / (offered * wire) > NIC_TOL:
             bad.append(f"{t['window_id']} dst NIC {n}")
     if len(skipped) > 2:
         bad.append(f"too many alignment-unreliable windows: {skipped}")
@@ -394,7 +452,7 @@ def _check_traffic(checks, gt, traffic, windows, rounds):
             ok &= n < 0.05 * offered            # nothing of the flow reaches the destination NIC
         elif relation in ("flow_not_on_fault_path",):
             cause = "unaffected"
-            ok &= abs(n - offered * UDP_WIRE_FACTOR) / (offered * UDP_WIRE_FACTOR) <= NIC_TOL
+            ok &= abs(n - offered * wire) / (offered * wire) <= NIC_TOL
         else:
             cause = relation                      # degradation: judged by observed_effects
         t["failed_window_cause"] = cause
@@ -412,7 +470,7 @@ def _check_traffic(checks, gt, traffic, windows, rounds):
 def observed_effects(gt, spec, icmp, deltas, tc_rows, traffic, wid_phase):
     """Measured effects by family + acceptance checks (configured vs observed)."""
     ft, sc = gt["scenario"]["fault_type"], gt["scenario"]
-    impaired = {tuple(p) for p in gt["expected"]["impaired_pairs"]}
+    impaired = {tuple(p) for p in gt["expected"]["impaired_pairs"] or []}
 
     def rtts(phase, pair_filter):
         vals = [_f(r["rtt_avg_ms"]) for r in icmp if wid_phase[r["window_id"]] == phase

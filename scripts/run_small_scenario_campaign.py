@@ -1,8 +1,16 @@
 #!/usr/bin/env python3
-"""Config-driven SMALL scenario campaign (protocol small_scenario_v2).
+"""Config-driven scenario campaign (any supported topology; SMALL = small_scenario_v2).
 
     python3 scripts/run_small_scenario_campaign.py configs/small_stageB_pilot.json --dry-run
     sudo /usr/bin/python3 scripts/run_small_scenario_campaign.py configs/small_stageB_pilot.json
+    python3 scripts/run_small_scenario_campaign.py configs/large_phase1_dryrun.json --dry-run
+
+Optional campaign-level keys (all validated against the selected topology; absent keys keep
+the validated SMALL behaviour): "topology" (JSON path, default topologies/small.json),
+"traffic" {"flow_source", "flow_target"}, "probe" {"policy": all_pairs | explicit |
+access_coverage, "pairs": [[a, b], ...]}, "forwarding" {"mode": tree | static_tree | stp |
+rstp, "blocked_links": [...]}, and protocol "transient_grace_windows". A campaign whose
+topology cannot be instantiated safely (Layer-2 cycles, Phase 1) runs as --dry-run only.
 
 Each run is an independent Mininet instantiation executed as a separate
 process (scripts/run_small_scenario.py). Run order is shuffled with the
@@ -24,7 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from smartmall import scenarios as S  # noqa: E402
+from smartmall import experiment as X  # noqa: E402
 from smartmall import topology as topo  # noqa: E402
 from smartmall.audit import audit_experiment  # noqa: E402
 
@@ -33,6 +41,11 @@ CAMPAIGN_ROOT = ROOT / "data" / "campaigns"
 AUDIT_ROOT = ROOT / "data" / "audits"
 EST_SECONDS_BASE = 22.0          # Mininet start/stop, pingAll, recovery check, settles
 EST_KB_IDLE, EST_KB_LOAD = 110, 230
+# Uncalibrated scaling beyond SMALL (12 interfaces, 6 pairs): each extra interface costs ~4
+# sampling commands per window (ip/tc before+after) at ~12 ms; zero for SMALL.
+EST_S_PER_EXTRA_INTF_WINDOW = 4 * 0.012
+CAMPAIGN_KEYS = {"campaign_name", "description", "seed", "repeats", "loads_mbps", "protocol",
+                 "scenarios", "topology", "traffic", "probe", "forwarding"}
 
 
 def now():
@@ -44,16 +57,23 @@ def sha256(path):
 
 
 def expand_plan(config, spec):
+    unknown = set(config) - CAMPAIGN_KEYS
+    if unknown:
+        raise X.ConfigError(f"unknown campaign keys {sorted(unknown)}")
     proto = config.get("protocol", {})
+    traffic = config.get("traffic", {})
     runs = []
     for entry in config["scenarios"]:
         loads = entry.get("loads_mbps", config.get("loads_mbps", [0]))
         params = entry.get("params", {})
-        scenario = S.validate_scenario(spec, entry["fault_type"], entry.get("target"), params)
         for load in loads:
+            run_proto = {**proto, **entry.get("protocol", {})}
+            plan = X.build_plan(spec, entry["fault_type"], entry.get("target"), params, int(load),
+                                traffic.get("flow_source"), traffic.get("flow_target"),
+                                config.get("probe"), config.get("forwarding"), run_proto)
             for rep in range(1, config.get("repeats", 1) + 1):
-                runs.append({"scenario": scenario, "load_mbps": int(load), "repetition": rep,
-                             "protocol": {**proto, **entry.get("protocol", {})}})
+                runs.append({"scenario": plan["scenario"], "load_mbps": int(load), "repetition": rep,
+                             "protocol": run_proto, "plan": plan})
     rng = random.Random(config["seed"])
     rng.shuffle(runs)
     for index, run in enumerate(runs, 1):
@@ -66,17 +86,37 @@ def estimate(run):
     p = run["protocol"]
     rounds, window = p.get("rounds", 3), p.get("window_s", 4.0)
     secs = EST_SECONDS_BASE + 3 * rounds * (window + 0.1)
+    extra_intf = max(0, run["plan"]["inventory"]["interfaces"] - 12)
+    secs += 3 * rounds * extra_intf * EST_S_PER_EXTRA_INTF_WINDOW
     if run["load_mbps"] > 0:
         secs += 3 * p.get("warmup_s", 2.0) + 8
     kb = EST_KB_LOAD if run["load_mbps"] > 0 else EST_KB_IDLE
     return secs, kb
 
 
-def runner_cmd(run, campaign_id):
+def runner_cmd(run, campaign_id, config=None):
     sc, p = run["scenario"], run["protocol"]
+    config = config or {}
     cmd = [sys.executable, str(RUNNER), "--fault-type", sc["fault_type"],
            "--load-mbps", str(run["load_mbps"]), "--seed", str(run["run_seed"]),
            "--campaign-id", campaign_id, "--repetition", str(run["repetition"])]
+    # Generalised options are passed only when the config sets them, so validated SMALL
+    # campaigns produce exactly the same runner commands as before.
+    if "topology" in config:
+        cmd += ["--topology", config["topology"]]
+    traffic = config.get("traffic") or {}
+    if traffic:
+        cmd += ["--flow-source", traffic["flow_source"], "--flow-target", traffic["flow_target"]]
+    probe = config.get("probe") or {}
+    if probe:
+        cmd += ["--probe-policy", probe["policy"]]
+        if probe.get("pairs"):
+            cmd += ["--probe-pairs", ",".join("~".join(pair) for pair in probe["pairs"])]
+    fwd = config.get("forwarding") or {}
+    if fwd:
+        cmd += ["--forwarding", fwd["mode"]]
+        if fwd.get("blocked_links"):
+            cmd += ["--blocked-links", ",".join(fwd["blocked_links"])]
     if sc["target"]:
         cmd += ["--target", sc["target"]]
     flag = {"added_delay_ms": "--added-delay-ms", "loss_pct": "--loss-pct",
@@ -85,7 +125,8 @@ def runner_cmd(run, campaign_id):
         cmd += [flag[key], str(value)]
     opt = {"rounds": "--rounds", "window_s": "--window-s", "packets": "--packets",
            "ping_interval": "--ping-interval", "ping_wait": "--ping-wait",
-           "warmup_s": "--warmup-s", "settle_s": "--settle-s"}
+           "warmup_s": "--warmup-s", "settle_s": "--settle-s",
+           "transient_grace_windows": "--transient-grace-windows"}
     for key, value in p.items():
         cmd += [opt[key], str(value)]
     return cmd
@@ -98,12 +139,30 @@ def main():
     ap.add_argument("--stop-on-fail", action="store_true")
     args = ap.parse_args()
     config = json.loads(args.config.read_text(encoding="utf-8"))
-    spec = topo.load_spec(ROOT / "topologies" / "small.json")
-    runs = expand_plan(config, spec)
+    spec_path = X.topology_path(config.get("topology"))
+    try:
+        spec = topo.load_topology(spec_path)
+        runs = expand_plan(config, spec)
+    except (OSError, topo.TopologyError, X.ConfigError) as exc:
+        ap.error(str(exc))
     total_s = sum(estimate(r)[0] for r in runs)
     total_kb = sum(estimate(r)[1] for r in runs)
     print(f"Campaign '{config['campaign_name']}': {len(runs)} runs, seed={config['seed']}")
     print(f"Estimated duration ~{total_s / 60:.1f} min, raw disk ~{total_kb / 1024:.1f} MB")
+    first = runs[0]["plan"] if runs else None
+    if first is not None and (first["protocol_version"] != "small_scenario_v2" or "topology" in config):
+        summ = topo.summary(spec)
+        print(f"Topology {X.relative(spec_path)} ({spec['topology_id']}): {summ['nodes']} nodes, "
+              f"{summ['links']} links, {summ['interfaces']} interfaces, tree={summ['is_tree']}, "
+              f"independent cycles={summ['independent_cycles']}")
+        print(f"Protocol {first['protocol_version']}; probes: {first['probe_policy']['policy']} "
+              f"({first['probe_policy']['n_pairs']}/{first['probe_policy']['n_all_host_pairs']} pairs); "
+              f"forwarding: {first['forwarding']['mode']} (path model {first['forwarding']['path_model']}); "
+              f"flow: {first['flow_source']} -> {first['flow_target']}")
+    blocked = [r for r in runs if not r["plan"]["emulation_ready"]["ready"]]
+    if blocked:
+        print(f"Emulation NOT ready for {len(blocked)}/{len(runs)} runs: "
+              f"{blocked[0]['plan']['emulation_ready']['reason']}")
     for r in runs:
         sc = r["scenario"]
         print(f"  #{r['order']:03d} {sc['fault_type']:16s} {sc['target'] or '-':9s} "
@@ -111,22 +170,27 @@ def main():
     if args.dry_run:
         print("DRY RUN: nothing executed")
         return
+    if blocked:
+        ap.error("refusing to start: campaign contains runs that cannot be instantiated safely")
 
     campaign_id = (f"campaign_{config['campaign_name']}_"
                    + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid.uuid4().hex[:6])
     folder = CAMPAIGN_ROOT / campaign_id
     folder.mkdir(parents=True, exist_ok=False)
     (folder / "config.json").write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
-    manifest = {"campaign_id": campaign_id, "protocol_version": S.PROTOCOL_VERSION,
+    manifest = {"campaign_id": campaign_id, "protocol_version": runs[0]["plan"]["protocol_version"],
                 "config_file": str(args.config).replace("\\", "/"), "config_sha256": sha256(args.config),
                 "seed": config["seed"], "started_at_utc": now(), "status": "running",
                 "planned_runs": len(runs),
                 "estimate": {"minutes": round(total_s / 60, 1), "raw_mb": round(total_kb / 1024, 1)},
+                "topology_file": X.relative(spec_path),
                 "source_sha256": {p: sha256(ROOT / p) for p in (
                     "scripts/run_small_scenario.py", "scripts/run_small_scenario_campaign.py",
                     "src/smartmall/audit.py", "src/smartmall/scenarios.py",
                     "src/smartmall/telemetry.py", "src/smartmall/topology.py",
-                    "src/smartmall/iperf_receiver.py", "topologies/small.json")},
+                    "src/smartmall/iperf_receiver.py", "src/smartmall/experiment.py",
+                    "src/smartmall/forwarding.py", "src/smartmall/probes.py",
+                    "src/smartmall/emulation.py", X.relative(spec_path))},
                 "runs": []}
     write = lambda: (folder / "manifest.json").write_text(  # noqa: E731
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
@@ -135,7 +199,7 @@ def main():
     t_start = time.time()
     for r in runs:
         sc = r["scenario"]
-        cmd = runner_cmd(r, campaign_id)
+        cmd = runner_cmd(r, campaign_id, config)
         print(f"\n[{r['order']}/{len(runs)}] {sc['fault_type']} {sc['target'] or ''} "
               f"{sc['params'] or ''} load={r['load_mbps']} rep={r['repetition']}", flush=True)
         t0 = time.time()

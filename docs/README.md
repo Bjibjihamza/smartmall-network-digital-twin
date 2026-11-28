@@ -7,6 +7,7 @@
 | [`../README.md`](../README.md) | Project overview, architecture, quick start |
 | [`OPERATIONS.md`](OPERATIONS.md) | **Definitive command reference** (recommended vs legacy commands) |
 | [`SMALL_FINAL_VALIDATION.md`](SMALL_FINAL_VALIDATION.md) | **SMALL final validation report** (Stages A–F, findings, limitations, MEDIUM readiness) |
+| [`LARGE_PHASE1_ENGINE_GENERALIZATION.md`](LARGE_PHASE1_ENGINE_GENERALIZATION.md) | **LARGE Phase 1**: SMALL-specific assumptions, generalised engine, SMALL compatibility proof, Phase 2 issues |
 | [`SMALL_DATASET_CARD.md`](SMALL_DATASET_CARD.md) | Validated dataset `data/processed/small_dataset_v2`: schema, quality checks, leakage review, splits |
 | [`../data/README.md`](../data/README.md) | Layout and roles of the experimental evidence; integrity verification |
 
