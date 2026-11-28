@@ -117,6 +117,9 @@ def runner_cmd(run, campaign_id, config=None):
         cmd += ["--forwarding", fwd["mode"]]
         if fwd.get("blocked_links"):
             cmd += ["--blocked-links", ",".join(fwd["blocked_links"])]
+        if fwd.get("bridge_priorities"):
+            cmd += ["--bridge-priorities",
+                    ",".join(f"{k}={v}" for k, v in sorted(fwd["bridge_priorities"].items()))]
     if sc["target"]:
         cmd += ["--target", sc["target"]]
     flag = {"added_delay_ms": "--added-delay-ms", "loss_pct": "--loss-pct",
@@ -190,7 +193,8 @@ def main():
                     "src/smartmall/telemetry.py", "src/smartmall/topology.py",
                     "src/smartmall/iperf_receiver.py", "src/smartmall/experiment.py",
                     "src/smartmall/forwarding.py", "src/smartmall/probes.py",
-                    "src/smartmall/emulation.py", X.relative(spec_path))},
+                    "src/smartmall/emulation.py", "src/smartmall/l2safety.py",
+                    "src/smartmall/collector.py", X.relative(spec_path))},
                 "runs": []}
     write = lambda: (folder / "manifest.json").write_text(  # noqa: E731
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

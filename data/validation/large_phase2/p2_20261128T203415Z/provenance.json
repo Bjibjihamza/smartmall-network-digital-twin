@@ -1,0 +1,62 @@
+{
+ "started_at_utc": "2026-11-28T20:34:15.875Z",
+ "argv": [
+  "scripts/validate_large_forwarding.py",
+  "--steps",
+  "all"
+ ],
+ "git_commit": "12bd11716f77316964d60ba4bd57d389708a2269",
+ "git_dirty_files": [
+  "M README.md",
+  " M docs/OPERATIONS.md",
+  " M docs/README.md",
+  " M scripts/run_small_scenario.py",
+  " M scripts/run_small_scenario_campaign.py",
+  " M src/smartmall/audit.py",
+  " M src/smartmall/emulation.py",
+  " M src/smartmall/forwarding.py",
+  " M tests/test_generalization.py",
+  "?? configs/large_phase2_smoke.json",
+  "?? data/validation/",
+  "?? docs/LARGE_PHASE2_EMULATION_VALIDATION.md",
+  "?? scripts/validate_large_forwarding.py",
+  "?? src/smartmall/collector.py",
+  "?? src/smartmall/l2safety.py",
+  "?? tests/fixtures/rstp_show_large_L9_down.txt",
+  "?? tests/fixtures/rstp_show_large_blackhole_DSW2.txt",
+  "?? tests/fixtures/rstp_show_large_converged.txt",
+  "?? tests/test_phase2_forwarding.py"
+ ],
+ "tools": {
+  "ovs": "ovs-vsctl (Open vSwitch) 2.17.12",
+  "mininet": "2.3.0-1ubuntu1",
+  "kernel": "6.6.87.2-microsoft-standard-WSL2",
+  "iperf3": "iperf 3.9 (cJSON 1.7.13)",
+  "iproute2": "ip utility, iproute2-5.15.0, libbpf 0.5.0",
+  "python": "3.10.12"
+ },
+ "source_sha256": {
+  "scripts/validate_large_forwarding.py": "254012ac40795b2c9dd08159fca23f489bc6ef03b3e4c6dc90e1c20d49c46673",
+  "scripts/run_small_scenario.py": "1c44dcc59574275fe30f7c9a71152b8da468db9c3bc892c1a3dcc195698645f1",
+  "src/smartmall/emulation.py": "962f9fba1aa31eed48f41b296c7f1bf567bd5a71227f4f9604c5e9bc02c2b319",
+  "src/smartmall/l2safety.py": "1197cec200865b1274cc8d49798290d70b1563829ef0c82e913f090d92233ca0",
+  "src/smartmall/forwarding.py": "21346f5edd8b6c3a7a135131fcf3159c95d764008663cac2f6d1ebbf888e0e79",
+  "src/smartmall/collector.py": "cb944f5d0b25709c407baff87baca542ee08e94597acb749bca4a7a99d71b181",
+  "src/smartmall/telemetry.py": "2ab49249f03507c18c7023fe8cf933ba8e71049c11b82b2e188dd6a8269a661d",
+  "src/smartmall/topology.py": "39acdbd5af152136619228a46c5368abc3004fc96ebaf1e1f8a10bc66ad94911",
+  "src/smartmall/probes.py": "2198925d3537da8fd02b52b3a660661feb0dbd6888951c1043a83b8d5ac79a79",
+  "src/smartmall/iperf_receiver.py": "460d3b2b2ebfa47d1467055e35828ed1b4d89593ae8a90ab7b37d0f706d82f12",
+  "topologies/large.json": "a000646ed532711da95d81ac50bf40cec2e6b0bfd68d9abf77c7569eb5684d6a"
+ },
+ "steps": [
+  "bringup",
+  "inventory",
+  "tree",
+  "connectivity",
+  "paths",
+  "events",
+  "telemetry",
+  "iperf",
+  "cleanup"
+ ]
+}

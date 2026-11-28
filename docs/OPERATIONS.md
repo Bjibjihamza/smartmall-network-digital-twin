@@ -72,8 +72,9 @@ conda run -n cenv python scripts/validate_topology.py topologies/small.json
 conda run -n cenv python scripts/visualize_topology.py topologies/small.json   # overwrites docs/topology_small.png
 ```
 
-`run_small_mininet.py --topology <json>` accepts other topologies, but refuses any topology with
-Layer-2 cycles (MEDIUM, LARGE) until loop prevention is validated in LARGE Phase 2.
+`run_small_mininet.py --topology <json>` accepts other loop-free topologies; it refuses any
+topology with Layer-2 cycles (MEDIUM, LARGE). Redundant topologies run only with RSTP through
+the validation driver or the scenario runner (section 2.7).
 ```bash
 sudo /usr/bin/python3 scripts/run_small_mininet.py           # [root] start SMALL, pingAll, stop
 sudo /usr/bin/python3 scripts/run_small_mininet.py --cli     # [root] interactive Mininet CLI
@@ -119,16 +120,31 @@ Without `--raw-root`, the experiment folder is created in `data/raw/<topology_id
 | `--topology` | `topologies/small.json` | topology JSON; targets and endpoints are validated against it |
 | `--flow-source`, `--flow-target` | SMALL: `PC-SHOP`, `SRV-LOCAL` | background-flow hosts (required with a load on other topologies) |
 | `--probe-policy` | `all_pairs` | `all_pairs`, `explicit` (with `--probe-pairs A~B,C~D`), `access_coverage` |
-| `--forwarding` | `tree` | `tree` (loop-free only), `static_tree`, `stp`, `rstp` (with `--blocked-links`) |
+| `--forwarding` | `tree` | `tree` (loop-free only), `rstp` (redundant topologies), `static_tree`/`stp` (dry run only) |
+| `--blocked-links` | — | declared steady-state tree; with `rstp` it is re-measured at start-up and the run aborts if it differs |
+| `--bridge-priorities` | all 32768 | `rstp` only: `SWITCH=PRIORITY,...` (multiples of 4096) |
+| `--telemetry` | `auto` | `legacy` (SMALL v2 protocol) or `batched` (namespace-batched, parallel; LARGE) |
+| `--telemetry-workers` | `8` | parallel namespace groups for the batched sampler |
 | `--transient-grace-windows` | `0` | FAILED windows in which extra unreachability is tolerated (reconvergence) |
 
-Only `tree` can be instantiated in Phase 1. The others are dry-run only:
+`tree` and `rstp` can be instantiated; `static_tree` and `stp` are dry-run only. LARGE with the
+tree measured in Phase 2 (see `docs/LARGE_PHASE2_EMULATION_VALIDATION.md`):
 
 ```bash
-python3 scripts/run_small_scenario.py --topology topologies/large.json --forwarding stp \
-    --blocked-links L2,L5,L10,L15,L20,L25,L30,L35,L40 --probe-policy access_coverage \
-    --flow-source PC-SHOP-01 --flow-target SRV-WEB --fault-type LINK_FAILURE --target L9 --load-mbps 5 --dry-run
+python3 scripts/run_small_scenario.py --topology topologies/large.json --forwarding rstp \
+    --bridge-priorities DSW-1=4096,DSW-2=8192 --blocked-links L2,L5,L10,L15,L20,L25,L30,L35,L40 \
+    --probe-policy access_coverage --flow-source PC-SHOP-01 --flow-target SRV-WEB \
+    --fault-type LINK_FAILURE --target L9 --load-mbps 5 --dry-run
+# [root] smoke test outside the evidence tree (~2.5 min, includes ~23 s RSTP start-up):
+sudo /usr/bin/python3 scripts/run_small_scenario.py ...same options without --dry-run... --raw-root /tmp/smartmall_smoke
 ```
+
+With `rstp` the runner: starts a storm guard before any bridge exists; creates every bridge with
+RSTP in the same OVS transaction that attaches its ports; waits (bounded, 60 s) for a stable
+spanning tree and checks it against `--blocked-links`; records the tree after injection and at
+the end of the FAILED phase; and waits for the start-up tree to return before the RECOVERED
+phase. The incident gains `bringup`, `rstp_failed_phase`, `rstp_end_of_failed_phase`,
+`recovery.rstp`, `cleanup.storm_guard` and per-window `timing` (with overrun detection).
 
 ### 2.5 Campaign from configuration
 
@@ -153,11 +169,12 @@ Each campaign:
 | `configs/small_stageC_full.json` | 36 | 31 min |
 | `configs/small_stageD_pilot.json` | 4 | ~4 min |
 | `configs/small_stageD_full.json` | 48 | 43 min |
-| `configs/large_phase1_dryrun.json` | 16 | dry run only (LARGE Phase 1; refused for emulation) |
+| `configs/large_phase1_dryrun.json` | 16 | dry run only (LARGE Phase 1, declared `stp`; refused for emulation) |
+| `configs/large_phase2_smoke.json` | 2 | ~5 min (LARGE runner smoke test, `rstp`; use outside the evidence tree) |
 
-Optional campaign keys `topology`, `traffic`, `probe`, `forwarding` and protocol
-`transient_grace_windows` mirror the runner options above. Configs without them behave exactly
-as before.
+Optional campaign keys `topology`, `traffic`, `probe`, `forwarding` (with `bridge_priorities`
+for `rstp`) and protocol `transient_grace_windows` mirror the runner options above. Configs
+without them behave exactly as before.
 
 ### 2.6 Audit existing experiments (offline, read-only on raw data)
 
@@ -209,6 +226,21 @@ sudo -n ovs-vsctl list-br          # should print nothing
 sudo mn -c                         # [root] only if bridges or stale namespaces remain
 ```
 
+### 2.11 LARGE forwarding validation (Phase 2)
+
+```bash
+# [root] one bounded session (~5 min): RSTP start-up, inventory, measured tree, connectivity,
+# MAC-table paths, targeted failover events, telemetry cost, iperf3 checks, clean-up
+sudo /usr/bin/python3 scripts/validate_large_forwarding.py --steps all
+sudo /usr/bin/python3 scripts/validate_large_forwarding.py --steps bringup,tree,cleanup   # start-up only (~30 s)
+```
+
+Output: `data/validation/large_phase2/p2_<UTC>/` (`summary.json`, one JSON per step and event,
+raw `rstp/show` text, iperf3 JSON, `run.log`, `provenance.json` with git commit, tool versions
+and source SHA-256, `SHA256SUMS.json`). The session is bounded by `--max-runtime-s` (1500 s),
+SIGINT/SIGTERM stop it cleanly, and the network is always stopped and checked for leftovers
+(`cleanup.json`). If the storm guard trips, every bridge is deleted at once and the session fails.
+
 ---
 
 ## 3. Diagnostic utilities (`scripts/diagnostics/`)
@@ -257,3 +289,5 @@ All of them require `sudo` in WSL except the analysis and audit scripts. They ru
 - Changing `src/smartmall/audit.py` creates a new auditor version: re-audit into a new
   `data/audits/v_<sha12>/` folder and keep the old ones.
 - Smoke tests go to `--raw-root /tmp/…` and `--out-dir /tmp/…`.
+- Never instantiate a topology with Layer-2 cycles except through `--forwarding rstp` (the code
+  refuses every other way). Do not disable the storm guard or reduce the bounded waits.

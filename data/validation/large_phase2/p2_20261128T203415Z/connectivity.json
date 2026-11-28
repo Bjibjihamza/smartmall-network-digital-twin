@@ -1,0 +1,2826 @@
+{
+ "probe_pairs": {
+  "n": 36,
+  "results": [
+   {
+    "source_node_id": "CAMERA-01",
+    "target_node_id": "CLIENT-STAFF-01",
+    "probe_start_utc": "2026-11-28T20:34:42.998+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.813+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 10.287,
+    "rtt_avg_ms": 13.28,
+    "rtt_max_ms": 24.6,
+    "rtt_mdev_ms": 5.661,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "CAMERA-01",
+    "target_node_id": "PC-ADM-02",
+    "probe_start_utc": "2026-11-28T20:34:42.998+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.814+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 10.255,
+    "rtt_avg_ms": 13.119,
+    "rtt_max_ms": 24.276,
+    "rtt_mdev_ms": 5.578,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "CAMERA-01",
+    "target_node_id": "PC-SHOP-02",
+    "probe_start_utc": "2026-11-28T20:34:42.998+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.814+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 10.331,
+    "rtt_avg_ms": 13.094,
+    "rtt_max_ms": 23.968,
+    "rtt_mdev_ms": 5.437,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "CAMERA-02",
+    "target_node_id": "NVR-01",
+    "probe_start_utc": "2026-11-28T20:34:42.999+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.814+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 4.144,
+    "rtt_avg_ms": 5.143,
+    "rtt_max_ms": 9.073,
+    "rtt_mdev_ms": 1.965,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "CAMERA-02",
+    "target_node_id": "PC-SHOP-04",
+    "probe_start_utc": "2026-11-28T20:34:42.999+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.814+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 8.269,
+    "rtt_avg_ms": 10.399,
+    "rtt_max_ms": 18.535,
+    "rtt_mdev_ms": 4.068,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "CAMERA-02",
+    "target_node_id": "SENSOR-01",
+    "probe_start_utc": "2026-11-28T20:34:43.000+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.814+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 10.262,
+    "rtt_avg_ms": 13.133,
+    "rtt_max_ms": 24.151,
+    "rtt_mdev_ms": 5.509,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "CLIENT-GUEST-01",
+    "target_node_id": "PC-ADM-01",
+    "probe_start_utc": "2026-11-28T20:34:43.001+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.815+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 8.234,
+    "rtt_avg_ms": 10.295,
+    "rtt_max_ms": 18.148,
+    "rtt_mdev_ms": 3.926,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "CLIENT-GUEST-01",
+    "target_node_id": "PC-SHOP-01",
+    "probe_start_utc": "2026-11-28T20:34:43.001+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.815+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 8.199,
+    "rtt_avg_ms": 10.481,
+    "rtt_max_ms": 19.2,
+    "rtt_mdev_ms": 4.359,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "CLIENT-GUEST-01",
+    "target_node_id": "SRV-DNS",
+    "probe_start_utc": "2026-11-28T20:34:43.002+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.818+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 10.311,
+    "rtt_avg_ms": 12.98,
+    "rtt_max_ms": 23.478,
+    "rtt_mdev_ms": 5.249,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "CLIENT-GUEST-02",
+    "target_node_id": "CLIENT-STAFF-01",
+    "probe_start_utc": "2026-11-28T20:34:43.002+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.818+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 4.127,
+    "rtt_avg_ms": 5.08,
+    "rtt_max_ms": 8.762,
+    "rtt_mdev_ms": 1.84,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "CLIENT-GUEST-02",
+    "target_node_id": "HVAC-CONTROLLER",
+    "probe_start_utc": "2026-11-28T20:34:43.003+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.818+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 8.217,
+    "rtt_avg_ms": 10.008,
+    "rtt_max_ms": 16.781,
+    "rtt_mdev_ms": 3.387,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "CLIENT-GUEST-02",
+    "target_node_id": "PC-SHOP-03",
+    "probe_start_utc": "2026-11-28T20:34:43.004+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.821+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 10.327,
+    "rtt_avg_ms": 13.057,
+    "rtt_max_ms": 23.592,
+    "rtt_mdev_ms": 5.267,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "CLIENT-STAFF-01",
+    "target_node_id": "PAYMENT-TERMINAL",
+    "probe_start_utc": "2026-11-28T20:34:43.004+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.821+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 8.173,
+    "rtt_avg_ms": 10.232,
+    "rtt_max_ms": 17.918,
+    "rtt_mdev_ms": 3.844,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "HVAC-CONTROLLER",
+    "target_node_id": "PC-ADM-01",
+    "probe_start_utc": "2026-11-28T20:34:43.005+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.821+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 8.229,
+    "rtt_avg_ms": 10.356,
+    "rtt_max_ms": 18.524,
+    "rtt_mdev_ms": 4.084,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "HVAC-CONTROLLER",
+    "target_node_id": "PC-SHOP-04",
+    "probe_start_utc": "2026-11-28T20:34:43.006+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.824+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 10.26,
+    "rtt_avg_ms": 12.906,
+    "rtt_max_ms": 23.329,
+    "rtt_mdev_ms": 5.211,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "NVR-01",
+    "target_node_id": "POS-01",
+    "probe_start_utc": "2026-11-28T20:34:43.007+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.824+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 10.24,
+    "rtt_avg_ms": 12.84,
+    "rtt_max_ms": 22.957,
+    "rtt_mdev_ms": 5.058,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "NVR-01",
+    "target_node_id": "SRV-WEB",
+    "probe_start_utc": "2026-11-28T20:34:43.008+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.824+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 8.224,
+    "rtt_avg_ms": 10.292,
+    "rtt_max_ms": 18.317,
+    "rtt_mdev_ms": 4.012,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "PAYMENT-TERMINAL",
+    "target_node_id": "PC-ADM-02",
+    "probe_start_utc": "2026-11-28T20:34:43.009+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.825+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 8.179,
+    "rtt_avg_ms": 9.903,
+    "rtt_max_ms": 16.586,
+    "rtt_mdev_ms": 3.341,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "PAYMENT-TERMINAL",
+    "target_node_id": "POS-RETAIL-02",
+    "probe_start_utc": "2026-11-28T20:34:43.010+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.826+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 10.218,
+    "rtt_avg_ms": 12.777,
+    "rtt_max_ms": 22.816,
+    "rtt_mdev_ms": 5.019,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "PC-ADM-01",
+    "target_node_id": "PC-SHOP-03",
+    "probe_start_utc": "2026-11-28T20:34:43.011+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.826+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 10.248,
+    "rtt_avg_ms": 12.694,
+    "rtt_max_ms": 22.323,
+    "rtt_mdev_ms": 4.814,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "PC-ADM-02",
+    "target_node_id": "PRINTER-ADM",
+    "probe_start_utc": "2026-11-28T20:34:43.012+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.827+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 4.101,
+    "rtt_avg_ms": 5.005,
+    "rtt_max_ms": 8.438,
+    "rtt_mdev_ms": 1.716,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "PC-SHOP-01",
+    "target_node_id": "PC-SHOP-03",
+    "probe_start_utc": "2026-11-28T20:34:43.013+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.829+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 10.266,
+    "rtt_avg_ms": 12.663,
+    "rtt_max_ms": 22.169,
+    "rtt_mdev_ms": 4.752,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "PC-SHOP-01",
+    "target_node_id": "PRINTER-ADM",
+    "probe_start_utc": "2026-11-28T20:34:43.014+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.829+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 8.226,
+    "rtt_avg_ms": 10.271,
+    "rtt_max_ms": 18.178,
+    "rtt_mdev_ms": 3.954,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "PC-SHOP-02",
+    "target_node_id": "POS-RETAIL-01",
+    "probe_start_utc": "2026-11-28T20:34:43.015+00:00",
+    "probe_end_utc": "2026-11-28T20:34:43.829+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 4.079,
+    "rtt_avg_ms": 5.069,
+    "rtt_max_ms": 8.887,
+    "rtt_mdev_ms": 1.908,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "PC-SHOP-02",
+    "target_node_id": "SENSOR-02",
+    "probe_start_utc": "2026-11-28T20:34:43.829+00:00",
+    "probe_end_utc": "2026-11-28T20:34:44.646+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 8.217,
+    "rtt_avg_ms": 11.14,
+    "rtt_max_ms": 17.835,
+    "rtt_mdev_ms": 3.522,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "PC-SHOP-04",
+    "target_node_id": "POS-RETAIL-02",
+    "probe_start_utc": "2026-11-28T20:34:43.830+00:00",
+    "probe_end_utc": "2026-11-28T20:34:44.647+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 4.153,
+    "rtt_avg_ms": 5.573,
+    "rtt_max_ms": 8.653,
+    "rtt_mdev_ms": 1.709,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "POS-01",
+    "target_node_id": "POS-02",
+    "probe_start_utc": "2026-11-28T20:34:43.830+00:00",
+    "probe_end_utc": "2026-11-28T20:34:44.647+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 4.145,
+    "rtt_avg_ms": 5.632,
+    "rtt_max_ms": 7.56,
+    "rtt_mdev_ms": 1.272,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "POS-01",
+    "target_node_id": "SENSOR-01",
+    "probe_start_utc": "2026-11-28T20:34:43.831+00:00",
+    "probe_end_utc": "2026-11-28T20:34:44.648+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 8.319,
+    "rtt_avg_ms": 10.858,
+    "rtt_max_ms": 17.685,
+    "rtt_mdev_ms": 3.603,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "POS-02",
+    "target_node_id": "POS-RETAIL-01",
+    "probe_start_utc": "2026-11-28T20:34:43.831+00:00",
+    "probe_end_utc": "2026-11-28T20:34:44.648+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 8.239,
+    "rtt_avg_ms": 10.031,
+    "rtt_max_ms": 15.768,
+    "rtt_mdev_ms": 2.889,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "POS-02",
+    "target_node_id": "SRV-WEB",
+    "probe_start_utc": "2026-11-28T20:34:43.832+00:00",
+    "probe_end_utc": "2026-11-28T20:34:44.650+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 10.389,
+    "rtt_avg_ms": 13.004,
+    "rtt_max_ms": 22.047,
+    "rtt_mdev_ms": 4.531,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "POS-RETAIL-01",
+    "target_node_id": "SRV-DNS",
+    "probe_start_utc": "2026-11-28T20:34:43.833+00:00",
+    "probe_end_utc": "2026-11-28T20:34:44.651+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 10.466,
+    "rtt_avg_ms": 13.228,
+    "rtt_max_ms": 23.186,
+    "rtt_mdev_ms": 4.986,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "POS-RETAIL-02",
+    "target_node_id": "SRV-MONITOR",
+    "probe_start_utc": "2026-11-28T20:34:43.833+00:00",
+    "probe_end_utc": "2026-11-28T20:34:44.651+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 8.266,
+    "rtt_avg_ms": 10.249,
+    "rtt_max_ms": 16.472,
+    "rtt_mdev_ms": 3.136,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "PRINTER-ADM",
+    "target_node_id": "SRV-DNS",
+    "probe_start_utc": "2026-11-28T20:34:43.834+00:00",
+    "probe_end_utc": "2026-11-28T20:34:44.656+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 10.429,
+    "rtt_avg_ms": 12.871,
+    "rtt_max_ms": 21.622,
+    "rtt_mdev_ms": 4.381,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "SENSOR-01",
+    "target_node_id": "SENSOR-02",
+    "probe_start_utc": "2026-11-28T20:34:43.835+00:00",
+    "probe_end_utc": "2026-11-28T20:34:44.657+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 4.096,
+    "rtt_avg_ms": 4.822,
+    "rtt_max_ms": 7.151,
+    "rtt_mdev_ms": 1.17,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "SENSOR-02",
+    "target_node_id": "SRV-MONITOR",
+    "probe_start_utc": "2026-11-28T20:34:43.835+00:00",
+    "probe_end_utc": "2026-11-28T20:34:44.657+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 10.39,
+    "rtt_avg_ms": 11.948,
+    "rtt_max_ms": 17.344,
+    "rtt_mdev_ms": 2.704,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   },
+   {
+    "source_node_id": "SRV-MONITOR",
+    "target_node_id": "SRV-WEB",
+    "probe_start_utc": "2026-11-28T20:34:43.836+00:00",
+    "probe_end_utc": "2026-11-28T20:34:44.657+00:00",
+    "packets_sent": 5,
+    "packets_received": 5,
+    "loss_pct": 0.0,
+    "rtt_min_ms": 4.141,
+    "rtt_avg_ms": 5.08,
+    "rtt_max_ms": 8.544,
+    "rtt_mdev_ms": 1.732,
+    "icmp_errors": 0,
+    "reachable": 1,
+    "probe_status": "icmp_stats"
+   }
+  ],
+  "duration_s": 1.66,
+  "unreachable": []
+ },
+ "all_pairs": {
+  "n": 276,
+  "duration_s": 5.33,
+  "unreachable": [],
+  "with_loss": [],
+  "rtt_min_outside_tree_band": [],
+  "per_pair": {
+   "CAMERA-01~CAMERA-02": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 12.83,
+    "rtt_min_ms": 4.169,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-01~CLIENT-GUEST-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 20.611,
+    "rtt_min_ms": 10.285,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-01~CLIENT-GUEST-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 24.354,
+    "rtt_min_ms": 10.292,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-01~CLIENT-STAFF-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 13.304,
+    "rtt_min_ms": 10.29,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-01~HVAC-CONTROLLER": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 24.153,
+    "rtt_min_ms": 10.341,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-01~NVR-01": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 8.632,
+    "rtt_min_ms": 4.178,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-01~PAYMENT-TERMINAL": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 28.087,
+    "rtt_min_ms": 10.456,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-01~PC-ADM-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 17.78,
+    "rtt_min_ms": 10.304,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-01~PC-ADM-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 13.046,
+    "rtt_min_ms": 10.392,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-01~PC-SHOP-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 22.143,
+    "rtt_min_ms": 10.35,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-01~PC-SHOP-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 12.534,
+    "rtt_min_ms": 10.469,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-01~PC-SHOP-03": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 14.149,
+    "rtt_min_ms": 8.299,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-01~PC-SHOP-04": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 13.031,
+    "rtt_min_ms": 8.2,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-01~POS-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 22.683,
+    "rtt_min_ms": 10.34,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-01~POS-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 21.214,
+    "rtt_min_ms": 10.371,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-01~POS-RETAIL-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 22.246,
+    "rtt_min_ms": 10.369,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-01~POS-RETAIL-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.551,
+    "rtt_min_ms": 8.222,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-01~PRINTER-ADM": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 20.394,
+    "rtt_min_ms": 10.353,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-01~SENSOR-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 23.232,
+    "rtt_min_ms": 10.337,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-01~SENSOR-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 22.752,
+    "rtt_min_ms": 10.3,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-01~SRV-DNS": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 16.806,
+    "rtt_min_ms": 8.262,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-01~SRV-MONITOR": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 18.464,
+    "rtt_min_ms": 8.347,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-01~SRV-WEB": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 16.659,
+    "rtt_min_ms": 8.342,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-02~CLIENT-GUEST-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 20.59,
+    "rtt_min_ms": 10.445,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-02~CLIENT-GUEST-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.605,
+    "rtt_min_ms": 10.347,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-02~CLIENT-STAFF-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.418,
+    "rtt_min_ms": 10.368,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-02~HVAC-CONTROLLER": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.254,
+    "rtt_min_ms": 10.293,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-02~NVR-01": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 4.115,
+    "rtt_min_ms": 4.084,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-02~PAYMENT-TERMINAL": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.468,
+    "rtt_min_ms": 10.372,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-02~PC-ADM-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 15.382,
+    "rtt_min_ms": 10.275,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-02~PC-ADM-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 15.113,
+    "rtt_min_ms": 10.352,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-02~PC-SHOP-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 15.033,
+    "rtt_min_ms": 10.385,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-02~PC-SHOP-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 15.476,
+    "rtt_min_ms": 10.266,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-02~PC-SHOP-03": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.774,
+    "rtt_min_ms": 8.32,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-02~PC-SHOP-04": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 8.284,
+    "rtt_min_ms": 8.249,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-02~POS-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.539,
+    "rtt_min_ms": 10.281,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-02~POS-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.682,
+    "rtt_min_ms": 10.336,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-02~POS-RETAIL-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.647,
+    "rtt_min_ms": 10.38,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-02~POS-RETAIL-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.504,
+    "rtt_min_ms": 8.272,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-02~PRINTER-ADM": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.435,
+    "rtt_min_ms": 10.353,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-02~SENSOR-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 10.489,
+    "rtt_min_ms": 10.366,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-02~SENSOR-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.406,
+    "rtt_min_ms": 10.411,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-02~SRV-DNS": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.245,
+    "rtt_min_ms": 8.306,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-02~SRV-MONITOR": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.974,
+    "rtt_min_ms": 8.314,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CAMERA-02~SRV-WEB": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.602,
+    "rtt_min_ms": 8.213,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-01~CLIENT-GUEST-02": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 5.653,
+    "rtt_min_ms": 4.144,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-01~CLIENT-STAFF-01": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 5.849,
+    "rtt_min_ms": 4.299,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-01~HVAC-CONTROLLER": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.881,
+    "rtt_min_ms": 8.48,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-01~NVR-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 16.641,
+    "rtt_min_ms": 10.501,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-01~PAYMENT-TERMINAL": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 13.66,
+    "rtt_min_ms": 8.385,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-01~PC-ADM-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 8.333,
+    "rtt_min_ms": 8.246,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-01~PC-ADM-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.584,
+    "rtt_min_ms": 8.298,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-01~PC-SHOP-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 8.359,
+    "rtt_min_ms": 8.21,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-01~PC-SHOP-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.734,
+    "rtt_min_ms": 8.357,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-01~PC-SHOP-03": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 16.718,
+    "rtt_min_ms": 10.43,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-01~PC-SHOP-04": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 16.881,
+    "rtt_min_ms": 10.409,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-01~POS-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 13.923,
+    "rtt_min_ms": 8.345,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-01~POS-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 13.679,
+    "rtt_min_ms": 8.314,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-01~POS-RETAIL-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 14.727,
+    "rtt_min_ms": 8.236,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-01~POS-RETAIL-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 17.031,
+    "rtt_min_ms": 10.378,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-01~PRINTER-ADM": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 14.38,
+    "rtt_min_ms": 8.379,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-01~SENSOR-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 14.211,
+    "rtt_min_ms": 8.376,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-01~SENSOR-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 13.509,
+    "rtt_min_ms": 8.281,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-01~SRV-DNS": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 12.104,
+    "rtt_min_ms": 10.671,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-01~SRV-MONITOR": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 15.908,
+    "rtt_min_ms": 10.396,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-01~SRV-WEB": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 15.893,
+    "rtt_min_ms": 10.402,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-02~CLIENT-STAFF-01": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 5.022,
+    "rtt_min_ms": 4.208,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-02~HVAC-CONTROLLER": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 9.209,
+    "rtt_min_ms": 8.404,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-02~NVR-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 15.422,
+    "rtt_min_ms": 10.307,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-02~PAYMENT-TERMINAL": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.819,
+    "rtt_min_ms": 8.395,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-02~PC-ADM-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.709,
+    "rtt_min_ms": 8.359,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-02~PC-ADM-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.78,
+    "rtt_min_ms": 8.372,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-02~PC-SHOP-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 13.006,
+    "rtt_min_ms": 8.271,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-02~PC-SHOP-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.851,
+    "rtt_min_ms": 8.228,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-02~PC-SHOP-03": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 10.341,
+    "rtt_min_ms": 10.301,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-02~PC-SHOP-04": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 16.087,
+    "rtt_min_ms": 10.292,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-02~POS-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 13.279,
+    "rtt_min_ms": 8.23,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-02~POS-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 13.045,
+    "rtt_min_ms": 8.254,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-02~POS-RETAIL-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 13.046,
+    "rtt_min_ms": 8.264,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-02~POS-RETAIL-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 16.447,
+    "rtt_min_ms": 10.397,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-02~PRINTER-ADM": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.496,
+    "rtt_min_ms": 8.267,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-02~SENSOR-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 13.619,
+    "rtt_min_ms": 8.222,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-02~SENSOR-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 13.32,
+    "rtt_min_ms": 8.238,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-02~SRV-DNS": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 16.59,
+    "rtt_min_ms": 10.406,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-02~SRV-MONITOR": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 16.075,
+    "rtt_min_ms": 10.363,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-GUEST-02~SRV-WEB": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 15.668,
+    "rtt_min_ms": 10.282,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-STAFF-01~HVAC-CONTROLLER": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.658,
+    "rtt_min_ms": 8.277,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-STAFF-01~NVR-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 15.185,
+    "rtt_min_ms": 10.351,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-STAFF-01~PAYMENT-TERMINAL": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 8.348,
+    "rtt_min_ms": 8.318,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-STAFF-01~PC-ADM-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.858,
+    "rtt_min_ms": 8.294,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-STAFF-01~PC-ADM-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.89,
+    "rtt_min_ms": 8.254,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-STAFF-01~PC-SHOP-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.046,
+    "rtt_min_ms": 8.314,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-STAFF-01~PC-SHOP-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.902,
+    "rtt_min_ms": 8.318,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-STAFF-01~PC-SHOP-03": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.662,
+    "rtt_min_ms": 10.488,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-STAFF-01~PC-SHOP-04": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.654,
+    "rtt_min_ms": 10.387,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-STAFF-01~POS-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.558,
+    "rtt_min_ms": 8.276,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-STAFF-01~POS-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.328,
+    "rtt_min_ms": 8.367,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-STAFF-01~POS-RETAIL-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 13.063,
+    "rtt_min_ms": 8.214,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-STAFF-01~POS-RETAIL-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 15.422,
+    "rtt_min_ms": 10.364,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-STAFF-01~PRINTER-ADM": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 13.11,
+    "rtt_min_ms": 8.214,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-STAFF-01~SENSOR-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 13.063,
+    "rtt_min_ms": 8.214,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-STAFF-01~SENSOR-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.225,
+    "rtt_min_ms": 8.277,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-STAFF-01~SRV-DNS": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.906,
+    "rtt_min_ms": 10.31,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-STAFF-01~SRV-MONITOR": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 15.154,
+    "rtt_min_ms": 10.289,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "CLIENT-STAFF-01~SRV-WEB": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 15.064,
+    "rtt_min_ms": 10.459,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "HVAC-CONTROLLER~NVR-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 15.067,
+    "rtt_min_ms": 10.376,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "HVAC-CONTROLLER~PAYMENT-TERMINAL": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.195,
+    "rtt_min_ms": 8.3,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "HVAC-CONTROLLER~PC-ADM-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 8.523,
+    "rtt_min_ms": 8.275,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "HVAC-CONTROLLER~PC-ADM-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.374,
+    "rtt_min_ms": 8.293,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "HVAC-CONTROLLER~PC-SHOP-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.739,
+    "rtt_min_ms": 8.276,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "HVAC-CONTROLLER~PC-SHOP-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.899,
+    "rtt_min_ms": 8.288,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "HVAC-CONTROLLER~PC-SHOP-03": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.807,
+    "rtt_min_ms": 10.291,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "HVAC-CONTROLLER~PC-SHOP-04": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 10.791,
+    "rtt_min_ms": 10.33,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "HVAC-CONTROLLER~POS-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.976,
+    "rtt_min_ms": 8.31,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "HVAC-CONTROLLER~POS-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.895,
+    "rtt_min_ms": 8.183,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "HVAC-CONTROLLER~POS-RETAIL-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.847,
+    "rtt_min_ms": 8.204,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "HVAC-CONTROLLER~POS-RETAIL-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.26,
+    "rtt_min_ms": 10.239,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "HVAC-CONTROLLER~PRINTER-ADM": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.585,
+    "rtt_min_ms": 8.185,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "HVAC-CONTROLLER~SENSOR-01": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 5.701,
+    "rtt_min_ms": 4.093,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "HVAC-CONTROLLER~SENSOR-02": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 5.669,
+    "rtt_min_ms": 4.108,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "HVAC-CONTROLLER~SRV-DNS": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 16.342,
+    "rtt_min_ms": 10.467,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "HVAC-CONTROLLER~SRV-MONITOR": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 16.115,
+    "rtt_min_ms": 10.521,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "HVAC-CONTROLLER~SRV-WEB": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 15.791,
+    "rtt_min_ms": 10.415,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "NVR-01~PAYMENT-TERMINAL": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 15.341,
+    "rtt_min_ms": 10.477,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "NVR-01~PC-ADM-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 17.505,
+    "rtt_min_ms": 10.483,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "NVR-01~PC-ADM-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 19.241,
+    "rtt_min_ms": 10.479,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "NVR-01~PC-SHOP-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 17.162,
+    "rtt_min_ms": 10.404,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "NVR-01~PC-SHOP-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 18.889,
+    "rtt_min_ms": 10.475,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "NVR-01~PC-SHOP-03": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 13.217,
+    "rtt_min_ms": 8.271,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "NVR-01~PC-SHOP-04": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 15.852,
+    "rtt_min_ms": 8.293,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "NVR-01~POS-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 11.522,
+    "rtt_min_ms": 10.478,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "NVR-01~POS-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 18.334,
+    "rtt_min_ms": 10.273,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "NVR-01~POS-RETAIL-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 18.219,
+    "rtt_min_ms": 10.286,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "NVR-01~POS-RETAIL-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 14.208,
+    "rtt_min_ms": 8.225,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "NVR-01~PRINTER-ADM": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 16.956,
+    "rtt_min_ms": 10.279,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "NVR-01~SENSOR-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 18.105,
+    "rtt_min_ms": 10.461,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "NVR-01~SENSOR-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 15.661,
+    "rtt_min_ms": 10.242,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "NVR-01~SRV-DNS": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 13.154,
+    "rtt_min_ms": 8.261,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "NVR-01~SRV-MONITOR": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.883,
+    "rtt_min_ms": 8.23,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "NVR-01~SRV-WEB": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 8.609,
+    "rtt_min_ms": 8.222,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PAYMENT-TERMINAL~PC-ADM-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.728,
+    "rtt_min_ms": 8.165,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PAYMENT-TERMINAL~PC-ADM-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 9.287,
+    "rtt_min_ms": 8.207,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PAYMENT-TERMINAL~PC-SHOP-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.857,
+    "rtt_min_ms": 8.206,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PAYMENT-TERMINAL~PC-SHOP-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 13.112,
+    "rtt_min_ms": 8.241,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PAYMENT-TERMINAL~PC-SHOP-03": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.815,
+    "rtt_min_ms": 10.408,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PAYMENT-TERMINAL~PC-SHOP-04": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.706,
+    "rtt_min_ms": 10.305,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PAYMENT-TERMINAL~POS-01": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 5.775,
+    "rtt_min_ms": 4.172,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PAYMENT-TERMINAL~POS-02": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 5.666,
+    "rtt_min_ms": 4.151,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PAYMENT-TERMINAL~POS-RETAIL-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.958,
+    "rtt_min_ms": 8.337,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PAYMENT-TERMINAL~POS-RETAIL-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 10.382,
+    "rtt_min_ms": 10.278,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PAYMENT-TERMINAL~PRINTER-ADM": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.788,
+    "rtt_min_ms": 8.142,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PAYMENT-TERMINAL~SENSOR-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.607,
+    "rtt_min_ms": 8.214,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PAYMENT-TERMINAL~SENSOR-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.052,
+    "rtt_min_ms": 8.288,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PAYMENT-TERMINAL~SRV-DNS": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.601,
+    "rtt_min_ms": 10.464,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PAYMENT-TERMINAL~SRV-MONITOR": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.636,
+    "rtt_min_ms": 10.417,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PAYMENT-TERMINAL~SRV-WEB": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.372,
+    "rtt_min_ms": 10.319,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-01~PC-ADM-02": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 5.762,
+    "rtt_min_ms": 4.108,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-01~PC-SHOP-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.735,
+    "rtt_min_ms": 8.236,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-01~PC-SHOP-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.573,
+    "rtt_min_ms": 8.195,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-01~PC-SHOP-03": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 10.272,
+    "rtt_min_ms": 10.247,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-01~PC-SHOP-04": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.195,
+    "rtt_min_ms": 10.28,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-01~POS-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.412,
+    "rtt_min_ms": 8.296,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-01~POS-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.354,
+    "rtt_min_ms": 8.276,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-01~POS-RETAIL-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.375,
+    "rtt_min_ms": 8.223,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-01~POS-RETAIL-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.068,
+    "rtt_min_ms": 10.227,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-01~PRINTER-ADM": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 5.737,
+    "rtt_min_ms": 4.13,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-01~SENSOR-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.434,
+    "rtt_min_ms": 8.238,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-01~SENSOR-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.214,
+    "rtt_min_ms": 8.238,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-01~SRV-DNS": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 16.759,
+    "rtt_min_ms": 10.24,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-01~SRV-MONITOR": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 16.427,
+    "rtt_min_ms": 10.195,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-01~SRV-WEB": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 17.839,
+    "rtt_min_ms": 10.26,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-02~PC-SHOP-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.893,
+    "rtt_min_ms": 8.439,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-02~PC-SHOP-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.58,
+    "rtt_min_ms": 8.266,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-02~PC-SHOP-03": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 17.805,
+    "rtt_min_ms": 10.254,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-02~PC-SHOP-04": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 17.449,
+    "rtt_min_ms": 10.285,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-02~POS-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 14.944,
+    "rtt_min_ms": 8.235,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-02~POS-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 14.62,
+    "rtt_min_ms": 8.276,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-02~POS-RETAIL-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 14.534,
+    "rtt_min_ms": 8.267,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-02~POS-RETAIL-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 17.41,
+    "rtt_min_ms": 10.237,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-02~PRINTER-ADM": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 4.199,
+    "rtt_min_ms": 4.13,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-02~SENSOR-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 13.581,
+    "rtt_min_ms": 8.311,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-02~SENSOR-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 13.348,
+    "rtt_min_ms": 8.353,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-02~SRV-DNS": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 16.51,
+    "rtt_min_ms": 10.228,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-02~SRV-MONITOR": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 17.911,
+    "rtt_min_ms": 10.287,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-ADM-02~SRV-WEB": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 17.052,
+    "rtt_min_ms": 10.347,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-01~PC-SHOP-02": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 7.386,
+    "rtt_min_ms": 4.191,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-01~PC-SHOP-03": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 10.339,
+    "rtt_min_ms": 10.283,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-01~PC-SHOP-04": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 15.97,
+    "rtt_min_ms": 10.318,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-01~POS-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 13.101,
+    "rtt_min_ms": 8.167,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-01~POS-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.634,
+    "rtt_min_ms": 8.293,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-01~POS-RETAIL-01": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 5.658,
+    "rtt_min_ms": 4.169,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-01~POS-RETAIL-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.393,
+    "rtt_min_ms": 10.388,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-01~PRINTER-ADM": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 8.282,
+    "rtt_min_ms": 8.163,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-01~SENSOR-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.057,
+    "rtt_min_ms": 8.344,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-01~SENSOR-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.949,
+    "rtt_min_ms": 8.395,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-01~SRV-DNS": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 15.188,
+    "rtt_min_ms": 10.37,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-01~SRV-MONITOR": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.831,
+    "rtt_min_ms": 10.41,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-01~SRV-WEB": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.583,
+    "rtt_min_ms": 10.378,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-02~PC-SHOP-03": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 15.131,
+    "rtt_min_ms": 10.408,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-02~PC-SHOP-04": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.742,
+    "rtt_min_ms": 10.536,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-02~POS-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.307,
+    "rtt_min_ms": 8.363,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-02~POS-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.23,
+    "rtt_min_ms": 8.397,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-02~POS-RETAIL-01": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 4.2,
+    "rtt_min_ms": 4.115,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-02~POS-RETAIL-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.597,
+    "rtt_min_ms": 10.439,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-02~PRINTER-ADM": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.915,
+    "rtt_min_ms": 8.381,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-02~SENSOR-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.887,
+    "rtt_min_ms": 8.416,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-02~SENSOR-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 8.513,
+    "rtt_min_ms": 8.396,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-02~SRV-DNS": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.72,
+    "rtt_min_ms": 10.253,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-02~SRV-MONITOR": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.484,
+    "rtt_min_ms": 10.32,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-02~SRV-WEB": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.83,
+    "rtt_min_ms": 10.336,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-03~PC-SHOP-04": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 5.888,
+    "rtt_min_ms": 4.161,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-03~POS-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.433,
+    "rtt_min_ms": 10.35,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-03~POS-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.258,
+    "rtt_min_ms": 10.389,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-03~POS-RETAIL-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.602,
+    "rtt_min_ms": 10.365,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-03~POS-RETAIL-02": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 5.61,
+    "rtt_min_ms": 4.119,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-03~PRINTER-ADM": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.175,
+    "rtt_min_ms": 10.465,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-03~SENSOR-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.82,
+    "rtt_min_ms": 10.305,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-03~SENSOR-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.684,
+    "rtt_min_ms": 10.327,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-03~SRV-DNS": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.457,
+    "rtt_min_ms": 8.285,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-03~SRV-MONITOR": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.937,
+    "rtt_min_ms": 8.266,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-03~SRV-WEB": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.786,
+    "rtt_min_ms": 8.267,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-04~POS-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.6,
+    "rtt_min_ms": 10.375,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-04~POS-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 15.028,
+    "rtt_min_ms": 10.396,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-04~POS-RETAIL-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.664,
+    "rtt_min_ms": 10.272,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-04~POS-RETAIL-02": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 4.191,
+    "rtt_min_ms": 4.162,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-04~PRINTER-ADM": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.571,
+    "rtt_min_ms": 10.374,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-04~SENSOR-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.34,
+    "rtt_min_ms": 10.313,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-04~SENSOR-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.258,
+    "rtt_min_ms": 10.358,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-04~SRV-DNS": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.544,
+    "rtt_min_ms": 8.205,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-04~SRV-MONITOR": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.575,
+    "rtt_min_ms": 8.252,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PC-SHOP-04~SRV-WEB": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.289,
+    "rtt_min_ms": 8.171,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-01~POS-02": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 4.138,
+    "rtt_min_ms": 4.096,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-01~POS-RETAIL-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.549,
+    "rtt_min_ms": 8.266,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-01~POS-RETAIL-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.378,
+    "rtt_min_ms": 10.315,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-01~PRINTER-ADM": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.427,
+    "rtt_min_ms": 8.152,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-01~SENSOR-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 8.289,
+    "rtt_min_ms": 8.188,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-01~SENSOR-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.801,
+    "rtt_min_ms": 8.373,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-01~SRV-DNS": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.462,
+    "rtt_min_ms": 10.361,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-01~SRV-MONITOR": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.311,
+    "rtt_min_ms": 10.335,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-01~SRV-WEB": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.208,
+    "rtt_min_ms": 10.306,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-02~POS-RETAIL-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 8.485,
+    "rtt_min_ms": 8.346,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-02~POS-RETAIL-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.949,
+    "rtt_min_ms": 10.563,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-02~PRINTER-ADM": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.417,
+    "rtt_min_ms": 8.294,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-02~SENSOR-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 12.029,
+    "rtt_min_ms": 8.241,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-02~SENSOR-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.814,
+    "rtt_min_ms": 8.257,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-02~SRV-DNS": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 15.156,
+    "rtt_min_ms": 10.363,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-02~SRV-MONITOR": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.874,
+    "rtt_min_ms": 10.352,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-02~SRV-WEB": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 10.373,
+    "rtt_min_ms": 10.236,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-RETAIL-01~POS-RETAIL-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.791,
+    "rtt_min_ms": 10.435,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-RETAIL-01~PRINTER-ADM": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.845,
+    "rtt_min_ms": 8.242,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-RETAIL-01~SENSOR-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.74,
+    "rtt_min_ms": 8.239,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-RETAIL-01~SENSOR-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.627,
+    "rtt_min_ms": 8.253,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-RETAIL-01~SRV-DNS": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 10.317,
+    "rtt_min_ms": 10.184,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-RETAIL-01~SRV-MONITOR": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.482,
+    "rtt_min_ms": 10.296,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-RETAIL-01~SRV-WEB": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.718,
+    "rtt_min_ms": 10.238,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-RETAIL-02~PRINTER-ADM": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.7,
+    "rtt_min_ms": 10.284,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-RETAIL-02~SENSOR-01": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.856,
+    "rtt_min_ms": 10.321,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-RETAIL-02~SENSOR-02": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.961,
+    "rtt_min_ms": 10.272,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-RETAIL-02~SRV-DNS": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.614,
+    "rtt_min_ms": 8.185,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-RETAIL-02~SRV-MONITOR": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 8.406,
+    "rtt_min_ms": 8.186,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "POS-RETAIL-02~SRV-WEB": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.393,
+    "rtt_min_ms": 8.198,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PRINTER-ADM~SENSOR-01": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.787,
+    "rtt_min_ms": 8.309,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PRINTER-ADM~SENSOR-02": {
+    "hops": 4,
+    "expected_min_rtt_ms": 8.0,
+    "rtt_avg_ms": 11.346,
+    "rtt_min_ms": 8.26,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PRINTER-ADM~SRV-DNS": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 10.493,
+    "rtt_min_ms": 10.486,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PRINTER-ADM~SRV-MONITOR": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.497,
+    "rtt_min_ms": 10.301,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "PRINTER-ADM~SRV-WEB": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.423,
+    "rtt_min_ms": 10.225,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "SENSOR-01~SENSOR-02": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 4.168,
+    "rtt_min_ms": 4.115,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "SENSOR-01~SRV-DNS": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 13.462,
+    "rtt_min_ms": 10.306,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "SENSOR-01~SRV-MONITOR": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.174,
+    "rtt_min_ms": 10.267,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "SENSOR-01~SRV-WEB": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 14.043,
+    "rtt_min_ms": 10.274,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "SENSOR-02~SRV-DNS": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 12.888,
+    "rtt_min_ms": 10.351,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "SENSOR-02~SRV-MONITOR": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 10.287,
+    "rtt_min_ms": 10.212,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "SENSOR-02~SRV-WEB": {
+    "hops": 5,
+    "expected_min_rtt_ms": 10.0,
+    "rtt_avg_ms": 13.945,
+    "rtt_min_ms": 10.283,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "SRV-DNS~SRV-MONITOR": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 5.572,
+    "rtt_min_ms": 4.089,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "SRV-DNS~SRV-WEB": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 5.579,
+    "rtt_min_ms": 4.117,
+    "loss_pct": 0.0,
+    "reachable": 1
+   },
+   "SRV-MONITOR~SRV-WEB": {
+    "hops": 2,
+    "expected_min_rtt_ms": 4.0,
+    "rtt_avg_ms": 4.108,
+    "rtt_min_ms": 4.091,
+    "loss_pct": 0.0,
+    "reachable": 1
+   }
+  }
+ },
+ "mininet_pingall": {
+  "loss_pct": 0.0,
+  "duration_s": 6.15
+ },
+ "rtt_by_hops": {
+  "2": {
+   "pairs": 24,
+   "mean_ms": 5.713,
+   "min_ms": 4.108,
+   "max_ms": 12.83
+  },
+  "4": {
+   "pairs": 117,
+   "mean_ms": 12.147,
+   "min_ms": 8.282,
+   "max_ms": 18.464
+  },
+  "5": {
+   "pairs": 135,
+   "mean_ms": 15.55,
+   "min_ms": 10.272,
+   "max_ms": 28.087
+  }
+ }
+}

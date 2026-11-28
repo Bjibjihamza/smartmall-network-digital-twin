@@ -146,10 +146,12 @@ class ForwardingTests(unittest.TestCase):
             with self.subTest(bad), self.assertRaises(F.ForwardingError):
                 F.normalize_forwarding(LARGE, bad)
 
-    def test_no_redundant_mode_is_instantiable_in_phase1(self):
-        for fwd in (LARGE_STP, LARGE_STATIC, F.normalize_forwarding(LARGE, "rstp")):
+    def test_unvalidated_redundant_modes_are_not_instantiable(self):
+        # Phase 1 refused every redundant mode; Phase 2 validated RSTP (tests/test_phase2_forwarding.py)
+        for fwd in (LARGE_STP, LARGE_STATIC):
             with self.subTest(fwd["mode"]), self.assertRaises(F.LoopSafetyError):
                 F.assert_emulation_safe(LARGE, fwd)
+        F.assert_emulation_safe(LARGE, F.normalize_forwarding(LARGE, "rstp"))
 
 
 class RedundancyExpectationTests(unittest.TestCase):

@@ -46,6 +46,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from smartmall import collector as C  # noqa: E402
 from smartmall import experiment as X  # noqa: E402
 from smartmall import forwarding as F  # noqa: E402
 from smartmall import scenarios as S  # noqa: E402
@@ -96,9 +97,14 @@ def source_hashes(spec_path):
 class Lab:
     """Mininet instance of a topology with interface map, sampling and fault primitives."""
 
-    def __init__(self, spec, fwd):
+    def __init__(self, spec, fwd, telemetry="legacy", workers=8):
         from smartmall.emulation import build_network, map_interfaces
+        if telemetry not in ("legacy", "batched"):
+            raise ValueError(f"unknown telemetry collector {telemetry!r}")
         self.spec = spec
+        self.fwd = fwd
+        self.telemetry = telemetry
+        self.workers = workers
         self.links = topo.links_by_id(spec)
         self.topo, self.net = build_network(spec, fwd)     # loop-safety check first
         self.names = self.topo.component_to_mininet
@@ -106,9 +112,15 @@ class Lab:
         self._map_interfaces = map_interfaces
         self.port_map = []
         self.intf_obj = {}
+        self.groups = []
+        self.bringup = None
+        self.guard = None
+        self.last_collect = None
 
     def start(self):
-        self.net.start()
+        """Start safely (smartmall.emulation.start_network), then check interfaces and tree."""
+        from smartmall.emulation import start_network
+        self.bringup, self.guard = start_network(self.net, self.spec, self.fwd, self.names)
         self.port_map = self._map_interfaces(self.net, self.spec, self.names)
         if len(self.port_map) != 2 * len(self.spec["links"]):
             raise RuntimeError("Interface map incomplete")
@@ -117,16 +129,109 @@ class Lab:
         for link in self.net.links:
             for intf in (link.intf1, link.intf2):
                 self.intf_obj[intf.name] = intf
+        self.groups = self._groups()
+        if self.fwd["mode"] == "rstp":
+            observed = self.bringup["convergence"]["observed"]
+            check = {"declared_blocked_links": self.fwd["blocked_links"],
+                     "observed_blocked_links": observed["blocked_links"],
+                     "observed_root": observed["root_bridges"],
+                     "expected_root": self.fwd["expected_root"]}
+            check["matches"] = (check["declared_blocked_links"] == check["observed_blocked_links"]
+                                and check["observed_root"] == [check["expected_root"]])
+            self.bringup["tree_check"] = check
+            if self.fwd["runtime_tree_check"] and not check["matches"]:
+                raise RuntimeError(f"Observed RSTP tree differs from the declared tree: {check}; "
+                                   "expectations derived from the declared tree would be wrong")
 
     def stop(self):
+        if self.guard is not None:
+            self.guard.stop()
         self.net.stop()
+
+    def check_guard(self):
+        if self.guard is not None and self.guard.tripped:
+            raise RuntimeError(f"storm guard tripped (bridges deleted): {self.guard.tripped}")
+
+    def rstp_state(self, ref_unix):
+        """Measured RSTP tree now (evidence for fault-phase ground truth)."""
+        from smartmall import l2safety as L2
+        from smartmall.emulation import rstp_snapshot
+        t, _raw, parsed = rstp_snapshot()
+        obs = L2.observe_tree(self.spec, parsed, self.names)
+        return {"t_rel_inject_s": round(t - ref_unix, 3), "stable": obs["stable"],
+                "root": obs["root_bridges"], "active_links": obs["active_links"],
+                "blocked_links": obs["blocked_links"], "down_links": obs["down_links"],
+                "transitional_links": obs["transitional_links"]}
+
+    def wait_tree_restored(self, timeout_s=60.0):
+        """Bounded wait for a stable tree, compared with the start-up tree."""
+        from smartmall import l2safety as L2
+        from smartmall.emulation import wait_rstp_stable
+        conv = wait_rstp_stable(self.spec, self.names, timeout_s=timeout_s, hold_s=2.0, guard=self.guard)
+        start = self.bringup["convergence"]["observed"]
+        obs = conv["observed"]
+        return {"converged": conv["converged"], "converged_after_s": conv["converged_after_s"],
+                "transitions": len(conv["transitions"]),
+                "restored_to_startup_tree": conv["converged"] and L2.tree_signature(obs) == L2.tree_signature(start)}
 
     def node(self, component_id):
         return self.net.get(self.names[component_id])
 
     # ---------------- sampling
-    def read_ports(self):
+    def _groups(self):
+        """Namespace groups for the batched collector: root (all switch ports), then each host."""
+        groups = [("root", None, [p["interface_name"] for p in self.port_map
+                                  if p["node_name"] in self.switch_names])]
+        hosts = {}
+        for p in self.port_map:
+            if p["node_name"] not in self.switch_names:
+                hosts.setdefault(p["node_name"], []).append(p["interface_name"])
+        for name, ifs in hosts.items():
+            groups.append((name, self.net.get(name).pid, ifs))
+        return groups
+
+    def collect(self):
+        """Batched sample of every interface -> (ports, tcs); same commands and parsers as legacy."""
+        from concurrent.futures import ThreadPoolExecutor
+
+        def run_group(group):
+            key, pid, ifs = group
+            out = subprocess.run(C.group_command(pid, C.group_script(key, ifs)),
+                                 capture_output=True, text=True, timeout=30)
+            if out.returncode != 0:
+                raise RuntimeError(f"collector group {key} failed rc={out.returncode}: {out.stderr.strip()[:300]}")
+            return key, C.parse_group_output(out.stdout, ifs)
+
+        t_start = time.time()
+        with ThreadPoolExecutor(max_workers=max(1, self.workers)) as pool:
+            results = list(pool.map(run_group, self.groups))
+        ports, tcs, timing = {}, {}, {}
+        for key, (p, t, tm) in results:
+            ports.update(p)
+            tcs.update(t)
+            timing[key] = tm
+        t_end = time.time()
+        stamps = [v["link_sample_unix"] for v in timing.values()]
+        self.last_collect = {"collector": "batched", "workers": self.workers,
+                             "start_unix": round(t_start, 4), "duration_s": round(t_end - t_start, 4),
+                             "link_sample_spread_s": round(max(stamps) - min(stamps), 4)}
+        return ports, tcs
+
+    def sample(self):
+        """(ports, tcs) with the configured collector; records collection timing."""
+        if self.telemetry == "batched":
+            return self.collect()
+        t_start = time.time()
+        ports = self.read_ports(_legacy=True)
+        tcs = self.read_tc(_legacy=True)
+        self.last_collect = {"collector": "legacy", "start_unix": round(t_start, 4),
+                             "duration_s": round(time.time() - t_start, 4)}
+        return ports, tcs
+
+    def read_ports(self, _legacy=False):
         """Every link interface (2 per link); one `ip -j -s link` per namespace (switches share root ns)."""
+        if self.telemetry == "batched" and not _legacy:
+            return self.collect()[0]
         by_node = {}
         for port in self.port_map:
             by_node.setdefault(port["node_name"], []).append(port)
@@ -160,7 +265,9 @@ class Lab:
                 }
         return rows
 
-    def read_tc(self):
+    def read_tc(self, _legacy=False):
+        if self.telemetry == "batched" and not _legacy:
+            return self.collect()[1]
         out = {}
         for port in self.port_map:
             node = self.net.get(port["node_name"])
@@ -426,6 +533,7 @@ class Experiment:
         self.window_counter = 0
         self.receiver_rows = []
         self.windows = []
+        self.telemetry = telemetry_mode(args, plan)
 
     def run(self):
         args = self.args
@@ -452,7 +560,10 @@ class Experiment:
                          "probe_policy": plan["probe_policy"],
                          "forwarding": {k: self.fwd[k] for k in ("mode", "blocked_links", "path_model")},
                          "transient_grace_windows": args.transient_grace_windows,
-                         "switch_mode": self.fwd["switch_mode"], "warmup_s": args.warmup_s,
+                         "switch_mode": self.fwd["switch_mode"],
+                         "telemetry": {"collector": self.telemetry,
+                                       "workers": args.telemetry_workers if self.telemetry == "batched" else None},
+                         "warmup_s": args.warmup_s,
                          "settle_s": args.settle_s},
             "injected_at_utc": None, "restored_at_utc": None, "recovery": None,
             "injector_evidence": {}, "cleanup": {}, "windows": [],
@@ -469,15 +580,19 @@ class Experiment:
         self.gt = gt
         print(f"Experiment {self.exp_id}: {self.sc['fault_type']} {self.sc['target'] or ''} "
               f"{self.sc['params'] or ''} load={args.load_mbps} Mb/s", flush=True)
-        lab = Lab(self.spec, self.fwd)
+        lab = Lab(self.spec, self.fwd, telemetry=self.telemetry, workers=args.telemetry_workers)
         injector = Injector(lab, self.sc)
         segment = None
         started = False
         files = {}
         try:
             files = self._open_files()
+            started = True              # set first: a failed start must still stop the network
             lab.start()
-            started = True
+            if lab.bringup.get("mode") == "rstp":
+                gt["bringup"] = {k: v for k, v in lab.bringup.items() if k != "rstp_show_at_convergence"}
+                (self.folder / "rstp_show_at_start.txt").write_text(
+                    lab.bringup["rstp_show_at_convergence"], encoding="utf-8")
             self.baseline_tc = lab.tc_config_signature()
             if lab.net.pingAll() != 0:
                 raise RuntimeError("Baseline pingAll not fully connected")
@@ -500,7 +615,11 @@ class Experiment:
             gt["inject_call_started_unix"] = round(t_inj, 4)
             gt["injector_evidence"]["after_inject"] = injector.evidence["after_inject"]
             time.sleep(args.settle_s)
+            if self.fwd["mode"] == "rstp":
+                gt["rstp_failed_phase"] = lab.rstp_state(injector.applied_unix)
             self._phase(lab, files, "failed", segment)
+            if self.fwd["mode"] == "rstp":
+                gt["rstp_end_of_failed_phase"] = lab.rstp_state(injector.applied_unix)
             injector.restore()
             gt["restored_at_utc"] = iso(injector.reverted_unix)
             gt["restored_at_unix"] = round(injector.reverted_unix, 4)
@@ -511,6 +630,12 @@ class Experiment:
             gt["recovery"] = self._await_recovery(lab)
             if not gt["recovery"]["all_pairs_reachable"]:
                 raise RuntimeError("Network did not recover within the recovery timeout")
+            if self.fwd["mode"] == "rstp":
+                # RECOVERED windows start only once the spanning tree is stable again and equal
+                # to the start-up tree (restored designated ports wait for RSTP timers, ~20 s)
+                gt["recovery"]["rstp"] = lab.wait_tree_restored(timeout_s=60.0)
+                if not gt["recovery"]["rstp"]["restored_to_startup_tree"]:
+                    raise RuntimeError(f"RSTP tree not restored: {gt['recovery']['rstp']}")
 
             # ---- segment 2: RECOVERED
             if args.load_mbps > 0:
@@ -549,6 +674,8 @@ class Experiment:
             for handle in files.values():
                 handle.close()
             if started:
+                if lab.guard is not None:
+                    gt["cleanup"]["storm_guard"] = lab.guard.report()
                 lab.stop()
             gt["cleanup"]["ovs_bridges_after_stop"] = subprocess.run(
                 ["ovs-vsctl", "list-br"], capture_output=True, text=True).stdout.split()
@@ -588,17 +715,25 @@ class Experiment:
         for _ in range(self.args.rounds):
             self.window_counter += 1
             wid = f"w{self.window_counter:02d}"
+            lab.check_guard()
             t0 = time.time()
-            ports_before = lab.read_ports()
-            tc_before = lab.read_tc()
+            ports_before, tc_before = lab.sample()
+            collect_before = lab.last_collect
+            t_before_end = time.time()
             probes = lab.concurrent_probes(self.pairs, self.args.packets, self.args.ping_interval,
                                            self.args.ping_wait)
-            remaining = self.args.window_s - (time.time() - t0)
+            t_probes_end = time.time()
+            remaining = self.args.window_s - (t_probes_end - t0)
             if remaining > 0:
                 time.sleep(remaining)
-            ports_after = lab.read_ports()
-            tc_after = lab.read_tc()
+            t_after_start = time.time()
+            ports_after, tc_after = lab.sample()
+            collect_after = lab.last_collect
             t1 = time.time()
+            timing = C.window_timing(t0, t_before_end, t_probes_end, t_after_start, t1, self.args.window_s)
+            timing["collect_before"] = collect_before
+            timing["collect_after"] = collect_after
+            lab.check_guard()
             for probe in probes:
                 self.writers["icmp"].writerow({"experiment_id": self.exp_id, "window_id": wid, **probe})
             for pos, snapshot, tcs in (("before", ports_before, tc_before), ("after", ports_after, tc_after)):
@@ -633,13 +768,14 @@ class Experiment:
                 flow_state = {"segment_id": segment.seg_id, "client_alive_at_window_end": segment.client_alive()}
             self.windows.append({"window_id": wid, "phase": phase, "start_unix": round(t0, 4),
                                  "end_unix": round(t1, 4), "start_utc": iso(t0), "end_utc": iso(t1),
-                                 "flow": flow_state})
+                                 "flow": flow_state, "timing": timing})
             unreach = sum(1 for p in probes if p["reachable"] == 0)
             route = sum(1 for p in probes if p["probe_status"] == "route_unreachable")
             rtts = [p["rtt_avg_ms"] for p in probes if p["rtt_avg_ms"] != ""]
             mean_rtt = round(sum(rtts) / len(rtts), 2) if rtts else None
             print(f"  {wid} {phase:9s} unreachable={unreach} route_unreachable={route} "
                   f"mean_rtt={mean_rtt} ms dur={t1 - t0:.2f}s"
+                  + (" OVERRUN" if timing["overrun"] else "")
                   + (f" flow_alive={flow_state['client_alive_at_window_end']}" if flow_state else ""),
                   flush=True)
 
@@ -674,7 +810,15 @@ def build_parser():
     p.add_argument("--forwarding", default="tree", choices=list(F.MODES),
                    help="Layer-2 forwarding policy (only 'tree' can be instantiated in Phase 1)")
     p.add_argument("--blocked-links", default=None,
-                   help="static_tree / declared stp tree: comma-separated link IDs that do not forward")
+                   help="static_tree / declared rstp tree: comma-separated link IDs that do not forward "
+                        "(rstp: verified against the measured tree at start-up)")
+    p.add_argument("--bridge-priorities", default=None,
+                   help="rstp only: 'SWITCH=PRIORITY,...' (multiples of 4096; default 32768)")
+    p.add_argument("--telemetry", default="auto", choices=["auto", "legacy", "batched"],
+                   help="interface/tc sampler: legacy (SMALL v2 protocol) or batched; auto picks "
+                        "legacy for small_scenario_v2 and batched otherwise")
+    p.add_argument("--telemetry-workers", type=int, default=8,
+                   help="parallel namespace groups for the batched sampler (default 8)")
     p.add_argument("--rounds", type=int, default=3, help="Windows per phase (default 3)")
     p.add_argument("--window-s", type=float, default=4.0, help="Window duration (default 4 s)")
     p.add_argument("--packets", type=int, default=3, help="ICMP requests per probe (default 3)")
@@ -708,6 +852,29 @@ def params_from_args(args):
     return params
 
 
+def parse_priorities(text):
+    """'DSW-1=4096,DSW-2=8192' -> {'DSW-1': 4096, 'DSW-2': 8192}."""
+    out = {}
+    for item in (text or "").split(","):
+        item = item.strip()
+        if not item:
+            continue
+        name, sep, value = item.partition("=")
+        if not sep:
+            raise X.ConfigError(f"bridge priority {item!r} must be 'SWITCH=PRIORITY'")
+        try:
+            out[name.strip()] = int(value)
+        except ValueError as exc:
+            raise X.ConfigError(f"bridge priority {item!r}: not an integer") from exc
+    return out
+
+
+def telemetry_mode(args, plan):
+    if args.telemetry != "auto":
+        return args.telemetry
+    return "legacy" if plan["protocol_version"] == S.PROTOCOL_VERSION else "batched"
+
+
 def plan_from_args(spec, args):
     probe = {"policy": args.probe_policy}
     if args.probe_policy == "explicit":
@@ -717,6 +884,8 @@ def plan_from_args(spec, args):
     fwd = {"mode": args.forwarding}
     if args.blocked_links:
         fwd["blocked_links"] = [x.strip() for x in args.blocked_links.split(",") if x.strip()]
+    if args.bridge_priorities:
+        fwd["bridge_priorities"] = parse_priorities(args.bridge_priorities)
     protocol = {"rounds": args.rounds, "window_s": args.window_s, "packets": args.packets,
                 "ping_interval": args.ping_interval, "ping_wait": args.ping_wait,
                 "warmup_s": args.warmup_s, "settle_s": args.settle_s,
@@ -744,6 +913,7 @@ def main():
                "protocol_version": plan["protocol_version"],
                "flow": {"source": plan["flow_source"], "target": plan["flow_target"]},
                "probe_policy": plan["probe_policy"], "forwarding": plan["forwarding"],
+               "telemetry": telemetry_mode(args, plan),
                "inventory": plan["inventory"], "emulation_ready": plan["emulation_ready"]}
     print(json.dumps(printed, indent=1))
     if args.dry_run:

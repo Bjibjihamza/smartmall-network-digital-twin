@@ -1,0 +1,29 @@
+2026-11-28T20:25:32.804Z build network large_v1 forwarding=rstp priorities={'DSW-1': 4096, 'DSW-2': 8192} expected_root=DSW-1
+2026-11-28T20:25:59.421Z bring-up: net.start 1.224 s, stable after 21.359 s (start->stable 22.594 s), 115 polls, guard peak 43.4 pkt/s
+2026-11-28T20:25:59.421Z --- step inventory
+2026-11-28T20:25:59.532Z inventory: 24+11 nodes, 43 links, 86 interfaces, map==inventory True, not-up []
+2026-11-28T20:25:59.532Z --- step tree
+2026-11-28T20:25:59.541Z tree: root ['DSW-1'] forwarding 34 blocked ['L2', 'L5', 'L10', 'L15', 'L20', 'L25', 'L30', 'L35', 'L40'] components 1 spanning True; phase1 blocked-set match True
+2026-11-28T20:25:59.541Z --- step connectivity
+2026-11-28T20:26:12.994Z connectivity: probe pairs unreachable [] (1.7s); all 276 pairs unreachable 0 lossy 0 rtt-outside-band 0 (5.3s); pingAll loss 0.0% (6.4s); mean RTT 13.87 ms
+2026-11-28T20:26:12.995Z --- step paths
+2026-11-28T20:26:13.570Z paths: 72 directed probe paths, incomplete 0, mismatch vs observed tree 0; active links not on any probe path ['L3']
+2026-11-28T20:26:13.570Z --- step events
+2026-11-28T20:26:28.586Z event active_link_L9_down: first tree change +0.008 s, final stable +0.008 s (stable=True), lost {'CAMERA-01~PC-SHOP-02': (2, 0), 'CLIENT-GUEST-01~PC-SHOP-01': (2, 0), 'PC-SHOP-01~PC-SHOP-03': (3, 0), 'CAMERA-01~CLIENT-STAFF-01': (0, 0)}, gaps {'CAMERA-01~PC-SHOP-02': [0.051], 'CLIENT-GUEST-01~PC-SHOP-01': [0.052], 'PC-SHOP-01~PC-SHOP-03': [0.062], 'CAMERA-01~CLIENT-STAFF-01': []}
+2026-11-28T20:26:43.629Z event active_link_L9_restore: first tree change +0.083 s, final stable +0.083 s (stable=True), lost {'CAMERA-01~PC-SHOP-02': (24, 1), 'CLIENT-GUEST-01~PC-SHOP-01': (1, 0), 'PC-SHOP-01~PC-SHOP-03': (1, 0), 'CAMERA-01~CLIENT-STAFF-01': (0, 0)}, gaps {'CAMERA-01~PC-SHOP-02': [0.439], 'CLIENT-GUEST-01~PC-SHOP-01': [0.025], 'PC-SHOP-01~PC-SHOP-03': [0.024], 'CAMERA-01~CLIENT-STAFF-01': []}
+2026-11-28T20:26:58.653Z event blocked_link_L10_down: first tree change +0.041 s, final stable +0.041 s (stable=True), lost {'PC-SHOP-01~SRV-WEB': (0, 0), 'CAMERA-01~PC-SHOP-02': (0, 0), 'CLIENT-GUEST-01~PC-SHOP-01': (0, 0), 'CAMERA-01~CLIENT-STAFF-01': (0, 0)}, gaps {'PC-SHOP-01~SRV-WEB': [], 'CAMERA-01~PC-SHOP-02': [], 'CLIENT-GUEST-01~PC-SHOP-01': [], 'CAMERA-01~CLIENT-STAFF-01': []}
+2026-11-28T20:27:24.299Z event blocked_link_L10_restore: first tree change +0.093 s, final stable +21.612 s (stable=True), lost {'PC-SHOP-01~SRV-WEB': (0, 0), 'CAMERA-01~PC-SHOP-02': (0, 0), 'CLIENT-GUEST-01~PC-SHOP-01': (0, 0), 'CAMERA-01~CLIENT-STAFF-01': (0, 0)}, gaps {'PC-SHOP-01~SRV-WEB': [], 'CAMERA-01~PC-SHOP-02': [], 'CLIENT-GUEST-01~PC-SHOP-01': [], 'CAMERA-01~CLIENT-STAFF-01': []}
+2026-11-28T20:27:48.193Z event core_link_L1_down: first tree change +0.105 s, final stable +19.787 s (stable=True), lost {'CAMERA-01~CLIENT-STAFF-01': (3, 0), 'CAMERA-01~PC-ADM-02': (3, 0), 'CAMERA-01~PC-SHOP-02': (3, 0), 'CAMERA-02~NVR-01': (0, 0)}, gaps {'CAMERA-01~CLIENT-STAFF-01': [0.064], 'CAMERA-01~PC-ADM-02': [0.064], 'CAMERA-01~PC-SHOP-02': [0.059], 'CAMERA-02~NVR-01': []}
+2026-11-28T20:28:09.675Z event core_link_L1_restore: first tree change +0.016 s, final stable +17.326 s (stable=True), lost {'CAMERA-01~CLIENT-STAFF-01': (1, 0), 'CAMERA-01~PC-ADM-02': (1, 0), 'CAMERA-01~PC-SHOP-02': (0, 0), 'CAMERA-02~NVR-01': (0, 0)}, gaps {'CAMERA-01~CLIENT-STAFF-01': [0.029], 'CAMERA-01~PC-ADM-02': [0.03], 'CAMERA-01~PC-SHOP-02': [], 'CAMERA-02~NVR-01': []}
+2026-11-28T20:28:24.692Z event blackhole_DSW-2: first tree change +None s, final stable +None s (stable=True), lost {'PC-SHOP-01~SRV-WEB': (440, 51), 'CAMERA-01~CLIENT-STAFF-01': (471, 51), 'CAMERA-01~PC-ADM-02': (439, 51), 'CAMERA-02~NVR-01': (0, 0)}, gaps {'PC-SHOP-01~SRV-WEB': [None], 'CAMERA-01~CLIENT-STAFF-01': [None], 'CAMERA-01~PC-ADM-02': [None], 'CAMERA-02~NVR-01': []}
+2026-11-28T20:28:39.722Z event blackhole_DSW-2_restore: first tree change +None s, final stable +None s (stable=True), lost {'PC-SHOP-01~SRV-WEB': (49, 3), 'CAMERA-01~CLIENT-STAFF-01': (11, 0), 'CAMERA-01~PC-ADM-02': (52, 3), 'CAMERA-02~NVR-01': (0, 0)}, gaps {'PC-SHOP-01~SRV-WEB': [None], 'CAMERA-01~CLIENT-STAFF-01': [-0.001], 'CAMERA-01~PC-ADM-02': [None], 'CAMERA-02~NVR-01': []}
+2026-11-28T20:28:39.761Z events: final tree equals baseline tree: True
+2026-11-28T20:28:40.620Z events: post-event probe-pair check [{'t_rel_s': 0.86, 'unreachable': []}]
+2026-11-28T20:28:40.620Z --- step telemetry
+2026-11-28T20:29:17.186Z telemetry: legacy [0.4471, 0.4161, 0.4015] s; batched w=1 [0.5974, 0.4516, 0.5255] w=8 [0.2808, 0.275, 0.2881] w=16 [0.3704, 0.3111, 0.2921]; probes [0.462, 0.466, 0.489]; equivalence cfg-diff 0 state-diff 0 decreases 0; overruns {'4.0': 0, '5.0': 0}
+2026-11-28T20:29:17.187Z --- step iperf
+2026-11-28T20:29:26.516Z iperf 5 Mb/s: receiver verified 4.9669 Mb/s lost 0 (0.0%), path ['L1', 'L9', 'L11', 'L39', 'L42'] matches tree True
+2026-11-28T20:29:35.821Z iperf 40 Mb/s: receiver verified 39.7253 Mb/s lost 0 (0.0%), path ['L1', 'L9', 'L11', 'L39', 'L42'] matches tree True
+2026-11-28T20:29:45.240Z iperf 80 Mb/s: receiver verified 79.4949 Mb/s lost 0 (0.0%), path ['L1', 'L9', 'L11', 'L39', 'L42'] matches tree True
+2026-11-28T20:29:47.598Z cleanup: clean=True bridges_left=[] interfaces_left=0 shells_left=0 guard peak 10529.1 pkt/s tripped None
+2026-11-28T20:29:47.702Z session completed in 254.9 s -> /mnt/c/Users/hamza/Projects/smartmall-network-digital-twin/data/validation/large_phase2/p2_20261128T202532Z

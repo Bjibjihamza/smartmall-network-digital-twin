@@ -1,0 +1,281 @@
+---- s1 ----
+Root ID:
+  stp-priority    4096
+  stp-system-id   02:00:00:00:00:01
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+  This bridge is the root
+
+Bridge ID:
+  stp-priority    4096
+  stp-system-id   02:00:00:00:00:01
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+
+  Interface  Role       State      Cost     Pri.Nbr 
+  ---------- ---------- ---------- -------- -------
+  s1-eth6    Designated Forwarding 20000    128.7
+  s1-eth1    Designated Forwarding 20000    128.6
+  s1-eth3    Designated Forwarding 20000    128.4
+  s1-eth2    Designated Forwarding 20000    128.1
+  s1-eth5    Designated Forwarding 20000    128.5
+  s1-eth7    Designated Forwarding 20000    128.2
+  s1-eth4    Designated Forwarding 20000    128.3
+
+---- s6 ----
+Root ID:
+  stp-priority    4096
+  stp-system-id   02:00:00:00:00:01
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+  root-port       s6-eth1
+  root-path-cost  40000
+
+Bridge ID:
+  stp-priority    32768
+  stp-system-id   02:00:00:00:00:06
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+
+  Interface  Role       State      Cost     Pri.Nbr 
+  ---------- ---------- ---------- -------- -------
+  s6-eth3    Designated Forwarding 200000   128.4
+  s6-eth2    Alternate  Discarding 20000    128.1
+  s6-eth1    Root       Forwarding 20000    128.5
+  s6-eth4    Designated Forwarding 200000   128.2
+  s6-eth5    Designated Forwarding 200000   128.3
+
+---- s10 ----
+Root ID:
+  stp-priority    4096
+  stp-system-id   02:00:00:00:00:01
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+  root-port       s10-eth1
+  root-path-cost  20000
+
+Bridge ID:
+  stp-priority    32768
+  stp-system-id   02:00:00:00:00:0a
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+
+  Interface  Role       State      Cost     Pri.Nbr 
+  ---------- ---------- ---------- -------- -------
+  s10-eth2   Alternate  Discarding 20000    128.4
+  s10-eth1   Root       Forwarding 20000    128.1
+  s10-eth5   Designated Forwarding 200000   128.5
+  s10-eth4   Designated Forwarding 200000   128.2
+  s10-eth3   Designated Forwarding 200000   128.3
+
+---- s3 ----
+Root ID:
+  stp-priority    4096
+  stp-system-id   02:00:00:00:00:01
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+  root-port       s3-eth2
+  root-path-cost  20000
+
+Bridge ID:
+  stp-priority    32768
+  stp-system-id   02:00:00:00:00:03
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+
+  Interface  Role       State      Cost     Pri.Nbr 
+  ---------- ---------- ---------- -------- -------
+  s3-eth4    Designated Forwarding 20000    128.7
+  s3-eth1    Alternate  Discarding 20000    128.6
+  s3-eth5    Designated Forwarding 20000    128.4
+  s3-eth3    Designated Forwarding 20000    128.1
+  s3-eth7    Designated Forwarding 20000    128.5
+  s3-eth2    Root       Forwarding 20000    128.2
+  s3-eth6    Designated Forwarding 20000    128.3
+
+---- s2 ----
+Root ID:
+  stp-priority    4096
+  stp-system-id   02:00:00:00:00:01
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+  root-port       s2-eth1
+  root-path-cost  20000
+
+Bridge ID:
+  stp-priority    8192
+  stp-system-id   02:00:00:00:00:02
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+
+  Interface  Role       State      Cost     Pri.Nbr 
+  ---------- ---------- ---------- -------- -------
+  s2-eth1    Root       Forwarding 20000    128.8
+  s2-eth3    Designated Forwarding 20000    128.5
+  s2-eth8    Designated Forwarding 20000    128.1
+  s2-eth6    Designated Forwarding 20000    128.4
+  s2-eth5    Designated Forwarding 20000    128.6
+  s2-eth2    Designated Forwarding 20000    128.7
+  s2-eth4    Designated Forwarding 20000    128.2
+  s2-eth7    Designated Forwarding 20000    128.3
+
+---- s8 ----
+Root ID:
+  stp-priority    4096
+  stp-system-id   02:00:00:00:00:01
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+  root-port       s8-eth1
+  root-path-cost  40000
+
+Bridge ID:
+  stp-priority    32768
+  stp-system-id   02:00:00:00:00:08
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+
+  Interface  Role       State      Cost     Pri.Nbr 
+  ---------- ---------- ---------- -------- -------
+  s8-eth2    Alternate  Discarding 20000    128.4
+  s8-eth3    Designated Forwarding 200000   128.1
+  s8-eth4    Designated Forwarding 200000   128.5
+  s8-eth1    Root       Forwarding 20000    128.2
+  s8-eth5    Designated Forwarding 200000   128.3
+
+---- s9 ----
+Root ID:
+  stp-priority    4096
+  stp-system-id   02:00:00:00:00:01
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+  root-port       s9-eth1
+  root-path-cost  20000
+
+Bridge ID:
+  stp-priority    32768
+  stp-system-id   02:00:00:00:00:09
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+
+  Interface  Role       State      Cost     Pri.Nbr 
+  ---------- ---------- ---------- -------- -------
+  s9-eth1    Root       Forwarding 20000    128.4
+  s9-eth5    Designated Forwarding 200000   128.1
+  s9-eth4    Designated Forwarding 200000   128.5
+  s9-eth3    Designated Forwarding 200000   128.2
+  s9-eth2    Alternate  Discarding 20000    128.3
+
+---- s11 ----
+Root ID:
+  stp-priority    4096
+  stp-system-id   02:00:00:00:00:01
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+  root-port       s11-eth1
+  root-path-cost  40000
+
+Bridge ID:
+  stp-priority    32768
+  stp-system-id   02:00:00:00:00:0b
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+
+  Interface  Role       State      Cost     Pri.Nbr 
+  ---------- ---------- ---------- -------- -------
+  s11-eth4   Designated Forwarding 200000   128.4
+  s11-eth1   Root       Forwarding 20000    128.1
+  s11-eth5   Designated Forwarding 200000   128.5
+  s11-eth2   Alternate  Discarding 20000    128.2
+  s11-eth3   Designated Forwarding 200000   128.3
+
+---- s7 ----
+Root ID:
+  stp-priority    4096
+  stp-system-id   02:00:00:00:00:01
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+  root-port       s7-eth1
+  root-path-cost  20000
+
+Bridge ID:
+  stp-priority    32768
+  stp-system-id   02:00:00:00:00:07
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+
+  Interface  Role       State      Cost     Pri.Nbr 
+  ---------- ---------- ---------- -------- -------
+  s7-eth1    Root       Forwarding 20000    128.4
+  s7-eth4    Designated Forwarding 200000   128.1
+  s7-eth5    Designated Forwarding 200000   128.5
+  s7-eth2    Alternate  Discarding 20000    128.2
+  s7-eth3    Designated Forwarding 200000   128.3
+
+---- s4 ----
+Root ID:
+  stp-priority    4096
+  stp-system-id   02:00:00:00:00:01
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+  root-port       s4-eth1
+  root-path-cost  20000
+
+Bridge ID:
+  stp-priority    32768
+  stp-system-id   02:00:00:00:00:04
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+
+  Interface  Role       State      Cost     Pri.Nbr 
+  ---------- ---------- ---------- -------- -------
+  s4-eth5    Designated Forwarding 200000   128.4
+  s4-eth3    Designated Forwarding 200000   128.1
+  s4-eth2    Alternate  Discarding 20000    128.5
+  s4-eth4    Designated Forwarding 200000   128.2
+  s4-eth1    Root       Forwarding 20000    128.3
+
+---- s5 ----
+Root ID:
+  stp-priority    4096
+  stp-system-id   02:00:00:00:00:01
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+  root-port       s5-eth1
+  root-path-cost  20000
+
+Bridge ID:
+  stp-priority    32768
+  stp-system-id   02:00:00:00:00:05
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+
+  Interface  Role       State      Cost     Pri.Nbr 
+  ---------- ---------- ---------- -------- -------
+  s5-eth3    Designated Forwarding 200000   128.4
+  s5-eth2    Alternate  Discarding 20000    128.1
+  s5-eth4    Designated Forwarding 200000   128.5
+  s5-eth5    Designated Forwarding 200000   128.2
+  s5-eth1    Root       Forwarding 20000    128.3
+

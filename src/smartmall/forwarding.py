@@ -6,26 +6,27 @@ therefore which links carry traffic, which in turn decides the ground-truth expe
 
 Modes
   tree         Loop-free topology; OVSBridge standalone (MAC learning). Validated on SMALL.
-               This is the ONLY mode the emulation may instantiate in Phase 1.
+  rstp         Redundant topology with OVS RSTP (802.1w) on every bridge, configured in the
+               bridge-creating transaction (smartmall.emulation.RSTPBridge, smartmall.l2safety).
+               Validated in LARGE Phase 2. ``bridge_priorities`` fixes the root election;
+               ``blocked_links`` declares the steady-state tree MEASURED in Phase 2, and the
+               runner re-measures it at every start-up and refuses to run if it differs.
   static_tree  Redundant topology with an explicit set of blocked links (never forwarding).
-               No reconvergence: a failure on the active tree is not repaired.
-  stp, rstp    Redundant topology with OVS 802.1D STP / RSTP. ``blocked_links`` may declare
-               the EXPECTED steady-state tree (a hypothesis until Phase 2 observes it).
-               Failures that the control plane can see (admin down, carrier loss)
-               are assumed to reconverge; a silent data-plane black hole is assumed NOT to.
+               No reconvergence. Offline only (not implemented in the emulation).
+  stp          802.1D STP. Offline only: RSTP was selected in Phase 2 (STP converges in
+               30-50 s through listening/learning timers; RSTP uses proposal/agreement).
 
-Only ``tree`` is implemented in the emulation. The other modes exist so that configurations,
-dry runs and offline expectations can be prepared; instantiating them is refused until their
-behaviour (convergence, path selection, BPDU handling under faults) has been validated in
-Phase 2.
+Failures the control plane can see (admin down, carrier loss) reconverge under rstp; a data-
+plane black hole that keeps exchanging BPDUs does not (measured in Phase 2, see the report).
 """
 
 from __future__ import annotations
 
+from . import l2safety
 from . import topology as topo
 
 MODES = ("tree", "static_tree", "stp", "rstp")
-EMULATION_SUPPORTED_MODES = ("tree",)
+EMULATION_SUPPORTED_MODES = ("tree", "rstp")
 
 
 class ForwardingError(ValueError):
@@ -49,7 +50,7 @@ def normalize_forwarding(spec, policy=None):
     mode = policy.get("mode")
     if mode not in MODES:
         raise ForwardingError(f"unknown forwarding mode {mode!r}; expected one of {MODES}")
-    unknown = set(policy) - {"mode", "blocked_links", "description"}
+    unknown = set(policy) - {"mode", "blocked_links", "bridge_priorities", "description"}
     if unknown:
         raise ForwardingError(f"unknown forwarding keys {sorted(unknown)}")
     links = topo.links_by_id(spec)
@@ -69,6 +70,15 @@ def normalize_forwarding(spec, policy=None):
                 "bridges) would create a broadcast storm. Declare static_tree, stp or rstp.")
         if blocked:
             raise ForwardingError("mode 'tree' takes no blocked_links")
+    priorities = policy.get("bridge_priorities")
+    if priorities is not None and mode != "rstp":
+        raise ForwardingError("bridge_priorities apply to mode 'rstp' only")
+    if mode == "rstp":
+        try:
+            priorities = {k: v for k, v in sorted(l2safety.validate_priorities(spec, priorities).items())
+                          if v != l2safety.DEFAULT_PRIORITY}
+        except ValueError as exc:
+            raise ForwardingError(str(exc)) from exc
     if mode == "static_tree" and not blocked:
         raise ForwardingError("mode 'static_tree' requires blocked_links")
     if blocked:
@@ -81,12 +91,14 @@ def normalize_forwarding(spec, policy=None):
         path_model = "unique_tree_path"
     elif mode == "static_tree":
         path_model = "static_forwarding_tree"
+    elif blocked and mode == "rstp":
+        path_model = "declared_spanning_tree"          # re-measured and enforced at start-up
     elif blocked:
         path_model = "declared_spanning_tree_unverified"
     else:
         path_model = "undetermined"
     active_links = sorted(all_links - set(blocked), key=topo._link_sort_key) if path_model != "undetermined" else None
-    return {
+    out = {
         "mode": mode,
         "blocked_links": sorted(blocked, key=topo._link_sort_key),
         "active_links": active_links,
@@ -95,9 +107,14 @@ def normalize_forwarding(spec, policy=None):
         "emulation_supported": mode in EMULATION_SUPPORTED_MODES,
         "switch_mode": {"tree": "OVSBridge standalone",
                         "static_tree": "OVSBridge standalone, blocked links held down (not implemented)",
-                        "stp": "OVSBridge stp=True (not validated)",
-                        "rstp": "OVS RSTP (not validated)"}[mode],
+                        "stp": "OVSBridge stp=True (not validated; RSTP selected)",
+                        "rstp": "OVSBridge standalone + OVS RSTP (802.1w) set at bridge creation"}[mode],
     }
+    if mode == "rstp":
+        out["bridge_priorities"] = priorities
+        out["expected_root"] = l2safety.bridge_config(spec, priorities)[1]
+        out["runtime_tree_check"] = bool(blocked)
+    return out
 
 
 def assert_emulation_safe(spec, fwd):
@@ -105,9 +122,9 @@ def assert_emulation_safe(spec, fwd):
     if fwd["mode"] not in EMULATION_SUPPORTED_MODES:
         raise LoopSafetyError(
             f"forwarding mode {fwd['mode']!r} is not validated for emulation; {spec['topology_id']} "
-            "can be prepared offline (dry run) but not instantiated until Phase 2 validates loop "
-            "prevention, convergence and path selection")
-    if not topo.is_tree(spec):
+            "can be prepared offline (dry run) but not instantiated; redundant topologies run "
+            "only with 'rstp' (validated in LARGE Phase 2)")
+    if fwd["mode"] == "tree" and not topo.is_tree(spec):
         raise LoopSafetyError(f"{spec['topology_id']} has Layer-2 cycles; refusing to instantiate "
                               "with MAC-learning bridges")
 

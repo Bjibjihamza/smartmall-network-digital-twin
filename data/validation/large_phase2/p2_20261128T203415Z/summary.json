@@ -1,0 +1,1235 @@
+{
+ "bringup": {
+  "net_start_s": 0.878,
+  "start_to_stable_s": 22.684,
+  "polls": 117,
+  "transitions": 5,
+  "guard_peak_pps": 63.2,
+  "guard_tripped": null
+ },
+ "inventory": {
+  "nodes_expected": 35,
+  "hosts": 24,
+  "switches": 11,
+  "links_expected": 43,
+  "links_instantiated": 43,
+  "links_ok": true,
+  "interfaces_expected": 86,
+  "interface_map_equals_inventory": true,
+  "interfaces_not_up_with_carrier": [],
+  "ok": true
+ },
+ "tree": {
+  "root": [
+   "DSW-1"
+  ],
+  "blocked_links": [
+   "L2",
+   "L5",
+   "L10",
+   "L15",
+   "L20",
+   "L25",
+   "L30",
+   "L35",
+   "L40"
+  ],
+  "active_links": 34,
+  "components": 1,
+  "phase1": {
+   "declared_root": "DSW-1",
+   "observed_root": "DSW-1",
+   "root_matches": true,
+   "declared_blocked_links": [
+    "L2",
+    "L5",
+    "L10",
+    "L15",
+    "L20",
+    "L25",
+    "L30",
+    "L35",
+    "L40"
+   ],
+   "observed_blocked_links": [
+    "L2",
+    "L5",
+    "L10",
+    "L15",
+    "L20",
+    "L25",
+    "L30",
+    "L35",
+    "L40"
+   ],
+   "blocked_only_in_declared": [],
+   "blocked_only_in_observed": [],
+   "active_set_matches": true
+  }
+ },
+ "connectivity": {
+  "probe_unreachable": [],
+  "all_pairs_unreachable": [],
+  "all_pairs_lossy": [],
+  "rtt_outside_tree_band": [],
+  "rtt_by_hops": {
+   "2": {
+    "pairs": 24,
+    "mean_ms": 5.713,
+    "min_ms": 4.108,
+    "max_ms": 12.83
+   },
+   "4": {
+    "pairs": 117,
+    "mean_ms": 12.147,
+    "min_ms": 8.282,
+    "max_ms": 18.464
+   },
+   "5": {
+    "pairs": 135,
+    "mean_ms": 15.55,
+    "min_ms": 10.272,
+    "max_ms": 28.087
+   }
+  },
+  "pingall_loss_pct": 0.0,
+  "pingall_s": 6.15,
+  "all_pairs_s": 5.33
+ },
+ "paths": {
+  "directions": 72,
+  "incomplete": [],
+  "mismatch": [],
+  "active_links_not_probed": [
+   "L3"
+  ]
+ },
+ "events": {
+  "cases": [
+   {
+    "label": "active_link_L9_down",
+    "first_change_s": 0.089,
+    "stable_after_s": 0.089,
+    "final_stable": true,
+    "final_blocked": [
+     "L2",
+     "L5",
+     "L15",
+     "L20",
+     "L25",
+     "L30",
+     "L35",
+     "L40"
+    ],
+    "final_down": [
+     "L9"
+    ],
+    "pings": [
+     {
+      "pair": "CAMERA-01~PC-SHOP-02",
+      "lost": 2,
+      "sent": 856,
+      "outages": [
+       {
+        "lost": 2,
+        "reply_gap_s": 0.046,
+        "start_rel_to_action_s": -0.001,
+        "end_rel_to_action_s": 0.046,
+        "sender_stall_suspected": false
+       }
+      ]
+     },
+     {
+      "pair": "CLIENT-GUEST-01~PC-SHOP-01",
+      "lost": 1,
+      "sent": 818,
+      "outages": [
+       {
+        "lost": 1,
+        "reply_gap_s": 0.032,
+        "start_rel_to_action_s": 0.003,
+        "end_rel_to_action_s": 0.035,
+        "sender_stall_suspected": false
+       }
+      ]
+     },
+     {
+      "pair": "PC-SHOP-01~PC-SHOP-03",
+      "lost": 2,
+      "sent": 782,
+      "outages": [
+       {
+        "lost": 2,
+        "reply_gap_s": 0.055,
+        "start_rel_to_action_s": -0.001,
+        "end_rel_to_action_s": 0.055,
+        "sender_stall_suspected": false
+       }
+      ]
+     },
+     {
+      "pair": "CAMERA-01~CLIENT-STAFF-01",
+      "lost": 0,
+      "sent": 817,
+      "outages": []
+     }
+    ],
+    "timeline": {
+     "CAMERA-01~PC-SHOP-02": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     },
+     "CLIENT-GUEST-01~PC-SHOP-01": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     },
+     "PC-SHOP-01~PC-SHOP-03": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     },
+     "CAMERA-01~CLIENT-STAFF-01": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     }
+    },
+    "roles": {
+     "through_link": [
+      [
+       "CAMERA-01",
+       "PC-SHOP-02"
+      ],
+      [
+       "CLIENT-GUEST-01",
+       "PC-SHOP-01"
+      ],
+      [
+       "PC-SHOP-01",
+       "PC-SHOP-03"
+      ]
+     ],
+     "control": [
+      [
+       "CAMERA-01",
+       "CLIENT-STAFF-01"
+      ]
+     ]
+    }
+   },
+   {
+    "label": "active_link_L9_restore",
+    "first_change_s": 0.005,
+    "stable_after_s": 0.005,
+    "final_stable": true,
+    "final_blocked": [
+     "L2",
+     "L5",
+     "L10",
+     "L15",
+     "L20",
+     "L25",
+     "L30",
+     "L35",
+     "L40"
+    ],
+    "final_down": [],
+    "pings": [
+     {
+      "pair": "CAMERA-01~PC-SHOP-02",
+      "lost": 1,
+      "sent": 901,
+      "outages": [
+       {
+        "lost": 1,
+        "reply_gap_s": 0.026,
+        "start_rel_to_action_s": 0.017,
+        "end_rel_to_action_s": 0.043,
+        "sender_stall_suspected": false
+       }
+      ]
+     },
+     {
+      "pair": "CLIENT-GUEST-01~PC-SHOP-01",
+      "lost": 1,
+      "sent": 818,
+      "outages": [
+       {
+        "lost": 1,
+        "reply_gap_s": 0.022,
+        "start_rel_to_action_s": 0.016,
+        "end_rel_to_action_s": 0.039,
+        "sender_stall_suspected": false
+       }
+      ]
+     },
+     {
+      "pair": "PC-SHOP-01~PC-SHOP-03",
+      "lost": 1,
+      "sent": 794,
+      "outages": [
+       {
+        "lost": 1,
+        "reply_gap_s": 0.026,
+        "start_rel_to_action_s": 0.006,
+        "end_rel_to_action_s": 0.032,
+        "sender_stall_suspected": false
+       }
+      ]
+     },
+     {
+      "pair": "CAMERA-01~CLIENT-STAFF-01",
+      "lost": 0,
+      "sent": 816,
+      "outages": []
+     }
+    ],
+    "timeline": {
+     "CAMERA-01~PC-SHOP-02": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     },
+     "CLIENT-GUEST-01~PC-SHOP-01": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     },
+     "PC-SHOP-01~PC-SHOP-03": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     },
+     "CAMERA-01~CLIENT-STAFF-01": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     }
+    },
+    "roles": {
+     "through_link": [
+      [
+       "CAMERA-01",
+       "PC-SHOP-02"
+      ],
+      [
+       "CLIENT-GUEST-01",
+       "PC-SHOP-01"
+      ],
+      [
+       "PC-SHOP-01",
+       "PC-SHOP-03"
+      ]
+     ],
+     "control": [
+      [
+       "CAMERA-01",
+       "CLIENT-STAFF-01"
+      ]
+     ]
+    }
+   },
+   {
+    "label": "blocked_link_L10_down",
+    "first_change_s": 0.095,
+    "stable_after_s": 0.095,
+    "final_stable": true,
+    "final_blocked": [
+     "L2",
+     "L5",
+     "L15",
+     "L20",
+     "L25",
+     "L30",
+     "L35",
+     "L40"
+    ],
+    "final_down": [
+     "L10"
+    ],
+    "pings": [
+     {
+      "pair": "PC-SHOP-01~SRV-WEB",
+      "lost": 0,
+      "sent": 911,
+      "outages": []
+     },
+     {
+      "pair": "CAMERA-01~PC-SHOP-02",
+      "lost": 0,
+      "sent": 816,
+      "outages": []
+     },
+     {
+      "pair": "CLIENT-GUEST-01~PC-SHOP-01",
+      "lost": 0,
+      "sent": 817,
+      "outages": []
+     },
+     {
+      "pair": "CAMERA-01~CLIENT-STAFF-01",
+      "lost": 0,
+      "sent": 816,
+      "outages": []
+     }
+    ],
+    "timeline": {
+     "PC-SHOP-01~SRV-WEB": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     },
+     "CAMERA-01~PC-SHOP-02": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     },
+     "CLIENT-GUEST-01~PC-SHOP-01": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     },
+     "CAMERA-01~CLIENT-STAFF-01": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     }
+    },
+    "roles": {
+     "through_link": [
+      [
+       "PC-SHOP-01",
+       "SRV-WEB"
+      ],
+      [
+       "CAMERA-01",
+       "PC-SHOP-02"
+      ],
+      [
+       "CLIENT-GUEST-01",
+       "PC-SHOP-01"
+      ]
+     ],
+     "control": [
+      [
+       "CAMERA-01",
+       "CLIENT-STAFF-01"
+      ]
+     ]
+    }
+   },
+   {
+    "label": "blocked_link_L10_restore",
+    "first_change_s": 0.118,
+    "stable_after_s": 22.096,
+    "final_stable": true,
+    "final_blocked": [
+     "L2",
+     "L5",
+     "L10",
+     "L15",
+     "L20",
+     "L25",
+     "L30",
+     "L35",
+     "L40"
+    ],
+    "final_down": [],
+    "pings": [
+     {
+      "pair": "PC-SHOP-01~SRV-WEB",
+      "lost": 0,
+      "sent": 910,
+      "outages": []
+     },
+     {
+      "pair": "CAMERA-01~PC-SHOP-02",
+      "lost": 0,
+      "sent": 816,
+      "outages": []
+     },
+     {
+      "pair": "CLIENT-GUEST-01~PC-SHOP-01",
+      "lost": 0,
+      "sent": 817,
+      "outages": []
+     },
+     {
+      "pair": "CAMERA-01~CLIENT-STAFF-01",
+      "lost": 0,
+      "sent": 817,
+      "outages": []
+     }
+    ],
+    "timeline": {
+     "PC-SHOP-01~SRV-WEB": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     },
+     "CAMERA-01~PC-SHOP-02": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     },
+     "CLIENT-GUEST-01~PC-SHOP-01": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     },
+     "CAMERA-01~CLIENT-STAFF-01": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     }
+    },
+    "roles": {
+     "through_link": [
+      [
+       "PC-SHOP-01",
+       "SRV-WEB"
+      ],
+      [
+       "CAMERA-01",
+       "PC-SHOP-02"
+      ],
+      [
+       "CLIENT-GUEST-01",
+       "PC-SHOP-01"
+      ]
+     ],
+     "control": [
+      [
+       "CAMERA-01",
+       "CLIENT-STAFF-01"
+      ]
+     ]
+    }
+   },
+   {
+    "label": "core_link_L1_down",
+    "first_change_s": 0.096,
+    "stable_after_s": 19.714,
+    "final_stable": true,
+    "final_blocked": [
+     "L5",
+     "L10",
+     "L14",
+     "L20",
+     "L24",
+     "L30",
+     "L35",
+     "L39"
+    ],
+    "final_down": [
+     "L1"
+    ],
+    "pings": [
+     {
+      "pair": "CAMERA-01~CLIENT-STAFF-01",
+      "lost": 2,
+      "sent": 906,
+      "outages": [
+       {
+        "lost": 2,
+        "reply_gap_s": 0.041,
+        "start_rel_to_action_s": -0.005,
+        "end_rel_to_action_s": 0.036,
+        "sender_stall_suspected": false
+       }
+      ]
+     },
+     {
+      "pair": "CAMERA-01~PC-ADM-02",
+      "lost": 2,
+      "sent": 811,
+      "outages": [
+       {
+        "lost": 2,
+        "reply_gap_s": 0.044,
+        "start_rel_to_action_s": -0.005,
+        "end_rel_to_action_s": 0.039,
+        "sender_stall_suspected": false
+       }
+      ]
+     },
+     {
+      "pair": "CAMERA-01~PC-SHOP-02",
+      "lost": 2,
+      "sent": 810,
+      "outages": [
+       {
+        "lost": 2,
+        "reply_gap_s": 0.044,
+        "start_rel_to_action_s": -0.005,
+        "end_rel_to_action_s": 0.039,
+        "sender_stall_suspected": false
+       }
+      ]
+     },
+     {
+      "pair": "CAMERA-02~NVR-01",
+      "lost": 0,
+      "sent": 817,
+      "outages": []
+     }
+    ],
+    "timeline": {
+     "CAMERA-01~CLIENT-STAFF-01": {
+      "probes": 61,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     },
+     "CAMERA-01~PC-ADM-02": {
+      "probes": 61,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     },
+     "CAMERA-01~PC-SHOP-02": {
+      "probes": 61,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     },
+     "CAMERA-02~NVR-01": {
+      "probes": 61,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     }
+    },
+    "roles": {
+     "through_link": [
+      [
+       "CAMERA-01",
+       "CLIENT-STAFF-01"
+      ],
+      [
+       "CAMERA-01",
+       "PC-ADM-02"
+      ],
+      [
+       "CAMERA-01",
+       "PC-SHOP-02"
+      ]
+     ],
+     "control": [
+      [
+       "CAMERA-02",
+       "NVR-01"
+      ]
+     ]
+    }
+   },
+   {
+    "label": "core_link_L1_restore",
+    "first_change_s": 0.025,
+    "stable_after_s": 17.254,
+    "final_stable": true,
+    "final_blocked": [
+     "L2",
+     "L5",
+     "L10",
+     "L15",
+     "L20",
+     "L25",
+     "L30",
+     "L35",
+     "L40"
+    ],
+    "final_down": [],
+    "pings": [
+     {
+      "pair": "CAMERA-01~CLIENT-STAFF-01",
+      "lost": 1,
+      "sent": 908,
+      "outages": [
+       {
+        "lost": 1,
+        "reply_gap_s": 0.03,
+        "start_rel_to_action_s": 0.02,
+        "end_rel_to_action_s": 0.049,
+        "sender_stall_suspected": false
+       }
+      ]
+     },
+     {
+      "pair": "CAMERA-01~PC-ADM-02",
+      "lost": 1,
+      "sent": 813,
+      "outages": [
+       {
+        "lost": 1,
+        "reply_gap_s": 0.029,
+        "start_rel_to_action_s": 0.031,
+        "end_rel_to_action_s": 0.06,
+        "sender_stall_suspected": false
+       }
+      ]
+     },
+     {
+      "pair": "CAMERA-01~PC-SHOP-02",
+      "lost": 1,
+      "sent": 809,
+      "outages": [
+       {
+        "lost": 1,
+        "reply_gap_s": 0.031,
+        "start_rel_to_action_s": 0.026,
+        "end_rel_to_action_s": 0.058,
+        "sender_stall_suspected": false
+       }
+      ]
+     },
+     {
+      "pair": "CAMERA-02~NVR-01",
+      "lost": 0,
+      "sent": 817,
+      "outages": []
+     }
+    ],
+    "timeline": {
+     "CAMERA-01~CLIENT-STAFF-01": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     },
+     "CAMERA-01~PC-ADM-02": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     },
+     "CAMERA-01~PC-SHOP-02": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     },
+     "CAMERA-02~NVR-01": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     }
+    },
+    "roles": {
+     "through_link": [
+      [
+       "CAMERA-01",
+       "CLIENT-STAFF-01"
+      ],
+      [
+       "CAMERA-01",
+       "PC-ADM-02"
+      ],
+      [
+       "CAMERA-01",
+       "PC-SHOP-02"
+      ]
+     ],
+     "control": [
+      [
+       "CAMERA-02",
+       "NVR-01"
+      ]
+     ]
+    }
+   },
+   {
+    "label": "blackhole_DSW-2",
+    "first_change_s": null,
+    "stable_after_s": null,
+    "final_stable": true,
+    "final_blocked": [
+     "L2",
+     "L5",
+     "L10",
+     "L15",
+     "L20",
+     "L25",
+     "L30",
+     "L35",
+     "L40"
+    ],
+    "final_down": [],
+    "pings": [
+     {
+      "pair": "PC-SHOP-01~SRV-WEB",
+      "lost": 444,
+      "sent": 619,
+      "outages": [
+       {
+        "lost": 444,
+        "reply_gap_s": null,
+        "start_rel_to_action_s": 0.046,
+        "end_rel_to_action_s": null,
+        "sender_stall_suspected": false
+       }
+      ]
+     },
+     {
+      "pair": "CAMERA-01~CLIENT-STAFF-01",
+      "lost": 762,
+      "sent": 940,
+      "outages": [
+       {
+        "lost": 762,
+        "reply_gap_s": null,
+        "start_rel_to_action_s": 0.045,
+        "end_rel_to_action_s": null,
+        "sender_stall_suspected": false
+       }
+      ]
+     },
+     {
+      "pair": "CAMERA-01~PC-ADM-02",
+      "lost": 767,
+      "sent": 945,
+      "outages": [
+       {
+        "lost": 767,
+        "reply_gap_s": null,
+        "start_rel_to_action_s": 0.044,
+        "end_rel_to_action_s": null,
+        "sender_stall_suspected": false
+       }
+      ]
+     },
+     {
+      "pair": "CAMERA-02~NVR-01",
+      "lost": 0,
+      "sent": 817,
+      "outages": []
+     }
+    ],
+    "timeline": {
+     "PC-SHOP-01~SRV-WEB": {
+      "probes": 60,
+      "unreachable_probes_after_action": 51,
+      "first_unreachable_rel_s": 0.265,
+      "last_unreachable_rel_s": 12.792,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": false
+     },
+     "CAMERA-01~CLIENT-STAFF-01": {
+      "probes": 60,
+      "unreachable_probes_after_action": 51,
+      "first_unreachable_rel_s": 0.265,
+      "last_unreachable_rel_s": 12.792,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": false
+     },
+     "CAMERA-01~PC-ADM-02": {
+      "probes": 60,
+      "unreachable_probes_after_action": 51,
+      "first_unreachable_rel_s": 0.265,
+      "last_unreachable_rel_s": 12.792,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": false
+     },
+     "CAMERA-02~NVR-01": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     }
+    },
+    "roles": {
+     "through_switch": [
+      [
+       "PC-SHOP-01",
+       "SRV-WEB"
+      ],
+      [
+       "CAMERA-01",
+       "CLIENT-STAFF-01"
+      ],
+      [
+       "CAMERA-01",
+       "PC-ADM-02"
+      ]
+     ],
+     "control": [
+      [
+       "CAMERA-02",
+       "NVR-01"
+      ]
+     ]
+    }
+   },
+   {
+    "label": "blackhole_DSW-2_restore",
+    "first_change_s": null,
+    "stable_after_s": null,
+    "final_stable": true,
+    "final_blocked": [
+     "L2",
+     "L5",
+     "L10",
+     "L15",
+     "L20",
+     "L25",
+     "L30",
+     "L35",
+     "L40"
+    ],
+    "final_down": [],
+    "pings": [
+     {
+      "pair": "PC-SHOP-01~SRV-WEB",
+      "lost": 51,
+      "sent": 51,
+      "outages": [
+       {
+        "lost": 51,
+        "reply_gap_s": null,
+        "start_rel_to_action_s": null,
+        "end_rel_to_action_s": null,
+        "sender_stall_suspected": false
+       }
+      ]
+     },
+     {
+      "pair": "CAMERA-01~CLIENT-STAFF-01",
+      "lost": 120,
+      "sent": 946,
+      "outages": [
+       {
+        "lost": 120,
+        "reply_gap_s": null,
+        "start_rel_to_action_s": null,
+        "end_rel_to_action_s": 0.037,
+        "sender_stall_suspected": false
+       }
+      ]
+     },
+     {
+      "pair": "CAMERA-01~PC-ADM-02",
+      "lost": 121,
+      "sent": 856,
+      "outages": [
+       {
+        "lost": 121,
+        "reply_gap_s": null,
+        "start_rel_to_action_s": null,
+        "end_rel_to_action_s": 0.039,
+        "sender_stall_suspected": false
+       }
+      ]
+     },
+     {
+      "pair": "CAMERA-02~NVR-01",
+      "lost": 0,
+      "sent": 817,
+      "outages": []
+     }
+    ],
+    "timeline": {
+     "PC-SHOP-01~SRV-WEB": {
+      "probes": 60,
+      "unreachable_probes_after_action": 2,
+      "first_unreachable_rel_s": 0.247,
+      "last_unreachable_rel_s": 0.497,
+      "reachable_again_rel_s": 0.747,
+      "reachable_at_end": true
+     },
+     "CAMERA-01~CLIENT-STAFF-01": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     },
+     "CAMERA-01~PC-ADM-02": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     },
+     "CAMERA-02~NVR-01": {
+      "probes": 60,
+      "unreachable_probes_after_action": 0,
+      "first_unreachable_rel_s": null,
+      "last_unreachable_rel_s": null,
+      "reachable_again_rel_s": null,
+      "reachable_at_end": true
+     }
+    },
+    "roles": {
+     "through_switch": [
+      [
+       "PC-SHOP-01",
+       "SRV-WEB"
+      ],
+      [
+       "CAMERA-01",
+       "CLIENT-STAFF-01"
+      ],
+      [
+       "CAMERA-01",
+       "PC-ADM-02"
+      ]
+     ],
+     "control": [
+      [
+       "CAMERA-02",
+       "NVR-01"
+      ]
+     ]
+    }
+   }
+  ],
+  "tree_restored_to_baseline": true,
+  "post_events_connectivity": [
+   {
+    "t_rel_s": 0.87,
+    "unreachable": []
+   }
+  ]
+ },
+ "telemetry": {
+  "legacy_s": [
+   0.5647,
+   0.5733,
+   0.6928
+  ],
+  "batched": {
+   "1": [
+    0.6924,
+    0.6527,
+    0.745
+   ],
+   "4": [
+    0.4434,
+    0.3633,
+    0.396
+   ],
+   "8": [
+    0.3927,
+    0.4046,
+    0.4105
+   ],
+   "16": [
+    0.3657,
+    0.4042,
+    0.5653
+   ]
+  },
+  "probes_s": [
+   0.447,
+   0.453,
+   0.446
+  ],
+  "equivalence": {
+   "same_interfaces": true,
+   "cfg_differences": [],
+   "state_differences": [],
+   "counter_decreases": []
+  },
+  "windows": {
+   "4.0": [
+    {
+     "before_collect_s": 0.3837,
+     "probes_s": 0.4609,
+     "after_collect_s": 0.4062,
+     "total_s": 4.4095,
+     "after_start_lateness_s": 0.0033,
+     "overrun": false
+    },
+    {
+     "before_collect_s": 0.373,
+     "probes_s": 0.4515,
+     "after_collect_s": 0.4186,
+     "total_s": 4.4219,
+     "after_start_lateness_s": 0.0033,
+     "overrun": false
+    },
+    {
+     "before_collect_s": 0.3783,
+     "probes_s": 0.45,
+     "after_collect_s": 0.425,
+     "total_s": 4.4261,
+     "after_start_lateness_s": 0.0011,
+     "overrun": false
+    }
+   ],
+   "5.0": [
+    {
+     "before_collect_s": 0.4742,
+     "probes_s": 0.4968,
+     "after_collect_s": 0.4672,
+     "total_s": 5.4708,
+     "after_start_lateness_s": 0.0036,
+     "overrun": false
+    },
+    {
+     "before_collect_s": 0.4061,
+     "probes_s": 0.4571,
+     "after_collect_s": 0.4999,
+     "total_s": 5.5018,
+     "after_start_lateness_s": 0.0019,
+     "overrun": false
+    },
+    {
+     "before_collect_s": 0.377,
+     "probes_s": 0.4459,
+     "after_collect_s": 0.3799,
+     "total_s": 5.4088,
+     "after_start_lateness_s": 0.0289,
+     "overrun": false
+    }
+   ]
+  }
+ },
+ "iperf": [
+  {
+   "offered_mbps": 5,
+   "client_rc": 0,
+   "links_carrying_flow": [
+    "L1",
+    "L9",
+    "L11",
+    "L39",
+    "L42"
+   ],
+   "path_matches_tree": true,
+   "receiver_mbps": 4.9667,
+   "loss_pct": 0.0,
+   "status": "verified"
+  },
+  {
+   "offered_mbps": 40,
+   "client_rc": 0,
+   "links_carrying_flow": [
+    "L1",
+    "L9",
+    "L11",
+    "L39",
+    "L42"
+   ],
+   "path_matches_tree": true,
+   "receiver_mbps": 39.7444,
+   "loss_pct": 0.0,
+   "status": "verified"
+  },
+  {
+   "offered_mbps": 80,
+   "client_rc": 0,
+   "links_carrying_flow": [
+    "L1",
+    "L9",
+    "L11",
+    "L39",
+    "L42"
+   ],
+   "path_matches_tree": true,
+   "receiver_mbps": 79.4878,
+   "loss_pct": 0.0,
+   "status": "verified"
+  }
+ ],
+ "cleanup": {
+  "clean": true,
+  "bridges_left": [],
+  "interfaces_left": [],
+  "mininet_shells_left": 0,
+  "stop_s": 2.404
+ },
+ "storm_guard_session": {
+  "max_pps_threshold": 30000.0,
+  "period_s": 0.25,
+  "samples": 997,
+  "peak_pps": 11887.0,
+  "peak_interface": "s1-eth1",
+  "tripped": null
+ },
+ "status": "completed",
+ "error": null,
+ "run_id": "p2_20261128T203415Z",
+ "duration_s": 259.0,
+ "finished_at_utc": "2026-11-28T20:38:35.274Z",
+ "forwarding": {
+  "mode": "rstp",
+  "bridge_priorities": {
+   "DSW-1": 4096,
+   "DSW-2": 8192
+  },
+  "expected_root": "DSW-1",
+  "switch_mode": "OVSBridge standalone + OVS RSTP (802.1w) set at bridge creation"
+ }
+}

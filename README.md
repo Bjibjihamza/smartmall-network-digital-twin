@@ -25,7 +25,11 @@ the features.
   expectations, audit, dataset), SMALL is unchanged, and LARGE validates and dry-runs. Topologies
   with Layer-2 cycles are refused for emulation until loop prevention is validated (Phase 2). See
   [`docs/LARGE_PHASE1_ENGINE_GENERALIZATION.md`](docs/LARGE_PHASE1_ENGINE_GENERALIZATION.md).
-- MEDIUM and LARGE have not been emulated yet.
+- LARGE Phase 2 is done: LARGE runs safely under Mininet with OVS RSTP (storm guard, RSTP set in
+  the bridge-creating transaction, bounded convergence and clean-up); the spanning tree, paths,
+  failover, telemetry cost and traffic were measured. See
+  [`docs/LARGE_PHASE2_EMULATION_VALIDATION.md`](docs/LARGE_PHASE2_EMULATION_VALIDATION.md).
+- No LARGE fault campaign has been run yet; MEDIUM has not been emulated.
 - No ML model is trained in this repository yet.
 
 ## Repository layout
@@ -35,6 +39,8 @@ src/smartmall/            reusable library (stdlib only, no Mininet), except emu
   iperf_receiver.py       receiver-side iperf3 UDP extraction (Stage A fix)
   topology.py             validation, naming, interface inventory, reachability, paths
   forwarding.py           Layer-2 forwarding policy, loop safety, path model
+  l2safety.py             RSTP settings, rstp/show + MAC-table parsing, observed tree, storm check
+  collector.py            batched interface/tc sampler (parsing) and window timing / overruns
   probes.py               deterministic probe-pair selection (all_pairs, explicit, access_coverage)
   experiment.py           one validated experiment plan for any topology
   telemetry.py            ping/tc parsing, counter deltas, receiver-window allocation
@@ -42,7 +48,7 @@ src/smartmall/            reusable library (stdlib only, no Mininet), except emu
   audit.py                per-experiment auditor (versioned by its SHA-256)
   dataset.py              consolidated dataset, folds, feature dictionary
   graph_loader.py         per-window graph snapshots (pure Python)
-  emulation.py            generic Mininet topology builder, loop-safe network creation (WSL/Mininet only)
+  emulation.py            Mininet builder, RSTP bridges, storm guard, safe start-up (WSL/Mininet only)
 scripts/                  official command-line entry points (see docs/OPERATIONS.md)
   diagnostics/            supported one-off diagnostic tools
   legacy/                 frozen v1 scripts that produced the historical evidence
@@ -107,7 +113,7 @@ sudo /usr/bin/python3 scripts/run_small_scenario.py --fault-type LINK_FAILURE --
 ## Tests and audits
 
 ```powershell
-conda run -n cenv python -m unittest discover -s tests                     # 55 tests, no root
+conda run -n cenv python -m unittest discover -s tests                     # 120 tests, no root (5 need Mininet)
 conda run -n cenv python scripts/audit_small_scenario.py --quiet --campaign data/campaigns/campaign_B_full_20261125T155024Z_bef001
 ```
 
@@ -119,6 +125,6 @@ conda run -n cenv python scripts/audit_small_scenario.py --quiet --campaign data
   probe-selection policy; enable STP if the topology has loops. See section 12 of the final report.
 - [ ] **LARGE**:
   - [x] Phase 1: topology-independent engine and offline LARGE preparation.
-  - [ ] Phase 2: loop prevention (STP/RSTP), convergence and path validation.
+  - [x] Phase 2: safe RSTP emulation; measured tree, connectivity, failover and telemetry.
   - [ ] LARGE campaigns.
 - [ ] Data Engineering and GNN phase, on top of `src/smartmall/graph_loader.py`.

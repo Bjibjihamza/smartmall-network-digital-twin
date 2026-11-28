@@ -137,6 +137,17 @@ def audit_experiment(folder):
                f"min={min(durations):.3f} max={max(durations):.3f}")
     checks.add("windows_non_overlapping",
                all(windows[i]["end_unix"] <= windows[i + 1]["start_unix"] for i in range(len(windows) - 1)))
+    if windows and all("timing" in w for w in windows):   # measured window timing (LARGE Phase 2 runner)
+        over = [w["window_id"] for w in windows if w["timing"].get("overrun")]
+        checks.add("no_sampling_overrun", not over, f"overrun windows {over}")
+    if (proto.get("forwarding") or {}).get("mode") == "rstp":
+        tree_check = (gt.get("bringup") or {}).get("tree_check") or {}
+        checks.add("rstp_startup_tree_matches_declared", tree_check.get("matches") is True, str(tree_check))
+        rstp_rec = (gt.get("recovery") or {}).get("rstp") or {}
+        checks.add("rstp_tree_restored_before_recovered_phase",
+                   rstp_rec.get("restored_to_startup_tree") is True, str(rstp_rec))
+        guard = (gt.get("cleanup") or {}).get("storm_guard") or {}
+        checks.add("storm_guard_never_tripped", "tripped" in guard and guard["tripped"] is None, str(guard))
     wid_phase = {w["window_id"]: w["phase"] for w in windows}
     wins = {w["window_id"]: w for w in windows}
     last_h = windows[rounds - 1]["end_utc"]
