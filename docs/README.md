@@ -7,6 +7,7 @@
 | [`../README.md`](../README.md) | Project overview, architecture, quick start |
 | [`OPERATIONS.md`](OPERATIONS.md) | **Definitive command reference** (recommended vs legacy commands) |
 | [`SMALL_FINAL_VALIDATION.md`](SMALL_FINAL_VALIDATION.md) | **SMALL final validation report** (Stages A–F, findings, limitations, MEDIUM readiness) |
+| [`LARGE_PHASE4B_PRECHECK_VALIDATION.md`](LARGE_PHASE4B_PRECHECK_VALIDATION.md) | **LARGE Phase 4B**: verified archival of Phase 3 evidence, 16-run pre-campaign check (16/16 PASS, 16/16 predictions confirmed), G1/G2/G3 visibility |
 | [`LARGE_PHASE4_DATASET_DESIGN.md`](LARGE_PHASE4_DATASET_DESIGN.md) | **LARGE Phase 4A**: dataset campaign design (45 conditions x 5 replicates), flows, probe and observability analysis, labels, feature groups, splits, pre-campaign check (design only, dry-run validated) |
 | [`LARGE_PHASE3_PILOT_VALIDATION.md`](LARGE_PHASE3_PILOT_VALIDATION.md) | **LARGE Phase 3**: controlled pilot, applicability of each fault mechanism under RSTP, observability per case, recommendations for the final campaign |
 | [`LARGE_PHASE2_EMULATION_VALIDATION.md`](LARGE_PHASE2_EMULATION_VALIDATION.md) | **LARGE Phase 2**: RSTP emulation, measured spanning tree, connectivity, failover, telemetry and traffic validation, Phase 3 readiness |

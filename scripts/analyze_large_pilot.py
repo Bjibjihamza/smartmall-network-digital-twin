@@ -171,6 +171,7 @@ def analyse(folder):
               "probes_s_max": max(t.get("probes_s", 0) for t in tim),
               "overruns": sum(1 for t in tim if t.get("overrun")),
               "rstp_poll_median_s": tl.get("poll_median_s"), "rstp_polls": tl.get("polls")}
+    channels = feature_channels(folder, gt, deltas, phase, obs_dis, delay_visible, loss_visible, flow_visible, tif)
     # ---- classification
     injection_ok = "injector_effect_verified_and_reverted" not in audit["failed_checks"]
     if obs_dis:
@@ -212,7 +213,78 @@ def analyse(folder):
                                       "target_qdisc_drops_failed", "receiver_loss_failed_pct", "congestion_evidence",
                                       "icmp_impaired_failed", "icmp_other_failed")},
         "timing": timing,
+        "channels": channels,
     }
+
+
+G2_ABS_MBPS = 0.5           # interface rate change considered a passive-counter signal ...
+G2_REL = 0.2                # ... and at least 20 % of the healthy rate
+G2_KERNEL_PKTS = 10         # kernel error/drop increase per window (mean over the phase)
+
+
+def feature_channels(folder, gt, deltas, phase, obs_dis, delay_visible, loss_visible, flow_visible, target_ifs):
+    """Which FEATURE GROUP shows the fault (FAILED vs HEALTHY phase), without target knowledge.
+
+    G1 host probes: unreachable pairs, path-delay shift >= 2 ms, ICMP loss (pair_window).
+    G2 passive counters: per-interface rx/tx Mb/s change >= max(0.5 Mb/s, 20 %), kernel
+       error/drop increase, receiver-side flow goodput/loss change (interface_window, flow_window).
+       Computed over ALL interfaces; whether the target's interfaces are among the changed ones is
+       reported separately (a localisation hint, not used for the decision).
+    G3 operational (excluded from primary inputs): admin/carrier/oper state changes, qdisc drops,
+       route_unreachable probes. Reported for completeness only.
+    """
+    def mean(xs):
+        xs = [x for x in xs if x is not None]
+        return sum(xs) / len(xs) if xs else None
+    per = {}
+    for r in deltas:
+        per.setdefault(r["interface_name"], {"healthy": [], "failed": []})
+        ph = phase[r["window_id"]]
+        if ph in ("healthy", "failed"):
+            per[r["interface_name"]][ph].append(r)
+    changed, kernel = [], []
+    for name, d in per.items():
+        for col in ("rx_mbps", "tx_mbps"):
+            h = mean([_f(x[col]) for x in d["healthy"]])
+            f = mean([_f(x[col]) for x in d["failed"]])
+            if h is None or f is None:
+                continue
+            if abs(f - h) >= max(G2_ABS_MBPS, G2_REL * h):
+                changed.append((name, col, round(h, 3), round(f, 3)))
+        for col in ("rx_errors_delta", "tx_errors_delta", "rx_dropped_delta", "tx_dropped_delta"):
+            h = mean([_f(x[col]) for x in d["healthy"]])
+            f = mean([_f(x[col]) for x in d["failed"]])
+            if h is not None and f is not None and f - h >= G2_KERNEL_PKTS:
+                kernel.append((name, col, round(h, 1), round(f, 1)))
+    ifs_changed = sorted({c[0] for c in changed})
+    # G3
+    state = sorted({r["interface_name"] for r in deltas if phase[r["window_id"]] == "failed"
+                    and (r["admin_up_after"] != "1" or r["carrier_after"] != "1")})
+    tc = read_csv(folder / "tc_samples.csv")
+    before, qd = {}, {}
+    for r in tc:
+        if phase[r["window_id"]] != "failed":
+            continue
+        col = "netem_dropped" if r["netem_dropped"] != "" else "htb_dropped"
+        if r[col] == "":
+            continue
+        key = (r["window_id"], r["interface_name"])
+        if r["sample_position"] == "before":
+            before[key] = int(r[col])
+        elif key in before:
+            qd[r["interface_name"]] = qd.get(r["interface_name"], 0) + int(r[col]) - before[key]
+    qdisc = sorted(k for k, v in qd.items() if v > 0)
+    icmp = read_csv(folder / "icmp_probes.csv")
+    route_unreach = sum(1 for r in icmp if phase[r["window_id"]] == "failed" and r["probe_status"] == "route_unreachable")
+    g1 = bool(obs_dis or delay_visible or loss_visible)
+    g2 = bool(ifs_changed or kernel or flow_visible)
+    g3 = bool(state or qdisc or route_unreach)
+    return {"G1_probes": g1, "G2_passive": g2, "G3_operational": g3,
+            "G2_interfaces_changed": len(ifs_changed), "G2_changes": changed[:12],
+            "G2_kernel_changes": kernel[:8], "G2_flow_visible": flow_visible,
+            "G2_target_interface_changed": bool(set(ifs_changed) & set(target_ifs)) if target_ifs else None,
+            "G3_state_interfaces": state, "G3_qdisc_drop_interfaces": qdisc, "G3_route_unreachable_probes": route_unreach,
+            "lowest_primary_channel": "G1" if g1 else "G2" if g2 else ("G3_only" if g3 else "none")}
 
 
 def predict_for(folder):

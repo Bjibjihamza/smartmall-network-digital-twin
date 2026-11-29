@@ -182,6 +182,22 @@ class PredictionFromIncidentTests(unittest.TestCase):
             self.assertIn(measured, self.analyzer.DESIGN_TO_MEASURED[pred])
 
 
+@unittest.skipUnless(SMOKE.is_dir(), "Phase 2 smoke runs not present")
+class FeatureChannelTests(unittest.TestCase):
+    """G1 (probes) vs G2 (passive counters) vs G3 (operational), without target knowledge."""
+    analyzer = load_script("analyze_large_pilot")
+
+    def test_channels_of_known_runs(self):
+        none = self.analyzer.analyse(SMOKE / "scn_20261128T202136Z_3570bf")["channels"]
+        self.assertEqual((none["G1_probes"], none["G2_passive"], none["G3_operational"]), (False, False, False))
+        self.assertEqual(none["lowest_primary_channel"], "none")
+        l9 = self.analyzer.analyse(SMOKE / "scn_20261128T202320Z_456cc5")["channels"]
+        self.assertTrue(l9["G2_passive"])                  # the flow moves off L9 onto L10/L3
+        self.assertTrue(l9["G2_target_interface_changed"])
+        self.assertTrue(l9["G3_operational"])              # L9 admin-down (excluded from primary inputs)
+        self.assertEqual(len(l9["G3_state_interfaces"]), 2)
+
+
 class DesignCheckTests(unittest.TestCase):
     checker = load_script("check_large_campaign_design")
 

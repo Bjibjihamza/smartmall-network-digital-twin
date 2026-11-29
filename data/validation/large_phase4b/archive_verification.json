@@ -1,0 +1,13 @@
+{
+ "source_files": 366,
+ "archive_files_checked": 366,
+ "missing_in_archive": [],
+ "sha256_mismatches": [],
+ "source_bytes": 19838963,
+ "archive_bytes": 19838963,
+ "receipt_files": 366,
+ "receipt_all_verified": true,
+ "receipt_paths_equal_independent_walk": true,
+ "archive_matches_phase3_evidence_manifest": true,
+ "originals_still_present": true
+}

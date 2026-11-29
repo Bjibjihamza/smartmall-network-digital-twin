@@ -33,6 +33,8 @@ the features.
   audit behaviour per case. See [`docs/LARGE_PHASE3_PILOT_VALIDATION.md`](docs/LARGE_PHASE3_PILOT_VALIDATION.md).
 - LARGE Phase 4A (dataset campaign design) is done and dry-run validated; the campaign has NOT been
   run. See [`docs/LARGE_PHASE4_DATASET_DESIGN.md`](docs/LARGE_PHASE4_DATASET_DESIGN.md).
+- LARGE Phase 4B: Phase 3 evidence archived and verified; 16-run pre-check passed (16/16 audits,
+  16/16 predictions). See [`docs/LARGE_PHASE4B_PRECHECK_VALIDATION.md`](docs/LARGE_PHASE4B_PRECHECK_VALIDATION.md).
 - No LARGE dataset campaign has been run yet; MEDIUM has not been emulated.
 - No ML model is trained in this repository yet.
 
@@ -117,7 +119,7 @@ sudo /usr/bin/python3 scripts/run_small_scenario.py --fault-type LINK_FAILURE --
 ## Tests and audits
 
 ```powershell
-conda run -n cenv python -m unittest discover -s tests                     # 145 tests, no root (5 need Mininet)
+conda run -n cenv python -m unittest discover -s tests                     # 146 tests, no root (5 need Mininet)
 conda run -n cenv python scripts/audit_small_scenario.py --quiet --campaign data/campaigns/campaign_B_full_20261125T155024Z_bef001
 ```
 
