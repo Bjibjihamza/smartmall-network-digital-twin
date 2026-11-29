@@ -245,3 +245,24 @@ class DesignCheckTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(SMOKE.is_dir(), "Phase 2 smoke runs not present")
+class NoFlowAuditTests(unittest.TestCase):
+    """LARGE load-0 controls declare no background flow (flow_relation None); Phase 4C tranche 1
+    aborted on this. The audit must run, and judge the experiment without a flow relation."""
+
+    def test_audit_without_flow(self):
+        import shutil
+        from smartmall.audit import audit_experiment
+        with tempfile.TemporaryDirectory() as tmp:
+            dst = Path(tmp) / "scn_noflow"
+            shutil.copytree(SMOKE / "scn_20261128T202136Z_3570bf", dst)
+            gt = json.loads((dst / "incident.json").read_text(encoding="utf-8"))
+            gt["traffic"].update({"offered_mbps": 0, "flow_relation": None,
+                                  "flow_source": None, "flow_target": None})
+            (dst / "incident.json").write_text(json.dumps(gt), encoding="utf-8")
+            res = audit_experiment(dst)
+            names = {c["check"] for c in res["checks"]}
+            self.assertNotIn("traffic_healthy_recovered_rates", names)   # no flow -> no traffic checks
+            self.assertIn("status_completed", names)

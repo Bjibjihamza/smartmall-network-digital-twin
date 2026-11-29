@@ -568,7 +568,8 @@ def observed_effects(gt, spec, icmp, deltas, tc_rows, traffic, wid_phase):
     out["target_qdisc_drops_failed"] = drops
 
     offered = gt["traffic"]["offered_mbps"]
-    rel = gt["traffic"]["flow_relation"]["relation"]
+    # No background flow (load 0, no flow declared): there is no flow relation to judge.
+    rel = (gt["traffic"].get("flow_relation") or {}).get("relation")
     # Path delay per pair and phase: median over the phase's windows of the per-window MINIMUM
     # RTT. Tracks propagation + configured netem delay; robust to one transient window. Used for
     # delay and recovery checks (auditor d2186428 used mean RTT for recovery, d2186428 and 08ab341b for the delay checks; see
