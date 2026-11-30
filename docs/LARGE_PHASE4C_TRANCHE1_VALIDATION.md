@@ -217,3 +217,46 @@ Canary evidence: `data/validation/large_phase4c/canary/` (2 runs, not part of an
     4–6 `clock_integrity` rejections to replace.
 - **Independent of this:** the SMALL dataset and the LARGE pilot evidence remain valid, and
   Graph-AI work can proceed (`docs/GRAPH_AI_NEXT_PHASE_PLAN.md`).
+
+## 8. Tranche 1 execution: retry support and pre-flight (2026-11-30)
+
+**Targeted retries:** `25e232b`; dry run in `data/validation/large_phase4c/retry_dry_run.txt`.
+- **Runner:** `--retry-of CAMPAIGN... [--conditions c_...] [--max-attempts N]`.
+  - It runs a new linked campaign for the (condition_id, repetition) keys that have no PASS
+    attempt, with the original seed, repetition and order. The config must match by SHA-256.
+  - It refuses passed, unknown and exhausted keys (default 3 attempts, hard cap 5) and records
+    the attempt number and prior attempts.
+  - An auditor exception is recorded as `AUDIT_ERROR` and no longer aborts the campaign.
+- **Builder:**
+  - It accepts the earliest PASS attempt per key; later valid attempts are excluded as
+    duplicates, and failed attempts stay excluded.
+  - Runs without condition IDs (SMALL, earlier LARGE) are unaffected: SMALL rebuilds
+    byte-identical and its 162 commands are identical.
+  - It refuses any campaign listed in `configs/excluded_campaigns.json`, which lists attempt 1.
+- 15 tests.
+
+**Pre-flight, 17:55 UTC (`preflight_tranche1.txt`):**
+- timesyncd `disabled`/`inactive`;
+- 0 OVS bridges, namespaces and Mininet processes;
+- C: has 27 GB free (the tranche needs about 34 MB);
+- Docker: 6 containers healthy;
+- dry run: 45 of 225 runs, about 82.5 min.
+- **5-min gate: FAIL** (`gate_preflight_tranche1.json`).
+  - The only failure was 2 "steps": −5.1 ms then +5.1 ms, 50 ms apart, net zero. This is a
+    **measurement artifact**: the realtime-minus-monotonic offset came from two unbracketed
+    calls, and a pre-emption of about 5 ms between them looked like a step that reverted on
+    the next sample.
+  - Everything else passed: kernel clock +69 ppm, `tick` 10001, worst window 0.14 %, traffic
+    ±0.10 %.
+  - Every step in all earlier gates is genuine (non-reverting); this is the only artifact.
+
+As instructed, **tranche 1 was not launched**.
+
+**Measurement fix (no threshold change):** `clockcheck.triplet()`, used by the runner at every
+window boundary and by the gate, now brackets the realtime and raw reads between two monotonic
+reads and reads again when the bracket exceeds 0.5 ms. Otherwise the same artifact could also
+have rejected valid runs. One test was added (175 tests OK).
+
+**Next:** rerun the 5-min gate with the corrected detector. If it passes, launch tranche 1.
+This needs approval.
+

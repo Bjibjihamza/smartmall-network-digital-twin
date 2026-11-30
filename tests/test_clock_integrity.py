@@ -34,6 +34,15 @@ class ClockCheckTests(unittest.TestCase):
         self.assertGreaterEqual(iv["mono_s"], 0)
         self.assertLess(abs(iv["step_s"]), 0.05)
 
+    def test_triplet_retries_preempted_read(self):
+        """A pre-emption inside the read bracket must not become a fake realtime step."""
+        from unittest import mock
+        seq = iter([10.0, 10.006, 20.0, 20.0001])          # first bracket 6 ms (pre-empted), then 0.1 ms
+        with mock.patch.object(CK.time, "monotonic", lambda: next(seq)):
+            t = CK.triplet()
+        self.assertLessEqual(t["span"], CK.READ_SPAN_MAX_S)
+        self.assertAlmostEqual(t["mono"], 20.00005, places=5)
+
     def test_clean_windows_pass(self):
         ok, detail = CK.assess_windows([win("w01", 4.30, 4.30, 4.3001), win("w02", 4.25, 4.2501, 4.25)])
         self.assertTrue(ok, detail)

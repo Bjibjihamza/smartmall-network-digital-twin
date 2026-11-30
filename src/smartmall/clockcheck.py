@@ -30,11 +30,27 @@ RATE_TOL = 0.002       # 0.2 % = 2000 ppm, 4x the 500 ppm maximum of normal NTP 
 _RAW = getattr(time, "CLOCK_MONOTONIC_RAW", None)
 
 
-def triplet():
-    """(realtime, monotonic, monotonic_raw) read back to back; raw is None where unsupported."""
-    raw = time.clock_gettime(_RAW) if _RAW is not None else None
-    return {"real": round(time.time(), 6), "mono": round(time.monotonic(), 6),
-            "raw": round(raw, 6) if raw is not None else None}
+READ_SPAN_MAX_S = 0.0005   # a triplet whose reads took longer was pre-empted: read again
+
+
+def triplet(max_tries=5):
+    """(realtime, monotonic, monotonic_raw) at (about) one instant; raw is None where unsupported.
+
+    The realtime and raw reads are bracketed by two monotonic reads, and the monotonic value is
+    their midpoint. If the process was pre-empted inside the bracket (span > READ_SPAN_MAX_S),
+    the triplet is read again: otherwise a pre-emption of a few ms would look like a realtime
+    "step" of that size (observed 2026-11-30: -5.1 ms then +5.1 ms 50 ms later, net zero).
+    "span" is the bracket of the returned read.
+    """
+    for _ in range(max_tries):
+        m1 = time.monotonic()
+        real = time.time()
+        raw = time.clock_gettime(_RAW) if _RAW is not None else None
+        m2 = time.monotonic()
+        if m2 - m1 <= READ_SPAN_MAX_S:
+            break
+    return {"real": round(real, 6), "mono": round((m1 + m2) / 2, 6),
+            "raw": round(raw, 6) if raw is not None else None, "span": round(m2 - m1, 7)}
 
 
 def interval(start, end):

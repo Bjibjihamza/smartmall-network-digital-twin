@@ -105,12 +105,19 @@ def main():
         time.sleep(1.0)
         h0 = host.best()
         m_start = time.monotonic()
-        base = time.time() - time.monotonic()
+        t = CK.triplet()                       # bracketed read: pre-emption is not a step
+        base = t["real"] - t["mono"]
+        res["unbracketed_reads"] = 0
         w_start = (host.read(), time.monotonic(), lo_bytes())
         w_loaded = False          # was any load running at any time inside the current window
         last_disc = 0.0
         while (el := time.monotonic() - m_start) < args.duration:
-            off = time.time() - time.monotonic()
+            t = CK.triplet()
+            if t["span"] > CK.READ_SPAN_MAX_S:      # still pre-empted after retries: unusable sample
+                res["unbracketed_reads"] += 1
+                time.sleep(0.05)
+                continue
+            off = t["real"] - t["mono"]
             if abs(off - base) > CK.STEP_TOL_S:
                 res["steps"].append({"t_s": round(el, 2), "step_s": round(off - base, 4)})
             base = off
