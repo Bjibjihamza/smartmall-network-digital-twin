@@ -17,6 +17,12 @@ process (scripts/run_small_scenario.py). Run order is shuffled with the
 documented campaign seed; every run gets its own derived seed. Raw folders are
 never overwritten; failed runs stay listed in the manifest as evidence.
 Every completed run is audited (src/smartmall/audit.py).
+
+Targeted retries (LARGE Phase 4C): --retry-of CAMPAIGN [CAMPAIGN ...] re-runs, as a NEW linked
+campaign, the (condition_id, repetition) keys of those campaigns that have no PASS attempt yet,
+with the original seed and repetition (same config, checked by SHA-256). --conditions restricts
+the selection; --max-attempts bounds the total attempts per key (default 3, at most 5). Earlier
+attempts are never touched; the dataset builder accepts the first PASS attempt per key.
 """
 import argparse
 import csv
@@ -135,6 +141,69 @@ def estimate(run):
     return secs, kb
 
 
+MAX_ATTEMPTS_DEFAULT, MAX_ATTEMPTS_CAP = 3, 5
+
+
+def run_key(record):
+    """(condition_id, repetition) of a plan entry or manifest run record; None without condition."""
+    cid = (record.get("condition") or {}).get("condition_id")
+    return (cid, int(record["repetition"])) if cid else None
+
+
+def plan_retries(runs, chain, conditions=None, max_attempts=MAX_ATTEMPTS_DEFAULT, config_sha=None):
+    """Select the runs to retry.
+
+    runs: the full expanded plan of the SAME config. chain: manifests of the earlier campaigns
+    (original + earlier retries). Returns (selected runs with "attempt" and "prior_attempts",
+    problems). A key is eligible when it was attempted in the chain, has no PASS attempt, and has
+    fewer than max_attempts attempts. Requested conditions that are not eligible are reported as
+    problems (never silently retried or duplicated).
+    """
+    problems = []
+    if not 1 <= int(max_attempts) <= MAX_ATTEMPTS_CAP:
+        return [], [f"max_attempts must be 1..{MAX_ATTEMPTS_CAP}"]
+    attempts, passed, seeds = {}, set(), {}
+    for m in chain:
+        if config_sha is not None and m.get("config_sha256") != config_sha:
+            problems.append(f"{m.get('campaign_id')}: config differs from the retry config (SHA-256)")
+        for rec in m.get("runs", []):
+            key = run_key(rec)
+            if key is None:
+                problems.append(f"{m.get('campaign_id')}: run without condition_id (retry needs condition IDs)")
+                continue
+            attempts.setdefault(key, []).append(rec.get("experiment_id"))
+            seeds.setdefault(key, rec.get("run_seed"))
+            if rec.get("audit") == "PASS":
+                passed.add(key)
+    if problems:
+        return [], sorted(set(problems))
+    wanted = set(conditions or [])
+    plan_keys = {run_key(r) for r in runs}
+    for cid in sorted(wanted):
+        if not any(k[0] == cid for k in attempts):
+            problems.append(f"{cid}: not attempted in the given campaigns")
+    selected = []
+    for r in runs:
+        key = run_key(r)
+        if key not in attempts or (wanted and key[0] not in wanted):
+            continue
+        if key in passed:
+            if wanted:
+                problems.append(f"{key[0]} rep {key[1]}: already has a PASS attempt (no duplicate)")
+            continue
+        if len(attempts[key]) >= int(max_attempts):
+            problems.append(f"{key[0]} rep {key[1]}: {len(attempts[key])} attempts, limit {max_attempts} reached")
+            continue
+        if seeds.get(key) is not None and seeds[key] != r["run_seed"]:
+            problems.append(f"{key[0]} rep {key[1]}: seed differs from the original attempt")
+            continue
+        selected.append({**r, "attempt": len(attempts[key]) + 1, "prior_attempts": attempts[key]})
+    missing = [k for k in attempts if k not in plan_keys]
+    if missing:
+        problems.append(f"{len(missing)} attempted keys are not in this config's plan")
+    return selected, problems
+
+
 def runner_cmd(run, campaign_id, config=None):
     sc, p = run["scenario"], run["protocol"]
     config = config or {}
@@ -191,7 +260,17 @@ def main():
                     help="K/N: run only the repetitions r with (r-1) %% N == K-1 (with N = repeats, "
                          "tranche K is one complete replicate of the design). Seeds and order numbers "
                          "are those of the full plan, so tranches compose exactly")
+    ap.add_argument("--retry-of", nargs="+", type=Path, default=None, metavar="CAMPAIGN",
+                    help="re-run, as a new linked campaign, the keys of these campaigns (same config) "
+                         "that have no PASS attempt yet (see module doc)")
+    ap.add_argument("--conditions", default=None,
+                    help="with --retry-of: comma-separated condition IDs to retry (default: all eligible)")
+    ap.add_argument("--max-attempts", type=int, default=MAX_ATTEMPTS_DEFAULT,
+                    help=f"with --retry-of: total attempts allowed per key (default {MAX_ATTEMPTS_DEFAULT}, "
+                         f"max {MAX_ATTEMPTS_CAP})")
     args = ap.parse_args()
+    if (args.conditions or args.max_attempts != MAX_ATTEMPTS_DEFAULT) and not args.retry_of:
+        ap.error("--conditions/--max-attempts require --retry-of")
     config = json.loads(args.config.read_text(encoding="utf-8"))
     spec_path = X.topology_path(config.get("topology"))
     try:
@@ -210,6 +289,27 @@ def main():
         runs = [r for r in runs if (r["repetition"] - 1) % n == k - 1]
         tranche = {"k": k, "n": n, "runs": len(runs), "of_planned": planned_total}
         print(f"Tranche {k}/{n}: {len(runs)} of {planned_total} planned runs")
+    retry = None
+    if args.retry_of:
+        chain = []
+        for c in args.retry_of:
+            cdir = c if (c / "manifest.json").is_file() else CAMPAIGN_ROOT / c
+            if not (cdir / "manifest.json").is_file():
+                ap.error(f"no manifest for campaign {c}")
+            chain.append(json.loads((cdir / "manifest.json").read_text(encoding="utf-8")))
+        conds = [x.strip() for x in args.conditions.split(",") if x.strip()] if args.conditions else None
+        runs, problems = plan_retries(runs, chain, conds, args.max_attempts, sha256(args.config))
+        for msg in problems:
+            print(f"RETRY PROBLEM: {msg}")
+        if problems:
+            ap.error(f"retry plan refused ({len(problems)} problem(s))")
+        retry = {"retry_of": [m["campaign_id"] for m in chain], "conditions": conds,
+                 "max_attempts": args.max_attempts, "runs": len(runs)}
+        print(f"Retry of {', '.join(retry['retry_of'])}: {len(runs)} run(s) "
+              f"(max {args.max_attempts} attempts per condition/repetition)")
+        if not runs:
+            print("Nothing to retry")
+            return
     total_s = sum(estimate(r)[0] for r in runs)
     total_kb = sum(estimate(r)[1] for r in runs)
     print(f"Campaign '{config['campaign_name']}': {len(runs)} runs, seed={config['seed']}")
@@ -235,14 +335,15 @@ def main():
                  if r.get("condition") else "")
         print(f"  #{r['order']:03d} {sc['fault_type']:16s} {sc['target'] or '-':9s} "
               f"{json.dumps(sc['params']) if sc['params'] else '':40s} load={r['load_mbps']:>2} "
-              f"rep={r['repetition']}{extra}")
+              f"rep={r['repetition']}{extra}"
+              + (f" attempt={r['attempt']} after {r['prior_attempts']}" if r.get("attempt") else ""))
     if args.dry_run:
         print("DRY RUN: nothing executed")
         return
     if blocked:
         ap.error("refusing to start: campaign contains runs that cannot be instantiated safely")
 
-    campaign_id = (f"campaign_{config['campaign_name']}_"
+    campaign_id = (f"campaign_{config['campaign_name']}{'_retry' if retry else ''}_"
                    + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid.uuid4().hex[:6])
     folder = CAMPAIGN_ROOT / campaign_id
     folder.mkdir(parents=True, exist_ok=False)
@@ -250,7 +351,7 @@ def main():
     manifest = {"campaign_id": campaign_id, "protocol_version": runs[0]["plan"]["protocol_version"],
                 "config_file": str(args.config).replace("\\", "/"), "config_sha256": sha256(args.config),
                 "seed": config["seed"], "started_at_utc": now(), "status": "running",
-                "planned_runs": len(runs), "tranche": tranche,
+                "planned_runs": len(runs), "tranche": tranche, **({"retry": retry} if retry else {}),
                 "estimate": {"minutes": round(total_s / 60, 1), "raw_mb": round(total_kb / 1024, 1)},
                 "topology_file": X.relative(spec_path),
                 "source_sha256": {p: sha256(ROOT / p) for p in (
@@ -261,6 +362,7 @@ def main():
                     "src/smartmall/forwarding.py", "src/smartmall/probes.py",
                     "src/smartmall/emulation.py", "src/smartmall/l2safety.py",
                     "src/smartmall/collector.py", "src/smartmall/campaign_design.py",
+                    "src/smartmall/clockcheck.py",
                     X.relative(spec_path))},
                 "runs": []}
     write = lambda: (folder / "manifest.json").write_text(  # noqa: E731
@@ -282,20 +384,27 @@ def main():
                   "params": sc["params"], "load_mbps": r["load_mbps"], "repetition": r["repetition"],
                   "run_seed": r["run_seed"], "returncode": proc.returncode,
                   **({"condition": r["condition"]} if r.get("condition") else {}),
+                  **({"attempt": r["attempt"], "prior_attempts": r["prior_attempts"]} if r.get("attempt") else {}),
                   "elapsed_s": round(time.time() - t0, 1),
                   "experiment_id": raw.name if raw else None,
                   "raw_relative_path": str(raw.relative_to(ROOT)).replace("\\", "/") if raw else None}
         if raw is not None:
             (raw / "runner_log.txt").write_text(log, encoding="utf-8")
+        res = None
         if proc.returncode == 0 and raw is not None:
-            res = audit_experiment(raw)
+            try:
+                res = audit_experiment(raw)
+            except Exception as exc:          # an auditor defect must not abort the campaign
+                record["audit"] = "AUDIT_ERROR"
+                record["error_tail"] = f"{type(exc).__name__}: {exc}"
+        if res is not None:
             for target in (AUDIT_ROOT / f"{res['experiment_id']}.json",
                            folder / "audits_at_collection" / f"{res['experiment_id']}.json"):
                 target.parent.mkdir(exist_ok=True)
                 target.write_text(json.dumps(res, indent=1, default=str) + "\n", encoding="utf-8")
             record["audit"] = "PASS" if res["passed"] else "FAIL"
             record["failed_checks"] = res.get("failed_checks", [])
-        else:
+        elif "audit" not in record:
             record["audit"] = "NOT_RUN"
             record["error_tail"] = log[-800:]
         manifest["runs"].append(record)

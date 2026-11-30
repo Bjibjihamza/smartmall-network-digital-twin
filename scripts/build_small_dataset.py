@@ -36,8 +36,34 @@ def _f(v):
         return None
 
 
+def select_attempts(candidates):
+    """One accepted experiment per (condition_id, repetition) across retry attempts.
+
+    candidates: [{"campaign_id", "started_at_utc", "order", "key", "passed", "experiment_id"}]
+    with key = (condition_id, repetition) or None (runs without condition IDs: SMALL and earlier
+    LARGE campaigns, never deduplicated). Among the PASS attempts of a key, the earliest
+    (campaign start, then run order) is accepted; later PASS attempts are duplicates.
+    Returns {experiment_id: None (accept) | reason (exclude)} for the PASS candidates.
+    """
+    first = {}
+    for c in sorted((c for c in candidates if c["passed"] and c["key"] is not None),
+                    key=lambda c: (c["started_at_utc"] or "", c["order"] or 0)):
+        first.setdefault(c["key"], c["experiment_id"])
+    out = {}
+    for c in candidates:
+        if not c["passed"]:
+            continue
+        if c["key"] is None or first[c["key"]] == c["experiment_id"]:
+            out[c["experiment_id"]] = None
+        else:
+            out[c["experiment_id"]] = (f"duplicate valid attempt of condition {c['key'][0]} rep {c['key'][1]}: "
+                                       f"{first[c['key']]} already accepted")
+    return out
+
+
 def collect(args):
     exps, pair, intf, flow, labels, excluded = [], [], [], [], [], []
+    staged, candidates = [], []
     for c in args.v2_campaigns:
         m = json.loads((c / "manifest.json").read_text(encoding="utf-8"))
         for r in m["runs"]:
@@ -47,12 +73,23 @@ def collect(args):
                                  "reason": "run did not produce an experiment folder"})
                 continue
             a = audit_experiment(path)
-            if not a["passed"]:
-                excluded.append({"campaign_id": m["campaign_id"], "experiment_id": a["experiment_id"],
-                                 "reason": f"audit FAIL: {a['failed_checks']}"})
-                continue
-            e, p, i, f, lab = D.convert_v2(path, m["campaign_id"], a)
-            exps.append(e); pair += p; intf += i; flow += f; labels += lab
+            cid = (r.get("condition") or {}).get("condition_id")
+            candidates.append({"campaign_id": m["campaign_id"], "started_at_utc": m.get("started_at_utc"),
+                               "order": r.get("order"), "experiment_id": a["experiment_id"],
+                               "key": (cid, int(r["repetition"])) if cid else None, "passed": a["passed"]})
+            staged.append((m, r, path, a))
+    decision = select_attempts(candidates)
+    for m, r, path, a in staged:
+        if not a["passed"]:
+            excluded.append({"campaign_id": m["campaign_id"], "experiment_id": a["experiment_id"],
+                             "reason": f"audit FAIL: {a['failed_checks']}"})
+            continue
+        if decision[a["experiment_id"]] is not None:
+            excluded.append({"campaign_id": m["campaign_id"], "experiment_id": a["experiment_id"],
+                             "reason": decision[a["experiment_id"]]})
+            continue
+        e, p, i, f, lab = D.convert_v2(path, m["campaign_id"], a)
+        exps.append(e); pair += p; intf += i; flow += f; labels += lab
     for c in args.v1_campaigns:
         m = json.loads((c / "manifest.json").read_text(encoding="utf-8"))
         reps = Counter()
@@ -228,6 +265,11 @@ def main():
     spec_path = ROOT / args.topology if not Path(args.topology).is_absolute() else Path(args.topology)
     spec = topo.load_topology(spec_path)
     spec_rel = spec_path.resolve().relative_to(ROOT).as_posix()
+    registry = ROOT / "configs" / "excluded_campaigns.json"      # campaigns that never enter a dataset
+    banned = json.loads(registry.read_text(encoding="utf-8"))["campaigns"] if registry.is_file() else {}
+    hits = [c.name for c in args.v2_campaigns + args.v1_campaigns if c.name in banned]
+    if hits:
+        ap.error(f"excluded campaign(s) given ({registry.name}): " + "; ".join(f"{h}: {banned[h]}" for h in hits))
     exps, pair, intf, flow, labels, excluded = collect(args)
     mixed = sorted({e["_topology_id"] for e in exps} - {spec["topology_id"]})
     if mixed:

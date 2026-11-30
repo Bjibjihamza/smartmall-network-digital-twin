@@ -1,0 +1,33 @@
+### 1. all eligible keys of a chain (dry run)
+Retry of campaign_LARGE_phase4_dataset_20261129T203658Z_22007c: 6 run(s) (max 3 attempts per condition/repetition)
+Campaign 'LARGE_phase4_dataset': 6 runs, seed=2026112901
+Estimated duration ~10.9 min, raw disk ~4.6 MB
+  #008 NODE_FAILURE     PC-SHOP-02                                          load= 5 rep=1 flow=F1 c_d1d68d9c2b attempt=2 after ['scn_20261129T203850Z_0c74a5']
+  #012 NONE             -                                                  load=40 rep=1 flow=F1 c_dc1a58a4f2 attempt=2 after ['scn_20261129T204030Z_a0ac2e']
+  #015 LINK_DELAY       L29       {"added_delay_ms": 20.0}                 load= 5 rep=1 flow=F5 c_dc051e7b70 attempt=2 after ['scn_20261129T204210Z_1a4f56']
+  #017 LINK_DELAY       L28       {"added_delay_ms": 20.0}                 load= 5 rep=1 flow=F2 c_ef5f33caa7 attempt=2 after ['scn_20261129T204350Z_6cf5ad']
+  #030 NODE_FAILURE     DSW-3                                              load= 5 rep=1 flow=F1 c_f95d16c62c attempt=2 after ['scn_20261129T204530Z_b14d26']
+  #031 SWITCH_BLACKHOLE SW-SECURITY                                          load= 5 rep=1 flow=F2 c_59ef0419af attempt=2 after ['scn_20261129T204722Z_e48eb4']
+DRY RUN: nothing executed
+
+### 2. one selected condition
+run_small_scenario_campaign.py: error: retry plan refused (1 problem(s))
+RETRY PROBLEM: c_0c74a5_placeholder: not attempted in the given campaigns
+
+### 3. a condition that already PASSED (must be refused)
+run_small_scenario_campaign.py: error: retry plan refused (1 problem(s))
+RETRY PROBLEM: c_9a453c20a3 rep 1: already has a PASS attempt (no duplicate)
+
+### 4. attempt limit 1 (all exhausted, must be refused)
+RETRY PROBLEM: c_f95d16c62c rep 1: 1 attempts, limit 1 reached
+RETRY PROBLEM: c_59ef0419af rep 1: 1 attempts, limit 1 reached
+
+### 5. --conditions without --retry-of (must be refused)
+run_small_scenario_campaign.py: error: --conditions/--max-attempts require --retry-of
+
+### 2b. one selected condition (real ID)
+Retry of campaign_LARGE_phase4_dataset_20261129T203658Z_22007c: 1 run(s) (max 3 attempts per condition/repetition)
+  #008 NODE_FAILURE     PC-SHOP-02                                          load= 5 rep=1 flow=F1 c_d1d68d9c2b attempt=2 after ['scn_20261129T203850Z_0c74a5']
+DRY RUN: nothing executed
+
+Note: attempt 1 is used here only as a real manifest of the same config. It is excluded (configs/excluded_campaigns.json) and is NOT part of the tranche-1 retry chain.
