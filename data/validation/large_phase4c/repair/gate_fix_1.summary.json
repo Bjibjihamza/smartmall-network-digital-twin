@@ -1,0 +1,24 @@
+{
+ "host_qpc_elapsed_s": 299.97,
+ "raw_vs_host": -0.0,
+ "mono_vs_host": 0.000118,
+ "real_vs_host": -1.2e-05,
+ "host_unix_vs_qpc": 8e-06,
+ "reference_uncertainty": 7e-07,
+ "realtime_steps": 1,
+ "max_abs_step_s": 0.0069,
+ "windows": 74,
+ "max_abs_window_mono_vs_host": 0.001272,
+ "flow_rate_dev_unloaded": [
+  -0.00027,
+  0.00102
+ ],
+ "tick_range": [
+  10001,
+  10009
+ ],
+ "verdict": "FAIL",
+ "failures": [
+  "1 realtime step(s) > 0.005s (max 0.0069s)"
+ ]
+}

@@ -1,0 +1,15 @@
+2026-11-30T16:30:29Z before: enabled=enabled active=active
+Removed /etc/systemd/system/dbus-org.freedesktop.timesync1.service.
+Removed /etc/systemd/system/sysinit.target.wants/systemd-timesyncd.service.
+2026-11-30T16:30:29Z after: enabled=disabled active=inactive; timedatectl NTP=no synced=yes
+2026-11-30T16:30:29Z adjtimex at fix: {'state': 0, 'tick': 10000, 'freq_ppm': 37.694, 'status': 8192}
+2026-11-30T16:31:30Z settling +1 min adjtimex: {'state': 0, 'tick': 9167, 'freq_ppm': -0.502, 'status': 8192}
+2026-11-30T16:32:30Z settling +2 min adjtimex: {'state': 0, 'tick': 10000, 'freq_ppm': 33.173, 'status': 8192}
+2026-11-30T16:33:30Z settling +3 min adjtimex: {'state': 0, 'tick': 10002, 'freq_ppm': -2.439, 'status': 8192}
+2026-11-30T16:34:30Z settling +4 min adjtimex: {'state': 0, 'tick': 10000, 'freq_ppm': 30.84, 'status': 8192}
+2026-11-30T16:35:30Z settling +5 min adjtimex: {'state': 0, 'tick': 10001, 'freq_ppm': -24.503, 'status': 8192}
+2026-11-30T16:36:30Z settling +6 min adjtimex: {'state': 0, 'tick': 10001, 'freq_ppm': -25.955, 'status': 8192}
+2026-11-30T16:37:30Z settling +7 min adjtimex: {'state': 0, 'tick': 10001, 'freq_ppm': -17.306, 'status': 8192}
+2026-11-30T16:42:32Z gate_fix_1 exit=1 FAIL ['1 realtime step(s) > 0.005s (max 0.0069s)'] raw -0.0 mono 0.000118 steps 1 win 0.001272 tick [10001, 10009] flow [-0.00027, 0.00102]
+2026-11-30T16:47:33Z gate_fix_2 exit=0 PASS [] raw 0.0 mono 9.3e-05 steps 0 win 0.000557 tick [10001, 10001] flow [-0.00165, 0.00157]
+2026-11-30T16:47:33Z final: enabled=disabled active=inactive

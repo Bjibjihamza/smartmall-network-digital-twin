@@ -139,5 +139,25 @@ Canary evidence: `data/validation/large_phase4c/canary/` (2 runs, not part of an
   brought the instability back (Case 1, competing disciplines). The original state was restored.
   The durable fix (disable timesyncd) is proposed and not applied:
   `data/validation/large_phase4c/repair/REPORT.md`.
+- **Durable fix applied (approved), 2026-11-30 16:30 UTC:** `sudo systemctl disable --now systemd-timesyncd`.
+  - **Initial state:** `enabled` / `active`.
+  - **After:** `disabled` / `inactive`.
+  - **Rollback:** `sudo systemctl enable --now systemd-timesyncd`.
+  - Windows Time, Hyper-V, Docker, WSL configuration and the kernel were not changed. The log
+    is `data/validation/large_phase4c/repair/fix.log`.
+- **Validation after the fix (thresholds unchanged), after 7 min of settling:**
+
+  | Gate (5 min, under load) | RAW vs host | MONOTONIC vs host | Realtime steps | Worst 4-s window | Loopback flow vs host | `tick` | Verdict |
+  |---|---:|---:|---:|---:|---:|---|---|
+  | `gate_fix_1` | 0 ppm | +118 ppm | **1 (−6.9 ms)** | 0.127 % | −0.03…+0.10 % | 10001–10009 | **FAIL** (step > 5 ms) |
+  | `gate_fix_2` | 0 ppm | +93 ppm | 0 | 0.056 % | ±0.17 % | 10001 | PASS |
+
+  - Compared with before the fix (steps up to 0.5 s, windows up to 8 % off, `tick` 9167–10834),
+    the clock is now stable to within tens of ppm. Hyper-V time sync alone still slews the
+    frequency (−77…+145 ppm, within normal NTP range) and produced one small step.
+  - The requirement was two consecutive PASSes, which **was not met**, so validation stopped
+    before the canaries. Docker: all 6 containers healthy before and after.
+  - **Tranche 1 is not yet ready.** The open question is how often residual steps above 5 ms
+    occur, which needs a longer read-only observation.
 - **Independent of this:** the SMALL dataset and the LARGE pilot evidence remain valid, and
   Graph-AI work can proceed (`docs/GRAPH_AI_NEXT_PHASE_PLAN.md`).
