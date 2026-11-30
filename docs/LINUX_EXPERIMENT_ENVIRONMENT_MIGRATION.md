@@ -1,6 +1,11 @@
 # Linux experiment environment: migration plan
 
 **Status: plan prepared and reviewed, nothing executed on a server.**
+
+> **Platform update (2026-11-30):** the selected platform is **Arch Linux Minimal in a local VM**.
+> Arch-specific installation, version differences, blockers and equivalence criteria are in
+> [`ARCH_LINUX_EXPERIMENT_ENVIRONMENT.md`](ARCH_LINUX_EXPERIMENT_ENVIRONMENT.md). The validation
+> sequence below applies unchanged.
 - No data migrated, no server provisioned, no system setting changed, no campaign run.
 - Decision context: `docs/LARGE_PHASE4C_TRANCHE1_VALIDATION.md` §9. LARGE data generation stopped on
   WSL2 because of residual Hyper-V time-sync steps, which corrupt minimum RTTs, and host CPU
