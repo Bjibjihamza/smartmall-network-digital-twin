@@ -135,6 +135,7 @@ def main():
                                        "guest_mono_s": round(d_mono, 5),
                                        "mono_vs_host": round(d_mono / d_host - 1, 6),
                                        "lo_mbps_host": round((b - w_start[2]) * 8 / d_host / 1e6, 4),
+                                       "ref_rtt_s": round(max(hs["rtt"], w_start[0]["rtt"]), 5),
                                        "loaded": w_loaded or bool(load)})
                 w_start = (hs, mono, b)
                 w_loaded = bool(load)
@@ -146,7 +147,9 @@ def main():
         host.close()
     d_qpc = h1["qpc"] - h0["qpc"]
     unl = [w for w in res["windows"] if not w["loaded"]]
-    wire = (1200 + 28 + 14) / 1200     # loopback counts IP+UDP headers and the 14-byte link header
+    # /proc/net/dev counts IP + UDP headers on loopback (1228 B per 1200-B payload), no link header:
+    # measured 5.12 Mb/s for 5 Mb/s offered (2026-11-30); 1242 B was a bug (constant -1.13 %)
+    wire = (1200 + 28) / 1200
     flow = [w["lo_mbps_host"] / (5 * wire) - 1 for w in unl[1:]]
     ticks = [d["tick"] for d in res["discipline"] if d["tick"] is not None]
     summ = {

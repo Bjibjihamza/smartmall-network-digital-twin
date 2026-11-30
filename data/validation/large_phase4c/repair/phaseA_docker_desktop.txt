@@ -1,0 +1,3 @@
+## docker-desktop distro processes (time-related)
+## full process names
+COMMAND Relay(10) Relay(100003) Relay(13) SessionLeader bash containerd containerd-shim dockerd init init(docker-des initd login next-server (v1 node postgres ps redis-server rpc.idmapd rpc.statd rpcbind sh sleep sort tr unshare vpnkit-bridge wsl-bootstrap 

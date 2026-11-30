@@ -1,0 +1,111 @@
+{
+ "note": "verdicts recomputed with the corrected loopback wire factor (1228/1200); thresholds unchanged",
+ "gates": {
+  "A_baseline": {
+   "verdict": "FAIL",
+   "failures": [
+    "10 steps (max 0.3454s)",
+    "window 4.316%",
+    "flow 4.35%"
+   ],
+   "raw_vs_host": -0.0,
+   "mono_vs_host": -0.000602,
+   "realtime_steps": 10,
+   "max_abs_step_s": 0.3454,
+   "max_abs_window_mono_vs_host": 0.04316,
+   "flow_dev_unloaded_corrected": [
+    -0.04352,
+    0.03474
+   ],
+   "tick_range": [
+    9167,
+    10053
+   ],
+   "reference_uncertainty": 1.4e-06
+  },
+  "B_stopped_1": {
+   "verdict": "FAIL",
+   "failures": [
+    "mono -0.103%",
+    "8 steps (max 0.099s)",
+    "window 1.814%",
+    "flow 1.80%"
+   ],
+   "raw_vs_host": -0.0,
+   "mono_vs_host": -0.001033,
+   "realtime_steps": 8,
+   "max_abs_step_s": 0.099,
+   "max_abs_window_mono_vs_host": 0.018139,
+   "flow_dev_unloaded_corrected": [
+    -0.0134,
+    0.01801
+   ],
+   "tick_range": [
+    9868,
+    10691
+   ],
+   "reference_uncertainty": 9e-07
+  },
+  "B_stopped_2": {
+   "verdict": "FAIL",
+   "failures": [
+    "window 0.213%"
+   ],
+   "raw_vs_host": -0.0,
+   "mono_vs_host": 2.7e-05,
+   "realtime_steps": 0,
+   "max_abs_step_s": 0.0,
+   "max_abs_window_mono_vs_host": 0.002134,
+   "flow_dev_unloaded_corrected": [
+    -0.00079,
+    0.00089
+   ],
+   "tick_range": [
+    10000,
+    10002
+   ],
+   "reference_uncertainty": 6e-07
+  },
+  "B_stopped_3": {
+   "verdict": "PASS",
+   "failures": [],
+   "raw_vs_host": 0.0,
+   "mono_vs_host": 3.4e-05,
+   "realtime_steps": 0,
+   "max_abs_step_s": 0.0,
+   "max_abs_window_mono_vs_host": 0.001029,
+   "flow_dev_unloaded_corrected": [
+    -0.00035,
+    0.00036
+   ],
+   "tick_range": [
+    10000,
+    10000
+   ],
+   "reference_uncertainty": 9e-07
+  },
+  "C_restored": {
+   "verdict": "FAIL",
+   "failures": [
+    "mono -1.206%",
+    "8 steps (max 0.4997s)",
+    "window 8.331%",
+    "flow 5.54%"
+   ],
+   "raw_vs_host": -0.0,
+   "mono_vs_host": -0.012063,
+   "realtime_steps": 8,
+   "max_abs_step_s": 0.4997,
+   "max_abs_window_mono_vs_host": 0.083307,
+   "flow_dev_unloaded_corrected": [
+    -0.0554,
+    0.04748
+   ],
+   "tick_range": [
+    9167,
+    10834
+   ],
+   "reference_uncertainty": 1.7e-06
+  }
+ }
+}

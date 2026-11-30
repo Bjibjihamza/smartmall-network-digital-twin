@@ -134,5 +134,10 @@ Canary evidence: `data/validation/large_phase4c/canary/` (2 runs, not part of an
   - A host whose clock is continuously disciplined to NTP, so the two guest references agree.
   - A single time discipline in the guest.
   - A native Linux host for the campaign.
+- **Controlled diagnostic, 2026-11-30 (later the same day):** temporarily stopping Ubuntu's
+  `systemd-timesyncd` made the clock gate PASS after about 5 min of settling. Restarting it
+  brought the instability back (Case 1, competing disciplines). The original state was restored.
+  The durable fix (disable timesyncd) is proposed and not applied:
+  `data/validation/large_phase4c/repair/REPORT.md`.
 - **Independent of this:** the SMALL dataset and the LARGE pilot evidence remain valid, and
   Graph-AI work can proceed (`docs/GRAPH_AI_NEXT_PHASE_PLAN.md`).

@@ -1,0 +1,24 @@
+{
+ "host_qpc_elapsed_s": 300.0251,
+ "raw_vs_host": 0.0,
+ "mono_vs_host": 3.4e-05,
+ "real_vs_host": -2.2e-05,
+ "host_unix_vs_qpc": -2.1e-05,
+ "reference_uncertainty": 9e-07,
+ "realtime_steps": 0,
+ "max_abs_step_s": 0.0,
+ "windows": 74,
+ "max_abs_window_mono_vs_host": 0.001029,
+ "flow_rate_dev_unloaded": [
+  -0.01161,
+  -0.01092
+ ],
+ "tick_range": [
+  10000,
+  10000
+ ],
+ "verdict": "FAIL",
+ "failures": [
+  "loopback flow rate off by up to 1.16% vs host time"
+ ]
+}

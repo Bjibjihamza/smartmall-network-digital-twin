@@ -1,0 +1,16 @@
+2026-11-30T15:57:34Z initial state: enabled=enabled active=active
+2026-11-30T15:57:35Z gate A_baseline (300s) start; adjtimex: {'state': 0, 'tick': 10000, 'freq_ppm': 19.807, 'status': 8192}
+2026-11-30T16:02:36Z gate A_baseline exit=1 FAIL raw -0.0 mono -0.000602 steps 10 maxstep 0.3454 win 0.04316 tick [9167, 10053] flow [-0.0543, 0.02307]
+2026-11-30T16:02:36Z STOP systemd-timesyncd (temporary; unit file, enablement and configuration unchanged)
+2026-11-30T16:02:36Z after stop: enabled=enabled active=inactive
+2026-11-30T16:03:06Z gate B_stopped_1 (300s) start; adjtimex: {'state': 0, 'tick': 10523, 'freq_ppm': -17.374, 'status': 0}
+2026-11-30T16:08:08Z gate B_stopped_1 exit=1 FAIL raw -0.0 mono -0.001033 steps 8 maxstep 0.099 win 0.018139 tick [9868, 10691] flow [-0.02452, 0.00653]
+2026-11-30T16:08:08Z gate B_stopped_2 (300s) start; adjtimex: {'state': 0, 'tick': 10000, 'freq_ppm': -21.992, 'status': 0}
+2026-11-30T16:13:09Z gate B_stopped_2 exit=1 FAIL raw -0.0 mono 2.7e-05 steps 0 maxstep 0.0 win 0.002134 tick [10000, 10002] flow [-0.01206, -0.0104]
+2026-11-30T16:13:10Z gate B_stopped_3 (300s) start; adjtimex: {'state': 0, 'tick': 10000, 'freq_ppm': 31.59, 'status': 0}
+2026-11-30T16:18:11Z gate B_stopped_3 exit=1 FAIL raw 0.0 mono 3.4e-05 steps 0 maxstep 0.0 win 0.001029 tick [10000, 10000] flow [-0.01161, -0.01092]
+2026-11-30T16:18:11Z restoring: systemctl start systemd-timesyncd
+2026-11-30T16:18:11Z final state: enabled=enabled active=active (initial enabled=enabled active=active)
+2026-11-30T16:18:41Z gate C_restored (120s) start; adjtimex: {'state': 0, 'tick': 9952, 'freq_ppm': -21.77, 'status': 8192}
+2026-11-30T16:20:45Z gate C_restored exit=1 FAIL raw -0.0 mono -0.012063 steps 8 maxstep 0.4997 win 0.083307 tick [9167, 10834] flow [-0.06605, 0.03567]
+2026-11-30T16:20:45Z done
