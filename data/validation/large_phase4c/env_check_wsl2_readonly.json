@@ -1,0 +1,246 @@
+{
+ "host": "hamza",
+ "checked_at_unix": 1796070526.3836951,
+ "reference": {
+  "os": "Ubuntu 22.04",
+  "python": "3.10",
+  "packages": {
+   "mininet": "2.3.0",
+   "openvswitch-switch": "2.17",
+   "iperf3": "3.9",
+   "iproute2": "5.15",
+   "iputils-ping": "20211215"
+  }
+ },
+ "ready": false,
+ "items": [
+  {
+   "check": "os_ubuntu_22.04",
+   "ok": true,
+   "blocking": true,
+   "detail": "Ubuntu 22.04.5 LTS"
+  },
+  {
+   "check": "not_wsl",
+   "ok": false,
+   "blocking": true,
+   "detail": "kernel 6.6.87.2-microsoft-standard-WSL2 (WSL: rejected for dataset generation)"
+  },
+  {
+   "check": "virtualization_reported",
+   "ok": true,
+   "blocking": false,
+   "detail": "wsl"
+  },
+  {
+   "check": "python_3.10",
+   "ok": true,
+   "blocking": true,
+   "detail": "3.10.12"
+  },
+  {
+   "check": "bash_epochrealtime",
+   "ok": true,
+   "blocking": true,
+   "detail": "5.1.16(1)-release 1796070514.944656"
+  },
+  {
+   "check": "command:mn",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/bin/mn"
+  },
+  {
+   "check": "command:ovs-vsctl",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/bin/ovs-vsctl"
+  },
+  {
+   "check": "command:ovs-appctl",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/bin/ovs-appctl"
+  },
+  {
+   "check": "command:ovs-ofctl",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/bin/ovs-ofctl"
+  },
+  {
+   "check": "command:tc",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/sbin/tc"
+  },
+  {
+   "check": "command:ip",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/sbin/ip"
+  },
+  {
+   "check": "command:ping",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/bin/ping"
+  },
+  {
+   "check": "command:iperf3",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/bin/iperf3"
+  },
+  {
+   "check": "command:nsenter",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/bin/nsenter"
+  },
+  {
+   "check": "command:sha256sum",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/bin/sha256sum"
+  },
+  {
+   "check": "command:bash",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/bin/bash"
+  },
+  {
+   "check": "package:mininet=2.3.0*",
+   "ok": true,
+   "blocking": true,
+   "detail": "2.3.0-1ubuntu1"
+  },
+  {
+   "check": "package:openvswitch-switch=2.17*",
+   "ok": true,
+   "blocking": true,
+   "detail": "2.17.12-0ubuntu0.22.04.1"
+  },
+  {
+   "check": "package:iperf3=3.9*",
+   "ok": true,
+   "blocking": true,
+   "detail": "3.9-1+deb11u1ubuntu0.1"
+  },
+  {
+   "check": "package:iproute2=5.15*",
+   "ok": true,
+   "blocking": true,
+   "detail": "5.15.0-1ubuntu2.2"
+  },
+  {
+   "check": "package:iputils-ping=20211215*",
+   "ok": true,
+   "blocking": true,
+   "detail": "3:20211215-1ubuntu0.1"
+  },
+  {
+   "check": "iproute2_json",
+   "ok": true,
+   "blocking": true,
+   "detail": "[{\"ifindex\":1,\"ifname\":\"lo\",\"flags\":[\"LOOPBACK\",\"UP\",\"LOWER_UP\"],\"mtu\":65536,\"qd"
+  },
+  {
+   "check": "kernel_module:openvswitch",
+   "ok": true,
+   "blocking": true,
+   "detail": "/lib/modules/6.6.87.2-microsoft-standard-WSL2/kernel/net/openvswitch/openvswitch.ko"
+  },
+  {
+   "check": "kernel_module:sch_netem",
+   "ok": true,
+   "blocking": true,
+   "detail": "/lib/modules/6.6.87.2-microsoft-standard-WSL2/kernel/net/sched/sch_netem.ko"
+  },
+  {
+   "check": "kernel_module:sch_htb",
+   "ok": true,
+   "blocking": true,
+   "detail": "/lib/modules/6.6.87.2-microsoft-standard-WSL2/kernel/net/sched/sch_htb.ko"
+  },
+  {
+   "check": "kernel_module:veth",
+   "ok": true,
+   "blocking": true,
+   "detail": "(builtin)"
+  },
+  {
+   "check": "network_namespaces",
+   "ok": true,
+   "blocking": true,
+   "detail": "/proc/self/ns/net"
+  },
+  {
+   "check": "ovs_service_active",
+   "ok": true,
+   "blocking": true,
+   "detail": "active"
+  },
+  {
+   "check": "root_or_passwordless_sudo",
+   "ok": true,
+   "blocking": true,
+   "detail": "sudo -n ok"
+  },
+  {
+   "check": "single_time_discipline",
+   "ok": true,
+   "blocking": true,
+   "detail": "active=[] hyperv_implicit_sync=True (exactly one wanted; 0 = unsynchronised)"
+  },
+  {
+   "check": "clocksource_reported",
+   "ok": true,
+   "blocking": false,
+   "detail": "hyperv_clocksource_tsc_page"
+  },
+  {
+   "check": "cpus>=4",
+   "ok": true,
+   "blocking": true,
+   "detail": "6"
+  },
+  {
+   "check": "memory>=4GB_available",
+   "ok": true,
+   "blocking": true,
+   "detail": "6742 MB available"
+  },
+  {
+   "check": "disk>=10GB_free",
+   "ok": true,
+   "blocking": true,
+   "detail": "26 GB free at /mnt/c/Users/hamza/Projects/smartmall-network-digital-twin"
+  },
+  {
+   "check": "cpu_steal<2%",
+   "ok": true,
+   "blocking": true,
+   "detail": "0.00 % steal over 5 s"
+  },
+  {
+   "check": "idle_before_campaign",
+   "ok": true,
+   "blocking": false,
+   "detail": "load1=1.44"
+  },
+  {
+   "check": "git_commit_recorded",
+   "ok": true,
+   "blocking": true,
+   "detail": "8d00fcd"
+  },
+  {
+   "check": "git_worktree_clean",
+   "ok": false,
+   "blocking": false,
+   "detail": "M scripts/check_clock.py\n?? data/validation/large_phase4c/gate_ntp_reference_check.json\n?? data/validation/large_phase4c/reference_toolchain.sh\n?? data/validation/large_phase4c/reference_toolchain_wsl"
+  }
+ ]
+}
