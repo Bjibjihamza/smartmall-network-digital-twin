@@ -46,6 +46,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from smartmall import clockcheck as CK  # noqa: E402
 from smartmall import collector as C  # noqa: E402
 from smartmall import experiment as X  # noqa: E402
 from smartmall import forwarding as F  # noqa: E402
@@ -597,6 +598,7 @@ class Experiment:
                          "settle_s": args.settle_s},
             "injected_at_utc": None, "restored_at_utc": None, "recovery": None,
             "injector_evidence": {}, "cleanup": {}, "windows": [],
+            "clock": {"start": CK.environment()},   # clocksource + kernel discipline + triplet
             "source_sha256": source_hashes(self.spec_path),
             "tool_versions": {"iperf3": subprocess.run(["iperf3", "--version"], capture_output=True,
                                                        text=True).stdout.splitlines()[0],
@@ -693,6 +695,7 @@ class Experiment:
                 raise RuntimeError("tc configuration not restored to baseline")
             if not gt["cleanup"]["all_ports_admin_up_with_carrier"]:
                 raise RuntimeError("Some interfaces not restored")
+            gt["clock"]["end"] = CK.environment()
             gt["status"] = "completed"
         except Exception as exc:
             gt["status"] = "failed"
@@ -756,21 +759,25 @@ class Experiment:
             self.window_counter += 1
             wid = f"w{self.window_counter:02d}"
             lab.check_guard()
-            t0 = time.time()
+            clk_start = CK.triplet()        # realtime + monotonic + raw, for the clock-integrity audit
+            t0 = clk_start["real"]          # absolute timestamp (traceability, cross-process alignment)
+            m0 = clk_start["mono"]          # elapsed-time base: scheduling must not follow realtime steps
             ports_before, tc_before = lab.sample()
             collect_before = lab.last_collect
             t_before_end = time.time()
             probes = lab.concurrent_probes(self.pairs, self.args.packets, self.args.ping_interval,
                                            self.args.ping_wait)
             t_probes_end = time.time()
-            remaining = self.args.window_s - (t_probes_end - t0)
+            remaining = self.args.window_s - (time.monotonic() - m0)
             if remaining > 0:
                 time.sleep(remaining)
             t_after_start = time.time()
             ports_after, tc_after = lab.sample()
             collect_after = lab.last_collect
-            t1 = time.time()
+            clk_end = CK.triplet()
+            t1 = clk_end["real"]
             timing = C.window_timing(t0, t_before_end, t_probes_end, t_after_start, t1, self.args.window_s)
+            timing["clock"] = {"start": clk_start, "end": clk_end, **CK.interval(clk_start, clk_end)}
             timing["collect_before"] = collect_before
             timing["collect_after"] = collect_after
             lab.check_guard()

@@ -268,6 +268,19 @@ and source SHA-256, `SHA256SUMS.json`). The session is bounded by `--max-runtime
 SIGINT/SIGTERM stop it cleanly, and the network is always stopped and checked for leftovers
 (`cleanup.json`). If the storm guard trips, every bridge is deleted at once and the session fails.
 
+
+### Clock gate before any LARGE campaign (Phase 4C)
+
+WSL2 guest time can be stepped and mis-rated when the host clock and NTP disagree
+(`docs/LARGE_PHASE4C_TRANCHE1_VALIDATION.md`). Before a campaign, inside WSL:
+
+```bash
+SMARTMALL_WINDOWS_PYTHON=/mnt/c/<path>/python.exe python3 scripts/check_clock.py --duration 120     --out data/validation/<phase>/clock_gate.json      # exit 0 = PASS; do not start on FAIL
+```
+
+Every run also records per-window clock triplets, and the audit check `clock_integrity` rejects
+windows with a realtime step > 5 ms or a monotonic/raw rate deviation > 0.2 %.
+
 ---
 
 ## 3. Diagnostic utilities (`scripts/diagnostics/`)

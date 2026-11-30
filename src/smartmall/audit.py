@@ -27,6 +27,7 @@ import json
 import statistics
 from pathlib import Path
 
+from . import clockcheck as CK
 from . import l2safety as L2
 from . import topology as topo
 from .telemetry import window_receiver_bytes
@@ -141,6 +142,12 @@ def audit_experiment(folder):
     if windows and all("timing" in w for w in windows):   # measured window timing (LARGE Phase 2 runner)
         over = [w["window_id"] for w in windows if w["timing"].get("overrun")]
         checks.add("no_sampling_overrun", not over, f"overrun windows {over}")
+    if windows and all((w.get("timing") or {}).get("clock") for w in windows):
+        # Clock integrity (LARGE Phase 4C runner): every counter interval, RTT and window boundary
+        # is a realtime difference; it is only valid if realtime was not stepped and the kernel
+        # clock was not slewed far beyond normal NTP rates inside the window (smartmall.clockcheck).
+        clock_ok, clock_detail = CK.assess_windows(windows)
+        checks.add("clock_integrity", clock_ok is True, clock_detail)
     if (proto.get("forwarding") or {}).get("mode") == "rstp":
         tree_check = (gt.get("bringup") or {}).get("tree_check") or {}
         checks.add("rstp_startup_tree_matches_declared", tree_check.get("matches") is True, str(tree_check))

@@ -35,6 +35,10 @@ the features.
   run. See [`docs/LARGE_PHASE4_DATASET_DESIGN.md`](docs/LARGE_PHASE4_DATASET_DESIGN.md).
 - LARGE Phase 4B: Phase 3 evidence archived and verified; 16-run pre-check passed (16/16 audits,
   16/16 predictions). See [`docs/LARGE_PHASE4B_PRECHECK_VALIDATION.md`](docs/LARGE_PHASE4B_PRECHECK_VALIDATION.md).
+- LARGE Phase 4C: tranche 1 is **blocked** by WSL2 guest-clock instability; attempt 1 (8 runs)
+  is excluded. Runs now record clock integrity, and the audit rejects windows with realtime steps
+  or a mis-rated kernel clock. See [`docs/LARGE_PHASE4C_TRANCHE1_VALIDATION.md`](docs/LARGE_PHASE4C_TRANCHE1_VALIDATION.md).
+  Graph-AI roadmap on the validated data: [`docs/GRAPH_AI_NEXT_PHASE_PLAN.md`](docs/GRAPH_AI_NEXT_PHASE_PLAN.md).
 - No LARGE dataset campaign has been run yet; MEDIUM has not been emulated.
 - No ML model is trained in this repository yet.
 

@@ -1,0 +1,2172 @@
+{
+  "experiment_id": "scn_20261130T151959Z_2d21a7",
+  "protocol_version": "scenario_v3",
+  "topology_id": "large_v1",
+  "campaign_id": "CANARY_P4C",
+  "repetition": 1,
+  "seed": 19868449,
+  "status": "completed",
+  "condition": {
+    "condition_id": "c_1852690a50",
+    "flow_id": "F3"
+  },
+  "started_at_utc": "2026-11-30T15:19:59.824+00:00",
+  "scenario": {
+    "fault_type": "LINK_DELAY",
+    "target": "L1",
+    "params": {
+      "added_delay_ms": 20.0
+    },
+    "category": "degradation",
+    "mechanism": "TCIntf.config on BOTH endpoints: netem delay = baseline + added_delay_ms (each direction)"
+  },
+  "topology_file": "topologies/large.json",
+  "expected": {
+    "disrupted_pairs_failed_phase": [],
+    "affected_links": [
+      "L1"
+    ],
+    "impaired_pairs": [
+      [
+        "CAMERA-01",
+        "CLIENT-STAFF-01"
+      ],
+      [
+        "CAMERA-01",
+        "PC-ADM-02"
+      ],
+      [
+        "CAMERA-01",
+        "PC-SHOP-02"
+      ],
+      [
+        "CAMERA-02",
+        "SENSOR-01"
+      ],
+      [
+        "CLIENT-GUEST-01",
+        "SRV-DNS"
+      ],
+      [
+        "CLIENT-GUEST-02",
+        "PC-SHOP-03"
+      ],
+      [
+        "HVAC-CONTROLLER",
+        "PC-SHOP-04"
+      ],
+      [
+        "NVR-01",
+        "POS-01"
+      ],
+      [
+        "PAYMENT-TERMINAL",
+        "POS-RETAIL-02"
+      ],
+      [
+        "PC-ADM-01",
+        "PC-SHOP-03"
+      ],
+      [
+        "PC-SHOP-01",
+        "PC-SHOP-03"
+      ],
+      [
+        "POS-02",
+        "SRV-WEB"
+      ],
+      [
+        "POS-RETAIL-01",
+        "SRV-DNS"
+      ],
+      [
+        "PRINTER-ADM",
+        "SRV-DNS"
+      ],
+      [
+        "SENSOR-02",
+        "SRV-MONITOR"
+      ]
+    ],
+    "path_model": "declared_spanning_tree"
+  },
+  "traffic": {
+    "offered_mbps": 5,
+    "flow_source": "PC-SHOP-03",
+    "flow_target": "PC-ADM-01",
+    "payload_bytes": 1200,
+    "flow_relation": {
+      "flow_path_links": [
+        "L16",
+        "L14",
+        "L1",
+        "L4",
+        "L6"
+      ],
+      "relation": "flow_impaired",
+      "endpoint_isolated": null
+    },
+    "segments": [
+      {
+        "segment_id": "seg1",
+        "offered_mbps": 5,
+        "duration_s": 37,
+        "port": 5598,
+        "client_launch_unix": 1796052038.1218126,
+        "first_data_unix": 1796052038.2778122,
+        "alignment_probe": {
+          "method": "receiver NIC rx_packets polling",
+          "threshold_packets": 15,
+          "detected": true
+        },
+        "client_exit_unix": 1796052075.5796373,
+        "client_rc": 0,
+        "server_rc": 0,
+        "client_stderr_tail": "",
+        "client_error": null,
+        "server_error": null,
+        "sender": {
+          "status": "sender_only",
+          "reason": "client-side values describe what was SENT, not received",
+          "sent_mbps": 5.0,
+          "sent_bytes": 23125200.0,
+          "sent_packets": 19271.0,
+          "sender_flag": true
+        },
+        "receiver": {
+          "status": "verified",
+          "reason": "ok",
+          "receiver_mbps": 4.9899,
+          "received_packets": 19271,
+          "lost_packets": 11,
+          "loss_pct": 0.057,
+          "measured_seconds": 37.054097,
+          "warnings": [
+            "end.sum reports bytes=0 with packets>0 (inconsistent receiver summary; interval data used)",
+            "received bytes != packets x blksize"
+          ]
+        },
+        "alignment_base_unix": 1796052038.2778122,
+        "alignment": "first_data_unix (NIC polling, ~0.01-0.03 s granularity)"
+      },
+      {
+        "segment_id": "seg2",
+        "offered_mbps": 5,
+        "duration_s": 20,
+        "port": 5599,
+        "client_launch_unix": 1796052079.128901,
+        "first_data_unix": 1796052079.2895365,
+        "alignment_probe": {
+          "method": "receiver NIC rx_packets polling",
+          "threshold_packets": 15,
+          "detected": true
+        },
+        "client_exit_unix": 1796052099.489681,
+        "client_rc": 0,
+        "server_rc": 0,
+        "client_stderr_tail": "",
+        "client_error": null,
+        "server_error": null,
+        "sender": {
+          "status": "sender_only",
+          "reason": "client-side values describe what was SENT, not received",
+          "sent_mbps": 5.0001,
+          "sent_bytes": 12500400.0,
+          "sent_packets": 10417.0,
+          "sender_flag": true
+        },
+        "receiver": {
+          "status": "verified",
+          "reason": "ok",
+          "receiver_mbps": 4.9866,
+          "received_packets": 10417,
+          "lost_packets": 0,
+          "loss_pct": 0.0,
+          "measured_seconds": 20.054374,
+          "warnings": [
+            "end.sum reports bytes=0 with packets>0 (inconsistent receiver summary; interval data used)"
+          ]
+        },
+        "alignment_base_unix": 1796052079.2895365,
+        "alignment": "first_data_unix (NIC polling, ~0.01-0.03 s granularity)"
+      }
+    ]
+  },
+  "protocol": {
+    "rounds_per_phase": 3,
+    "window_s": 4.0,
+    "icmp_packets": 3,
+    "icmp_interval_s": 0.2,
+    "icmp_wait_s": 2.0,
+    "probe_pairs": [
+      [
+        "CAMERA-01",
+        "CLIENT-STAFF-01"
+      ],
+      [
+        "CAMERA-01",
+        "PC-ADM-02"
+      ],
+      [
+        "CAMERA-01",
+        "PC-SHOP-02"
+      ],
+      [
+        "CAMERA-02",
+        "NVR-01"
+      ],
+      [
+        "CAMERA-02",
+        "PC-SHOP-04"
+      ],
+      [
+        "CAMERA-02",
+        "SENSOR-01"
+      ],
+      [
+        "CLIENT-GUEST-01",
+        "PC-ADM-01"
+      ],
+      [
+        "CLIENT-GUEST-01",
+        "PC-SHOP-01"
+      ],
+      [
+        "CLIENT-GUEST-01",
+        "SRV-DNS"
+      ],
+      [
+        "CLIENT-GUEST-02",
+        "CLIENT-STAFF-01"
+      ],
+      [
+        "CLIENT-GUEST-02",
+        "HVAC-CONTROLLER"
+      ],
+      [
+        "CLIENT-GUEST-02",
+        "PC-SHOP-03"
+      ],
+      [
+        "CLIENT-STAFF-01",
+        "PAYMENT-TERMINAL"
+      ],
+      [
+        "HVAC-CONTROLLER",
+        "PC-ADM-01"
+      ],
+      [
+        "HVAC-CONTROLLER",
+        "PC-SHOP-04"
+      ],
+      [
+        "NVR-01",
+        "POS-01"
+      ],
+      [
+        "NVR-01",
+        "SRV-WEB"
+      ],
+      [
+        "PAYMENT-TERMINAL",
+        "PC-ADM-02"
+      ],
+      [
+        "PAYMENT-TERMINAL",
+        "POS-RETAIL-02"
+      ],
+      [
+        "PC-ADM-01",
+        "PC-SHOP-03"
+      ],
+      [
+        "PC-ADM-02",
+        "PRINTER-ADM"
+      ],
+      [
+        "PC-SHOP-01",
+        "PC-SHOP-03"
+      ],
+      [
+        "PC-SHOP-01",
+        "PRINTER-ADM"
+      ],
+      [
+        "PC-SHOP-02",
+        "POS-RETAIL-01"
+      ],
+      [
+        "PC-SHOP-02",
+        "SENSOR-02"
+      ],
+      [
+        "PC-SHOP-04",
+        "POS-RETAIL-02"
+      ],
+      [
+        "POS-01",
+        "POS-02"
+      ],
+      [
+        "POS-01",
+        "SENSOR-01"
+      ],
+      [
+        "POS-02",
+        "POS-RETAIL-01"
+      ],
+      [
+        "POS-02",
+        "SRV-WEB"
+      ],
+      [
+        "POS-RETAIL-01",
+        "SRV-DNS"
+      ],
+      [
+        "POS-RETAIL-02",
+        "SRV-MONITOR"
+      ],
+      [
+        "PRINTER-ADM",
+        "SRV-DNS"
+      ],
+      [
+        "SENSOR-01",
+        "SENSOR-02"
+      ],
+      [
+        "SENSOR-02",
+        "SRV-MONITOR"
+      ],
+      [
+        "SRV-MONITOR",
+        "SRV-WEB"
+      ]
+    ],
+    "probe_mode": "concurrent (all pairs launched together each window)",
+    "probe_policy": {
+      "policy": "access_coverage",
+      "n_pairs": 36,
+      "n_all_host_pairs": 276,
+      "deterministic": true
+    },
+    "forwarding": {
+      "mode": "rstp",
+      "blocked_links": [
+        "L2",
+        "L5",
+        "L10",
+        "L15",
+        "L20",
+        "L25",
+        "L30",
+        "L35",
+        "L40"
+      ],
+      "path_model": "declared_spanning_tree"
+    },
+    "transient_grace_windows": 0,
+    "switch_mode": "OVSBridge standalone + OVS RSTP (802.1w) set at bridge creation",
+    "telemetry": {
+      "collector": "batched",
+      "workers": 8
+    },
+    "warmup_s": 2.0,
+    "settle_s": 1.0
+  },
+  "injected_at_utc": "2026-11-30T15:20:53.735+00:00",
+  "restored_at_utc": "2026-11-30T15:21:08.676+00:00",
+  "recovery": {
+    "all_pairs_reachable": true,
+    "attempts": 1,
+    "seconds_after_restore": 1.056,
+    "rstp": {
+      "converged": true,
+      "converged_after_s": 0.0,
+      "transitions": 1,
+      "restored_to_startup_tree": true
+    }
+  },
+  "injector_evidence": {
+    "after_inject": {
+      "time_utc": "2026-11-30T15:20:53.736+00:00",
+      "interfaces": {
+        "s1-eth1": {
+          "admin_up": 1,
+          "carrier": 1,
+          "operstate": "UP",
+          "rate_mbps": 1000.0,
+          "delay_ms": 21.0,
+          "loss_pct": null,
+          "limit_pkts": 1000
+        },
+        "s2-eth1": {
+          "admin_up": 1,
+          "carrier": 1,
+          "operstate": "UP",
+          "rate_mbps": 1000.0,
+          "delay_ms": 21.0,
+          "loss_pct": null,
+          "limit_pkts": 1000
+        }
+      }
+    },
+    "after_restore": {
+      "time_utc": "2026-11-30T15:21:08.676+00:00",
+      "interfaces": {
+        "s1-eth1": {
+          "admin_up": 1,
+          "carrier": 1,
+          "operstate": "UP",
+          "rate_mbps": 1000.0,
+          "delay_ms": 1.0,
+          "loss_pct": null,
+          "limit_pkts": 1000
+        },
+        "s2-eth1": {
+          "admin_up": 1,
+          "carrier": 1,
+          "operstate": "UP",
+          "rate_mbps": 1000.0,
+          "delay_ms": 1.0,
+          "loss_pct": null,
+          "limit_pkts": 1000
+        }
+      }
+    }
+  },
+  "cleanup": {
+    "tc_restored_to_baseline": true,
+    "all_ports_admin_up_with_carrier": true,
+    "storm_guard": {
+      "max_pps_threshold": 30000.0,
+      "period_s": 0.25,
+      "samples": 379,
+      "peak_pps": 720.4,
+      "peak_interface": "s1-eth1",
+      "tripped": null
+    },
+    "ovs_bridges_after_stop": []
+  },
+  "windows": [
+    {
+      "window_id": "w01",
+      "phase": "healthy",
+      "start_unix": 1796052040.3806,
+      "end_unix": 1796052044.8813,
+      "start_utc": "2026-11-30T15:20:40.380+00:00",
+      "end_utc": "2026-11-30T15:20:44.881+00:00",
+      "flow": {
+        "segment_id": "seg1",
+        "client_alive_at_window_end": true
+      },
+      "timing": {
+        "nominal_window_s": 4.0,
+        "before_collect_s": 0.478,
+        "probes_s": 0.456,
+        "after_collect_s": 0.4974,
+        "counter_interval_s": 4.0033,
+        "total_s": 4.5007,
+        "after_start_lateness_s": 0.0033,
+        "overrun": false,
+        "overrun_tolerance_s": 0.2,
+        "clock": {
+          "start": {
+            "real": 1796052040.380558,
+            "mono": 4459.464676,
+            "raw": 4446.117275
+          },
+          "end": {
+            "real": 1796052044.88126,
+            "mono": 4463.96535,
+            "raw": 4450.555347
+          },
+          "real_s": 4.500702,
+          "mono_s": 4.500674,
+          "step_s": 2.8e-05,
+          "raw_s": 4.438072,
+          "mono_rate_dev": 0.014106
+        },
+        "collect_before": {
+          "collector": "batched",
+          "workers": 8,
+          "start_unix": 1796052040.3806,
+          "duration_s": 0.4778,
+          "link_sample_spread_s": 0.0935
+        },
+        "collect_after": {
+          "collector": "batched",
+          "workers": 8,
+          "start_unix": 1796052044.3839,
+          "duration_s": 0.4972,
+          "link_sample_spread_s": 0.1764
+        }
+      }
+    },
+    {
+      "window_id": "w02",
+      "phase": "healthy",
+      "start_unix": 1796052044.8984,
+      "end_unix": 1796052049.2578,
+      "start_utc": "2026-11-30T15:20:44.898+00:00",
+      "end_utc": "2026-11-30T15:20:49.257+00:00",
+      "flow": {
+        "segment_id": "seg1",
+        "client_alive_at_window_end": true
+      },
+      "timing": {
+        "nominal_window_s": 4.0,
+        "before_collect_s": 0.4948,
+        "probes_s": 0.4487,
+        "after_collect_s": 0.3562,
+        "counter_interval_s": 4.0031,
+        "total_s": 4.3594,
+        "after_start_lateness_s": 0.0031,
+        "overrun": false,
+        "overrun_tolerance_s": 0.2,
+        "clock": {
+          "start": {
+            "real": 1796052044.898434,
+            "mono": 4463.982523,
+            "raw": 4450.572384
+          },
+          "end": {
+            "real": 1796052049.257811,
+            "mono": 4468.341898,
+            "raw": 4454.918889
+          },
+          "real_s": 4.359377,
+          "mono_s": 4.359375,
+          "step_s": 2e-06,
+          "raw_s": 4.346505,
+          "mono_rate_dev": 0.002961
+        },
+        "collect_before": {
+          "collector": "batched",
+          "workers": 8,
+          "start_unix": 1796052044.8985,
+          "duration_s": 0.4947,
+          "link_sample_spread_s": 0.1444
+        },
+        "collect_after": {
+          "collector": "batched",
+          "workers": 8,
+          "start_unix": 1796052048.9016,
+          "duration_s": 0.3561,
+          "link_sample_spread_s": 0.0927
+        }
+      }
+    },
+    {
+      "window_id": "w03",
+      "phase": "healthy",
+      "start_unix": 1796052049.2668,
+      "end_unix": 1796052053.6946,
+      "start_utc": "2026-11-30T15:20:49.266+00:00",
+      "end_utc": "2026-11-30T15:20:53.694+00:00",
+      "flow": {
+        "segment_id": "seg1",
+        "client_alive_at_window_end": true
+      },
+      "timing": {
+        "nominal_window_s": 4.0,
+        "before_collect_s": 0.4032,
+        "probes_s": 0.4469,
+        "after_collect_s": 0.4251,
+        "counter_interval_s": 4.0028,
+        "total_s": 4.4278,
+        "after_start_lateness_s": 0.0028,
+        "overrun": false,
+        "overrun_tolerance_s": 0.2,
+        "clock": {
+          "start": {
+            "real": 1796052049.266762,
+            "mono": 4468.350848,
+            "raw": 4454.927846
+          },
+          "end": {
+            "real": 1796052053.694602,
+            "mono": 4472.778713,
+            "raw": 4459.374753
+          },
+          "real_s": 4.42784,
+          "mono_s": 4.427865,
+          "step_s": -2.5e-05,
+          "raw_s": 4.446907,
+          "mono_rate_dev": -0.004282
+        },
+        "collect_before": {
+          "collector": "batched",
+          "workers": 8,
+          "start_unix": 1796052049.2668,
+          "duration_s": 0.4031,
+          "link_sample_spread_s": 0.109
+        },
+        "collect_after": {
+          "collector": "batched",
+          "workers": 8,
+          "start_unix": 1796052053.2696,
+          "duration_s": 0.4249,
+          "link_sample_spread_s": 0.1214
+        }
+      }
+    },
+    {
+      "window_id": "w04",
+      "phase": "failed",
+      "start_unix": 1796052055.5114,
+      "end_unix": 1796052059.8842,
+      "start_utc": "2026-11-30T15:20:55.511+00:00",
+      "end_utc": "2026-11-30T15:20:59.884+00:00",
+      "flow": {
+        "segment_id": "seg1",
+        "client_alive_at_window_end": true
+      },
+      "timing": {
+        "nominal_window_s": 4.0,
+        "before_collect_s": 0.3499,
+        "probes_s": 0.4825,
+        "after_collect_s": 0.3697,
+        "counter_interval_s": 4.0032,
+        "total_s": 4.3728,
+        "after_start_lateness_s": 0.0032,
+        "overrun": false,
+        "overrun_tolerance_s": 0.2,
+        "clock": {
+          "start": {
+            "real": 1796052055.511384,
+            "mono": 4474.59547,
+            "raw": 4461.20736
+          },
+          "end": {
+            "real": 1796052059.88421,
+            "mono": 4478.968297,
+            "raw": 4465.624669
+          },
+          "real_s": 4.372826,
+          "mono_s": 4.372827,
+          "step_s": -1e-06,
+          "raw_s": 4.417309,
+          "mono_rate_dev": -0.01007
+        },
+        "collect_before": {
+          "collector": "batched",
+          "workers": 8,
+          "start_unix": 1796052055.5114,
+          "duration_s": 0.3498,
+          "link_sample_spread_s": 0.1002
+        },
+        "collect_after": {
+          "collector": "batched",
+          "workers": 8,
+          "start_unix": 1796052059.5146,
+          "duration_s": 0.3695,
+          "link_sample_spread_s": 0.1101
+        }
+      }
+    },
+    {
+      "window_id": "w05",
+      "phase": "failed",
+      "start_unix": 1796052059.8931,
+      "end_unix": 1796052064.283,
+      "start_utc": "2026-11-30T15:20:59.893+00:00",
+      "end_utc": "2026-11-30T15:21:04.282+00:00",
+      "flow": {
+        "segment_id": "seg1",
+        "client_alive_at_window_end": true
+      },
+      "timing": {
+        "nominal_window_s": 4.0,
+        "before_collect_s": 0.3496,
+        "probes_s": 0.5062,
+        "after_collect_s": 0.3867,
+        "counter_interval_s": 4.0032,
+        "total_s": 4.3899,
+        "after_start_lateness_s": 0.0032,
+        "overrun": false,
+        "overrun_tolerance_s": 0.2,
+        "clock": {
+          "start": {
+            "real": 1796052059.8931,
+            "mono": 4478.977184,
+            "raw": 4465.633635
+          },
+          "end": {
+            "real": 1796052064.282997,
+            "mono": 4483.367083,
+            "raw": 4470.064032
+          },
+          "real_s": 4.389897,
+          "mono_s": 4.389899,
+          "step_s": -2e-06,
+          "raw_s": 4.430397,
+          "mono_rate_dev": -0.009141
+        },
+        "collect_before": {
+          "collector": "batched",
+          "workers": 8,
+          "start_unix": 1796052059.8931,
+          "duration_s": 0.3493,
+          "link_sample_spread_s": 0.085
+        },
+        "collect_after": {
+          "collector": "batched",
+          "workers": 8,
+          "start_unix": 1796052063.8963,
+          "duration_s": 0.3865,
+          "link_sample_spread_s": 0.1079
+        }
+      }
+    },
+    {
+      "window_id": "w06",
+      "phase": "failed",
+      "start_unix": 1796052064.2927,
+      "end_unix": 1796052068.6241,
+      "start_utc": "2026-11-30T15:21:04.292+00:00",
+      "end_utc": "2026-11-30T15:21:08.624+00:00",
+      "flow": {
+        "segment_id": "seg1",
+        "client_alive_at_window_end": true
+      },
+      "timing": {
+        "nominal_window_s": 4.0,
+        "before_collect_s": 0.3777,
+        "probes_s": 0.4924,
+        "after_collect_s": 0.3283,
+        "counter_interval_s": 4.0031,
+        "total_s": 4.3314,
+        "after_start_lateness_s": 0.0031,
+        "overrun": false,
+        "overrun_tolerance_s": 0.2,
+        "clock": {
+          "start": {
+            "real": 1796052064.292697,
+            "mono": 4483.376785,
+            "raw": 4470.073823
+          },
+          "end": {
+            "real": 1796052068.624116,
+            "mono": 4487.708202,
+            "raw": 4474.446558
+          },
+          "real_s": 4.331419,
+          "mono_s": 4.331417,
+          "step_s": 2e-06,
+          "raw_s": 4.372735,
+          "mono_rate_dev": -0.009449
+        },
+        "collect_before": {
+          "collector": "batched",
+          "workers": 8,
+          "start_unix": 1796052064.2927,
+          "duration_s": 0.3775,
+          "link_sample_spread_s": 0.1045
+        },
+        "collect_after": {
+          "collector": "batched",
+          "workers": 8,
+          "start_unix": 1796052068.2959,
+          "duration_s": 0.3282,
+          "link_sample_spread_s": 0.0959
+        }
+      }
+    },
+    {
+      "window_id": "w07",
+      "phase": "recovered",
+      "start_unix": 1796052081.2917,
+      "end_unix": 1796052085.6744,
+      "start_utc": "2026-11-30T15:21:21.291+00:00",
+      "end_utc": "2026-11-30T15:21:25.674+00:00",
+      "flow": {
+        "segment_id": "seg2",
+        "client_alive_at_window_end": true
+      },
+      "timing": {
+        "nominal_window_s": 4.0,
+        "before_collect_s": 0.4804,
+        "probes_s": 0.4548,
+        "after_collect_s": 0.3794,
+        "counter_interval_s": 4.0034,
+        "total_s": 4.3828,
+        "after_start_lateness_s": 0.0034,
+        "overrun": false,
+        "overrun_tolerance_s": 0.2,
+        "clock": {
+          "start": {
+            "real": 1796052081.29166,
+            "mono": 4500.289032,
+            "raw": 4486.957484
+          },
+          "end": {
+            "real": 1796052085.674447,
+            "mono": 4504.671608,
+            "raw": 4491.372204
+          },
+          "real_s": 4.382787,
+          "mono_s": 4.382576,
+          "step_s": 0.000211,
+          "raw_s": 4.41472,
+          "mono_rate_dev": -0.007281
+        },
+        "collect_before": {
+          "collector": "batched",
+          "workers": 8,
+          "start_unix": 1796052081.2919,
+          "duration_s": 0.48,
+          "link_sample_spread_s": 0.1388
+        },
+        "collect_after": {
+          "collector": "batched",
+          "workers": 8,
+          "start_unix": 1796052085.2951,
+          "duration_s": 0.3793,
+          "link_sample_spread_s": 0.1003
+        }
+      }
+    },
+    {
+      "window_id": "w08",
+      "phase": "recovered",
+      "start_unix": 1796052085.682,
+      "end_unix": 1796052090.0273,
+      "start_utc": "2026-11-30T15:21:25.681+00:00",
+      "end_utc": "2026-11-30T15:21:30.027+00:00",
+      "flow": {
+        "segment_id": "seg2",
+        "client_alive_at_window_end": true
+      },
+      "timing": {
+        "nominal_window_s": 4.0,
+        "before_collect_s": 0.3404,
+        "probes_s": 0.4428,
+        "after_collect_s": 0.342,
+        "counter_interval_s": 4.0033,
+        "total_s": 4.3453,
+        "after_start_lateness_s": 0.0033,
+        "overrun": false,
+        "overrun_tolerance_s": 0.2,
+        "clock": {
+          "start": {
+            "real": 1796052085.681992,
+            "mono": 4504.679141,
+            "raw": 4491.379833
+          },
+          "end": {
+            "real": 1796052090.027251,
+            "mono": 4509.0244,
+            "raw": 4495.778111
+          },
+          "real_s": 4.345259,
+          "mono_s": 4.345259,
+          "step_s": -0.0,
+          "raw_s": 4.398278,
+          "mono_rate_dev": -0.012054
+        },
+        "collect_before": {
+          "collector": "batched",
+          "workers": 8,
+          "start_unix": 1796052085.682,
+          "duration_s": 0.3403,
+          "link_sample_spread_s": 0.0983
+        },
+        "collect_after": {
+          "collector": "batched",
+          "workers": 8,
+          "start_unix": 1796052089.6853,
+          "duration_s": 0.3419,
+          "link_sample_spread_s": 0.0911
+        }
+      }
+    },
+    {
+      "window_id": "w09",
+      "phase": "recovered",
+      "start_unix": 1796052090.0364,
+      "end_unix": 1796052094.3727,
+      "start_utc": "2026-11-30T15:21:30.036+00:00",
+      "end_utc": "2026-11-30T15:21:34.372+00:00",
+      "flow": {
+        "segment_id": "seg2",
+        "client_alive_at_window_end": true
+      },
+      "timing": {
+        "nominal_window_s": 4.0,
+        "before_collect_s": 0.3523,
+        "probes_s": 0.4531,
+        "after_collect_s": 0.3338,
+        "counter_interval_s": 4.0025,
+        "total_s": 4.3363,
+        "after_start_lateness_s": 0.0025,
+        "overrun": false,
+        "overrun_tolerance_s": 0.2,
+        "clock": {
+          "start": {
+            "real": 1796052090.036392,
+            "mono": 4509.03354,
+            "raw": 4495.787372
+          },
+          "end": {
+            "real": 1796052094.372695,
+            "mono": 4513.369846,
+            "raw": 4500.160728
+          },
+          "real_s": 4.336303,
+          "mono_s": 4.336306,
+          "step_s": -3e-06,
+          "raw_s": 4.373356,
+          "mono_rate_dev": -0.008472
+        },
+        "collect_before": {
+          "collector": "batched",
+          "workers": 8,
+          "start_unix": 1796052090.0364,
+          "duration_s": 0.3522,
+          "link_sample_spread_s": 0.0856
+        },
+        "collect_after": {
+          "collector": "batched",
+          "workers": 8,
+          "start_unix": 1796052094.039,
+          "duration_s": 0.3336,
+          "link_sample_spread_s": 0.0819
+        }
+      }
+    }
+  ],
+  "clock": {
+    "start": {
+      "clocksource": "hyperv_clocksource_tsc_page",
+      "kernel_discipline": {
+        "state": 0,
+        "tick": 9747,
+        "freq_ppm": 38.88,
+        "status": 0
+      },
+      "triplet": {
+        "real": 1796051999.850271,
+        "mono": 4419.133799,
+        "raw": 4405.612853
+      }
+    },
+    "end": {
+      "clocksource": "hyperv_clocksource_tsc_page",
+      "kernel_discipline": {
+        "state": 0,
+        "tick": 9915,
+        "freq_ppm": -8.429,
+        "status": 0
+      },
+      "triplet": {
+        "real": 1796052100.175483,
+        "mono": 4519.081856,
+        "raw": 4505.919127
+      }
+    }
+  },
+  "source_sha256": {
+    "topologies/large.json": "a000646ed532711da95d81ac50bf40cec2e6b0bfd68d9abf77c7569eb5684d6a",
+    "scripts/run_small_scenario.py": "078b44f904c734773e40545f3c99d7c579cff346f0324bbf12006564af2d8edb",
+    "src/smartmall/__init__.py": "89d3a917b72885948f57b8e17d26b0a588a38432163941ce0df177233e452f5c",
+    "src/smartmall/audit.py": "28ed72803c4366bc56ad8a97d19ed11e4110d815190c8ea8eaf621e5d03e4af9",
+    "src/smartmall/campaign_design.py": "cc34725be58224675cd32fca93ece048e4dafa9aa1299eee490527952a45b963",
+    "src/smartmall/clockcheck.py": "a8fdc81303a641ac1cb00c4dc834297e1a9c1245882bfe8be6bad2193d0d3cb2",
+    "src/smartmall/collector.py": "cb944f5d0b25709c407baff87baca542ee08e94597acb749bca4a7a99d71b181",
+    "src/smartmall/dataset.py": "f3b863f234e1ec05b0d3c24b47f168f73a2f39e7d647b73f52316715f95c020e",
+    "src/smartmall/emulation.py": "2daa9cf5294de5fde376a0d9f3ebd6d55b1f414753b1c56b66509bcb8c8ab41e",
+    "src/smartmall/experiment.py": "0c13f020d2cf0d3f09f5b7df56406641eb74ba1351bad4dc07769602aaacec1b",
+    "src/smartmall/forwarding.py": "21346f5edd8b6c3a7a135131fcf3159c95d764008663cac2f6d1ebbf888e0e79",
+    "src/smartmall/graph_loader.py": "cb9784266da422ee24f1cee7ee79f108deca3aa328087498dbd81e81a711f6e4",
+    "src/smartmall/iperf_receiver.py": "460d3b2b2ebfa47d1467055e35828ed1b4d89593ae8a90ab7b37d0f706d82f12",
+    "src/smartmall/l2safety.py": "d130d877099732f0afd0942b2caf8d6dab1e96df702337ae0d438e4d1d9f6b3f",
+    "src/smartmall/paths.py": "edd53b9a8c862380090c5170a8443279fb6b6fc754cc752159c674accd681762",
+    "src/smartmall/probes.py": "2198925d3537da8fd02b52b3a660661feb0dbd6888951c1043a83b8d5ac79a79",
+    "src/smartmall/scenarios.py": "81d4fb85e9878666844bc6181cd8a4d190417c8d723b5db71d73060a7453004a",
+    "src/smartmall/telemetry.py": "2ab49249f03507c18c7023fe8cf933ba8e71049c11b82b2e188dd6a8269a661d",
+    "src/smartmall/topology.py": "39acdbd5af152136619228a46c5368abc3004fc96ebaf1e1f8a10bc66ad94911"
+  },
+  "tool_versions": {
+    "iperf3": "iperf 3.9 (cJSON 1.7.13)",
+    "python": "3.10.12"
+  },
+  "leakage_notes": [
+    "admin_up/carrier/operstate directly reveal admin-down mechanisms (LINK_FAILURE, NODE_FAILURE)",
+    "tc_samples cfg_* columns are CONFIGURATION, i.e. ground truth for impairments; never model inputs",
+    "window_id order encodes phase order; experiment_id/timestamps are identifiers, not features"
+  ],
+  "bringup": {
+    "mode": "rstp",
+    "preexisting_bridges": [],
+    "leftover_bridges_replaced": [],
+    "net_start_s": 2.072,
+    "config": {
+      "bridges": {
+        "s9": {
+          "rstp_enable": true,
+          "stp_enable": false,
+          "fail_mode": "standalone",
+          "rstp_priority": "32768",
+          "rstp_address": "02:00:00:00:00:09"
+        },
+        "s6": {
+          "rstp_enable": true,
+          "stp_enable": false,
+          "fail_mode": "standalone",
+          "rstp_priority": "32768",
+          "rstp_address": "02:00:00:00:00:06"
+        },
+        "s7": {
+          "rstp_enable": true,
+          "stp_enable": false,
+          "fail_mode": "standalone",
+          "rstp_priority": "32768",
+          "rstp_address": "02:00:00:00:00:07"
+        },
+        "s8": {
+          "rstp_enable": true,
+          "stp_enable": false,
+          "fail_mode": "standalone",
+          "rstp_priority": "32768",
+          "rstp_address": "02:00:00:00:00:08"
+        },
+        "s2": {
+          "rstp_enable": true,
+          "stp_enable": false,
+          "fail_mode": "standalone",
+          "rstp_priority": "8192",
+          "rstp_address": "02:00:00:00:00:02"
+        },
+        "s1": {
+          "rstp_enable": true,
+          "stp_enable": false,
+          "fail_mode": "standalone",
+          "rstp_priority": "4096",
+          "rstp_address": "02:00:00:00:00:01"
+        },
+        "s3": {
+          "rstp_enable": true,
+          "stp_enable": false,
+          "fail_mode": "standalone",
+          "rstp_priority": "32768",
+          "rstp_address": "02:00:00:00:00:03"
+        },
+        "s11": {
+          "rstp_enable": true,
+          "stp_enable": false,
+          "fail_mode": "standalone",
+          "rstp_priority": "32768",
+          "rstp_address": "02:00:00:00:00:0b"
+        },
+        "s10": {
+          "rstp_enable": true,
+          "stp_enable": false,
+          "fail_mode": "standalone",
+          "rstp_priority": "32768",
+          "rstp_address": "02:00:00:00:00:0a"
+        },
+        "s5": {
+          "rstp_enable": true,
+          "stp_enable": false,
+          "fail_mode": "standalone",
+          "rstp_priority": "32768",
+          "rstp_address": "02:00:00:00:00:05"
+        },
+        "s4": {
+          "rstp_enable": true,
+          "stp_enable": false,
+          "fail_mode": "standalone",
+          "rstp_priority": "32768",
+          "rstp_address": "02:00:00:00:00:04"
+        }
+      },
+      "ports_checked": 62
+    },
+    "convergence": {
+      "converged": true,
+      "start_unix": 1796052004.8283,
+      "first_stable_unix": 1796052025.8193,
+      "converged_after_s": 20.991,
+      "elapsed_s": 23.064,
+      "polls": 112,
+      "observed": {
+        "bridges_reporting": [
+          "DSW-1",
+          "DSW-2",
+          "DSW-3",
+          "SW-ADM",
+          "SW-IOT",
+          "SW-PAYMENT",
+          "SW-RETAIL-A",
+          "SW-RETAIL-B",
+          "SW-SECURITY",
+          "SW-SERVICES",
+          "SW-WIFI"
+        ],
+        "bridges_missing": [],
+        "root_bridges": [
+          "DSW-1"
+        ],
+        "root_ids_seen": [
+          {
+            "priority": 4096,
+            "system_id": "02:00:00:00:00:01"
+          }
+        ],
+        "links": {
+          "L1": {
+            "status": "forwarding",
+            "ends": {
+              "DSW-1": {
+                "interface": "s1-eth1",
+                "role": "Designated",
+                "state": "Forwarding"
+              },
+              "DSW-2": {
+                "interface": "s2-eth1",
+                "role": "Root",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L2": {
+            "status": "blocked",
+            "ends": {
+              "DSW-2": {
+                "interface": "s2-eth2",
+                "role": "Designated",
+                "state": "Forwarding"
+              },
+              "DSW-3": {
+                "interface": "s3-eth1",
+                "role": "Alternate",
+                "state": "Discarding"
+              }
+            }
+          },
+          "L3": {
+            "status": "forwarding",
+            "ends": {
+              "DSW-3": {
+                "interface": "s3-eth2",
+                "role": "Root",
+                "state": "Forwarding"
+              },
+              "DSW-1": {
+                "interface": "s1-eth2",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L4": {
+            "status": "forwarding",
+            "ends": {
+              "DSW-1": {
+                "interface": "s1-eth3",
+                "role": "Designated",
+                "state": "Forwarding"
+              },
+              "SW-ADM": {
+                "interface": "s4-eth1",
+                "role": "Root",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L5": {
+            "status": "blocked",
+            "ends": {
+              "DSW-2": {
+                "interface": "s2-eth3",
+                "role": "Designated",
+                "state": "Forwarding"
+              },
+              "SW-ADM": {
+                "interface": "s4-eth2",
+                "role": "Alternate",
+                "state": "Discarding"
+              }
+            }
+          },
+          "L6": {
+            "status": "forwarding",
+            "ends": {
+              "SW-ADM": {
+                "interface": "s4-eth3",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L7": {
+            "status": "forwarding",
+            "ends": {
+              "SW-ADM": {
+                "interface": "s4-eth4",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L8": {
+            "status": "forwarding",
+            "ends": {
+              "SW-ADM": {
+                "interface": "s4-eth5",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L9": {
+            "status": "forwarding",
+            "ends": {
+              "DSW-1": {
+                "interface": "s1-eth4",
+                "role": "Designated",
+                "state": "Forwarding"
+              },
+              "SW-RETAIL-A": {
+                "interface": "s5-eth1",
+                "role": "Root",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L10": {
+            "status": "blocked",
+            "ends": {
+              "DSW-3": {
+                "interface": "s3-eth3",
+                "role": "Designated",
+                "state": "Forwarding"
+              },
+              "SW-RETAIL-A": {
+                "interface": "s5-eth2",
+                "role": "Alternate",
+                "state": "Discarding"
+              }
+            }
+          },
+          "L11": {
+            "status": "forwarding",
+            "ends": {
+              "SW-RETAIL-A": {
+                "interface": "s5-eth3",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L12": {
+            "status": "forwarding",
+            "ends": {
+              "SW-RETAIL-A": {
+                "interface": "s5-eth4",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L13": {
+            "status": "forwarding",
+            "ends": {
+              "SW-RETAIL-A": {
+                "interface": "s5-eth5",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L14": {
+            "status": "forwarding",
+            "ends": {
+              "DSW-2": {
+                "interface": "s2-eth4",
+                "role": "Designated",
+                "state": "Forwarding"
+              },
+              "SW-RETAIL-B": {
+                "interface": "s6-eth1",
+                "role": "Root",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L15": {
+            "status": "blocked",
+            "ends": {
+              "DSW-3": {
+                "interface": "s3-eth4",
+                "role": "Designated",
+                "state": "Forwarding"
+              },
+              "SW-RETAIL-B": {
+                "interface": "s6-eth2",
+                "role": "Alternate",
+                "state": "Discarding"
+              }
+            }
+          },
+          "L16": {
+            "status": "forwarding",
+            "ends": {
+              "SW-RETAIL-B": {
+                "interface": "s6-eth3",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L17": {
+            "status": "forwarding",
+            "ends": {
+              "SW-RETAIL-B": {
+                "interface": "s6-eth4",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L18": {
+            "status": "forwarding",
+            "ends": {
+              "SW-RETAIL-B": {
+                "interface": "s6-eth5",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L19": {
+            "status": "forwarding",
+            "ends": {
+              "DSW-1": {
+                "interface": "s1-eth5",
+                "role": "Designated",
+                "state": "Forwarding"
+              },
+              "SW-PAYMENT": {
+                "interface": "s7-eth1",
+                "role": "Root",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L20": {
+            "status": "blocked",
+            "ends": {
+              "DSW-2": {
+                "interface": "s2-eth5",
+                "role": "Designated",
+                "state": "Forwarding"
+              },
+              "SW-PAYMENT": {
+                "interface": "s7-eth2",
+                "role": "Alternate",
+                "state": "Discarding"
+              }
+            }
+          },
+          "L21": {
+            "status": "forwarding",
+            "ends": {
+              "SW-PAYMENT": {
+                "interface": "s7-eth3",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L22": {
+            "status": "forwarding",
+            "ends": {
+              "SW-PAYMENT": {
+                "interface": "s7-eth4",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L23": {
+            "status": "forwarding",
+            "ends": {
+              "SW-PAYMENT": {
+                "interface": "s7-eth5",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L24": {
+            "status": "forwarding",
+            "ends": {
+              "DSW-2": {
+                "interface": "s2-eth6",
+                "role": "Designated",
+                "state": "Forwarding"
+              },
+              "SW-SECURITY": {
+                "interface": "s8-eth1",
+                "role": "Root",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L25": {
+            "status": "blocked",
+            "ends": {
+              "DSW-3": {
+                "interface": "s3-eth5",
+                "role": "Designated",
+                "state": "Forwarding"
+              },
+              "SW-SECURITY": {
+                "interface": "s8-eth2",
+                "role": "Alternate",
+                "state": "Discarding"
+              }
+            }
+          },
+          "L26": {
+            "status": "forwarding",
+            "ends": {
+              "SW-SECURITY": {
+                "interface": "s8-eth3",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L27": {
+            "status": "forwarding",
+            "ends": {
+              "SW-SECURITY": {
+                "interface": "s8-eth4",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L28": {
+            "status": "forwarding",
+            "ends": {
+              "SW-SECURITY": {
+                "interface": "s8-eth5",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L29": {
+            "status": "forwarding",
+            "ends": {
+              "DSW-1": {
+                "interface": "s1-eth6",
+                "role": "Designated",
+                "state": "Forwarding"
+              },
+              "SW-IOT": {
+                "interface": "s9-eth1",
+                "role": "Root",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L30": {
+            "status": "blocked",
+            "ends": {
+              "DSW-3": {
+                "interface": "s3-eth6",
+                "role": "Designated",
+                "state": "Forwarding"
+              },
+              "SW-IOT": {
+                "interface": "s9-eth2",
+                "role": "Alternate",
+                "state": "Discarding"
+              }
+            }
+          },
+          "L31": {
+            "status": "forwarding",
+            "ends": {
+              "SW-IOT": {
+                "interface": "s9-eth3",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L32": {
+            "status": "forwarding",
+            "ends": {
+              "SW-IOT": {
+                "interface": "s9-eth4",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L33": {
+            "status": "forwarding",
+            "ends": {
+              "SW-IOT": {
+                "interface": "s9-eth5",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L34": {
+            "status": "forwarding",
+            "ends": {
+              "DSW-1": {
+                "interface": "s1-eth7",
+                "role": "Designated",
+                "state": "Forwarding"
+              },
+              "SW-WIFI": {
+                "interface": "s10-eth1",
+                "role": "Root",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L35": {
+            "status": "blocked",
+            "ends": {
+              "DSW-2": {
+                "interface": "s2-eth7",
+                "role": "Designated",
+                "state": "Forwarding"
+              },
+              "SW-WIFI": {
+                "interface": "s10-eth2",
+                "role": "Alternate",
+                "state": "Discarding"
+              }
+            }
+          },
+          "L36": {
+            "status": "forwarding",
+            "ends": {
+              "SW-WIFI": {
+                "interface": "s10-eth3",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L37": {
+            "status": "forwarding",
+            "ends": {
+              "SW-WIFI": {
+                "interface": "s10-eth4",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L38": {
+            "status": "forwarding",
+            "ends": {
+              "SW-WIFI": {
+                "interface": "s10-eth5",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L39": {
+            "status": "forwarding",
+            "ends": {
+              "DSW-2": {
+                "interface": "s2-eth8",
+                "role": "Designated",
+                "state": "Forwarding"
+              },
+              "SW-SERVICES": {
+                "interface": "s11-eth1",
+                "role": "Root",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L40": {
+            "status": "blocked",
+            "ends": {
+              "DSW-3": {
+                "interface": "s3-eth7",
+                "role": "Designated",
+                "state": "Forwarding"
+              },
+              "SW-SERVICES": {
+                "interface": "s11-eth2",
+                "role": "Alternate",
+                "state": "Discarding"
+              }
+            }
+          },
+          "L41": {
+            "status": "forwarding",
+            "ends": {
+              "SW-SERVICES": {
+                "interface": "s11-eth3",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L42": {
+            "status": "forwarding",
+            "ends": {
+              "SW-SERVICES": {
+                "interface": "s11-eth4",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          },
+          "L43": {
+            "status": "forwarding",
+            "ends": {
+              "SW-SERVICES": {
+                "interface": "s11-eth5",
+                "role": "Designated",
+                "state": "Forwarding"
+              }
+            }
+          }
+        },
+        "active_links": [
+          "L1",
+          "L3",
+          "L4",
+          "L6",
+          "L7",
+          "L8",
+          "L9",
+          "L11",
+          "L12",
+          "L13",
+          "L14",
+          "L16",
+          "L17",
+          "L18",
+          "L19",
+          "L21",
+          "L22",
+          "L23",
+          "L24",
+          "L26",
+          "L27",
+          "L28",
+          "L29",
+          "L31",
+          "L32",
+          "L33",
+          "L34",
+          "L36",
+          "L37",
+          "L38",
+          "L39",
+          "L41",
+          "L42",
+          "L43"
+        ],
+        "blocked_links": [
+          "L2",
+          "L5",
+          "L10",
+          "L15",
+          "L20",
+          "L25",
+          "L30",
+          "L35",
+          "L40"
+        ],
+        "down_links": [],
+        "transitional_links": [],
+        "learning_ports": [],
+        "components": [
+          [
+            "CAMERA-01",
+            "CAMERA-02",
+            "CLIENT-GUEST-01",
+            "CLIENT-GUEST-02",
+            "CLIENT-STAFF-01",
+            "DSW-1",
+            "DSW-2",
+            "DSW-3",
+            "HVAC-CONTROLLER",
+            "NVR-01",
+            "PAYMENT-TERMINAL",
+            "PC-ADM-01",
+            "PC-ADM-02",
+            "PC-SHOP-01",
+            "PC-SHOP-02",
+            "PC-SHOP-03",
+            "PC-SHOP-04",
+            "POS-01",
+            "POS-02",
+            "POS-RETAIL-01",
+            "POS-RETAIL-02",
+            "PRINTER-ADM",
+            "SENSOR-01",
+            "SENSOR-02",
+            "SRV-DNS",
+            "SRV-MONITOR",
+            "SRV-WEB",
+            "SW-ADM",
+            "SW-IOT",
+            "SW-PAYMENT",
+            "SW-RETAIL-A",
+            "SW-RETAIL-B",
+            "SW-SECURITY",
+            "SW-SERVICES",
+            "SW-WIFI"
+          ]
+        ],
+        "spanning_tree": true,
+        "stable": true
+      },
+      "transitions": [
+        {
+          "t_rel_s": 0.0,
+          "stable": false,
+          "root": [
+            "DSW-1",
+            "DSW-2",
+            "SW-ADM",
+            "SW-IOT",
+            "SW-PAYMENT",
+            "SW-RETAIL-A",
+            "SW-SECURITY",
+            "SW-SERVICES"
+          ],
+          "forwarding": 26,
+          "blocked": [],
+          "down": [],
+          "transitional": [
+            "L1",
+            "L3",
+            "L4",
+            "L5",
+            "L9",
+            "L10",
+            "L12",
+            "L15",
+            "L19",
+            "L20",
+            "L24",
+            "L25",
+            "L29",
+            "L30",
+            "L34",
+            "L39",
+            "L40"
+          ],
+          "pending_ports": {
+            "s1-eth6": "Designated/Discarding",
+            "s1-eth1": "Designated/Discarding",
+            "s1-eth3": "Designated/Discarding",
+            "s1-eth2": "Designated/Discarding",
+            "s1-eth5": "Designated/Discarding",
+            "s1-eth7": "Designated/Discarding",
+            "s1-eth4": "Designated/Discarding",
+            "s10-eth1": "Designated/Discarding",
+            "s3-eth4": "Designated/Discarding",
+            "s3-eth5": "Designated/Discarding",
+            "s3-eth3": "Designated/Discarding",
+            "s3-eth7": "Designated/Discarding",
+            "s3-eth2": "Designated/Discarding",
+            "s3-eth6": "Designated/Discarding",
+            "s2-eth1": "Designated/Discarding",
+            "s2-eth5": "Designated/Discarding",
+            "s2-eth3": "Designated/Discarding",
+            "s2-eth8": "Designated/Discarding",
+            "s2-eth6": "Designated/Discarding",
+            "s8-eth2": "Designated/Discarding",
+            "s8-eth1": "Designated/Discarding",
+            "s7-eth2": "Designated/Discarding",
+            "s7-eth1": "Designated/Discarding",
+            "s11-eth1": "Designated/Discarding",
+            "s11-eth2": "Designated/Discarding",
+            "s9-eth1": "Designated/Discarding",
+            "s9-eth2": "Designated/Discarding",
+            "s4-eth1": "Designated/Discarding",
+            "s4-eth2": "Designated/Discarding",
+            "s5-eth4": "Designated/Discarding",
+            "s5-eth2": "Designated/Discarding",
+            "s5-eth1": "Designated/Discarding"
+          }
+        },
+        {
+          "t_rel_s": 0.207,
+          "stable": false,
+          "root": [
+            "DSW-1"
+          ],
+          "forwarding": 33,
+          "blocked": [
+            "L15",
+            "L25",
+            "L40"
+          ],
+          "down": [],
+          "transitional": [
+            "L2",
+            "L5",
+            "L10",
+            "L12",
+            "L20",
+            "L30",
+            "L35"
+          ],
+          "pending_ports": {
+            "s3-eth3": "Designated/Discarding",
+            "s3-eth6": "Designated/Discarding",
+            "s2-eth2": "Designated/Discarding",
+            "s2-eth7": "Designated/Discarding",
+            "s2-eth5": "Designated/Discarding",
+            "s2-eth3": "Designated/Discarding",
+            "s5-eth4": "Designated/Discarding"
+          }
+        },
+        {
+          "t_rel_s": 4.464,
+          "stable": false,
+          "root": [
+            "DSW-1"
+          ],
+          "forwarding": 33,
+          "blocked": [
+            "L2",
+            "L15",
+            "L25",
+            "L35",
+            "L40"
+          ],
+          "down": [],
+          "transitional": [
+            "L5",
+            "L10",
+            "L12",
+            "L20",
+            "L30"
+          ],
+          "pending_ports": {
+            "s3-eth3": "Designated/Discarding",
+            "s3-eth6": "Designated/Discarding",
+            "s2-eth5": "Designated/Discarding",
+            "s2-eth3": "Designated/Discarding",
+            "s5-eth4": "Designated/Discarding"
+          }
+        },
+        {
+          "t_rel_s": 20.991,
+          "stable": true,
+          "root": [
+            "DSW-1"
+          ],
+          "forwarding": 34,
+          "blocked": [
+            "L2",
+            "L5",
+            "L10",
+            "L15",
+            "L20",
+            "L25",
+            "L30",
+            "L35",
+            "L40"
+          ],
+          "down": [],
+          "transitional": [],
+          "pending_ports": {}
+        }
+      ]
+    },
+    "start_to_stable_s": 23.082,
+    "guard_during_startup": {
+      "max_pps_threshold": 30000.0,
+      "period_s": 0.25,
+      "samples": 98,
+      "peak_pps": 35.6,
+      "peak_interface": "s3-eth4",
+      "tripped": null
+    },
+    "tree_check": {
+      "declared_blocked_links": [
+        "L2",
+        "L5",
+        "L10",
+        "L15",
+        "L20",
+        "L25",
+        "L30",
+        "L35",
+        "L40"
+      ],
+      "observed_blocked_links": [
+        "L2",
+        "L5",
+        "L10",
+        "L15",
+        "L20",
+        "L25",
+        "L30",
+        "L35",
+        "L40"
+      ],
+      "observed_root": [
+        "DSW-1"
+      ],
+      "expected_root": "DSW-1",
+      "matches": true
+    }
+  },
+  "bpdu_stats": {
+    "ports": [
+      "s1-eth1",
+      "s2-eth1"
+    ],
+    "refresh_note": "OVSDB rstp_statistics, refreshed by OVS about every 5 s",
+    "at_start": {
+      "time_unix": 1796052027.9099,
+      "ports": {
+        "s2-eth1": {
+          "error_count": 0,
+          "rx_count": 11,
+          "tx_count": 0,
+          "uptime": 20
+        },
+        "s1-eth1": {
+          "error_count": 0,
+          "rx_count": 5,
+          "tx_count": 1,
+          "uptime": 20
+        }
+      }
+    },
+    "end_of_failed_phase": {
+      "time_unix": 1796052068.6435,
+      "ports": {
+        "s2-eth1": {
+          "error_count": 0,
+          "rx_count": 31,
+          "tx_count": 0,
+          "uptime": 59
+        },
+        "s1-eth1": {
+          "error_count": 0,
+          "rx_count": 7,
+          "tx_count": 0,
+          "uptime": 59
+        }
+      }
+    },
+    "after_recovery": {
+      "time_unix": 1796052078.7256,
+      "ports": {
+        "s2-eth1": {
+          "error_count": 0,
+          "rx_count": 36,
+          "tx_count": 0,
+          "uptime": 69
+        },
+        "s1-eth1": {
+          "error_count": 0,
+          "rx_count": 7,
+          "tx_count": 0,
+          "uptime": 69
+        }
+      }
+    }
+  },
+  "injected_at_unix": 1796052053.736,
+  "inject_call_started_unix": 1796052053.7033,
+  "rstp_failed_phase": {
+    "t_rel_inject_s": 1.772,
+    "stable": true,
+    "root": [
+      "DSW-1"
+    ],
+    "active_links": [
+      "L1",
+      "L3",
+      "L4",
+      "L6",
+      "L7",
+      "L8",
+      "L9",
+      "L11",
+      "L12",
+      "L13",
+      "L14",
+      "L16",
+      "L17",
+      "L18",
+      "L19",
+      "L21",
+      "L22",
+      "L23",
+      "L24",
+      "L26",
+      "L27",
+      "L28",
+      "L29",
+      "L31",
+      "L32",
+      "L33",
+      "L34",
+      "L36",
+      "L37",
+      "L38",
+      "L39",
+      "L41",
+      "L42",
+      "L43"
+    ],
+    "blocked_links": [
+      "L2",
+      "L5",
+      "L10",
+      "L15",
+      "L20",
+      "L25",
+      "L30",
+      "L35",
+      "L40"
+    ],
+    "down_links": [],
+    "transitional_links": []
+  },
+  "rstp_end_of_failed_phase": {
+    "t_rel_inject_s": 14.896,
+    "stable": true,
+    "root": [
+      "DSW-1"
+    ],
+    "active_links": [
+      "L1",
+      "L3",
+      "L4",
+      "L6",
+      "L7",
+      "L8",
+      "L9",
+      "L11",
+      "L12",
+      "L13",
+      "L14",
+      "L16",
+      "L17",
+      "L18",
+      "L19",
+      "L21",
+      "L22",
+      "L23",
+      "L24",
+      "L26",
+      "L27",
+      "L28",
+      "L29",
+      "L31",
+      "L32",
+      "L33",
+      "L34",
+      "L36",
+      "L37",
+      "L38",
+      "L39",
+      "L41",
+      "L42",
+      "L43"
+    ],
+    "blocked_links": [
+      "L2",
+      "L5",
+      "L10",
+      "L15",
+      "L20",
+      "L25",
+      "L30",
+      "L35",
+      "L40"
+    ],
+    "down_links": [],
+    "transitional_links": []
+  },
+  "restored_at_unix": 1796052068.6761,
+  "rstp_timeline": {
+    "period_s": 0.25,
+    "polls": 288,
+    "poll_errors": 0,
+    "poll_median_s": 0.0053,
+    "poll_max_s": 0.0375,
+    "changes": [
+      {
+        "t": 1796052027.9027,
+        "stable": true,
+        "root": [
+          "DSW-1"
+        ],
+        "active": [
+          "L1",
+          "L3",
+          "L4",
+          "L6",
+          "L7",
+          "L8",
+          "L9",
+          "L11",
+          "L12",
+          "L13",
+          "L14",
+          "L16",
+          "L17",
+          "L18",
+          "L19",
+          "L21",
+          "L22",
+          "L23",
+          "L24",
+          "L26",
+          "L27",
+          "L28",
+          "L29",
+          "L31",
+          "L32",
+          "L33",
+          "L34",
+          "L36",
+          "L37",
+          "L38",
+          "L39",
+          "L41",
+          "L42",
+          "L43"
+        ],
+        "blocked": [
+          "L2",
+          "L5",
+          "L10",
+          "L15",
+          "L20",
+          "L25",
+          "L30",
+          "L35",
+          "L40"
+        ],
+        "down": [],
+        "transitional": []
+      }
+    ]
+  },
+  "finished_at_utc": "2026-11-30T15:21:42.291+00:00"
+}
