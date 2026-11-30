@@ -159,5 +159,61 @@ Canary evidence: `data/validation/large_phase4c/canary/` (2 runs, not part of an
     before the canaries. Docker: all 6 containers healthy before and after.
   - **Tranche 1 is not yet ready.** The open question is how often residual steps above 5 ms
     occur, which needs a longer read-only observation.
+- **Final validation, 2026-11-30, 17:00–17:45 UTC, read-only (no system change since the fix):**
+  - **30-min observation** (`repair/observe_30min.json`):
+    - steady state: raw clock 0 ppm, kernel clock +99 ppm against host QPC; `tick` 9998–10027;
+      frequency −134…+123 ppm; loopback traffic within −0.13…+0.26 % of host time;
+    - **6 genuine realtime steps** above 5 ms, all backwards: 5.2, 5.3, 5.5, 6.6, 7.0 and 20 ms.
+      Three came in a 30-s burst (1335/1365/1395 s), with one window of a genuine +0.27 % rate
+      excursion right after the 20 ms step;
+    - **reference jitter, not the clock:** the worst gate windows (±0.38 %, ±0.15 %) came in
+      equal-and-opposite pairs within the host-read latency bound (15.6 ms and 6.4 ms round trip),
+      that is, one slow reference read shifting a shared window boundary.
+
+    The gate's verdict on this observation was FAIL.
+  - **Two consecutive 5-min gates: both PASS** (`gate_final_1/2`): 0 steps; worst window 0.087 %
+    and 0.164 %; kernel clock +117 and +84 ppm; traffic within ±0.13 %.
+
+    For comparison, after the fix: `gate_fix_1` FAIL (one 6.9 ms step) and `gate_fix_2` PASS.
+    Before the fix: up to 10 steps of up to 0.5 s, windows up to 8.3 % off, traffic up to 5.5 %
+    off.
+  - **Effect on the unchanged 5 ms criterion:** one step about every 300–430 s, and a run spends
+    9 × ~4.4 s inside windows. So **about 9–12 % of runs would fail `clock_integrity`**: about 4–6
+    of the 45 runs in tranche 1, and about 22–32 of the 225 in the campaign. Such runs are
+    rejected, never silently accepted.
+  - **Regression:**
+    - 159 tests OK (5 skipped);
+    - archive re-audit byte-identical to the Phase 4B baseline (192 audits; 190 PASS plus the 2
+      known applicability rejections);
+    - auditor `28ed72803c43`, unchanged since `7ce32c2`.
+  - **Canaries** (`canary_after_fix/`):
+
+    | Canary | Audit | `clock_integrity` | Other results |
+    |---|---|---|---|
+    | NONE, F1 at 5 Mb/s | **54/54 PASS** | max step 2.8 ms, max rate deviation 0.009 % | receiver 4.99 Mb/s |
+    | LINK_DELAY L1 +20 ms, F3 | **56/56 PASS** | max step 2.0 ms, max rate deviation 0.008 % | RTT +39.90 ms for +40 configured; receiver 4.99 Mb/s |
+
+    In both canaries:
+    - RSTP: start-up tree as declared, constant inside windows, unchanged by the fault, restored;
+    - the storm guard peaked at 742–766 pkt/s and never tripped;
+    - teardown left 0 bridges, 0 namespaces and 0 Mininet processes.
+
+    Before the fix, the same two canaries failed `clock_integrity` with rate deviations of up to
+    1.9 %.
+  - **Docker:** all 6 containers healthy throughout.
+  - **Remaining limitations:**
+    1. Occasional small Hyper-V time-sync steps (above) will reject about 10 % of runs.
+    2. The campaign runner has no option to re-run rejected runs. Replacing them needs a small
+       runner extension, for example re-running a list of failed conditions as a new,
+       linked campaign. That is not implemented yet.
+    3. Guest absolute time follows the Windows clock, which is not continuously NTP-disciplined.
+       This does not affect durations or rates.
+    4. After any Windows or WSL restart, let the clock settle for at least 5 min and pass the
+       gate again before a campaign.
+- **Tranche 1 readiness: READY, not launched.**
+  - The clock gate passes, both canaries pass every audit, SMALL and LARGE audit compatibility
+    is intact, and Docker is unaffected.
+  - Before launching: run `scripts/check_clock.py --duration 300` once more, and expect roughly
+    4–6 `clock_integrity` rejections to replace.
 - **Independent of this:** the SMALL dataset and the LARGE pilot evidence remain valid, and
   Graph-AI work can proceed (`docs/GRAPH_AI_NEXT_PHASE_PLAN.md`).

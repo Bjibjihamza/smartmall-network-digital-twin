@@ -121,3 +121,7 @@ start) is a permanent Windows configuration change, for you to decide.
 **Not done:** no permanent change, no restart, no Windows administrator operation, no Hyper-V,
 registry, `.wslconfig` or kernel change. No SmartMall experiment or campaign was run, and no
 dataset or earlier evidence was modified.
+
+## Follow-up: fix applied and validated (2026-11-30)
+
+See `docs/LARGE_PHASE4C_TRANCHE1_VALIDATION.md` §7: fix applied at 16:30 UTC (`fix.log`), 30-min observation (`observe_30min.json`), two consecutive PASS gates (`gate_final_1/2.json`), canaries 54/54 and 56/56 PASS (`../canary_after_fix/`).
