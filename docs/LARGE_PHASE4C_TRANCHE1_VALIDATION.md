@@ -260,3 +260,126 @@ have rejected valid runs. One test was added (175 tests OK).
 **Next:** rerun the 5-min gate with the corrected detector. If it passes, launch tranche 1.
 This needs approval.
 
+## 9. Tranche 1, attempt 2: stopped at 30/45, diagnosis and decision (2026-11-30)
+
+### What ran
+
+- **Campaign:** `campaign_LARGE_phase4_dataset_20261130T181211Z_03563d`.
+- **Start:** 18:12 UTC, after the final 5-min gate PASSED (`gate_final_tranche1.json`).
+- **Stop:** 19:13:56 UTC, by user decision. The failure rate had reached 42 % after 24 runs.
+- **How it was stopped:** gracefully, at an experiment boundary (`graceful_stop.py`,
+  `tranche1_stop_record.json`).
+  - The campaign process was frozen right after a run was recorded, and terminated only when no
+    experiment had started. The first boundary was missed and the campaign resumed; the second
+    was used.
+  - No experiment process was signalled.
+  - Afterwards: 0 bridges, 0 namespaces, 0 Mininet or iperf processes. The `sudo` wrapper and
+    launcher shell, which had copied the stop signal, were continued so they could exit.
+  - The manifest was left as written (`status: running`, 30 runs).
+
+### Independent re-audit (`tranche1_attempt2_analysis.json`)
+
+The verdicts are identical to those recorded at collection: **15 PASS, 15 FAIL**. Every attempt
+and its audit are preserved. Per condition (`tranche1_attempt2_conditions.json`):
+
+| Status | Conditions |
+|---|---|
+| **Valid (15)** | c_9a453c20a3, c_d1d68d9c2b, c_dc1a58a4f2, c_f95d16c62c, c_59ef0419af, c_5ad32e20cb, c_2280c49ce7, c_50745c6a86, c_79bb32f929, c_96f7601aa8, c_8b4da00858, c_606677b6f7, c_8cb0fbdcb8, c_442cc53fdc, c_b1e707671b |
+| **Invalid (15)** | c_dc051e7b70, c_ef5f33caa7, c_0660f54872, c_c6a3df7b70, c_1852690a50, c_d2f0655a8c, c_5d0e045303, c_ec7be38d94, c_6af09f4f7c, c_8ba625d45f, c_dfb7b630f6, c_13fdefff14, c_7684880faa, c_8e70f66273, c_60b7f142ea |
+| **Not attempted (15)** | c_00fc4aa8c9, c_a2d83a3824, c_4df0650d81, c_afcd675700, c_10237aada8, c_c6cb9f1c9a, c_06cdf5b7b6, c_874885a109, c_fbe97d87d7, c_1adc20546b, c_d33429d78b, c_629024bdc6, c_85d5a11062, c_f0a7d14b22, c_770d20a5c5 |
+
+**Failure causes** (a run can have several):
+- **`clock_integrity`: 10 runs.**
+  - 8 have realtime steps of 5.5–42 ms. One has a 544 ms step.
+  - 2 have rate excursions of 0.222 % and 0.228 % against the 0.2 % limit.
+- **Timing / overrun: 10 runs.** These are `window_durations` failures (windows up to 10.7 s) and
+  `traffic_overlaps_windows`.
+- **Network-level checks: 7 runs.**
+  - `traffic_healthy_recovered_rates` ×4, `rtt_recovered_path_delay` ×2,
+    `traffic_failed_phase_explained` ×1.
+  - All 7 also fail a clock or timing check: the failure follows from the distorted windows, not
+    from the network.
+
+### Long windows: resource contention
+
+| Metric | Precheck, 2026-11-29 (accepted) | Attempt 2 |
+|---|---:|---:|
+| Telemetry collection, median / p95 / max | 0.29 / 0.49 / 0.84 s | **0.80 / 1.56 / 6.04 s** |
+| Window length, median / max | 4.29 / 4.85 s | 4.80 / **10.67 s** |
+| Probe phase, median | 0.44 s | 0.52 s |
+| Run duration, median | 101 s | 120 s |
+
+Collection is about 3× slower. With SmartMall idle afterwards, the Windows host still ran at
+**57 % CPU** on 8 logical CPUs, while the WSL guest and the containers were idle. The visible
+consumers were:
+- the Claude desktop app, about 17 % of the machine;
+- `UninstallMonitor`, about 6 %;
+- the rest was not attributable to a visible process.
+
+The same machine collected 3× faster during the precheck at night. The windows are therefore
+long because of **host CPU contention**, not because of the network or the code.
+
+### Is the 5 ms clock criterion too conservative? No
+
+Per-window steps over the 270 windows: below 1 ms ×229, 1–5 ms ×30, 5–10 ms ×5, 10–50 ms ×5,
+544 ms ×1.
+
+- **Rates:** a step of s ms changes a 4.3-s counter interval by s/4300. That is 0.12 % at 5 ms,
+  which is negligible.
+- **RTT:** `ping` timestamps with the realtime clock, so a backward step during an echo shortens
+  that RTT, and the delay analysis uses per-window **minimum** RTT. Measured on these runs, per
+  pair, against the same pair's other windows in the same phase:
+
+  | Step in window | Pair-windows | Deviation > 2 ms | Worst |
+  |---|---:|---:|---:|
+  | < 1 ms | 8163 | 1.49 % | — |
+  | 1–5 ms | 1057 | 1.80 % | — |
+  | 5–50 ms | 352 | **3.12 %** | **−8.0 ms** |
+
+  For example: run #083, a 23.9 ms step, gave −8.0, −4.7 and −4.2 ms; run #158, a 6.8 ms step,
+  gave −6.5 and −5.8 ms. A minimum RTT cannot fall below the propagation delay, so these are
+  corrupted measurements, and larger than the 2 ms G1 delay threshold.
+- **Conclusion:** the criterion rejects **genuinely unreliable delay measurements**. A 50 ms
+  tolerance (the window-length tolerance) would admit them. The criterion is kept unchanged.
+
+### Environment portability (assessment only)
+
+- **Portable as is:**
+  - the code is standard-library Python, with no machine-specific paths (enforced by a test);
+  - evidence is located through `paths.resolve` (repository, then `SMARTMALL_ARCHIVE`);
+  - configs, seeds, condition IDs, auditor, builder and retry logic are environment-independent;
+  - `clock_integrity` needs only `CLOCK_MONOTONIC_RAW`, which exists on any Linux.
+- **Required on the target:** Ubuntu 22.04 with Mininet 2.3.0, Open vSwitch 2.17 (RSTP),
+  iperf3 3.9, Python 3.10, root access and the OVS kernel module. No nested virtualisation is
+  needed, so a native host or an ordinary KVM cloud VM both work.
+- **Adaptation needed:** `scripts/check_clock.py` uses the Windows QPC as its reference. On Linux
+  it needs an NTP- or PTP-based reference, for example `sntp_offset.py` sampled over the gate.
+  This is a small, test-covered change.
+- **Methodology:** unchanged. But base RTTs and collection speed depend on the host, so **all 225
+  dataset runs should come from one environment**, with the environment fingerprint recorded. A
+  Phase 2 smoke test plus the 16-run precheck must pass on the new host first, as on WSL2.
+- **Evidence transfer:** the repository through git; the archive with `scripts/archive_evidence.py`
+  or rsync, verified by SHA-256. New raw data comes back the same way.
+
+### Decision options
+
+| | A. Continue under WSL2 with retries | B. Move data generation to native or remote Linux |
+|---|---|---|
+| Remaining runs | 15 not attempted + 15 retries (tranche 1), then 180 (tranches 2–5) | 225 (fresh, homogeneous) + 16 precheck + 2 smoke |
+| Expected invalid rate | ~50 % now (clock ~33 %, timing ~33 %). With an idle host, perhaps 10–25 % (clock only) | expected low; to be measured by the gate and the precheck |
+| Machine time | ~13–16 h at 50 % invalid, with retry rounds; ~8–9 h with an idle host | ~1–2 h setup and validation + ~6.5–7 h campaign |
+| Missing conditions | at 50 % per attempt with 3 attempts, ~12 % of keys still missing → limit exceptions needed | ~none expected |
+| Main risks | (1) residual Hyper-V time-sync steps cannot be removed without more host changes. (2) Contention depends on what else runs on the laptop (desktop apps, this assistant). (3) Accepted runs are filtered by host conditions; overruns correlate with load (40 Mb/s), which is a mild selection bias | (1) setup effort and package pinning. (2) Not comparable with the WSL2-era pilot (that is why all 225 runs are redone in one place). (3) Cloud cost (small) or the availability of a Linux box |
+| Benefit | No setup; the 15 valid runs could be reused (environment covariate recorded) | A reliable clock and dedicated CPU; a faster, cleaner campaign; reproducible elsewhere; the laptop is freed for Graph AI work |
+
+**Recommendation: B.** Generate the LARGE dataset on a dedicated Linux host, native or a cloud
+VM, with the unchanged code and methodology. Keep the 15 valid WSL2 runs as a cross-environment
+reference, outside the dataset.
+
+If A is chosen instead, run only with the laptop otherwise idle: browsers and desktop apps
+closed, and this assistant not working at the same time. The tranche command also needs a
+"resume" option for the 15 never-attempted conditions; `--retry-of` covers only attempted keys.
+
+**Preserved evidence:** all 30 raw folders, the manifest, the audits at collection
+(`data/audits/`), the re-audit, the stop record and the gate outputs. Nothing was deleted, no
+threshold changed, and no retry or new campaign was started.

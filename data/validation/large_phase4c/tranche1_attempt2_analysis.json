@@ -1,0 +1,4754 @@
+{
+ "auditor_sha256": "28ed72803c4366bc56ad8a97d19ed11e4110d815190c8ea8eaf621e5d03e4af9",
+ "campaign_id": "campaign_LARGE_phase4_dataset_20261130T181211Z_03563d",
+ "runs": [
+  {
+   "order": 1,
+   "condition_id": "c_9a453c20a3",
+   "flow": "F1",
+   "family": "link_failure_reroute",
+   "fault": "LINK_FAILURE L1",
+   "load": 5,
+   "experiment_id": "scn_20261130T181212Z_78e3e6",
+   "elapsed_s": 113.3,
+   "audit_at_collection": "PASS",
+   "audit_now": "PASS",
+   "failed_checks": [],
+   "categories": [],
+   "failed_detail": {},
+   "timing": {
+    "window_total_s": [
+     4.5863,
+     4.4499,
+     4.6216,
+     4.3339,
+     4.3481,
+     4.5578,
+     4.4632,
+     4.4534,
+     4.4052
+    ],
+    "before_collect_s": [
+     0.4265,
+     0.428,
+     0.533,
+     0.5118,
+     0.3713,
+     0.4774,
+     0.343,
+     0.5116,
+     0.5835
+    ],
+    "after_collect_s": [
+     0.5831,
+     0.4467,
+     0.619,
+     0.3308,
+     0.3492,
+     0.5548,
+     0.4634,
+     0.4532,
+     0.4022
+    ],
+    "probes_s": [
+     0.4621,
+     0.4471,
+     0.4532,
+     0.4573,
+     0.4471,
+     0.4524,
+     0.4742,
+     0.4461,
+     0.4555
+    ],
+    "lateness_s": [
+     0.0032,
+     0.0032,
+     0.0026,
+     0.0031,
+     -0.0012,
+     0.003,
+     -0.0001,
+     0.0002,
+     0.003
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     0.4263,
+     0.4277,
+     0.5328,
+     0.5117,
+     0.3712,
+     0.4773,
+     0.3429,
+     0.5114,
+     0.5833,
+     0.583,
+     0.4465,
+     0.6189,
+     0.3307,
+     0.3491,
+     0.5547,
+     0.4632,
+     0.4531,
+     0.4021
+    ],
+    "clock_steps_ms": [
+     -0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     -1.62,
+     0.0,
+     -3.08,
+     -0.04,
+     -0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0068,
+     0.0067,
+     0.0068,
+     0.0068,
+     0.0068,
+     0.0068,
+     0.0068,
+     0.009,
+     0.0068
+    ],
+    "rstp_poll_median_s": 0.0058,
+    "rstp_poll_max_s": 0.0384,
+    "guard_peak_pps": 704.6,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10001,
+      "freq_ppm": -49.254,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796062332.247349,
+      "mono": 14745.722812,
+      "raw": 14738.204451,
+      "span": 7.9e-06
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10001,
+      "freq_ppm": -31.934,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796062442.290698,
+      "mono": 14855.775402,
+      "raw": 14848.24974,
+      "span": 2.9e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 8,
+   "condition_id": "c_d1d68d9c2b",
+   "flow": "F1",
+   "family": "host_failure",
+   "fault": "NODE_FAILURE PC-SHOP-02",
+   "load": 5,
+   "experiment_id": "scn_20261130T181405Z_75f37d",
+   "elapsed_s": 103.4,
+   "audit_at_collection": "PASS",
+   "audit_now": "PASS",
+   "failed_checks": [],
+   "categories": [],
+   "failed_detail": {},
+   "timing": {
+    "window_total_s": [
+     4.6455,
+     4.3711,
+     4.362,
+     4.4328,
+     4.3831,
+     4.3798,
+     4.3965,
+     4.6293,
+     4.3788
+    ],
+    "before_collect_s": [
+     0.393,
+     0.5118,
+     0.4376,
+     0.3741,
+     0.5593,
+     0.5875,
+     0.6998,
+     0.442,
+     0.4843
+    ],
+    "after_collect_s": [
+     0.6443,
+     0.3679,
+     0.3589,
+     0.4316,
+     0.3828,
+     0.3787,
+     0.3937,
+     0.6269,
+     0.3756
+    ],
+    "probes_s": [
+     0.4442,
+     0.4612,
+     0.4939,
+     2.4233,
+     2.4166,
+     2.4128,
+     0.4688,
+     0.4607,
+     0.4492
+    ],
+    "lateness_s": [
+     0.0011,
+     0.0031,
+     0.0032,
+     0.0013,
+     0.0003,
+     0.0011,
+     0.0029,
+     0.0024,
+     0.0032
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     0.393,
+     0.5117,
+     0.4374,
+     0.374,
+     0.559,
+     0.5873,
+     0.6996,
+     0.4419,
+     0.4842,
+     0.6441,
+     0.3678,
+     0.3587,
+     0.4314,
+     0.3827,
+     0.3786,
+     0.3936,
+     0.6266,
+     0.3755
+    ],
+    "clock_steps_ms": [
+     -2.13,
+     -0.0,
+     0.0,
+     -0.0,
+     0.0,
+     -0.0,
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0065,
+     0.0066,
+     0.0066,
+     0.0067,
+     0.0067,
+     0.0066,
+     0.0068,
+     0.0068,
+     0.0068
+    ],
+    "rstp_poll_median_s": 0.0059,
+    "rstp_poll_max_s": 0.0523,
+    "guard_peak_pps": 760.2,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10001,
+      "freq_ppm": -31.856,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796062445.568484,
+      "mono": 14859.053192,
+      "raw": 14851.52731,
+      "span": 1.11e-05
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10001,
+      "freq_ppm": -32.192,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796062545.892381,
+      "mono": 14959.382685,
+      "raw": 14951.850093,
+      "span": 2.4e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 12,
+   "condition_id": "c_dc1a58a4f2",
+   "flow": "F1",
+   "family": "healthy",
+   "fault": "NONE",
+   "load": 40,
+   "experiment_id": "scn_20261130T181549Z_c34d39",
+   "elapsed_s": 105.7,
+   "audit_at_collection": "PASS",
+   "audit_now": "PASS",
+   "failed_checks": [],
+   "categories": [],
+   "failed_detail": {},
+   "timing": {
+    "window_total_s": [
+     4.8762,
+     4.6174,
+     4.833,
+     4.6366,
+     4.6893,
+     4.4458,
+     5.0053,
+     4.5701,
+     4.7172
+    ],
+    "before_collect_s": [
+     0.8195,
+     0.4658,
+     0.6424,
+     0.5714,
+     1.0721,
+     0.5734,
+     0.7697,
+     0.5857,
+     0.5972
+    ],
+    "after_collect_s": [
+     0.8742,
+     0.6143,
+     0.8301,
+     0.6359,
+     0.6867,
+     0.4413,
+     1.0033,
+     0.5691,
+     0.7142
+    ],
+    "probes_s": [
+     0.5234,
+     0.4516,
+     0.529,
+     0.4742,
+     0.4742,
+     0.4721,
+     0.5561,
+     0.4868,
+     0.4518
+    ],
+    "lateness_s": [
+     0.002,
+     0.0032,
+     0.003,
+     0.0007,
+     0.0026,
+     0.0045,
+     0.002,
+     0.001,
+     0.003
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     0.8194,
+     0.4656,
+     0.642,
+     0.5713,
+     1.0719,
+     0.573,
+     0.7695,
+     0.5855,
+     0.5971,
+     0.874,
+     0.6141,
+     0.8299,
+     0.6357,
+     0.6866,
+     0.4411,
+     1.0031,
+     0.569,
+     0.714
+    ],
+    "clock_steps_ms": [
+     0.0,
+     0.0,
+     0.0,
+     -2.31,
+     0.0,
+     -0.0,
+     0.0,
+     -2.01,
+     -0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0072,
+     0.0071,
+     0.007,
+     0.0057,
+     0.0063,
+     0.0065,
+     0.0068,
+     0.0065,
+     0.0066
+    ],
+    "rstp_poll_median_s": 0.0068,
+    "rstp_poll_max_s": 0.1547,
+    "guard_peak_pps": 7159.4,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10001,
+      "freq_ppm": -32.277,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796062549.023549,
+      "mono": 14962.516162,
+      "raw": 14954.983361,
+      "span": 8.6e-06
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10001,
+      "freq_ppm": -31.957,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796062650.54469,
+      "mono": 15064.043447,
+      "raw": 15056.503825,
+      "span": 4e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 15,
+   "condition_id": "c_dc051e7b70",
+   "flow": "F5",
+   "family": "latency",
+   "fault": "LINK_DELAY L29 {\"added_delay_ms\": 20.0}",
+   "load": 5,
+   "experiment_id": "scn_20261130T181735Z_15788d",
+   "elapsed_s": 119.9,
+   "audit_at_collection": "FAIL",
+   "audit_now": "FAIL",
+   "failed_checks": [
+    "window_durations",
+    "traffic_overlaps_windows",
+    "rtt_recovered_path_delay"
+   ],
+   "categories": [
+    "timing/overrun",
+    "network/other:rtt_recovered_path_delay"
+   ],
+   "failed_detail": {
+    "window_durations": "min=4.888 max=5.843",
+    "traffic_overlaps_windows": "w06 receiver interval coverage 0.1643",
+    "rtt_recovered_path_delay": "max |median(min RTT) recovered - healthy| over pairs = 2.718 ms"
+   },
+   "timing": {
+    "window_total_s": [
+     5.8429,
+     5.2109,
+     5.4338,
+     5.6777,
+     5.052,
+     5.1099,
+     4.941,
+     4.9227,
+     4.8884
+    ],
+    "before_collect_s": [
+     1.3787,
+     1.2011,
+     1.167,
+     1.0139,
+     1.9327,
+     1.0913,
+     1.0337,
+     0.8933,
+     0.9156
+    ],
+    "after_collect_s": [
+     1.8412,
+     1.2087,
+     1.4322,
+     1.6818,
+     1.0504,
+     1.1039,
+     0.9383,
+     0.9247,
+     0.8859
+    ],
+    "probes_s": [
+     0.8963,
+     0.6752,
+     0.6536,
+     0.5633,
+     0.572,
+     0.5769,
+     0.5673,
+     0.5399,
+     0.5747
+    ],
+    "lateness_s": [
+     0.0017,
+     0.0021,
+     0.0015,
+     -0.0041,
+     0.0016,
+     0.006,
+     0.0026,
+     -0.002,
+     0.0025
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     1.3785,
+     1.2008,
+     1.1668,
+     1.0138,
+     1.9325,
+     1.0908,
+     1.0334,
+     0.8931,
+     0.9154,
+     1.8411,
+     1.2086,
+     1.4321,
+     1.6816,
+     1.0503,
+     1.1038,
+     0.9382,
+     0.9246,
+     0.8853
+    ],
+    "clock_steps_ms": [
+     -0.01,
+     0.0,
+     -0.0,
+     -4.65,
+     0.0,
+     -0.0,
+     0.0,
+     -3.76,
+     -0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0067,
+     0.0072,
+     0.0078,
+     0.007,
+     0.0086,
+     0.1386,
+     0.0078,
+     -0.0024,
+     -0.0068
+    ],
+    "rstp_poll_median_s": 0.0083,
+    "rstp_poll_max_s": 0.2325,
+    "guard_peak_pps": 1138.2,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10001,
+      "freq_ppm": -30.232,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796062655.465351,
+      "mono": 15068.964111,
+      "raw": 15061.424151,
+      "span": 9.3e-06
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10001,
+      "freq_ppm": -19.362,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796062770.354125,
+      "mono": 15183.869804,
+      "raw": 15176.313065,
+      "span": 6.2e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 17,
+   "condition_id": "c_ef5f33caa7",
+   "flow": "F2",
+   "family": "latency",
+   "fault": "LINK_DELAY L28 {\"added_delay_ms\": 20.0}",
+   "load": 5,
+   "experiment_id": "scn_20261130T181937Z_3467e7",
+   "elapsed_s": 120.9,
+   "audit_at_collection": "FAIL",
+   "audit_now": "FAIL",
+   "failed_checks": [
+    "clock_integrity"
+   ],
+   "categories": [
+    "clock_integrity"
+   ],
+   "failed_detail": {
+    "clock_integrity": "max |step|=0.0114s (tol 0.005), max |rate dev|=0.089% (tol 0.2%); w04: realtime step -0.0114s; w08: realtime step -0.0051s"
+   },
+   "timing": {
+    "window_total_s": [
+     4.8969,
+     5.4179,
+     5.3793,
+     5.0225,
+     4.8633,
+     4.928,
+     5.4612,
+     5.084,
+     5.109
+    ],
+    "before_collect_s": [
+     1.0853,
+     0.926,
+     1.0311,
+     1.2085,
+     1.1531,
+     0.9151,
+     1.021,
+     1.3121,
+     1.1779
+    ],
+    "after_collect_s": [
+     0.8942,
+     1.4161,
+     1.3776,
+     1.0326,
+     0.8608,
+     0.9265,
+     1.4587,
+     1.0869,
+     1.1066
+    ],
+    "probes_s": [
+     0.5497,
+     0.4886,
+     0.5746,
+     0.5577,
+     0.524,
+     0.5306,
+     0.6001,
+     0.5455,
+     0.5918
+    ],
+    "lateness_s": [
+     0.0027,
+     0.0018,
+     0.0017,
+     -0.0101,
+     0.0024,
+     0.0016,
+     0.0025,
+     -0.0029,
+     0.0023
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     1.0851,
+     0.9258,
+     1.0305,
+     1.2084,
+     1.1528,
+     0.9146,
+     1.0209,
+     1.3118,
+     1.1776,
+     0.894,
+     1.416,
+     1.3772,
+     1.0323,
+     0.8605,
+     0.9258,
+     1.4586,
+     1.0867,
+     1.1065
+    ],
+    "clock_steps_ms": [
+     0.0,
+     0.0,
+     -0.0,
+     -11.36,
+     -0.0,
+     -0.0,
+     0.0,
+     -5.12,
+     -0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0112,
+     0.0124,
+     0.0136,
+     0.0125,
+     0.0802,
+     0.0893,
+     0.0136,
+     0.01,
+     0.0063
+    ],
+    "rstp_poll_median_s": 0.009,
+    "rstp_poll_max_s": 0.1092,
+    "guard_peak_pps": 697.8,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10001,
+      "freq_ppm": 24.415,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796062777.771338,
+      "mono": 15191.287022,
+      "raw": 15183.729484,
+      "span": 1.3e-05
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10003,
+      "freq_ppm": -36.695,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796062890.043277,
+      "mono": 15303.583646,
+      "raw": 15296.00189,
+      "span": 9.4e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 30,
+   "condition_id": "c_f95d16c62c",
+   "flow": "F1",
+   "family": "switch_failure",
+   "fault": "NODE_FAILURE DSW-3",
+   "load": 5,
+   "experiment_id": "scn_20261130T182138Z_75a406",
+   "elapsed_s": 129.6,
+   "audit_at_collection": "PASS",
+   "audit_now": "PASS",
+   "failed_checks": [],
+   "categories": [],
+   "failed_detail": {},
+   "timing": {
+    "window_total_s": [
+     4.5931,
+     4.728,
+     4.5596,
+     4.6831,
+     4.4762,
+     4.4797,
+     5.3778,
+     4.6803,
+     4.7576
+    ],
+    "before_collect_s": [
+     0.8118,
+     0.5806,
+     0.6143,
+     0.5882,
+     0.7141,
+     0.6068,
+     1.1588,
+     1.1401,
+     0.7082
+    ],
+    "after_collect_s": [
+     0.5904,
+     0.7254,
+     0.5567,
+     0.6816,
+     0.4768,
+     0.4771,
+     1.3753,
+     0.6779,
+     0.7547
+    ],
+    "probes_s": [
+     0.4671,
+     0.4656,
+     0.5422,
+     0.5501,
+     0.5772,
+     0.6061,
+     0.5317,
+     0.5203,
+     0.5158
+    ],
+    "lateness_s": [
+     0.0027,
+     0.0026,
+     0.0029,
+     0.0015,
+     -0.0006,
+     0.0026,
+     0.0025,
+     0.0024,
+     0.0029
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     0.8117,
+     0.5804,
+     0.6141,
+     0.5878,
+     0.7138,
+     0.6065,
+     1.1586,
+     1.1399,
+     0.7079,
+     0.5903,
+     0.7253,
+     0.5565,
+     0.6812,
+     0.4767,
+     0.477,
+     1.3749,
+     0.6778,
+     0.7546
+    ],
+    "clock_steps_ms": [
+     0.0,
+     -0.01,
+     -0.0,
+     -0.0,
+     -2.78,
+     0.0,
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0131,
+     0.0134,
+     0.0135,
+     0.0135,
+     0.0125,
+     0.0127,
+     0.0121,
+     0.0128,
+     0.0128
+    ],
+    "rstp_poll_median_s": 0.0076,
+    "rstp_poll_max_s": 0.0663,
+    "guard_peak_pps": 932.2,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10003,
+      "freq_ppm": -82.032,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796062898.194271,
+      "mono": 15311.734644,
+      "raw": 15304.150937,
+      "span": 1.37e-05
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10000,
+      "freq_ppm": 124.383,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796063022.442937,
+      "mono": 15435.998544,
+      "raw": 15428.401366,
+      "span": 5.8e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 31,
+   "condition_id": "c_59ef0419af",
+   "flow": "F2",
+   "family": "silent_switch",
+   "fault": "SWITCH_BLACKHOLE SW-SECURITY",
+   "load": 5,
+   "experiment_id": "scn_20261130T182347Z_8b0a19",
+   "elapsed_s": 110.3,
+   "audit_at_collection": "PASS",
+   "audit_now": "PASS",
+   "failed_checks": [],
+   "categories": [],
+   "failed_detail": {},
+   "timing": {
+    "window_total_s": [
+     4.5862,
+     4.4897,
+     4.4179,
+     4.4015,
+     4.4478,
+     4.4769,
+     4.9353,
+     4.955,
+     4.7906
+    ],
+    "before_collect_s": [
+     0.7138,
+     0.5788,
+     0.4215,
+     0.4794,
+     0.4923,
+     0.5894,
+     1.0075,
+     0.8241,
+     0.9285
+    ],
+    "after_collect_s": [
+     0.5834,
+     0.4872,
+     0.415,
+     0.4031,
+     0.4473,
+     0.4758,
+     0.9327,
+     0.9563,
+     0.7881
+    ],
+    "probes_s": [
+     0.49,
+     0.4883,
+     0.4503,
+     2.4295,
+     2.4378,
+     2.4393,
+     0.4899,
+     0.5126,
+     0.6203
+    ],
+    "lateness_s": [
+     0.0029,
+     0.0024,
+     0.0029,
+     -0.0016,
+     0.0005,
+     0.001,
+     0.0026,
+     -0.0012,
+     0.0025
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     0.7136,
+     0.5786,
+     0.4213,
+     0.4794,
+     0.492,
+     0.5893,
+     1.0073,
+     0.8238,
+     0.9281,
+     0.5832,
+     0.4871,
+     0.4149,
+     0.4031,
+     0.4471,
+     0.4757,
+     0.9326,
+     0.9561,
+     0.7879
+    ],
+    "clock_steps_ms": [
+     0.0,
+     -0.0,
+     0.0,
+     -2.75,
+     -0.0,
+     -0.0,
+     0.0,
+     -4.0,
+     -0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0124,
+     0.0123,
+     0.0123,
+     0.0113,
+     0.0112,
+     0.0123,
+     0.008,
+     0.0101,
+     0.0117
+    ],
+    "rstp_poll_median_s": 0.0078,
+    "rstp_poll_max_s": 0.0693,
+    "guard_peak_pps": 694.8,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 5,
+      "tick": 10000,
+      "freq_ppm": 124.383,
+      "status": 8256
+     },
+     "triplet": {
+      "real": 1796063027.084341,
+      "mono": 15440.64293,
+      "raw": 15433.045178,
+      "span": 1.28e-05
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10000,
+      "freq_ppm": 120.961,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796063131.226839,
+      "mono": 15544.796254,
+      "raw": 15537.186663,
+      "span": 3.8e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 32,
+   "condition_id": "c_5ad32e20cb",
+   "flow": null,
+   "family": "healthy",
+   "fault": "NONE",
+   "load": 0,
+   "experiment_id": "scn_20261130T182538Z_3f38ca",
+   "elapsed_s": 92.8,
+   "audit_at_collection": "PASS",
+   "audit_now": "PASS",
+   "failed_checks": [],
+   "categories": [],
+   "failed_detail": {},
+   "timing": {
+    "window_total_s": [
+     4.5032,
+     4.641,
+     4.5435,
+     4.5669,
+     4.5517,
+     4.6019,
+     4.6935,
+     4.9661,
+     4.6105
+    ],
+    "before_collect_s": [
+     0.9501,
+     0.562,
+     0.5634,
+     0.4933,
+     0.5152,
+     0.6182,
+     0.7011,
+     0.4478,
+     0.8124
+    ],
+    "after_collect_s": [
+     0.5006,
+     0.6404,
+     0.5415,
+     0.5637,
+     0.5486,
+     0.6025,
+     0.6905,
+     0.9628,
+     0.6088
+    ],
+    "probes_s": [
+     0.5474,
+     0.46,
+     0.4867,
+     0.451,
+     0.4902,
+     0.4699,
+     0.5162,
+     0.4531,
+     0.4837
+    ],
+    "lateness_s": [
+     0.0026,
+     0.0006,
+     0.002,
+     0.0032,
+     0.0031,
+     -0.0007,
+     0.0029,
+     0.0033,
+     0.0017
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     0.9499,
+     0.5618,
+     0.5631,
+     0.4933,
+     0.515,
+     0.6179,
+     0.701,
+     0.4476,
+     0.8122,
+     0.5005,
+     0.6403,
+     0.5413,
+     0.5636,
+     0.5485,
+     0.6024,
+     0.6904,
+     0.9627,
+     0.6087
+    ],
+    "clock_steps_ms": [
+     0.0,
+     -0.0,
+     -0.0,
+     0.0,
+     0.0,
+     -3.64,
+     -0.0,
+     -0.0,
+     0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0105,
+     0.0117,
+     0.0118,
+     0.0119,
+     0.0115,
+     0.0113,
+     0.0098,
+     0.012,
+     0.0121
+    ],
+    "rstp_poll_median_s": 0.0066,
+    "rstp_poll_max_s": 0.1182,
+    "guard_peak_pps": 133.1,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10000,
+      "freq_ppm": 120.859,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796063138.074512,
+      "mono": 15551.643933,
+      "raw": 15544.03352,
+      "span": 1.64e-05
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10000,
+      "freq_ppm": 120.272,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796063226.314119,
+      "mono": 15639.894059,
+      "raw": 15632.273496,
+      "span": 3e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 45,
+   "condition_id": "c_2280c49ce7",
+   "flow": "F4",
+   "family": "host_failure",
+   "fault": "NODE_FAILURE SRV-MONITOR",
+   "load": 5,
+   "experiment_id": "scn_20261130T182710Z_1b3938",
+   "elapsed_s": 107.1,
+   "audit_at_collection": "PASS",
+   "audit_now": "PASS",
+   "failed_checks": [],
+   "categories": [],
+   "failed_detail": {},
+   "timing": {
+    "window_total_s": [
+     4.6007,
+     4.5286,
+     4.7022,
+     4.4142,
+     4.5873,
+     4.6483,
+     4.8495,
+     4.6853,
+     4.703
+    ],
+    "before_collect_s": [
+     0.5083,
+     0.5592,
+     0.4972,
+     0.478,
+     0.4625,
+     0.5629,
+     0.775,
+     0.896,
+     0.713
+    ],
+    "after_collect_s": [
+     0.6004,
+     0.5255,
+     0.7016,
+     0.4132,
+     0.5892,
+     0.6473,
+     0.8492,
+     0.6835,
+     0.704
+    ],
+    "probes_s": [
+     0.4591,
+     0.4908,
+     0.4602,
+     2.4492,
+     2.4483,
+     2.4812,
+     0.5577,
+     0.5227,
+     0.5175
+    ],
+    "lateness_s": [
+     0.0003,
+     0.0031,
+     0.0007,
+     0.0009,
+     -0.0019,
+     0.001,
+     0.0003,
+     0.0018,
+     -0.001
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     0.5081,
+     0.5589,
+     0.497,
+     0.4779,
+     0.4624,
+     0.5627,
+     0.7749,
+     0.8955,
+     0.7128,
+     0.6003,
+     0.5254,
+     0.7014,
+     0.4131,
+     0.5891,
+     0.6471,
+     0.849,
+     0.6834,
+     0.7039
+    ],
+    "clock_steps_ms": [
+     -0.0,
+     -0.0,
+     -0.0,
+     -0.0,
+     -3.1,
+     0.0,
+     -0.0,
+     -0.0,
+     -3.62
+    ],
+    "clock_rate_dev_pct": [
+     0.0122,
+     0.0121,
+     0.0121,
+     0.0121,
+     0.0123,
+     0.012,
+     0.012,
+     0.012,
+     0.0117
+    ],
+    "rstp_poll_median_s": 0.007,
+    "rstp_poll_max_s": 0.0861,
+    "guard_peak_pps": 4753.8,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10000,
+      "freq_ppm": 120.272,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796063230.597034,
+      "mono": 15644.176978,
+      "raw": 15636.555904,
+      "span": 1e-05
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10000,
+      "freq_ppm": 113.571,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796063334.122185,
+      "mono": 15747.71595,
+      "raw": 15740.08258,
+      "span": 3.1e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 47,
+   "condition_id": "c_50745c6a86",
+   "flow": "F5",
+   "family": "packet_loss",
+   "fault": "LINK_LOSS L29 {\"loss_pct\": 5.0}",
+   "load": 5,
+   "experiment_id": "scn_20261130T182858Z_1667ad",
+   "elapsed_s": 106.1,
+   "audit_at_collection": "PASS",
+   "audit_now": "PASS",
+   "failed_checks": [],
+   "categories": [],
+   "failed_detail": {},
+   "timing": {
+    "window_total_s": [
+     5.1297,
+     4.5894,
+     4.6346,
+     4.7849,
+     4.6871,
+     4.9359,
+     4.8092,
+     4.4722,
+     4.4235
+    ],
+    "before_collect_s": [
+     0.7669,
+     0.6455,
+     0.5845,
+     0.7904,
+     0.7479,
+     0.8514,
+     0.6692,
+     0.5042,
+     0.7078
+    ],
+    "after_collect_s": [
+     1.1269,
+     0.5914,
+     0.6316,
+     0.7833,
+     0.6866,
+     0.9346,
+     0.8062,
+     0.4695,
+     0.4206
+    ],
+    "probes_s": [
+     0.479,
+     0.4862,
+     0.4952,
+     0.6294,
+     0.7484,
+     0.684,
+     0.4876,
+     0.489,
+     0.4643
+    ],
+    "lateness_s": [
+     0.0028,
+     -0.002,
+     0.003,
+     0.0015,
+     0.0005,
+     0.0014,
+     0.0029,
+     0.0027,
+     0.0029
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     0.7668,
+     0.6453,
+     0.5842,
+     0.7903,
+     0.7476,
+     0.8512,
+     0.669,
+     0.5039,
+     0.7076,
+     1.1225,
+     0.5913,
+     0.6315,
+     0.7832,
+     0.6864,
+     0.9342,
+     0.8061,
+     0.4694,
+     0.4205
+    ],
+    "clock_steps_ms": [
+     -0.0,
+     -4.2,
+     0.02,
+     0.0,
+     0.0,
+     -0.0,
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0102,
+     0.0092,
+     0.0088,
+     0.0109,
+     0.0119,
+     0.0121,
+     0.0113,
+     0.0117,
+     0.0118
+    ],
+    "rstp_poll_median_s": 0.0069,
+    "rstp_poll_max_s": 0.1018,
+    "guard_peak_pps": 966.7,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10000,
+      "freq_ppm": 117.698,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796063338.255823,
+      "mono": 15751.849593,
+      "raw": 15744.215745,
+      "span": 1.13e-05
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10000,
+      "freq_ppm": 110.129,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796063441.076719,
+      "mono": 15854.681062,
+      "raw": 15847.035823,
+      "span": 4e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 48,
+   "condition_id": "c_79bb32f929",
+   "flow": "F2",
+   "family": "packet_loss",
+   "fault": "LINK_LOSS L28 {\"loss_pct\": 5.0}",
+   "load": 5,
+   "experiment_id": "scn_20261130T183044Z_083932",
+   "elapsed_s": 104.7,
+   "audit_at_collection": "PASS",
+   "audit_now": "PASS",
+   "failed_checks": [],
+   "categories": [],
+   "failed_detail": {},
+   "timing": {
+    "window_total_s": [
+     4.8759,
+     4.5006,
+     4.6272,
+     4.624,
+     4.632,
+     4.684,
+     4.541,
+     4.684,
+     4.8009
+    ],
+    "before_collect_s": [
+     0.8402,
+     0.7198,
+     0.5398,
+     0.5105,
+     0.5031,
+     0.9957,
+     0.5324,
+     1.003,
+     0.5872
+    ],
+    "after_collect_s": [
+     0.8737,
+     0.499,
+     0.6241,
+     0.6166,
+     0.6327,
+     0.6824,
+     0.5379,
+     0.6817,
+     0.8023
+    ],
+    "probes_s": [
+     0.5609,
+     0.6144,
+     0.4504,
+     0.6175,
+     0.6646,
+     0.6724,
+     0.4702,
+     0.4989,
+     0.4928
+    ],
+    "lateness_s": [
+     0.0022,
+     0.0016,
+     0.0031,
+     0.0075,
+     -0.0008,
+     0.0017,
+     0.0031,
+     0.0023,
+     -0.0014
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     0.84,
+     0.7196,
+     0.5397,
+     0.5103,
+     0.5027,
+     0.9955,
+     0.5322,
+     1.0028,
+     0.587,
+     0.8736,
+     0.4988,
+     0.624,
+     0.6164,
+     0.6326,
+     0.6822,
+     0.5378,
+     0.6815,
+     0.8021
+    ],
+    "clock_steps_ms": [
+     -0.0,
+     -0.0,
+     -0.0,
+     0.0,
+     -3.74,
+     0.0,
+     -0.0,
+     0.0,
+     -3.64
+    ],
+    "clock_rate_dev_pct": [
+     0.0115,
+     0.0116,
+     0.0113,
+     0.0098,
+     0.0086,
+     0.0111,
+     0.0116,
+     0.0115,
+     0.0112
+    ],
+    "rstp_poll_median_s": 0.0065,
+    "rstp_poll_max_s": 0.1252,
+    "guard_peak_pps": 601.7,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10000,
+      "freq_ppm": 110.129,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796063444.10691,
+      "mono": 15857.711256,
+      "raw": 15850.065686,
+      "span": 1.06e-05
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10002,
+      "freq_ppm": -84.729,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796063545.750421,
+      "mono": 15959.368628,
+      "raw": 15951.711693,
+      "span": 2.4e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 64,
+   "condition_id": "c_96f7601aa8",
+   "flow": "F3",
+   "family": "healthy",
+   "fault": "NONE",
+   "load": 40,
+   "experiment_id": "scn_20261130T183229Z_8fa1d8",
+   "elapsed_s": 110.4,
+   "audit_at_collection": "PASS",
+   "audit_now": "PASS",
+   "failed_checks": [],
+   "categories": [],
+   "failed_detail": {},
+   "timing": {
+    "window_total_s": [
+     4.9667,
+     5.1159,
+     5.1585,
+     4.5428,
+     4.7298,
+     4.5634,
+     4.6397,
+     5.0721,
+     4.9465
+    ],
+    "before_collect_s": [
+     0.6447,
+     0.5884,
+     0.6954,
+     0.7878,
+     0.4806,
+     0.7698,
+     0.8567,
+     0.8914,
+     0.7981
+    ],
+    "after_collect_s": [
+     0.9645,
+     1.1157,
+     1.1556,
+     0.54,
+     0.7267,
+     0.5608,
+     0.6376,
+     1.0694,
+     0.9438
+    ],
+    "probes_s": [
+     0.5145,
+     0.4727,
+     0.5155,
+     0.4706,
+     0.4592,
+     0.4728,
+     0.5265,
+     0.5989,
+     0.4751
+    ],
+    "lateness_s": [
+     0.0021,
+     0.0002,
+     0.003,
+     0.0028,
+     0.0031,
+     0.0026,
+     0.0021,
+     0.0026,
+     0.0027
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     0.6445,
+     0.5882,
+     0.6952,
+     0.7877,
+     0.4804,
+     0.7693,
+     0.8565,
+     0.8778,
+     0.7979,
+     0.9644,
+     1.1155,
+     1.1554,
+     0.5399,
+     0.7265,
+     0.5607,
+     0.6375,
+     1.0693,
+     0.9435
+    ],
+    "clock_steps_ms": [
+     -3.15,
+     0.0,
+     -0.0,
+     0.0,
+     -0.0,
+     0.0,
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0083,
+     0.0093,
+     0.0113,
+     0.0114,
+     0.0113,
+     0.0113,
+     0.0109,
+     0.0108,
+     0.0108
+    ],
+    "rstp_poll_median_s": 0.0073,
+    "rstp_poll_max_s": 0.0983,
+    "guard_peak_pps": 7728.8,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10002,
+      "freq_ppm": -84.729,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796063549.137353,
+      "mono": 15962.755563,
+      "raw": 15955.098241,
+      "span": 9e-06
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10000,
+      "freq_ppm": 106.498,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796063652.663587,
+      "mono": 16066.291025,
+      "raw": 16058.623181,
+      "span": 3.6e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 75,
+   "condition_id": "c_8b4da00858",
+   "flow": "F4",
+   "family": "link_failure_standby",
+   "fault": "LINK_FAILURE L40",
+   "load": 5,
+   "experiment_id": "scn_20261130T183419Z_d8bf8b",
+   "elapsed_s": 122.2,
+   "audit_at_collection": "PASS",
+   "audit_now": "PASS",
+   "failed_checks": [],
+   "categories": [],
+   "failed_detail": {},
+   "timing": {
+    "window_total_s": [
+     4.5791,
+     4.6636,
+     4.549,
+     4.4701,
+     4.4747,
+     4.6849,
+     4.5698,
+     4.7428,
+     4.5875
+    ],
+    "before_collect_s": [
+     0.4714,
+     0.5031,
+     0.5962,
+     0.4499,
+     0.6906,
+     0.6852,
+     0.7863,
+     0.597,
+     0.537
+    ],
+    "after_collect_s": [
+     0.5762,
+     0.6604,
+     0.546,
+     0.4686,
+     0.4717,
+     0.6845,
+     0.5671,
+     0.7398,
+     0.5846
+    ],
+    "probes_s": [
+     0.4806,
+     0.4617,
+     0.4574,
+     0.4537,
+     0.5191,
+     0.5482,
+     0.5362,
+     0.5075,
+     0.4835
+    ],
+    "lateness_s": [
+     0.0029,
+     0.0032,
+     0.003,
+     0.0015,
+     0.003,
+     0.0004,
+     0.0026,
+     0.003,
+     0.0029
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     0.4712,
+     0.503,
+     0.596,
+     0.4498,
+     0.6904,
+     0.6849,
+     0.786,
+     0.5967,
+     0.5368,
+     0.5761,
+     0.6602,
+     0.5459,
+     0.4685,
+     0.4716,
+     0.6843,
+     0.5669,
+     0.7396,
+     0.5845
+    ],
+    "clock_steps_ms": [
+     0.0,
+     -0.0,
+     -0.0,
+     -0.0,
+     -0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0111,
+     0.0111,
+     0.0097,
+     0.01,
+     0.0104,
+     0.0107,
+     0.0106,
+     0.0107,
+     0.0106
+    ],
+    "rstp_poll_median_s": 0.0068,
+    "rstp_poll_max_s": 0.0694,
+    "guard_peak_pps": 622.3,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 5,
+      "tick": 10000,
+      "freq_ppm": 105.936,
+      "status": 8256
+     },
+     "triplet": {
+      "real": 1796063659.751186,
+      "mono": 16073.382839,
+      "raw": 16065.714246,
+      "span": 1.26e-05
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 5,
+      "tick": 10000,
+      "freq_ppm": 101.42,
+      "status": 8256
+     },
+     "triplet": {
+      "real": 1796063778.525455,
+      "mono": 16192.169069,
+      "raw": 16184.487699,
+      "span": 2.6e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 81,
+   "condition_id": "c_606677b6f7",
+   "flow": "F2",
+   "family": "healthy",
+   "fault": "NONE",
+   "load": 5,
+   "experiment_id": "scn_20261130T183622Z_161da3",
+   "elapsed_s": 106.1,
+   "audit_at_collection": "PASS",
+   "audit_now": "PASS",
+   "failed_checks": [],
+   "categories": [],
+   "failed_detail": {},
+   "timing": {
+    "window_total_s": [
+     4.7993,
+     4.5282,
+     4.7501,
+     4.641,
+     4.6373,
+     4.5151,
+     4.4361,
+     4.4413,
+     4.5219
+    ],
+    "before_collect_s": [
+     0.8323,
+     0.8353,
+     0.7703,
+     0.6404,
+     0.7404,
+     0.7265,
+     0.4602,
+     0.5514,
+     0.6973
+    ],
+    "after_collect_s": [
+     0.7966,
+     0.5254,
+     0.7454,
+     0.6387,
+     0.6353,
+     0.5124,
+     0.4364,
+     0.4382,
+     0.519
+    ],
+    "probes_s": [
+     0.5052,
+     0.4766,
+     0.4971,
+     0.4705,
+     0.5134,
+     0.4702,
+     0.4487,
+     0.4586,
+     0.4749
+    ],
+    "lateness_s": [
+     0.0027,
+     0.0028,
+     0.0047,
+     0.0023,
+     0.0021,
+     0.0028,
+     -0.0003,
+     0.0031,
+     0.0029
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     0.8322,
+     0.835,
+     0.7701,
+     0.6403,
+     0.74,
+     0.7263,
+     0.4601,
+     0.5512,
+     0.6971,
+     0.7964,
+     0.5253,
+     0.7452,
+     0.6386,
+     0.6351,
+     0.5122,
+     0.4364,
+     0.4381,
+     0.5187
+    ],
+    "clock_steps_ms": [
+     -0.0,
+     -0.0,
+     0.99,
+     -0.0,
+     -0.0,
+     0.0,
+     -3.49,
+     -0.0,
+     -0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0108,
+     0.0108,
+     0.0109,
+     0.0111,
+     0.011,
+     0.0109,
+     0.0104,
+     0.0104,
+     0.0105
+    ],
+    "rstp_poll_median_s": 0.0068,
+    "rstp_poll_max_s": 0.1636,
+    "guard_peak_pps": 731.0,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 5,
+      "tick": 10000,
+      "freq_ppm": 101.42,
+      "status": 8256
+     },
+     "triplet": {
+      "real": 1796063782.350766,
+      "mono": 16195.994384,
+      "raw": 16188.312629,
+      "span": 9.8e-06
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10000,
+      "freq_ppm": 105.938,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796063884.842069,
+      "mono": 16298.49523,
+      "raw": 16290.802553,
+      "span": 2.8e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 82,
+   "condition_id": "c_8cb0fbdcb8",
+   "flow": "F3",
+   "family": "packet_loss",
+   "fault": "LINK_LOSS L14 {\"loss_pct\": 5.0}",
+   "load": 5,
+   "experiment_id": "scn_20261130T183808Z_a024d8",
+   "elapsed_s": 112.7,
+   "audit_at_collection": "PASS",
+   "audit_now": "PASS",
+   "failed_checks": [],
+   "categories": [],
+   "failed_detail": {},
+   "timing": {
+    "window_total_s": [
+     4.7128,
+     4.4545,
+     4.5486,
+     4.7424,
+     4.7969,
+     4.6436,
+     4.8685,
+     4.9206,
+     5.0562
+    ],
+    "before_collect_s": [
+     0.6459,
+     0.5151,
+     0.517,
+     0.6513,
+     0.9051,
+     0.6034,
+     1.0273,
+     0.4977,
+     0.9414
+    ],
+    "after_collect_s": [
+     0.7099,
+     0.4514,
+     0.5454,
+     0.7405,
+     0.7944,
+     0.6442,
+     0.8659,
+     0.9195,
+     1.0536
+    ],
+    "probes_s": [
+     0.4723,
+     0.4501,
+     0.4507,
+     0.638,
+     0.6429,
+     0.6444,
+     0.468,
+     0.4749,
+     0.5723
+    ],
+    "lateness_s": [
+     0.003,
+     0.0031,
+     0.0032,
+     0.0019,
+     0.0025,
+     -0.0006,
+     0.0026,
+     0.0011,
+     0.0026
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     0.6457,
+     0.515,
+     0.5169,
+     0.6512,
+     0.9049,
+     0.6032,
+     1.0272,
+     0.4974,
+     0.9409,
+     0.7097,
+     0.4513,
+     0.5453,
+     0.7404,
+     0.7942,
+     0.6441,
+     0.8657,
+     0.9193,
+     1.0535
+    ],
+    "clock_steps_ms": [
+     -0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     0.0,
+     -3.44,
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0104,
+     0.0106,
+     0.0106,
+     0.0104,
+     0.0097,
+     0.0093,
+     0.0105,
+     0.0105,
+     0.0099
+    ],
+    "rstp_poll_median_s": 0.0069,
+    "rstp_poll_max_s": 0.0823,
+    "guard_peak_pps": 891.5,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10000,
+      "freq_ppm": 105.938,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796063888.721044,
+      "mono": 16302.37421,
+      "raw": 16294.681128,
+      "span": 1.44e-05
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10000,
+      "freq_ppm": 107.903,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796063993.440274,
+      "mono": 16407.106725,
+      "raw": 16399.402964,
+      "span": 2.7e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 83,
+   "condition_id": "c_0660f54872",
+   "flow": "F3",
+   "family": "congestion",
+   "fault": "LINK_BANDWIDTH L6 {\"bw_mbps\": 20.0, \"queue_pkts\": 100}",
+   "load": 40,
+   "experiment_id": "scn_20261130T184004Z_16df54",
+   "elapsed_s": 121.7,
+   "audit_at_collection": "FAIL",
+   "audit_now": "FAIL",
+   "failed_checks": [
+    "clock_integrity",
+    "rtt_recovered_path_delay"
+   ],
+   "categories": [
+    "clock_integrity",
+    "network/other:rtt_recovered_path_delay"
+   ],
+   "failed_detail": {
+    "clock_integrity": "max |step|=0.0239s (tol 0.005), max |rate dev|=0.011% (tol 0.2%); w08: realtime step -0.0239s",
+    "rtt_recovered_path_delay": "max |median(min RTT) recovered - healthy| over pairs = 6.393 ms"
+   },
+   "timing": {
+    "window_total_s": [
+     5.3494,
+     5.438,
+     5.2924,
+     5.0506,
+     4.7209,
+     4.8895,
+     5.226,
+     5.1832,
+     5.2908
+    ],
+    "before_collect_s": [
+     0.7624,
+     1.1308,
+     1.5486,
+     1.4915,
+     0.8696,
+     1.1443,
+     1.3366,
+     1.1306,
+     1.4832
+    ],
+    "after_collect_s": [
+     1.3466,
+     1.4264,
+     1.2913,
+     1.0441,
+     0.7195,
+     0.889,
+     1.224,
+     1.1828,
+     1.2892
+    ],
+    "probes_s": [
+     0.5451,
+     0.7011,
+     0.6171,
+     2.4764,
+     2.5505,
+     2.4311,
+     0.7118,
+     0.5738,
+     0.6854
+    ],
+    "lateness_s": [
+     0.0028,
+     0.0116,
+     0.0011,
+     0.0065,
+     0.0014,
+     0.0005,
+     0.0021,
+     0.0004,
+     0.0015
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     0.7622,
+     1.1306,
+     1.5481,
+     1.4913,
+     0.8694,
+     1.144,
+     1.3365,
+     1.1304,
+     1.483,
+     1.3464,
+     1.4263,
+     1.2879,
+     1.0439,
+     0.7194,
+     0.8889,
+     1.2238,
+     1.1827,
+     1.2891
+    ],
+    "clock_steps_ms": [
+     -0.0,
+     -0.0,
+     0.0,
+     -3.33,
+     -0.0,
+     0.0,
+     -0.02,
+     -23.9,
+     -0.02
+    ],
+    "clock_rate_dev_pct": [
+     0.0111,
+     0.0112,
+     0.011,
+     0.0104,
+     0.0105,
+     0.0106,
+     0.0106,
+     0.0109,
+     0.0104
+    ],
+    "rstp_poll_median_s": 0.0094,
+    "rstp_poll_max_s": 0.3686,
+    "guard_peak_pps": 8308.8,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10000,
+      "freq_ppm": 115.032,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796064004.94577,
+      "mono": 16418.612225,
+      "raw": 16410.9072,
+      "span": 1.15e-05
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10029,
+      "freq_ppm": -11.897,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796064117.179278,
+      "mono": 16530.879907,
+      "raw": 16523.152841,
+      "span": 4e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 94,
+   "condition_id": "c_c6a3df7b70",
+   "flow": "F1",
+   "family": "switch_failure",
+   "fault": "NODE_FAILURE SW-RETAIL-A",
+   "load": 5,
+   "experiment_id": "scn_20261130T184206Z_f01e64",
+   "elapsed_s": 117.6,
+   "audit_at_collection": "FAIL",
+   "audit_now": "FAIL",
+   "failed_checks": [
+    "clock_integrity"
+   ],
+   "categories": [
+    "clock_integrity"
+   ],
+   "failed_detail": {
+    "clock_integrity": "max |step|=0.0086s (tol 0.005), max |rate dev|=0.016% (tol 0.2%); w09: realtime step -0.0086s"
+   },
+   "timing": {
+    "window_total_s": [
+     4.9592,
+     4.9383,
+     4.6592,
+     4.7268,
+     4.651,
+     5.0451,
+     4.6669,
+     4.8051,
+     4.8106
+    ],
+    "before_collect_s": [
+     1.4014,
+     0.996,
+     0.8427,
+     1.0304,
+     0.6573,
+     0.6897,
+     0.9914,
+     0.6121,
+     0.8982
+    ],
+    "after_collect_s": [
+     0.9571,
+     0.9334,
+     0.6565,
+     0.7296,
+     0.65,
+     1.0442,
+     0.6643,
+     0.8021,
+     0.8166
+    ],
+    "probes_s": [
+     0.539,
+     0.6354,
+     0.4879,
+     2.5627,
+     2.4609,
+     2.4996,
+     0.5338,
+     0.4749,
+     0.5191
+    ],
+    "lateness_s": [
+     0.0021,
+     0.0049,
+     0.0028,
+     -0.0027,
+     0.001,
+     0.0009,
+     0.0026,
+     0.003,
+     -0.006
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     1.4012,
+     0.9958,
+     0.8425,
+     1.0298,
+     0.6571,
+     0.6894,
+     0.9895,
+     0.612,
+     0.8979,
+     0.957,
+     0.9333,
+     0.6564,
+     0.7293,
+     0.6499,
+     1.044,
+     0.664,
+     0.802,
+     0.8164
+    ],
+    "clock_steps_ms": [
+     -0.0,
+     -0.0,
+     -0.0,
+     -3.54,
+     -0.0,
+     0.0,
+     -0.08,
+     0.0,
+     -8.6
+    ],
+    "clock_rate_dev_pct": [
+     0.0139,
+     0.0157,
+     0.0149,
+     0.0132,
+     0.0121,
+     0.0148,
+     0.0146,
+     0.016,
+     0.0145
+    ],
+    "rstp_poll_median_s": 0.0083,
+    "rstp_poll_max_s": 0.1522,
+    "guard_peak_pps": 6806.3,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10023,
+      "freq_ppm": 34.229,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796064126.717181,
+      "mono": 16540.417813,
+      "raw": 16532.674576,
+      "span": 1.23e-05
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10001,
+      "freq_ppm": 145.677,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796064237.232565,
+      "mono": 16650.957187,
+      "raw": 16643.197912,
+      "span": 4e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 98,
+   "condition_id": "c_1852690a50",
+   "flow": "F3",
+   "family": "latency",
+   "fault": "LINK_DELAY L1 {\"added_delay_ms\": 20.0}",
+   "load": 5,
+   "experiment_id": "scn_20261130T184402Z_38f276",
+   "elapsed_s": 111.1,
+   "audit_at_collection": "FAIL",
+   "audit_now": "FAIL",
+   "failed_checks": [
+    "clock_integrity"
+   ],
+   "categories": [
+    "clock_integrity"
+   ],
+   "failed_detail": {
+    "clock_integrity": "max |step|=0.0125s (tol 0.005), max |rate dev|=0.017% (tol 0.2%); w05: realtime step -0.0125s"
+   },
+   "timing": {
+    "window_total_s": [
+     5.0894,
+     5.0925,
+     5.0782,
+     4.9252,
+     5.1901,
+     4.599,
+     4.5263,
+     5.0798,
+     4.926
+    ],
+    "before_collect_s": [
+     0.9798,
+     1.0013,
+     1.1193,
+     1.0934,
+     1.1113,
+     0.7014,
+     0.4732,
+     0.7262,
+     0.9303
+    ],
+    "after_collect_s": [
+     1.0881,
+     1.09,
+     1.0761,
+     0.9236,
+     1.2005,
+     0.5962,
+     0.5231,
+     1.0769,
+     0.9232
+    ],
+    "probes_s": [
+     0.6255,
+     0.6291,
+     0.525,
+     0.5998,
+     0.9694,
+     0.5379,
+     0.4657,
+     0.4854,
+     0.5007
+    ],
+    "lateness_s": [
+     0.0013,
+     0.0025,
+     0.0021,
+     0.0016,
+     -0.0105,
+     0.0027,
+     0.0031,
+     0.0029,
+     0.0028
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     0.9796,
+     1.0011,
+     1.1191,
+     1.0932,
+     1.1111,
+     0.7012,
+     0.473,
+     0.726,
+     0.93,
+     1.0879,
+     1.0772,
+     1.076,
+     0.9233,
+     1.2004,
+     0.596,
+     0.523,
+     1.0768,
+     0.923
+    ],
+    "clock_steps_ms": [
+     0.0,
+     -0.0,
+     0.0,
+     -0.0,
+     -12.47,
+     -0.01,
+     -0.0,
+     -0.0,
+     0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0165,
+     0.0167,
+     0.017,
+     0.0164,
+     0.0147,
+     0.0134,
+     0.0167,
+     0.0169,
+     0.0173
+    ],
+    "rstp_poll_median_s": 0.0086,
+    "rstp_poll_max_s": 0.1682,
+    "guard_peak_pps": 854.0,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10001,
+      "freq_ppm": 145.677,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796064242.618199,
+      "mono": 16656.342825,
+      "raw": 16648.582232,
+      "span": 1.24e-05
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10001,
+      "freq_ppm": 73.989,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796064349.665602,
+      "mono": 16763.410603,
+      "raw": 16755.630671,
+      "span": 3e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 109,
+   "condition_id": "c_d2f0655a8c",
+   "flow": "F1",
+   "family": "switch_failure",
+   "fault": "NODE_FAILURE DSW-2",
+   "load": 5,
+   "experiment_id": "scn_20261130T184553Z_852618",
+   "elapsed_s": 123.0,
+   "audit_at_collection": "FAIL",
+   "audit_now": "FAIL",
+   "failed_checks": [
+    "clock_integrity"
+   ],
+   "categories": [
+    "clock_integrity"
+   ],
+   "failed_detail": {
+    "clock_integrity": "max |step|=0.0055s (tol 0.005), max |rate dev|=0.017% (tol 0.2%); w03: realtime step -0.0055s"
+   },
+   "timing": {
+    "window_total_s": [
+     4.5149,
+     5.1124,
+     4.4497,
+     4.4686,
+     4.4678,
+     4.6056,
+     4.6553,
+     4.6825,
+     4.7206
+    ],
+    "before_collect_s": [
+     0.7265,
+     0.7728,
+     0.657,
+     0.4838,
+     0.5968,
+     0.6623,
+     0.4794,
+     0.8237,
+     0.6581
+    ],
+    "after_collect_s": [
+     0.5123,
+     1.1106,
+     0.4523,
+     0.4677,
+     0.4668,
+     0.6026,
+     0.654,
+     0.68,
+     0.7203
+    ],
+    "probes_s": [
+     0.5266,
+     0.5544,
+     0.4705,
+     0.5352,
+     0.4644,
+     0.4779,
+     0.4555,
+     0.4862,
+     0.4621
+    ],
+    "lateness_s": [
+     0.0025,
+     0.0017,
+     -0.0025,
+     0.001,
+     0.001,
+     0.003,
+     0.0013,
+     0.0025,
+     0.0002
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     0.7263,
+     0.7724,
+     0.6567,
+     0.4837,
+     0.5965,
+     0.6621,
+     0.4793,
+     0.8235,
+     0.6579,
+     0.5122,
+     1.11,
+     0.452,
+     0.4676,
+     0.4666,
+     0.6024,
+     0.6539,
+     0.6799,
+     0.7202
+    ],
+    "clock_steps_ms": [
+     0.0,
+     0.23,
+     -5.48,
+     0.0,
+     -0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0174,
+     0.0121,
+     0.0155,
+     0.0162,
+     0.0164,
+     0.0167,
+     0.0164,
+     0.0149,
+     0.0118
+    ],
+    "rstp_poll_median_s": 0.0071,
+    "rstp_poll_max_s": 0.0793,
+    "guard_peak_pps": 777.5,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10001,
+      "freq_ppm": 73.989,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796064353.36743,
+      "mono": 16767.112434,
+      "raw": 16759.33186,
+      "span": 7.6e-06
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10002,
+      "freq_ppm": -30.553,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796064471.725306,
+      "mono": 16885.48794,
+      "raw": 16877.689883,
+      "span": 2.9e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 122,
+   "condition_id": "c_442cc53fdc",
+   "flow": "F1",
+   "family": "healthy",
+   "fault": "NONE",
+   "load": 5,
+   "experiment_id": "scn_20261130T184756Z_a45024",
+   "elapsed_s": 106.2,
+   "audit_at_collection": "PASS",
+   "audit_now": "PASS",
+   "failed_checks": [],
+   "categories": [],
+   "failed_detail": {},
+   "timing": {
+    "window_total_s": [
+     4.5344,
+     4.5836,
+     4.5983,
+     4.5658,
+     4.6346,
+     4.5454,
+     4.8091,
+     4.8985,
+     4.8317
+    ],
+    "before_collect_s": [
+     0.7271,
+     0.6422,
+     0.6345,
+     0.7566,
+     0.6131,
+     0.5525,
+     0.6748,
+     0.8038,
+     0.7202
+    ],
+    "after_collect_s": [
+     0.5315,
+     0.5871,
+     0.5968,
+     0.5633,
+     0.6316,
+     0.5424,
+     0.8063,
+     0.8978,
+     0.8288
+    ],
+    "probes_s": [
+     0.4959,
+     0.5397,
+     0.4955,
+     0.5414,
+     0.4748,
+     0.4643,
+     0.4604,
+     0.4588,
+     0.4995
+    ],
+    "lateness_s": [
+     0.003,
+     -0.0035,
+     0.0015,
+     0.0025,
+     0.0031,
+     0.003,
+     0.0028,
+     0.0007,
+     0.0029
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     0.727,
+     0.6417,
+     0.6342,
+     0.7565,
+     0.6128,
+     0.5524,
+     0.6746,
+     0.8036,
+     0.7199,
+     0.5309,
+     0.5869,
+     0.5967,
+     0.5631,
+     0.6314,
+     0.5423,
+     0.8062,
+     0.8976,
+     0.8286
+    ],
+    "clock_steps_ms": [
+     0.0,
+     -3.69,
+     0.0,
+     -0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     0.0,
+     -0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0152,
+     0.0122,
+     0.0127,
+     0.0141,
+     0.0143,
+     0.0142,
+     0.0083,
+     0.0155,
+     0.0152
+    ],
+    "rstp_poll_median_s": 0.0073,
+    "rstp_poll_max_s": 0.0444,
+    "guard_peak_pps": 789.2,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10002,
+      "freq_ppm": 127.062,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796064476.615733,
+      "mono": 16890.378371,
+      "raw": 16882.579327,
+      "span": 9.9e-06
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10002,
+      "freq_ppm": -49.345,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796064579.605531,
+      "mono": 16993.38018,
+      "raw": 16985.566402,
+      "span": 2.7e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 126,
+   "condition_id": "c_5d0e045303",
+   "flow": "F1",
+   "family": "link_failure_reroute",
+   "fault": "LINK_FAILURE L9",
+   "load": 5,
+   "experiment_id": "scn_20261130T184943Z_599359",
+   "elapsed_s": 126.1,
+   "audit_at_collection": "FAIL",
+   "audit_now": "FAIL",
+   "failed_checks": [
+    "window_durations",
+    "clock_integrity"
+   ],
+   "categories": [
+    "clock_integrity",
+    "timing/overrun"
+   ],
+   "failed_detail": {
+    "window_durations": "min=4.523 max=5.558",
+    "clock_integrity": "max |step|=0.0069s (tol 0.005), max |rate dev|=0.014% (tol 0.2%); w04: realtime step -0.0069s"
+   },
+   "timing": {
+    "window_total_s": [
+     4.716,
+     4.6222,
+     4.523,
+     4.6936,
+     4.5529,
+     4.6988,
+     4.7136,
+     5.0667,
+     5.5576
+    ],
+    "before_collect_s": [
+     0.8095,
+     0.8784,
+     0.787,
+     0.6247,
+     0.5946,
+     0.6393,
+     1.2862,
+     1.0312,
+     1.1597
+    ],
+    "after_collect_s": [
+     0.7138,
+     0.6195,
+     0.5202,
+     0.6976,
+     0.55,
+     0.696,
+     0.7112,
+     1.0642,
+     1.5553
+    ],
+    "probes_s": [
+     0.5176,
+     0.5125,
+     0.5415,
+     0.4841,
+     0.4622,
+     0.4869,
+     0.5243,
+     0.594,
+     0.6326
+    ],
+    "lateness_s": [
+     0.0022,
+     0.0028,
+     0.0027,
+     -0.004,
+     0.0029,
+     0.0028,
+     0.0024,
+     0.0025,
+     0.0023
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     0.8092,
+     0.8782,
+     0.7865,
+     0.6246,
+     0.5943,
+     0.6391,
+     1.286,
+     1.0309,
+     1.1595,
+     0.7137,
+     0.6193,
+     0.5201,
+     0.6975,
+     0.5499,
+     0.6958,
+     0.7111,
+     1.0641,
+     1.5552
+    ],
+    "clock_steps_ms": [
+     0.01,
+     -0.0,
+     -0.0,
+     -6.92,
+     -0.0,
+     -0.0,
+     -0.0,
+     -1.8,
+     -0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0136,
+     0.0134,
+     0.0134,
+     0.0133,
+     0.0132,
+     0.0133,
+     0.0135,
+     0.0135,
+     0.0136
+    ],
+    "rstp_poll_median_s": 0.0082,
+    "rstp_poll_max_s": 0.0932,
+    "guard_peak_pps": 968.7,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10002,
+      "freq_ppm": -69.214,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796064583.342407,
+      "mono": 16997.117059,
+      "raw": 16989.302791,
+      "span": 9.2e-06
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10002,
+      "freq_ppm": -60.737,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796064688.588132,
+      "mono": 17102.379102,
+      "raw": 17094.551596,
+      "span": 4.1e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 139,
+   "condition_id": "c_ec7be38d94",
+   "flow": "F3",
+   "family": "healthy",
+   "fault": "NONE",
+   "load": 5,
+   "experiment_id": "scn_20261130T185153Z_c4a1e3",
+   "elapsed_s": 135.5,
+   "audit_at_collection": "FAIL",
+   "audit_now": "FAIL",
+   "failed_checks": [
+    "window_durations"
+   ],
+   "categories": [
+    "timing/overrun"
+   ],
+   "failed_detail": {
+    "window_durations": "min=4.880 max=5.501"
+   },
+   "timing": {
+    "window_total_s": [
+     5.1044,
+     4.9254,
+     5.3145,
+     4.8799,
+     5.0359,
+     4.8818,
+     5.2055,
+     5.0677,
+     5.5014
+    ],
+    "before_collect_s": [
+     1.5779,
+     1.0533,
+     0.9081,
+     1.2891,
+     0.9228,
+     1.1663,
+     1.2025,
+     2.4534,
+     1.0099
+    ],
+    "after_collect_s": [
+     1.1028,
+     0.9233,
+     1.3117,
+     0.8776,
+     1.0335,
+     0.8829,
+     1.2047,
+     1.0666,
+     1.4992
+    ],
+    "probes_s": [
+     0.8816,
+     0.6469,
+     0.5291,
+     0.5058,
+     0.5052,
+     0.5578,
+     0.4985,
+     0.5343,
+     0.5199
+    ],
+    "lateness_s": [
+     0.0016,
+     0.0021,
+     0.0028,
+     0.0023,
+     0.0024,
+     -0.0011,
+     0.0008,
+     0.0011,
+     0.0022
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     1.5778,
+     1.0531,
+     0.9079,
+     1.2889,
+     0.9226,
+     1.166,
+     1.2023,
+     2.4531,
+     1.0097,
+     1.1027,
+     0.9231,
+     1.3114,
+     0.8775,
+     1.0334,
+     0.8825,
+     1.2045,
+     1.0664,
+     1.499
+    ],
+    "clock_steps_ms": [
+     -0.0,
+     0.0,
+     -0.0,
+     0.0,
+     -0.0,
+     -3.41,
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0099,
+     0.0161,
+     0.0184,
+     0.0195,
+     0.0153,
+     0.0138,
+     0.0167,
+     0.014,
+     0.0126
+    ],
+    "rstp_poll_median_s": 0.0076,
+    "rstp_poll_max_s": 0.5689,
+    "guard_peak_pps": 1648.5,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10002,
+      "freq_ppm": -66.985,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796064713.47818,
+      "mono": 17127.271717,
+      "raw": 17119.440859,
+      "span": 1.51e-05
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 5,
+      "tick": 10002,
+      "freq_ppm": -89.338,
+      "status": 8256
+     },
+     "triplet": {
+      "real": 1796064829.40883,
+      "mono": 17243.231827,
+      "raw": 17235.385452,
+      "span": 4.4e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 143,
+   "condition_id": "c_6af09f4f7c",
+   "flow": "F5",
+   "family": "healthy",
+   "fault": "NONE",
+   "load": 5,
+   "experiment_id": "scn_20261130T185406Z_ab0082",
+   "elapsed_s": 121.5,
+   "audit_at_collection": "FAIL",
+   "audit_now": "FAIL",
+   "failed_checks": [
+    "window_durations",
+    "clock_integrity",
+    "traffic_healthy_recovered_rates"
+   ],
+   "categories": [
+    "clock_integrity",
+    "timing/overrun",
+    "network/other:traffic_healthy_recovered_rates"
+   ],
+   "failed_detail": {
+    "window_durations": "min=4.773 max=5.983",
+    "clock_integrity": "max |step|=0.5441s (tol 0.005), max |rate dev|=0.013% (tol 0.2%); w07: realtime step -0.5441s",
+    "traffic_healthy_recovered_rates": "w07 dst NIC 6.01319 (receiver check skipped near transitions: ['w03'])"
+   },
+   "timing": {
+    "window_total_s": [
+     4.9626,
+     4.7731,
+     4.9636,
+     5.3028,
+     5.1697,
+     5.983,
+     5.0672,
+     5.2093,
+     4.8327
+    ],
+    "before_collect_s": [
+     1.2105,
+     0.7397,
+     0.7435,
+     1.1383,
+     1.7037,
+     1.2001,
+     2.3897,
+     0.8489,
+     1.0641
+    ],
+    "after_collect_s": [
+     0.9604,
+     0.7668,
+     0.9613,
+     1.3016,
+     1.1689,
+     1.981,
+     1.0666,
+     1.2068,
+     0.8321
+    ],
+    "probes_s": [
+     0.5786,
+     0.5203,
+     0.5498,
+     0.5039,
+     1.0015,
+     0.9132,
+     1.0182,
+     0.4981,
+     0.5489
+    ],
+    "lateness_s": [
+     0.0023,
+     0.0062,
+     0.0023,
+     0.0012,
+     0.0008,
+     0.002,
+     0.0007,
+     0.0025,
+     0.0006
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     1.2103,
+     0.7395,
+     0.7424,
+     1.1381,
+     1.7034,
+     1.1999,
+     2.3895,
+     0.8487,
+     1.0638,
+     0.9601,
+     0.7667,
+     0.9611,
+     1.3015,
+     1.1687,
+     1.9807,
+     1.0665,
+     1.2063,
+     0.8318
+    ],
+    "clock_steps_ms": [
+     0.0,
+     -0.0,
+     -0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     -544.11,
+     -0.0,
+     -0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0135,
+     0.0134,
+     0.0134,
+     0.0133,
+     0.0133,
+     0.0134,
+     0.0133,
+     0.0133,
+     0.0133
+    ],
+    "rstp_poll_median_s": 0.0075,
+    "rstp_poll_max_s": 0.4876,
+    "guard_peak_pps": 1049.5,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10002,
+      "freq_ppm": -66.983,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796064846.989215,
+      "mono": 17260.812217,
+      "raw": 17252.963583,
+      "span": 1.51e-05
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10002,
+      "freq_ppm": -66.603,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796064962.840257,
+      "mono": 17377.207463,
+      "raw": 17369.343238,
+      "span": 4.4e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 145,
+   "condition_id": "c_8ba625d45f",
+   "flow": "F4",
+   "family": "access_link_failure",
+   "fault": "LINK_FAILURE L43",
+   "load": 5,
+   "experiment_id": "scn_20261130T185609Z_e340fb",
+   "elapsed_s": 178.4,
+   "audit_at_collection": "FAIL",
+   "audit_now": "FAIL",
+   "failed_checks": [
+    "window_durations",
+    "no_sampling_overrun",
+    "delta_durations",
+    "traffic_overlaps_windows",
+    "traffic_healthy_recovered_rates"
+   ],
+   "categories": [
+    "timing/overrun",
+    "network/other:traffic_healthy_recovered_rates"
+   ],
+   "failed_detail": {
+    "window_durations": "min=4.935 max=10.670",
+    "no_sampling_overrun": "overrun windows ['w05', 'w06']",
+    "delta_durations": "w06:s1-eth1=6.1113; w06:s2-eth1=6.1113; w06:s2-eth2=6.1113; w06:s3-eth1=6.1113; w06:s3-eth2=6.1113",
+    "traffic_overlaps_windows": "w06 active 2.396s/10.67s; w08 active 6.312s/9.25s; w08 receiver interval coverage 0.8316; w09 active 0.0s/5.98s; w09 receiver interval coverage 0.0",
+    "traffic_healthy_recovered_rates": "w09 receiver None; w09 dst NIC 0.00437 (receiver check skipped near transitions: ['w03'])"
+   },
+   "timing": {
+    "window_total_s": [
+     5.05,
+     5.0793,
+     4.935,
+     5.6691,
+     6.1231,
+     10.6697,
+     8.2737,
+     9.2514,
+     5.9775
+    ],
+    "before_collect_s": [
+     0.9442,
+     0.968,
+     1.0077,
+     1.2767,
+     1.3825,
+     2.7629,
+     2.7179,
+     1.4793,
+     2.973
+    ],
+    "after_collect_s": [
+     1.048,
+     1.0813,
+     0.9326,
+     1.6689,
+     1.8815,
+     4.9816,
+     4.2731,
+     5.2541,
+     1.9769
+    ],
+    "probes_s": [
+     0.5908,
+     0.5436,
+     0.5649,
+     2.6349,
+     2.8591,
+     2.9252,
+     0.7725,
+     0.7102,
+     0.5043
+    ],
+    "lateness_s": [
+     0.0021,
+     -0.002,
+     0.0024,
+     0.0002,
+     0.2416,
+     1.6881,
+     0.0006,
+     -0.0026,
+     0.0006
+    ],
+    "overruns": 2,
+    "collect_duration_s": [
+     0.9441,
+     0.9678,
+     1.0074,
+     1.2766,
+     1.3823,
+     2.7627,
+     2.7178,
+     1.4791,
+     2.9727,
+     1.0477,
+     1.0811,
+     0.9325,
+     1.6687,
+     1.8814,
+     4.9815,
+     4.273,
+     5.2539,
+     1.9767
+    ],
+    "clock_steps_ms": [
+     -0.0,
+     -4.6,
+     -0.0,
+     0.0,
+     -0.0,
+     -3.75,
+     0.0,
+     -3.89,
+     0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0134,
+     0.0134,
+     0.0134,
+     0.0134,
+     0.0134,
+     0.0134,
+     0.0134,
+     0.0134,
+     0.0128
+    ],
+    "rstp_poll_median_s": 0.0083,
+    "rstp_poll_max_s": 4.0845,
+    "guard_peak_pps": 1379.6,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10002,
+      "freq_ppm": -66.465,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796064970.026319,
+      "mono": 17384.393531,
+      "raw": 17376.528352,
+      "span": 1.38e-05
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10002,
+      "freq_ppm": -75.543,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796065119.940003,
+      "mono": 17533.786362,
+      "raw": 17525.901293,
+      "span": 3.3e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 148,
+   "condition_id": "c_dfb7b630f6",
+   "flow": "F1",
+   "family": "packet_loss",
+   "fault": "LINK_LOSS L42 {\"loss_pct\": 20.0}",
+   "load": 5,
+   "experiment_id": "scn_20261130T185932Z_f346f3",
+   "elapsed_s": 151.5,
+   "audit_at_collection": "FAIL",
+   "audit_now": "FAIL",
+   "failed_checks": [
+    "window_durations",
+    "no_sampling_overrun",
+    "clock_integrity",
+    "traffic_overlaps_windows",
+    "traffic_healthy_recovered_rates"
+   ],
+   "categories": [
+    "clock_integrity",
+    "timing/overrun",
+    "network/other:traffic_healthy_recovered_rates"
+   ],
+   "failed_detail": {
+    "window_durations": "min=4.956 max=7.629",
+    "no_sampling_overrun": "overrun windows ['w07']",
+    "clock_integrity": "max |step|=0.0000s (tol 0.005), max |rate dev|=0.228% (tol 0.2%); w06: monotonic rate -0.228% vs raw",
+    "traffic_overlaps_windows": "w06 receiver interval coverage 0.3468; w09 active 3.357s/4.97s; w09 receiver interval coverage 0.7246",
+    "traffic_healthy_recovered_rates": "w09 dst NIC 3.71477 (receiver check skipped near transitions: ['w03'])"
+   },
+   "timing": {
+    "window_total_s": [
+     4.9557,
+     5.1304,
+     5.189,
+     5.2692,
+     5.1984,
+     6.8867,
+     7.6296,
+     5.1528,
+     4.9711
+    ],
+    "before_collect_s": [
+     1.0029,
+     0.9185,
+     1.0323,
+     0.9581,
+     1.1561,
+     1.8861,
+     6.0446,
+     1.1242,
+     1.108
+    ],
+    "after_collect_s": [
+     0.9533,
+     1.1209,
+     1.1874,
+     1.2685,
+     1.198,
+     2.8851,
+     1.1031,
+     1.1503,
+     0.9704
+    ],
+    "probes_s": [
+     0.5315,
+     0.5388,
+     0.4766,
+     0.7843,
+     2.5261,
+     0.6764,
+     0.4819,
+     0.507,
+     0.5684
+    ],
+    "lateness_s": [
+     0.0023,
+     0.0096,
+     0.0016,
+     0.0007,
+     0.0004,
+     0.0015,
+     2.5265,
+     0.0025,
+     0.0006
+    ],
+    "overruns": 1,
+    "collect_duration_s": [
+     1.0028,
+     0.9183,
+     1.0321,
+     0.9579,
+     1.1559,
+     1.8859,
+     6.0445,
+     1.1238,
+     1.1077,
+     0.9532,
+     1.1207,
+     1.1873,
+     1.2684,
+     1.1978,
+     2.885,
+     1.1029,
+     1.1501,
+     0.9703
+    ],
+    "clock_steps_ms": [
+     -0.0,
+     0.0,
+     0.0,
+     -0.0,
+     0.0,
+     -0.0,
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0135,
+     0.0134,
+     0.0133,
+     0.0796,
+     0.0134,
+     -0.2275,
+     0.0941,
+     0.0949,
+     0.019
+    ],
+    "rstp_poll_median_s": 0.0078,
+    "rstp_poll_max_s": 0.4734,
+    "guard_peak_pps": 892.5,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10002,
+      "freq_ppm": -72.821,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796065172.736688,
+      "mono": 17586.592319,
+      "raw": 17578.70043,
+      "span": 1.03e-05
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 5,
+      "tick": 10002,
+      "freq_ppm": 66.18,
+      "status": 8256
+     },
+     "triplet": {
+      "real": 1796065310.079181,
+      "mono": 17723.967311,
+      "raw": 17716.035555,
+      "span": 7.3e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 153,
+   "condition_id": "c_13fdefff14",
+   "flow": "F4",
+   "family": "link_failure_reroute",
+   "fault": "LINK_FAILURE L24",
+   "load": 5,
+   "experiment_id": "scn_20261130T190232Z_7f2942",
+   "elapsed_s": 177.8,
+   "audit_at_collection": "FAIL",
+   "audit_now": "FAIL",
+   "failed_checks": [
+    "traffic_overlaps_windows",
+    "traffic_failed_phase_explained"
+   ],
+   "categories": [
+    "timing/overrun",
+    "network/other:traffic_failed_phase_explained"
+   ],
+   "failed_detail": {
+    "traffic_overlaps_windows": "w06 receiver interval coverage 0.4017",
+    "traffic_failed_phase_explained": "w04:rerouted nic=5.29557; w05:rerouted nic=5.23776; w06:rerouted nic=1.73537"
+   },
+   "timing": {
+    "window_total_s": [
+     5.1352,
+     4.9221,
+     5.0141,
+     5.2237,
+     5.029,
+     5.2339,
+     5.0468,
+     4.9179,
+     4.9889
+    ],
+    "before_collect_s": [
+     1.5626,
+     1.0694,
+     1.0534,
+     1.0467,
+     1.3207,
+     1.2055,
+     0.9933,
+     0.9665,
+     0.8824
+    ],
+    "after_collect_s": [
+     1.1343,
+     0.9202,
+     1.0131,
+     1.227,
+     1.0088,
+     1.2314,
+     1.0443,
+     0.9153,
+     0.9863
+    ],
+    "probes_s": [
+     0.5119,
+     0.5208,
+     0.5864,
+     0.6462,
+     0.5564,
+     0.4902,
+     0.5699,
+     0.5081,
+     0.6215
+    ],
+    "lateness_s": [
+     0.0009,
+     0.0019,
+     0.001,
+     -0.0033,
+     0.0202,
+     0.0024,
+     0.0025,
+     0.0026,
+     0.0026
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     1.5624,
+     1.0692,
+     1.0532,
+     1.0466,
+     1.3205,
+     1.2053,
+     0.9932,
+     0.9663,
+     0.8822,
+     1.134,
+     0.9198,
+     1.013,
+     1.2268,
+     1.0086,
+     1.2313,
+     1.0442,
+     0.9152,
+     0.9862
+    ],
+    "clock_steps_ms": [
+     -0.0,
+     -0.0,
+     -0.0,
+     -3.64,
+     0.0,
+     0.0,
+     -2.56,
+     0.0,
+     -0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0266,
+     0.0261,
+     0.023,
+     0.0166,
+     0.021,
+     0.0317,
+     0.0236,
+     0.0175,
+     0.021
+    ],
+    "rstp_poll_median_s": 0.0078,
+    "rstp_poll_max_s": 0.1009,
+    "guard_peak_pps": 740.4,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10002,
+      "freq_ppm": 48.433,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796065353.559304,
+      "mono": 17767.45029,
+      "raw": 17759.50791,
+      "span": 1.17e-05
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10002,
+      "freq_ppm": 67.639,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796065504.817304,
+      "mono": 17918.72469,
+      "raw": 17910.744702,
+      "span": 3.9e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 154,
+   "condition_id": "c_b1e707671b",
+   "flow": "F3",
+   "family": "link_failure_reroute",
+   "fault": "LINK_FAILURE L14",
+   "load": 5,
+   "experiment_id": "scn_20261130T190521Z_365ae5",
+   "elapsed_s": 123.9,
+   "audit_at_collection": "PASS",
+   "audit_now": "PASS",
+   "failed_checks": [],
+   "categories": [],
+   "failed_detail": {},
+   "timing": {
+    "window_total_s": [
+     4.9985,
+     4.9411,
+     5.0605,
+     5.0623,
+     4.8545,
+     5.1572,
+     5.0043,
+     4.9513,
+     5.1785
+    ],
+    "before_collect_s": [
+     0.879,
+     0.8511,
+     0.9066,
+     0.9793,
+     1.1388,
+     1.1243,
+     0.8411,
+     1.1083,
+     0.9104
+    ],
+    "after_collect_s": [
+     0.9968,
+     0.9392,
+     1.0578,
+     1.0597,
+     0.8521,
+     1.1548,
+     1.0016,
+     0.9506,
+     1.1763
+    ],
+    "probes_s": [
+     0.5223,
+     0.5423,
+     0.4924,
+     0.5077,
+     0.4941,
+     0.533,
+     0.5351,
+     0.4742,
+     0.5059
+    ],
+    "lateness_s": [
+     0.0016,
+     0.0019,
+     0.0028,
+     0.0026,
+     0.0024,
+     0.0024,
+     0.0027,
+     0.0007,
+     0.0022
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     0.8788,
+     0.8509,
+     0.9064,
+     0.9792,
+     1.1386,
+     1.1241,
+     0.8409,
+     1.108,
+     0.9102,
+     0.9967,
+     0.939,
+     1.0575,
+     1.0595,
+     0.8519,
+     1.1547,
+     1.0015,
+     0.9504,
+     1.176
+    ],
+    "clock_steps_ms": [
+     0.0,
+     -0.43,
+     -0.0,
+     0.0,
+     0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     -0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0256,
+     0.0255,
+     0.0254,
+     0.025,
+     0.0246,
+     0.024,
+     0.0211,
+     0.0285,
+     0.0262
+    ],
+    "rstp_poll_median_s": 0.0074,
+    "rstp_poll_max_s": 0.1056,
+    "guard_peak_pps": 744.4,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 5,
+      "tick": 10002,
+      "freq_ppm": 14.654,
+      "status": 8256
+     },
+     "triplet": {
+      "real": 1796065522.084437,
+      "mono": 17935.995467,
+      "raw": 17928.011425,
+      "span": 1.41e-05
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10002,
+      "freq_ppm": 45.113,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796065636.3398,
+      "mono": 18050.260022,
+      "raw": 18042.248162,
+      "span": 4.2e-05
+     }
+    }
+   }
+  },
+  {
+   "order": 158,
+   "condition_id": "c_7684880faa",
+   "flow": "F4",
+   "family": "packet_loss",
+   "fault": "LINK_LOSS L39 {\"loss_pct\": 2.0}",
+   "load": 5,
+   "experiment_id": "scn_20261130T190720Z_a62638",
+   "elapsed_s": 121.2,
+   "audit_at_collection": "FAIL",
+   "audit_now": "FAIL",
+   "failed_checks": [
+    "window_durations",
+    "clock_integrity",
+    "delta_durations",
+    "traffic_overlaps_windows"
+   ],
+   "categories": [
+    "clock_integrity",
+    "timing/overrun"
+   ],
+   "failed_detail": {
+    "window_durations": "min=4.915 max=6.474",
+    "clock_integrity": "max |step|=0.0068s (tol 0.005), max |rate dev|=0.222% (tol 0.2%); w05: monotonic rate +0.222% vs raw; w07: realtime step -0.0068s",
+    "delta_durations": "w06:h15-eth0=5.6277",
+    "traffic_overlaps_windows": "w06 receiver interval coverage 0.6183"
+   },
+   "timing": {
+    "window_total_s": [
+     5.7565,
+     5.0041,
+     5.9937,
+     4.949,
+     4.9148,
+     6.474,
+     5.7031,
+     5.1132,
+     5.4124
+    ],
+    "before_collect_s": [
+     1.1589,
+     1.083,
+     1.0293,
+     2.5077,
+     0.8166,
+     0.9134,
+     1.2503,
+     1.441,
+     1.2249
+    ],
+    "after_collect_s": [
+     1.7541,
+     1.0016,
+     1.9911,
+     0.948,
+     0.9112,
+     2.4715,
+     1.7077,
+     1.1111,
+     1.4107
+    ],
+    "probes_s": [
+     0.5505,
+     0.5231,
+     0.5059,
+     0.5722,
+     1.3602,
+     0.8,
+     0.559,
+     0.5187,
+     0.6508
+    ],
+    "lateness_s": [
+     0.0024,
+     0.0025,
+     0.0026,
+     0.001,
+     0.0036,
+     0.0025,
+     -0.0046,
+     0.0021,
+     0.0017
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     1.1588,
+     1.0828,
+     1.0291,
+     2.5076,
+     0.8141,
+     0.9132,
+     1.2502,
+     1.4408,
+     1.2245,
+     1.754,
+     1.0015,
+     1.9908,
+     0.9419,
+     0.9111,
+     2.4714,
+     1.7075,
+     1.1094,
+     1.4105
+    ],
+    "clock_steps_ms": [
+     0.0,
+     0.0,
+     0.0,
+     -0.0,
+     0.0,
+     -0.0,
+     -6.84,
+     -0.0,
+     0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.024,
+     0.0237,
+     0.0231,
+     0.0202,
+     0.2222,
+     0.0919,
+     0.0201,
+     0.0359,
+     0.0364
+    ],
+    "rstp_poll_median_s": 0.0075,
+    "rstp_poll_max_s": 0.8115,
+    "guard_peak_pps": 1107.1,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 5,
+      "tick": 10002,
+      "freq_ppm": 45.113,
+      "status": 8256
+     },
+     "triplet": {
+      "real": 1796065640.213204,
+      "mono": 18054.136037,
+      "raw": 18046.123211,
+      "span": 9.7e-06
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10004,
+      "freq_ppm": -31.5,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796065748.840793,
+      "mono": 18162.791486,
+      "raw": 18154.731994,
+      "span": 3.5e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 162,
+   "condition_id": "c_8e70f66273",
+   "flow": "F2",
+   "family": "switch_failure",
+   "fault": "NODE_FAILURE SW-SECURITY",
+   "load": 5,
+   "experiment_id": "scn_20261130T190926Z_17a6e5",
+   "elapsed_s": 144.7,
+   "audit_at_collection": "FAIL",
+   "audit_now": "FAIL",
+   "failed_checks": [
+    "window_durations",
+    "clock_integrity",
+    "traffic_overlaps_windows"
+   ],
+   "categories": [
+    "clock_integrity",
+    "timing/overrun"
+   ],
+   "failed_detail": {
+    "window_durations": "min=4.753 max=6.114",
+    "clock_integrity": "max |step|=0.0421s (tol 0.005), max |rate dev|=0.137% (tol 0.2%); w01: realtime step -0.0421s; w06: realtime step +0.0363s",
+    "traffic_overlaps_windows": "w06 active 3.732s/5.35s"
+   },
+   "timing": {
+    "window_total_s": [
+     5.0637,
+     5.0022,
+     5.2881,
+     5.2248,
+     4.8326,
+     5.3509,
+     6.1145,
+     5.0103,
+     4.7529
+    ],
+    "before_collect_s": [
+     0.605,
+     1.2219,
+     0.9917,
+     0.9526,
+     1.1147,
+     0.8256,
+     1.7843,
+     1.0256,
+     1.066
+    ],
+    "after_collect_s": [
+     1.0632,
+     1.0007,
+     1.2864,
+     1.2244,
+     0.8324,
+     1.314,
+     2.1121,
+     1.0099,
+     0.7516
+    ],
+    "probes_s": [
+     0.5219,
+     0.5578,
+     1.341,
+     2.4539,
+     2.7358,
+     2.4857,
+     0.4841,
+     0.5908,
+     0.5824
+    ],
+    "lateness_s": [
+     0.0004,
+     0.0015,
+     0.0017,
+     0.0004,
+     0.0002,
+     0.0369,
+     0.0024,
+     0.0004,
+     0.0013
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     0.6047,
+     1.2216,
+     0.9914,
+     0.9525,
+     1.1145,
+     0.8254,
+     1.6616,
+     1.0254,
+     1.0656,
+     1.0631,
+     1.0005,
+     1.2862,
+     1.2241,
+     0.8322,
+     1.3139,
+     2.1118,
+     1.0098,
+     0.7514
+    ],
+    "clock_steps_ms": [
+     -42.13,
+     0.0,
+     0.0,
+     -0.0,
+     -0.0,
+     36.26,
+     0.63,
+     0.0,
+     0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0147,
+     0.0151,
+     0.0157,
+     0.0163,
+     0.0172,
+     0.1371,
+     -0.0165,
+     -0.0041,
+     0.0107
+    ],
+    "rstp_poll_median_s": 0.0079,
+    "rstp_poll_max_s": 0.7814,
+    "guard_peak_pps": 669.8,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 5,
+      "tick": 10002,
+      "freq_ppm": 39.478,
+      "status": 8256
+     },
+     "triplet": {
+      "real": 1796065766.195919,
+      "mono": 18180.146306,
+      "raw": 18172.084723,
+      "span": 1.12e-05
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 0,
+      "tick": 10001,
+      "freq_ppm": 15.573,
+      "status": 8192
+     },
+     "triplet": {
+      "real": 1796065902.17716,
+      "mono": 18316.133412,
+      "raw": 18308.049455,
+      "span": 4e-06
+     }
+    }
+   }
+  },
+  {
+   "order": 164,
+   "condition_id": "c_60b7f142ea",
+   "flow": "F1",
+   "family": "access_link_failure",
+   "fault": "LINK_FAILURE L11",
+   "load": 5,
+   "experiment_id": "scn_20261130T191151Z_9dccfb",
+   "elapsed_s": 126.9,
+   "audit_at_collection": "FAIL",
+   "audit_now": "FAIL",
+   "failed_checks": [
+    "traffic_overlaps_windows",
+    "traffic_healthy_recovered_rates"
+   ],
+   "categories": [
+    "timing/overrun",
+    "network/other:traffic_healthy_recovered_rates"
+   ],
+   "failed_detail": {
+    "traffic_overlaps_windows": "w01 receiver interval coverage 0.0; w02 receiver interval coverage 0.0; w03 receiver interval coverage 0.0; w04 receiver interval coverage 0.0; w05 receiver interval coverage 0.0; w06 receiver interval coverage 0.0",
+    "traffic_healthy_recovered_rates": "w01 receiver None; w02 receiver None (receiver check skipped near transitions: ['w03'])"
+   },
+   "timing": {
+    "window_total_s": [
+     4.6477,
+     4.508,
+     4.6419,
+     4.4534,
+     4.4846,
+     4.5005,
+     4.5733,
+     4.4836,
+     4.5385
+    ],
+    "before_collect_s": [
+     0.4897,
+     0.5211,
+     0.4551,
+     0.7679,
+     0.7243,
+     0.5458,
+     0.4526,
+     0.5541,
+     0.522
+    ],
+    "after_collect_s": [
+     0.6476,
+     0.5052,
+     0.6411,
+     0.4525,
+     0.4837,
+     0.4993,
+     0.5702,
+     0.4813,
+     0.5364
+    ],
+    "probes_s": [
+     0.4608,
+     0.4733,
+     0.4687,
+     2.4258,
+     2.4351,
+     2.4222,
+     0.4596,
+     0.4809,
+     0.4933
+    ],
+    "lateness_s": [
+     0.0001,
+     0.0028,
+     0.0008,
+     0.0009,
+     0.0009,
+     0.0012,
+     0.0031,
+     0.0023,
+     0.0021
+    ],
+    "overruns": 0,
+    "collect_duration_s": [
+     0.4895,
+     0.521,
+     0.455,
+     0.7678,
+     0.724,
+     0.5455,
+     0.4525,
+     0.5539,
+     0.5218,
+     0.6474,
+     0.5051,
+     0.641,
+     0.4524,
+     0.4835,
+     0.4992,
+     0.5701,
+     0.4812,
+     0.5363
+    ],
+    "clock_steps_ms": [
+     -1.58,
+     0.0,
+     0.0,
+     -0.0,
+     0.0,
+     -0.0,
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "clock_rate_dev_pct": [
+     0.0157,
+     0.0155,
+     0.0294,
+     0.0178,
+     0.0196,
+     0.0187,
+     0.0255,
+     0.0204,
+     0.0192
+    ],
+    "rstp_poll_median_s": 0.0068,
+    "rstp_poll_max_s": 0.4168,
+    "guard_peak_pps": 831.8,
+    "bridges_after": []
+   },
+   "clock_env": {
+    "start": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 5,
+      "tick": 10001,
+      "freq_ppm": 48.628,
+      "status": 8256
+     },
+     "triplet": {
+      "real": 1796065911.617297,
+      "mono": 18325.57418,
+      "raw": 18317.488955,
+      "span": 9.6e-06
+     }
+    },
+    "end": {
+     "clocksource": "hyperv_clocksource_tsc_page",
+     "kernel_discipline": {
+      "state": 5,
+      "tick": 10002,
+      "freq_ppm": -86.873,
+      "status": 8256
+     },
+     "triplet": {
+      "real": 1796066032.483433,
+      "mono": 18446.44626,
+      "raw": 18438.338316,
+      "span": 2.1e-06
+     }
+    }
+   }
+  }
+ ],
+ "summary": {
+  "runs": 30,
+  "pass": 15,
+  "audit_consistent_with_collection": true,
+  "by_category": {
+   "clock_integrity": 10,
+   "timing/overrun": 10,
+   "network/other": 7
+  },
+  "timing_attempt2": {
+   "window_total_s": {
+    "n": 270,
+    "median": 4.8001,
+    "p95": 5.6777,
+    "max": 10.6697
+   },
+   "before_collect_s": {
+    "n": 270,
+    "median": 0.8066,
+    "p95": 1.4915,
+    "max": 6.0446
+   },
+   "probes_s": {
+    "n": 270,
+    "median": 0.5221,
+    "p95": 2.4483,
+    "max": 2.9252
+   },
+   "collect_duration_s": {
+    "n": 540,
+    "median": 0.8021,
+    "p95": 1.5624,
+    "max": 6.0445
+   },
+   "elapsed_s": {
+    "n": 30,
+    "median": 120.4,
+    "p95": 151.5,
+    "max": 178.4
+   }
+  },
+  "timing_precheck": {
+   "window_total_s": {
+    "n": 144,
+    "median": 4.2865,
+    "p95": 4.4896,
+    "max": 4.8454
+   },
+   "before_collect_s": {
+    "n": 144,
+    "median": 0.2948,
+    "p95": 0.4549,
+    "max": 0.7771
+   },
+   "probes_s": {
+    "n": 144,
+    "median": 0.442,
+    "p95": 2.4212,
+    "max": 2.4659
+   },
+   "collect_duration_s": {
+    "n": 288,
+    "median": 0.2907,
+    "p95": 0.4862,
+    "max": 0.8421
+   },
+   "elapsed_s": {
+    "n": 16,
+    "median": 101.05,
+    "p95": 108.8,
+    "max": 112.7
+   }
+  }
+ }
+}
