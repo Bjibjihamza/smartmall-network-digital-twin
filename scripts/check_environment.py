@@ -91,6 +91,19 @@ def pkg_version(names):
     return None
 
 
+def active_service_ids(names):
+    """Identify active services by canonical systemd unit, including through aliases."""
+    active = set()
+    for name in names:
+        _, state = sh(["systemctl", "is-active", name])
+        if state != "active":
+            continue
+        rc, unit_id = sh(["systemctl", "show", "--property=Id", "--value", name])
+        # Keep an active name as a separate candidate if its identity cannot be resolved.
+        active.add(unit_id if rc == 0 and unit_id.endswith(".service") else f"{name}.service")
+    return active
+
+
 def cpu_sample(seconds=5.0):
     def read():
         vals = list(map(int, open("/proc/stat").readline().split()[1:]))
@@ -160,13 +173,13 @@ def read_only_checks(r, py):
     rc, _ = sh(["sudo", "-n", "true"])
     r.add("root_or_passwordless_sudo", is_root or rc == 0, "root" if is_root else ("sudo -n ok" if rc == 0 else "sudo needs a password"))
     # time discipline: exactly one synchroniser (NTP daemon, Hyper-V implicit sync, or a guest agent)
-    active = [d for d in TIME_DAEMONS if sh(["systemctl", "is-active", d])[1].strip() == "active"]
-    agents = [d for d in GUEST_AGENT_TIMESYNC if sh(["systemctl", "is-active", d])[1].strip() == "active"]
+    active = active_service_ids(TIME_DAEMONS)
+    agents = active_service_ids(GUEST_AGENT_TIMESYNC)
     hv = Path("/sys/module/hv_utils/parameters/timesync_implicit")
     hv_sync = hv.exists() and hv.read_text().strip() in ("Y", "1")
-    n_disc = len(active) + int(hv_sync) + len(agents)
+    n_disc = len(active | agents) + int(hv_sync)
     r.add("single_time_discipline", n_disc == 1,
-          f"ntp_daemons={active} hyperv_implicit_sync={hv_sync} guest_agents={agents} (exactly one wanted; "
+          f"ntp_daemons={sorted(active)} hyperv_implicit_sync={hv_sync} guest_agents={sorted(agents)} (exactly one wanted; "
           f"a guest agent's time sync counts if enabled: disable it or the NTP daemon)")
     try:
         cs = Path("/sys/devices/system/clocksource/clocksource0/current_clocksource").read_text().strip()

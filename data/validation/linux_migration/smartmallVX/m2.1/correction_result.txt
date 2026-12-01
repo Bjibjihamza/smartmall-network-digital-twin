@@ -1,0 +1,33 @@
+Operator ran sudo chronyc makestep and reported 200 OK.
+2026-12-01T15:30:52,505860849+00:00
+               Local time: Tue 2026-12-01 15:30:52 +00
+           Universal time: Tue 2026-12-01 15:30:52 UTC
+                 RTC time: Tue 2026-12-01 15:30:51
+                Time zone: Africa/Casablanca (+00, +0000)
+System clock synchronized: no
+              NTP service: active
+          RTC in local TZ: no
+2026-12-01
+15:30:51
+Reference ID    : B97DBE7A (122.190.125.185.in-addr.arpa)
+Stratum         : 3
+Ref time (UTC)  : Tue Dec 01 15:29:21 2026
+System time     : 0.000000000 seconds slow of NTP time
+Last offset     : -0.000078971 seconds
+RMS offset      : 278.821441650 seconds
+Frequency       : 0.960 ppm slow
+Residual freq   : -0.016 ppm
+Skew            : 0.175 ppm
+Root delay      : 0.060683172 seconds
+Root dispersion : 0.000730865 seconds
+Update interval : 130.3 seconds
+Leap status     : Normal
+MS Name/IP address         Stratum Poll Reach LastRx Last sample
+===============================================================================
+^* 185.125.190.122               2   7    17    91   -962us[-1041us] +/-   31ms
+^+ 185.125.190.123               2   9   377   324   -301us[ -529us] +/-   31ms
+^+ 91.189.91.112                 2   7   377    92  -2888us[-2967us] +/-   87ms
+^+ 91.189.91.113                 2   8   377   327  -1407us[-1634us] +/-   83ms
+^- 91.189.91.111                 2   9   377   870   -116us[ -146us] +/-   86ms
+[ 3408.485486] smartmallVX chronyd[1503]: System clock wrong by 4514.059579 seconds
+[ 8127.862667] smartmallVX chronyd[1503]: System clock was stepped by 4151.031701 seconds

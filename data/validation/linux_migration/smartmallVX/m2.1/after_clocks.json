@@ -1,0 +1,68 @@
+{
+  "independent_ntp_start": [
+    {
+      "server": "time.google.com",
+      "rtt_s": 0.08248336500037112,
+      "stratum": 1,
+      "offset_ntp_minus_realtime_s": 0.018018722534179688
+    },
+    {
+      "server": "time.cloudflare.com",
+      "rtt_s": 0.08179699775155314,
+      "stratum": 3,
+      "offset_ntp_minus_realtime_s": 0.017899513244628906
+    },
+    {
+      "server": "pool.ntp.org",
+      "rtt_s": 0.07909154021854192,
+      "stratum": 2,
+      "offset_ntp_minus_realtime_s": 0.0019040107727050781
+    }
+  ],
+  "independent_ntp_end": [
+    {
+      "server": "time.google.com",
+      "rtt_s": 0.056715349999649334,
+      "stratum": 1,
+      "offset_ntp_minus_realtime_s": 0.004823207855224609
+    },
+    {
+      "server": "time.cloudflare.com",
+      "rtt_s": 0.048548043705523014,
+      "stratum": 3,
+      "offset_ntp_minus_realtime_s": 0.002608060836791992
+    },
+    {
+      "server": "pool.ntp.org",
+      "rtt_s": 0.06864646018675558,
+      "stratum": 2,
+      "offset_ntp_minus_realtime_s": 0.0021486282348632812
+    }
+  ],
+  "median_offset_s": 0.002608060836791992,
+  "start": {
+    "real": 1796139052.660792,
+    "mono": 8163.329546,
+    "raw": 7797.978339,
+    "span": 8.9e-06
+  },
+  "end": {
+    "real": 1796139087.81577,
+    "mono": 8198.48452,
+    "raw": 7833.133279,
+    "span": 9e-07
+  },
+  "elapsed_s": {
+    "raw": 35.15493999999944,
+    "mono": 35.15497400000004,
+    "real": 35.154977798461914
+  },
+  "monotonic_vs_raw_ppm": 0.9671471661309994,
+  "realtime_vs_raw_ppm": 1.0751963299693301,
+  "kernel_discipline": {
+    "state": 0,
+    "tick": 10000,
+    "freq_ppm": 0.981,
+    "status": 8192
+  }
+}

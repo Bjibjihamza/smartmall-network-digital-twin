@@ -1,0 +1,33 @@
+{
+  "independent_ntp": [
+    {
+      "server": "time.google.com",
+      "rtt_s": 0.05566061600075045,
+      "stratum": 1,
+      "offset_ntp_minus_realtime_s": 0.005656719207763672
+    },
+    {
+      "server": "time.cloudflare.com",
+      "rtt_s": 0.04801201394366217,
+      "stratum": 3,
+      "offset_ntp_minus_realtime_s": 0.00026416778564453125
+    },
+    {
+      "server": "pool.ntp.org",
+      "error": "timed out"
+    }
+  ],
+  "median_offset_s": 0.0029604434967041016,
+  "clocks": {
+    "real": 1796139719.462576,
+    "mono": 8830.131326,
+    "raw": 8464.779438,
+    "span": 1.4e-06
+  },
+  "kernel_discipline": {
+    "state": 0,
+    "tick": 10000,
+    "freq_ppm": 1.048,
+    "status": 8192
+  }
+}

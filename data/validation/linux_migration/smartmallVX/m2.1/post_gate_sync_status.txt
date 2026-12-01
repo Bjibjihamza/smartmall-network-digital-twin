@@ -1,0 +1,32 @@
+2026-12-01T15:41:48,656540489+00:00
+               Local time: Tue 2026-12-01 15:41:48 +00
+           Universal time: Tue 2026-12-01 15:41:48 UTC
+                 RTC time: Tue 2026-12-01 15:41:48
+                Time zone: Africa/Casablanca (+00, +0000)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+2026-12-01
+15:41:48
+Reference ID    : B97DBE7A (ntp-nts-2.ps5.canonical.com)
+Stratum         : 3
+Ref time (UTC)  : Tue Dec 01 15:37:54 2026
+System time     : 0.000172447 seconds slow of NTP time
+Last offset     : +0.000018446 seconds
+RMS offset      : 225.845367432 seconds
+Frequency       : 0.987 ppm slow
+Residual freq   : -0.001 ppm
+Skew            : 0.132 ppm
+Root delay      : 0.060645971 seconds
+Root dispersion : 0.000852053 seconds
+Update interval : 130.1 seconds
+Leap status     : Normal
+MS Name/IP address         Stratum Poll Reach LastRx Last sample
+===============================================================================
+^* 185.125.190.122               2   7   377   234   -849us[ -831us] +/-   31ms
+^+ 185.125.190.123               2  10   377   490   -580us[ -803us] +/-   31ms
+^+ 91.189.91.112                 2   7   377   234  -1333us[-1333us] +/-   88ms
+^+ 91.189.91.113                 2   8   377   231  -2631us[-2631us] +/-   82ms
+^- 91.189.91.111                 2  10   377   561   -833us[-1056us] +/-   84ms
+[ 3408.485486] smartmallVX chronyd[1503]: System clock wrong by 4514.059579 seconds
+[ 8127.862667] smartmallVX chronyd[1503]: System clock was stepped by 4151.031701 seconds
