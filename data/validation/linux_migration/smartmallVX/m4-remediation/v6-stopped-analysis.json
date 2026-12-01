@@ -1,0 +1,3525 @@
+{
+ "auditor_sha256": "91eca48b30669e1fdc79656eac319948635ca1d60c1bdcc9c90b1e5140c5ff69",
+ "campaigns": [
+  "data/validation/linux_migration/smartmallVX/m4-remediation/v6-stopped-inventory"
+ ],
+ "experiments": [
+  {
+   "experiment_id": "scn_20261201T173025Z_fd2558",
+   "fault_type": "NONE",
+   "target": null,
+   "params": {},
+   "load_mbps": 5,
+   "repetition": 1,
+   "seed": 1977883380,
+   "status": "completed",
+   "audit_passed": true,
+   "audit_failed_checks": [],
+   "audit_warnings": [],
+   "n_checks": 55,
+   "injection_verified": true,
+   "observability": "unobservable",
+   "expected": {
+    "disrupted": 0,
+    "impaired": 0,
+    "flow_relation": "no_fault"
+   },
+   "connectivity": {
+    "unreachable_healthy": 0,
+    "unreachable_failed": 0,
+    "unreachable_recovered": 0,
+    "failed_matches_expected": true,
+    "unexpected": [],
+    "missing": []
+   },
+   "probes": {
+    "delay_shift_pairs": [],
+    "loss_pairs": [],
+    "impaired_mean_shift_ms": null,
+    "other_max_abs_shift_ms": 0.133,
+    "impaired_failed_loss_pct": null
+   },
+   "flow": {
+    "receiver_mbps": {
+     "healthy": 5.0,
+     "failed": 5.0,
+     "recovered": 5.0
+    },
+    "receiver_lost_packets": {
+     "healthy": 0,
+     "failed": 0,
+     "recovered": 0
+    },
+    "visible": false
+   },
+   "interfaces": {
+    "target_interfaces": [],
+    "per_phase": {
+     "healthy": {
+      "tx_mbps": null,
+      "rx_mbps": null,
+      "down_or_no_carrier": 0
+     },
+     "failed": {
+      "tx_mbps": null,
+      "rx_mbps": null,
+      "down_or_no_carrier": 0
+     },
+     "recovered": {
+      "tx_mbps": null,
+      "rx_mbps": null,
+      "down_or_no_carrier": 0
+     }
+    },
+    "state_visible": false,
+    "counters_visible": false
+   },
+   "forwarding": {
+    "tree_after_inject": {
+     "t_rel_inject_s": 1.0,
+     "stable": true,
+     "blocked_links": [
+      "L2",
+      "L5",
+      "L10",
+      "L15",
+      "L20",
+      "L25",
+      "L30",
+      "L35",
+      "L40"
+     ],
+     "down_links": []
+    },
+    "tree_moved_in_failed_windows": false,
+    "distinct_failed_trees": 1,
+    "timeline_changes": [
+     {
+      "t_rel_inject_s": -24.519,
+      "t_rel_restore_s": -38.012,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L5",
+       "L10",
+       "L15",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [],
+      "transitional": [],
+      "stable": true
+     }
+    ]
+   },
+   "bpdu_failed_phase": {},
+   "observed_effects": {
+    "icmp_impaired_failed": {
+     "sent": 0,
+     "received": 0,
+     "loss_pct": null
+    },
+    "icmp_other_failed": {
+     "sent": 324,
+     "received": 324,
+     "loss_pct": 0.0
+    },
+    "receiver_failed_mean_mbps": 5.0005,
+    "target_qdisc_drops_failed": 0
+   },
+   "timing": {
+    "window_total_s": [
+     4.1389,
+     4.1736
+    ],
+    "collect_s": [
+     0.1358,
+     0.1781
+    ],
+    "probes_s_max": 0.4717,
+    "overruns": 0,
+    "rstp_poll_median_s": 0.0055,
+    "rstp_polls": 284
+   },
+   "channels": {
+    "G1_probes": false,
+    "G2_passive": false,
+    "G3_operational": false,
+    "G2_interfaces_changed": 0,
+    "G2_changes": [],
+    "G2_kernel_changes": [],
+    "G2_flow_visible": false,
+    "G2_target_interface_changed": null,
+    "G3_state_interfaces": [],
+    "G3_qdisc_drop_interfaces": [],
+    "G3_route_unreachable_probes": 0,
+    "lowest_primary_channel": "none"
+   },
+   "campaign": "v6-stopped-inventory",
+   "condition": {
+    "condition_id": "c_c6cb9f1c9a",
+    "flow_id": "F4",
+    "family": "healthy",
+    "study": "new flow"
+   },
+   "raw_relative_path": "data/raw/large_v1/scn_20261201T173025Z_fd2558"
+  },
+  {
+   "experiment_id": "scn_20261201T173232Z_eb1b48",
+   "fault_type": "LINK_BANDWIDTH",
+   "target": "L6",
+   "params": {
+    "bw_mbps": 20.0,
+    "queue_pkts": 100
+   },
+   "load_mbps": 40,
+   "repetition": 1,
+   "seed": 889574331,
+   "status": "completed",
+   "audit_passed": true,
+   "audit_failed_checks": [],
+   "audit_warnings": [],
+   "n_checks": 57,
+   "injection_verified": true,
+   "observability": "disruption",
+   "expected": {
+    "disrupted": 0,
+    "impaired": 3,
+    "flow_relation": "flow_impaired"
+   },
+   "connectivity": {
+    "unreachable_healthy": 0,
+    "unreachable_failed": 2,
+    "unreachable_recovered": 0,
+    "failed_matches_expected": false,
+    "unexpected": [
+     "HVAC-CONTROLLER~PC-ADM-01",
+     "PC-ADM-01~PC-SHOP-03"
+    ],
+    "missing": []
+   },
+   "probes": {
+    "delay_shift_pairs": [
+     "CLIENT-GUEST-01~PC-ADM-01",
+     "HVAC-CONTROLLER~PC-ADM-01",
+     "PC-ADM-01~PC-SHOP-03"
+    ],
+    "loss_pairs": [
+     "CLIENT-GUEST-01~PC-ADM-01"
+    ],
+    "impaired_mean_shift_ms": 48.245,
+    "other_max_abs_shift_ms": 0.203,
+    "impaired_failed_loss_pct": 62.963
+   },
+   "flow": {
+    "receiver_mbps": {
+     "healthy": 39.839,
+     "failed": 19.332,
+     "recovered": 40.0
+    },
+    "receiver_lost_packets": {
+     "healthy": 137.82,
+     "failed": 26913.75,
+     "recovered": 0
+    },
+    "visible": true
+   },
+   "interfaces": {
+    "target_interfaces": [
+     "h1-eth0",
+     "s4-eth3"
+    ],
+    "per_phase": {
+     "healthy": {
+      "tx_mbps": 20.729,
+      "rx_mbps": 20.73,
+      "down_or_no_carrier": 0
+     },
+     "failed": {
+      "tx_mbps": 9.977,
+      "rx_mbps": 9.971,
+      "down_or_no_carrier": 0
+     },
+     "recovered": {
+      "tx_mbps": 20.702,
+      "rx_mbps": 20.704,
+      "down_or_no_carrier": 0
+     }
+    },
+    "state_visible": false,
+    "counters_visible": true
+   },
+   "forwarding": {
+    "tree_after_inject": {
+     "t_rel_inject_s": 1.307,
+     "stable": true,
+     "blocked_links": [
+      "L2",
+      "L5",
+      "L10",
+      "L15",
+      "L20",
+      "L25",
+      "L30",
+      "L35",
+      "L40"
+     ],
+     "down_links": []
+    },
+    "tree_moved_in_failed_windows": false,
+    "distinct_failed_trees": 1,
+    "timeline_changes": [
+     {
+      "t_rel_inject_s": -25.41,
+      "t_rel_restore_s": -39.288,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L5",
+       "L10",
+       "L15",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [],
+      "transitional": [],
+      "stable": true
+     }
+    ]
+   },
+   "bpdu_failed_phase": {
+    "s4-eth3": {
+     "rx_per_s": 0.0,
+     "tx_per_s": 0.025,
+     "errors": 0,
+     "interval_s": 39.2
+    }
+   },
+   "observed_effects": {
+    "icmp_impaired_failed": {
+     "sent": 27,
+     "received": 10,
+     "loss_pct": 62.96
+    },
+    "icmp_other_failed": {
+     "sent": 297,
+     "received": 297,
+     "loss_pct": 0.0
+    },
+    "receiver_failed_mean_mbps": 19.3322,
+    "target_qdisc_drops_failed": 25984,
+    "congestion_evidence": {
+     "receiver_mbps": 19.3322,
+     "receiver_lost_packets": 26913.8,
+     "qdisc_drops": 25984,
+     "rtt_impaired_increase_ms": 48.702
+    }
+   },
+   "timing": {
+    "window_total_s": [
+     4.148,
+     4.3331
+    ],
+    "collect_s": [
+     0.1434,
+     0.333
+    ],
+    "probes_s_max": 2.4438,
+    "overruns": 0,
+    "rstp_poll_median_s": 0.0059,
+    "rstp_polls": 287
+   },
+   "channels": {
+    "G1_probes": true,
+    "G2_passive": true,
+    "G3_operational": true,
+    "G2_interfaces_changed": 2,
+    "G2_changes": [
+     [
+      "s4-eth3",
+      "tx_mbps",
+      41.455,
+      19.954
+     ],
+     [
+      "h1-eth0",
+      "rx_mbps",
+      41.458,
+      19.94
+     ]
+    ],
+    "G2_kernel_changes": [],
+    "G2_flow_visible": true,
+    "G2_target_interface_changed": true,
+    "G3_state_interfaces": [],
+    "G3_qdisc_drop_interfaces": [
+     "s4-eth3"
+    ],
+    "G3_route_unreachable_probes": 0,
+    "lowest_primary_channel": "G1"
+   },
+   "campaign": "v6-stopped-inventory",
+   "condition": {
+    "condition_id": "c_0660f54872",
+    "flow_id": "F3",
+    "family": "congestion",
+    "study": "2x overload"
+   },
+   "raw_relative_path": "data/raw/large_v1/scn_20261201T173232Z_eb1b48"
+  },
+  {
+   "experiment_id": "scn_20261201T173439Z_4c8e56",
+   "fault_type": "LINK_BANDWIDTH",
+   "target": "L28",
+   "params": {
+    "bw_mbps": 10.0,
+    "queue_pkts": 100
+   },
+   "load_mbps": 40,
+   "repetition": 1,
+   "seed": 118211995,
+   "status": "completed",
+   "audit_passed": true,
+   "audit_failed_checks": [],
+   "audit_warnings": [],
+   "n_checks": 57,
+   "injection_verified": true,
+   "observability": "disruption",
+   "expected": {
+    "disrupted": 0,
+    "impaired": 3,
+    "flow_relation": "flow_impaired"
+   },
+   "connectivity": {
+    "unreachable_healthy": 0,
+    "unreachable_failed": 2,
+    "unreachable_recovered": 0,
+    "failed_matches_expected": false,
+    "unexpected": [
+     "CAMERA-02~NVR-01",
+     "NVR-01~SRV-WEB"
+    ],
+    "missing": []
+   },
+   "probes": {
+    "delay_shift_pairs": [
+     "NVR-01~POS-01",
+     "NVR-01~SRV-WEB"
+    ],
+    "loss_pairs": [
+     "NVR-01~POS-01"
+    ],
+    "impaired_mean_shift_ms": 98.489,
+    "other_max_abs_shift_ms": 0.276,
+    "impaired_failed_loss_pct": 81.483
+   },
+   "flow": {
+    "receiver_mbps": {
+     "healthy": 39.927,
+     "failed": 9.676,
+     "recovered": 40.0
+    },
+    "receiver_lost_packets": {
+     "healthy": 63.48,
+     "failed": 39839.869999999995,
+     "recovered": 0
+    },
+    "visible": true
+   },
+   "interfaces": {
+    "target_interfaces": [
+     "h15-eth0",
+     "s8-eth5"
+    ],
+    "per_phase": {
+     "healthy": {
+      "tx_mbps": 20.742,
+      "rx_mbps": 20.719,
+      "down_or_no_carrier": 0
+     },
+     "failed": {
+      "tx_mbps": 4.995,
+      "rx_mbps": 4.997,
+      "down_or_no_carrier": 0
+     },
+     "recovered": {
+      "tx_mbps": 20.696,
+      "rx_mbps": 20.73,
+      "down_or_no_carrier": 0
+     }
+    },
+    "state_visible": false,
+    "counters_visible": true
+   },
+   "forwarding": {
+    "tree_after_inject": {
+     "t_rel_inject_s": 1.341,
+     "stable": true,
+     "blocked_links": [
+      "L2",
+      "L5",
+      "L10",
+      "L15",
+      "L20",
+      "L25",
+      "L30",
+      "L35",
+      "L40"
+     ],
+     "down_links": []
+    },
+    "tree_moved_in_failed_windows": false,
+    "distinct_failed_trees": 1,
+    "timeline_changes": [
+     {
+      "t_rel_inject_s": -24.613,
+      "t_rel_restore_s": -38.539,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L5",
+       "L10",
+       "L15",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [],
+      "transitional": [],
+      "stable": true
+     }
+    ]
+   },
+   "bpdu_failed_phase": {
+    "s8-eth5": {
+     "rx_per_s": 0.0,
+     "tx_per_s": 0.026,
+     "errors": 0,
+     "interval_s": 38.5
+    }
+   },
+   "observed_effects": {
+    "icmp_impaired_failed": {
+     "sent": 27,
+     "received": 5,
+     "loss_pct": 81.48
+    },
+    "icmp_other_failed": {
+     "sent": 297,
+     "received": 297,
+     "loss_pct": 0.0
+    },
+    "receiver_failed_mean_mbps": 9.6756,
+    "target_qdisc_drops_failed": 38039,
+    "congestion_evidence": {
+     "receiver_mbps": 9.6756,
+     "receiver_lost_packets": 39839.9,
+     "qdisc_drops": 38039,
+     "rtt_impaired_increase_ms": 100.189
+    }
+   },
+   "timing": {
+    "window_total_s": [
+     4.1436,
+     4.1908
+    ],
+    "collect_s": [
+     0.1417,
+     0.1907
+    ],
+    "probes_s_max": 2.4411,
+    "overruns": 0,
+    "rstp_poll_median_s": 0.0056,
+    "rstp_polls": 284
+   },
+   "channels": {
+    "G1_probes": true,
+    "G2_passive": true,
+    "G3_operational": true,
+    "G2_interfaces_changed": 2,
+    "G2_changes": [
+     [
+      "s8-eth5",
+      "tx_mbps",
+      41.482,
+      9.989
+     ],
+     [
+      "h15-eth0",
+      "rx_mbps",
+      41.436,
+      9.992
+     ]
+    ],
+    "G2_kernel_changes": [],
+    "G2_flow_visible": true,
+    "G2_target_interface_changed": true,
+    "G3_state_interfaces": [],
+    "G3_qdisc_drop_interfaces": [
+     "s8-eth5"
+    ],
+    "G3_route_unreachable_probes": 0,
+    "lowest_primary_channel": "G1"
+   },
+   "campaign": "v6-stopped-inventory",
+   "condition": {
+    "condition_id": "c_770d20a5c5",
+    "flow_id": "F2",
+    "family": "congestion",
+    "study": "local flow congestion"
+   },
+   "raw_relative_path": "data/raw/large_v1/scn_20261201T173439Z_4c8e56"
+  },
+  {
+   "experiment_id": "scn_20261201T173646Z_f6bd71",
+   "fault_type": "LINK_LOSS",
+   "target": "L42",
+   "params": {
+    "loss_pct": 20.0
+   },
+   "load_mbps": 5,
+   "repetition": 1,
+   "seed": 248028076,
+   "status": "completed",
+   "audit_passed": true,
+   "audit_failed_checks": [],
+   "audit_warnings": [],
+   "n_checks": 58,
+   "injection_verified": true,
+   "observability": "probe_degradation",
+   "expected": {
+    "disrupted": 0,
+    "impaired": 3,
+    "flow_relation": "flow_impaired"
+   },
+   "connectivity": {
+    "unreachable_healthy": 0,
+    "unreachable_failed": 0,
+    "unreachable_recovered": 0,
+    "failed_matches_expected": true,
+    "unexpected": [],
+    "missing": []
+   },
+   "probes": {
+    "delay_shift_pairs": [],
+    "loss_pairs": [
+     "NVR-01~SRV-WEB",
+     "POS-02~SRV-WEB",
+     "SRV-MONITOR~SRV-WEB"
+    ],
+    "impaired_mean_shift_ms": -0.037,
+    "other_max_abs_shift_ms": 0.119,
+    "impaired_failed_loss_pct": 22.22
+   },
+   "flow": {
+    "receiver_mbps": {
+     "healthy": 5.0,
+     "failed": 4.031,
+     "recovered": 5.0
+    },
+    "receiver_lost_packets": {
+     "healthy": 0,
+     "failed": 1263.29,
+     "recovered": 0
+    },
+    "visible": true
+   },
+   "interfaces": {
+    "target_interfaces": [
+     "h23-eth0",
+     "s11-eth4"
+    ],
+    "per_phase": {
+     "healthy": {
+      "tx_mbps": 2.595,
+      "rx_mbps": 2.591,
+      "down_or_no_carrier": 0
+     },
+     "failed": {
+      "tx_mbps": 2.086,
+      "rx_mbps": 2.086,
+      "down_or_no_carrier": 0
+     },
+     "recovered": {
+      "tx_mbps": 2.593,
+      "rx_mbps": 2.591,
+      "down_or_no_carrier": 0
+     }
+    },
+    "state_visible": false,
+    "counters_visible": false
+   },
+   "forwarding": {
+    "tree_after_inject": {
+     "t_rel_inject_s": 1.283,
+     "stable": true,
+     "blocked_links": [
+      "L2",
+      "L5",
+      "L10",
+      "L15",
+      "L20",
+      "L25",
+      "L30",
+      "L35",
+      "L40"
+     ],
+     "down_links": []
+    },
+    "tree_moved_in_failed_windows": false,
+    "distinct_failed_trees": 1,
+    "timeline_changes": [
+     {
+      "t_rel_inject_s": -24.684,
+      "t_rel_restore_s": -38.563,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L5",
+       "L10",
+       "L15",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [],
+      "transitional": [],
+      "stable": true
+     }
+    ]
+   },
+   "bpdu_failed_phase": {
+    "s11-eth4": {
+     "rx_per_s": 0.0,
+     "tx_per_s": -0.026,
+     "errors": 0,
+     "interval_s": 38.5
+    }
+   },
+   "observed_effects": {
+    "icmp_impaired_failed": {
+     "sent": 27,
+     "received": 21,
+     "loss_pct": 22.22
+    },
+    "icmp_other_failed": {
+     "sent": 297,
+     "received": 297,
+     "loss_pct": 0.0
+    },
+    "receiver_failed_mean_mbps": 4.0308,
+    "target_qdisc_drops_failed": 1237,
+    "receiver_loss_failed_pct": 16.235
+   },
+   "timing": {
+    "window_total_s": [
+     4.1383,
+     4.1947
+    ],
+    "collect_s": [
+     0.1269,
+     0.1946
+    ],
+    "probes_s_max": 0.6716,
+    "overruns": 0,
+    "rstp_poll_median_s": 0.0056,
+    "rstp_polls": 285
+   },
+   "channels": {
+    "G1_probes": true,
+    "G2_passive": true,
+    "G3_operational": true,
+    "G2_interfaces_changed": 0,
+    "G2_changes": [],
+    "G2_kernel_changes": [],
+    "G2_flow_visible": true,
+    "G2_target_interface_changed": false,
+    "G3_state_interfaces": [],
+    "G3_qdisc_drop_interfaces": [
+     "h23-eth0",
+     "s11-eth4"
+    ],
+    "G3_route_unreachable_probes": 0,
+    "lowest_primary_channel": "G1"
+   },
+   "campaign": "v6-stopped-inventory",
+   "condition": {
+    "condition_id": "c_dfb7b630f6",
+    "flow_id": "F1",
+    "family": "packet_loss",
+    "study": "access link, high"
+   },
+   "raw_relative_path": "data/raw/large_v1/scn_20261201T173646Z_f6bd71"
+  },
+  {
+   "experiment_id": "scn_20261201T173853Z_759e83",
+   "fault_type": "SWITCH_BLACKHOLE",
+   "target": "SW-SECURITY",
+   "params": {},
+   "load_mbps": 5,
+   "repetition": 1,
+   "seed": 1278161960,
+   "status": "completed",
+   "audit_passed": true,
+   "audit_failed_checks": [],
+   "audit_warnings": [],
+   "n_checks": 55,
+   "injection_verified": true,
+   "observability": "disruption",
+   "expected": {
+    "disrupted": 8,
+    "impaired": 0,
+    "flow_relation": "flow_disconnected"
+   },
+   "connectivity": {
+    "unreachable_healthy": 0,
+    "unreachable_failed": 8,
+    "unreachable_recovered": 0,
+    "failed_matches_expected": true,
+    "unexpected": [],
+    "missing": []
+   },
+   "probes": {
+    "delay_shift_pairs": [],
+    "loss_pairs": [],
+    "impaired_mean_shift_ms": null,
+    "other_max_abs_shift_ms": 0.088,
+    "impaired_failed_loss_pct": null
+   },
+   "flow": {
+    "receiver_mbps": {
+     "healthy": 5.0,
+     "failed": 0.029,
+     "recovered": 5.001
+    },
+    "receiver_lost_packets": {
+     "healthy": 0,
+     "failed": 5059.99,
+     "recovered": 0
+    },
+    "visible": true
+   },
+   "interfaces": {
+    "target_interfaces": [
+     "h13-eth0",
+     "h14-eth0",
+     "h15-eth0",
+     "s2-eth6",
+     "s3-eth5",
+     "s8-eth1",
+     "s8-eth2",
+     "s8-eth3",
+     "s8-eth4",
+     "s8-eth5"
+    ],
+    "per_phase": {
+     "healthy": {
+      "tx_mbps": 1.042,
+      "rx_mbps": 1.042,
+      "down_or_no_carrier": 0
+     },
+     "failed": {
+      "tx_mbps": 0.52,
+      "rx_mbps": 0.519,
+      "down_or_no_carrier": 0
+     },
+     "recovered": {
+      "tx_mbps": 1.037,
+      "rx_mbps": 1.037,
+      "down_or_no_carrier": 0
+     }
+    },
+    "state_visible": false,
+    "counters_visible": true
+   },
+   "forwarding": {
+    "tree_after_inject": {
+     "t_rel_inject_s": 1.326,
+     "stable": true,
+     "blocked_links": [
+      "L2",
+      "L5",
+      "L10",
+      "L15",
+      "L20",
+      "L25",
+      "L30",
+      "L35",
+      "L40"
+     ],
+     "down_links": []
+    },
+    "tree_moved_in_failed_windows": false,
+    "distinct_failed_trees": 1,
+    "timeline_changes": [
+     {
+      "t_rel_inject_s": -24.535,
+      "t_rel_restore_s": -38.393,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L5",
+       "L10",
+       "L15",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [],
+      "transitional": [],
+      "stable": true
+     }
+    ]
+   },
+   "bpdu_failed_phase": {
+    "s8-eth1": {
+     "rx_per_s": 0.521,
+     "tx_per_s": 0.0,
+     "errors": 0,
+     "interval_s": 38.4
+    },
+    "s8-eth3": {
+     "rx_per_s": 0.0,
+     "tx_per_s": -0.026,
+     "errors": 0,
+     "interval_s": 38.4
+    },
+    "s3-eth5": {
+     "rx_per_s": 0.0,
+     "tx_per_s": 0.0,
+     "errors": 0,
+     "interval_s": 38.4
+    },
+    "s2-eth6": {
+     "rx_per_s": 0.0,
+     "tx_per_s": -0.026,
+     "errors": 0,
+     "interval_s": 38.4
+    },
+    "s8-eth2": {
+     "rx_per_s": 0.521,
+     "tx_per_s": 0.0,
+     "errors": 0,
+     "interval_s": 38.4
+    },
+    "s8-eth4": {
+     "rx_per_s": 0.0,
+     "tx_per_s": -0.026,
+     "errors": 0,
+     "interval_s": 38.4
+    },
+    "s8-eth5": {
+     "rx_per_s": 0.0,
+     "tx_per_s": -0.026,
+     "errors": 0,
+     "interval_s": 38.4
+    }
+   },
+   "observed_effects": {
+    "icmp_impaired_failed": {
+     "sent": 0,
+     "received": 0,
+     "loss_pct": null
+    },
+    "icmp_other_failed": {
+     "sent": 324,
+     "received": 252,
+     "loss_pct": 22.22
+    },
+    "receiver_failed_mean_mbps": 0.0292,
+    "target_qdisc_drops_failed": 0
+   },
+   "timing": {
+    "window_total_s": [
+     4.1439,
+     4.1977
+    ],
+    "collect_s": [
+     0.1343,
+     0.1976
+    ],
+    "probes_s_max": 2.4393,
+    "overruns": 0,
+    "rstp_poll_median_s": 0.0055,
+    "rstp_polls": 284
+   },
+   "channels": {
+    "G1_probes": true,
+    "G2_passive": true,
+    "G3_operational": false,
+    "G2_interfaces_changed": 2,
+    "G2_changes": [
+     [
+      "s8-eth5",
+      "tx_mbps",
+      5.182,
+      0.001
+     ],
+     [
+      "h15-eth0",
+      "rx_mbps",
+      5.188,
+      0.001
+     ]
+    ],
+    "G2_kernel_changes": [],
+    "G2_flow_visible": true,
+    "G2_target_interface_changed": true,
+    "G3_state_interfaces": [],
+    "G3_qdisc_drop_interfaces": [],
+    "G3_route_unreachable_probes": 0,
+    "lowest_primary_channel": "G1"
+   },
+   "campaign": "v6-stopped-inventory",
+   "condition": {
+    "condition_id": "c_59ef0419af",
+    "flow_id": "F2",
+    "family": "silent_switch",
+    "study": "access-switch black hole"
+   },
+   "raw_relative_path": "data/raw/large_v1/scn_20261201T173853Z_759e83"
+  },
+  {
+   "experiment_id": "scn_20261201T174059Z_1cc714",
+   "fault_type": "LINK_BANDWIDTH",
+   "target": "L42",
+   "params": {
+    "bw_mbps": 50.0,
+    "queue_pkts": 100
+   },
+   "load_mbps": 5,
+   "repetition": 1,
+   "seed": 1631109788,
+   "status": "completed",
+   "audit_passed": true,
+   "audit_failed_checks": [],
+   "audit_warnings": [],
+   "n_checks": 56,
+   "injection_verified": true,
+   "observability": "unobservable",
+   "expected": {
+    "disrupted": 0,
+    "impaired": 3,
+    "flow_relation": "flow_impaired"
+   },
+   "connectivity": {
+    "unreachable_healthy": 0,
+    "unreachable_failed": 0,
+    "unreachable_recovered": 0,
+    "failed_matches_expected": true,
+    "unexpected": [],
+    "missing": []
+   },
+   "probes": {
+    "delay_shift_pairs": [],
+    "loss_pairs": [],
+    "impaired_mean_shift_ms": 0.011,
+    "other_max_abs_shift_ms": 0.16,
+    "impaired_failed_loss_pct": 0.0
+   },
+   "flow": {
+    "receiver_mbps": {
+     "healthy": 5.0,
+     "failed": 5.0,
+     "recovered": 5.0
+    },
+    "receiver_lost_packets": {
+     "healthy": 0,
+     "failed": 0,
+     "recovered": 0
+    },
+    "visible": false
+   },
+   "interfaces": {
+    "target_interfaces": [
+     "h23-eth0",
+     "s11-eth4"
+    ],
+    "per_phase": {
+     "healthy": {
+      "tx_mbps": 2.593,
+      "rx_mbps": 2.591,
+      "down_or_no_carrier": 0
+     },
+     "failed": {
+      "tx_mbps": 2.591,
+      "rx_mbps": 2.59,
+      "down_or_no_carrier": 0
+     },
+     "recovered": {
+      "tx_mbps": 2.593,
+      "rx_mbps": 2.588,
+      "down_or_no_carrier": 0
+     }
+    },
+    "state_visible": false,
+    "counters_visible": false
+   },
+   "forwarding": {
+    "tree_after_inject": {
+     "t_rel_inject_s": 1.298,
+     "stable": true,
+     "blocked_links": [
+      "L2",
+      "L5",
+      "L10",
+      "L15",
+      "L20",
+      "L25",
+      "L30",
+      "L35",
+      "L40"
+     ],
+     "down_links": []
+    },
+    "tree_moved_in_failed_windows": false,
+    "distinct_failed_trees": 1,
+    "timeline_changes": [
+     {
+      "t_rel_inject_s": -24.672,
+      "t_rel_restore_s": -38.598,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L5",
+       "L10",
+       "L15",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [],
+      "transitional": [],
+      "stable": true
+     }
+    ]
+   },
+   "bpdu_failed_phase": {
+    "s11-eth4": {
+     "rx_per_s": 0.0,
+     "tx_per_s": 0.0,
+     "errors": 0,
+     "interval_s": 38.5
+    }
+   },
+   "observed_effects": {
+    "icmp_impaired_failed": {
+     "sent": 27,
+     "received": 27,
+     "loss_pct": 0.0
+    },
+    "icmp_other_failed": {
+     "sent": 297,
+     "received": 297,
+     "loss_pct": 0.0
+    },
+    "receiver_failed_mean_mbps": 4.9996,
+    "target_qdisc_drops_failed": 0
+   },
+   "timing": {
+    "window_total_s": [
+     4.1372,
+     4.2108
+    ],
+    "collect_s": [
+     0.1369,
+     0.2107
+    ],
+    "probes_s_max": 0.4657,
+    "overruns": 0,
+    "rstp_poll_median_s": 0.0055,
+    "rstp_polls": 284
+   },
+   "channels": {
+    "G1_probes": false,
+    "G2_passive": false,
+    "G3_operational": false,
+    "G2_interfaces_changed": 0,
+    "G2_changes": [],
+    "G2_kernel_changes": [],
+    "G2_flow_visible": false,
+    "G2_target_interface_changed": false,
+    "G3_state_interfaces": [],
+    "G3_qdisc_drop_interfaces": [],
+    "G3_route_unreachable_probes": 0,
+    "lowest_primary_channel": "none"
+   },
+   "campaign": "v6-stopped-inventory",
+   "condition": {
+    "condition_id": "c_10237aada8",
+    "flow_id": "F1",
+    "family": "capacity_not_binding",
+    "study": "predicted invisible"
+   },
+   "raw_relative_path": "data/raw/large_v1/scn_20261201T174059Z_1cc714"
+  },
+  {
+   "experiment_id": "scn_20261201T174309Z_34b053",
+   "fault_type": "NODE_FAILURE",
+   "target": "SRV-MONITOR",
+   "params": {},
+   "load_mbps": 5,
+   "repetition": 1,
+   "seed": 645287226,
+   "status": "completed",
+   "audit_passed": true,
+   "audit_failed_checks": [],
+   "audit_warnings": [],
+   "n_checks": 54,
+   "injection_verified": true,
+   "observability": "disruption",
+   "expected": {
+    "disrupted": 3,
+    "impaired": 0,
+    "flow_relation": "flow_disconnected"
+   },
+   "connectivity": {
+    "unreachable_healthy": 0,
+    "unreachable_failed": 3,
+    "unreachable_recovered": 0,
+    "failed_matches_expected": true,
+    "unexpected": [],
+    "missing": []
+   },
+   "probes": {
+    "delay_shift_pairs": [],
+    "loss_pairs": [],
+    "impaired_mean_shift_ms": null,
+    "other_max_abs_shift_ms": 0.114,
+    "impaired_failed_loss_pct": null
+   },
+   "flow": {
+    "receiver_mbps": {
+     "healthy": 4.987,
+     "failed": 0.038,
+     "recovered": 5.0
+    },
+    "receiver_lost_packets": {
+     "healthy": 0,
+     "failed": 2666.8,
+     "recovered": 0
+    },
+    "visible": true
+   },
+   "interfaces": {
+    "target_interfaces": [
+     "h24-eth0",
+     "s11-eth5"
+    ],
+    "per_phase": {
+     "healthy": {
+      "tx_mbps": 2.593,
+      "rx_mbps": 2.592,
+      "down_or_no_carrier": 0
+     },
+     "failed": {
+      "tx_mbps": 0.0,
+      "rx_mbps": 0.0,
+      "down_or_no_carrier": 6
+     },
+     "recovered": {
+      "tx_mbps": 2.592,
+      "rx_mbps": 2.588,
+      "down_or_no_carrier": 0
+     }
+    },
+    "state_visible": true,
+    "counters_visible": true
+   },
+   "forwarding": {
+    "tree_after_inject": {
+     "t_rel_inject_s": 1.301,
+     "stable": false,
+     "blocked_links": [
+      "L2",
+      "L5",
+      "L10",
+      "L15",
+      "L20",
+      "L25",
+      "L30",
+      "L35",
+      "L40"
+     ],
+     "down_links": [
+      "L43"
+     ]
+    },
+    "tree_moved_in_failed_windows": true,
+    "distinct_failed_trees": 1,
+    "timeline_changes": [
+     {
+      "t_rel_inject_s": -24.465,
+      "t_rel_restore_s": -38.228,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L5",
+       "L10",
+       "L15",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [],
+      "transitional": [],
+      "stable": true
+     },
+     {
+      "t_rel_inject_s": 0.051,
+      "t_rel_restore_s": -13.712,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L5",
+       "L10",
+       "L15",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [
+       "L43"
+      ],
+      "transitional": [],
+      "stable": false
+     },
+     {
+      "t_rel_inject_s": 13.814,
+      "t_rel_restore_s": 0.051,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L5",
+       "L10",
+       "L15",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [],
+      "transitional": [],
+      "stable": true
+     }
+    ]
+   },
+   "bpdu_failed_phase": {
+    "s11-eth5": {
+     "rx_per_s": 0.0,
+     "tx_per_s": 0.0,
+     "errors": 0,
+     "interval_s": 38.2
+    }
+   },
+   "observed_effects": {
+    "icmp_impaired_failed": {
+     "sent": 0,
+     "received": 0,
+     "loss_pct": null
+    },
+    "icmp_other_failed": {
+     "sent": 315,
+     "received": 297,
+     "loss_pct": 5.71
+    },
+    "receiver_failed_mean_mbps": 0.0382,
+    "target_qdisc_drops_failed": 0
+   },
+   "timing": {
+    "window_total_s": [
+     4.1334,
+     4.1565
+    ],
+    "collect_s": [
+     0.1308,
+     0.1577
+    ],
+    "probes_s_max": 2.4637,
+    "overruns": 0,
+    "rstp_poll_median_s": 0.0055,
+    "rstp_polls": 284
+   },
+   "channels": {
+    "G1_probes": true,
+    "G2_passive": true,
+    "G3_operational": true,
+    "G2_interfaces_changed": 6,
+    "G2_changes": [
+     [
+      "s11-eth3",
+      "tx_mbps",
+      0.007,
+      5.179
+     ],
+     [
+      "h22-eth0",
+      "rx_mbps",
+      0.007,
+      5.183
+     ],
+     [
+      "s11-eth4",
+      "tx_mbps",
+      0.007,
+      5.178
+     ],
+     [
+      "h23-eth0",
+      "rx_mbps",
+      0.007,
+      5.182
+     ],
+     [
+      "s11-eth5",
+      "tx_mbps",
+      5.184,
+      0.0
+     ],
+     [
+      "h24-eth0",
+      "rx_mbps",
+      5.182,
+      0.0
+     ]
+    ],
+    "G2_kernel_changes": [],
+    "G2_flow_visible": true,
+    "G2_target_interface_changed": true,
+    "G3_state_interfaces": [
+     "h24-eth0",
+     "s11-eth5"
+    ],
+    "G3_qdisc_drop_interfaces": [],
+    "G3_route_unreachable_probes": 3,
+    "lowest_primary_channel": "G1"
+   },
+   "campaign": "v6-stopped-inventory",
+   "condition": {
+    "condition_id": "c_2280c49ce7",
+    "flow_id": "F4",
+    "family": "host_failure",
+    "study": "first host failure on LARGE"
+   },
+   "raw_relative_path": "data/raw/large_v1/scn_20261201T174309Z_34b053"
+  },
+  {
+   "experiment_id": "scn_20261201T174516Z_a41545",
+   "fault_type": "LINK_FAILURE",
+   "target": "L1",
+   "params": {},
+   "load_mbps": 5,
+   "repetition": 1,
+   "seed": 1898334695,
+   "status": "completed",
+   "audit_passed": true,
+   "audit_failed_checks": [],
+   "audit_warnings": [],
+   "n_checks": 54,
+   "injection_verified": true,
+   "observability": "interface_only",
+   "expected": {
+    "disrupted": 0,
+    "impaired": 0,
+    "flow_relation": "flow_on_failed_path"
+   },
+   "connectivity": {
+    "unreachable_healthy": 0,
+    "unreachable_failed": 0,
+    "unreachable_recovered": 0,
+    "failed_matches_expected": true,
+    "unexpected": [],
+    "missing": []
+   },
+   "probes": {
+    "delay_shift_pairs": [],
+    "loss_pairs": [],
+    "impaired_mean_shift_ms": null,
+    "other_max_abs_shift_ms": 0.103,
+    "impaired_failed_loss_pct": null
+   },
+   "flow": {
+    "receiver_mbps": {
+     "healthy": 4.99,
+     "failed": 4.998,
+     "recovered": 4.999
+    },
+    "receiver_lost_packets": {
+     "healthy": 12.93,
+     "failed": 2.26,
+     "recovered": 0
+    },
+    "visible": false
+   },
+   "interfaces": {
+    "target_interfaces": [
+     "s1-eth1",
+     "s2-eth1"
+    ],
+    "per_phase": {
+     "healthy": {
+      "tx_mbps": 2.604,
+      "rx_mbps": 2.604,
+      "down_or_no_carrier": 0
+     },
+     "failed": {
+      "tx_mbps": 0.0,
+      "rx_mbps": 0.0,
+      "down_or_no_carrier": 6
+     },
+     "recovered": {
+      "tx_mbps": 2.597,
+      "rx_mbps": 2.597,
+      "down_or_no_carrier": 0
+     }
+    },
+    "state_visible": true,
+    "counters_visible": true
+   },
+   "forwarding": {
+    "tree_after_inject": {
+     "t_rel_inject_s": 1.285,
+     "stable": false,
+     "blocked_links": [
+      "L10",
+      "L20",
+      "L30"
+     ],
+     "down_links": [
+      "L1"
+     ]
+    },
+    "tree_moved_in_failed_windows": true,
+    "distinct_failed_trees": 1,
+    "timeline_changes": [
+     {
+      "t_rel_inject_s": -24.423,
+      "t_rel_restore_s": -38.187,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L5",
+       "L10",
+       "L15",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [],
+      "transitional": [],
+      "stable": true
+     },
+     {
+      "t_rel_inject_s": 0.092,
+      "t_rel_restore_s": -13.672,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L10",
+       "L20",
+       "L30"
+      ],
+      "down": [
+       "L1"
+      ],
+      "transitional": [
+       "L5",
+       "L14",
+       "L24",
+       "L35",
+       "L39"
+      ],
+      "stable": false
+     },
+     {
+      "t_rel_inject_s": 3.844,
+      "t_rel_restore_s": -9.92,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L10",
+       "L14",
+       "L20",
+       "L24",
+       "L30",
+       "L39"
+      ],
+      "down": [
+       "L1"
+      ],
+      "transitional": [
+       "L5",
+       "L35"
+      ],
+      "stable": false
+     },
+     {
+      "t_rel_inject_s": 13.853,
+      "t_rel_restore_s": 0.089,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L10",
+       "L15",
+       "L25",
+       "L30",
+       "L40"
+      ],
+      "down": [],
+      "transitional": [
+       "L2",
+       "L5",
+       "L20",
+       "L35"
+      ],
+      "stable": false
+     },
+     {
+      "t_rel_inject_s": 17.105,
+      "t_rel_restore_s": 3.34,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L10",
+       "L15",
+       "L25",
+       "L30",
+       "L40"
+      ],
+      "down": [],
+      "transitional": [
+       "L5",
+       "L20",
+       "L35"
+      ],
+      "stable": false
+     },
+     {
+      "t_rel_inject_s": 30.114,
+      "t_rel_restore_s": 16.35,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L5",
+       "L10",
+       "L15",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [],
+      "transitional": [],
+      "stable": true
+     }
+    ]
+   },
+   "bpdu_failed_phase": {
+    "s2-eth1": {
+     "rx_per_s": 0.341,
+     "tx_per_s": 0.0,
+     "errors": 0,
+     "interval_s": 38.2
+    },
+    "s1-eth1": {
+     "rx_per_s": 0.026,
+     "tx_per_s": -0.026,
+     "errors": 0,
+     "interval_s": 38.2
+    }
+   },
+   "observed_effects": {
+    "icmp_impaired_failed": {
+     "sent": 0,
+     "received": 0,
+     "loss_pct": null
+    },
+    "icmp_other_failed": {
+     "sent": 324,
+     "received": 324,
+     "loss_pct": 0.0
+    },
+    "receiver_failed_mean_mbps": 4.9983,
+    "target_qdisc_drops_failed": 0
+   },
+   "timing": {
+    "window_total_s": [
+     4.13,
+     4.1576
+    ],
+    "collect_s": [
+     0.1299,
+     0.1575
+    ],
+    "probes_s_max": 0.4612,
+    "overruns": 0,
+    "rstp_poll_median_s": 0.0053,
+    "rstp_polls": 310
+   },
+   "channels": {
+    "G1_probes": false,
+    "G2_passive": true,
+    "G3_operational": true,
+    "G2_interfaces_changed": 8,
+    "G2_changes": [
+     [
+      "s1-eth1",
+      "tx_mbps",
+      5.194,
+      0.0
+     ],
+     [
+      "s2-eth1",
+      "rx_mbps",
+      5.194,
+      0.0
+     ],
+     [
+      "s3-eth2",
+      "rx_mbps",
+      0.007,
+      5.192
+     ],
+     [
+      "s1-eth2",
+      "tx_mbps",
+      0.007,
+      5.192
+     ],
+     [
+      "s2-eth8",
+      "tx_mbps",
+      5.194,
+      0.02
+     ],
+     [
+      "s11-eth1",
+      "rx_mbps",
+      5.194,
+      0.02
+     ],
+     [
+      "s3-eth7",
+      "tx_mbps",
+      0.014,
+      5.199
+     ],
+     [
+      "s11-eth2",
+      "rx_mbps",
+      0.014,
+      5.199
+     ]
+    ],
+    "G2_kernel_changes": [],
+    "G2_flow_visible": false,
+    "G2_target_interface_changed": true,
+    "G3_state_interfaces": [
+     "s1-eth1",
+     "s2-eth1"
+    ],
+    "G3_qdisc_drop_interfaces": [],
+    "G3_route_unreachable_probes": 0,
+    "lowest_primary_channel": "G2"
+   },
+   "campaign": "v6-stopped-inventory",
+   "condition": {
+    "condition_id": "c_9a453c20a3",
+    "flow_id": "F1",
+    "family": "link_failure_reroute",
+    "study": "predicted invisible (equal length)"
+   },
+   "raw_relative_path": "data/raw/large_v1/scn_20261201T174516Z_a41545"
+  },
+  {
+   "experiment_id": "scn_20261201T174726Z_264ecc",
+   "fault_type": "LINK_FAILURE",
+   "target": "L4",
+   "params": {},
+   "load_mbps": 5,
+   "repetition": 1,
+   "seed": 33995620,
+   "status": "completed",
+   "audit_passed": true,
+   "audit_failed_checks": [],
+   "audit_warnings": [],
+   "n_checks": 54,
+   "injection_verified": true,
+   "observability": "probe_degradation",
+   "expected": {
+    "disrupted": 0,
+    "impaired": 0,
+    "flow_relation": "flow_on_failed_path"
+   },
+   "connectivity": {
+    "unreachable_healthy": 0,
+    "unreachable_failed": 0,
+    "unreachable_recovered": 0,
+    "failed_matches_expected": true,
+    "unexpected": [],
+    "missing": []
+   },
+   "probes": {
+    "delay_shift_pairs": [
+     "CAMERA-01~PC-ADM-02",
+     "CLIENT-GUEST-01~PC-ADM-01",
+     "HVAC-CONTROLLER~PC-ADM-01",
+     "PAYMENT-TERMINAL~PC-ADM-02",
+     "PC-ADM-01~PC-SHOP-03",
+     "PRINTER-ADM~SRV-DNS"
+    ],
+    "loss_pairs": [],
+    "impaired_mean_shift_ms": null,
+    "other_max_abs_shift_ms": 2.126,
+    "impaired_failed_loss_pct": null
+   },
+   "flow": {
+    "receiver_mbps": {
+     "healthy": 4.992,
+     "failed": 4.999,
+     "recovered": 5.0
+    },
+    "receiver_lost_packets": {
+     "healthy": 0,
+     "failed": 0,
+     "recovered": 0
+    },
+    "visible": false
+   },
+   "interfaces": {
+    "target_interfaces": [
+     "s1-eth3",
+     "s4-eth1"
+    ],
+    "per_phase": {
+     "healthy": {
+      "tx_mbps": 2.6,
+      "rx_mbps": 2.6,
+      "down_or_no_carrier": 0
+     },
+     "failed": {
+      "tx_mbps": 0.0,
+      "rx_mbps": 0.0,
+      "down_or_no_carrier": 6
+     },
+     "recovered": {
+      "tx_mbps": 2.589,
+      "rx_mbps": 2.589,
+      "down_or_no_carrier": 0
+     }
+    },
+    "state_visible": true,
+    "counters_visible": true
+   },
+   "forwarding": {
+    "tree_after_inject": {
+     "t_rel_inject_s": 1.341,
+     "stable": true,
+     "blocked_links": [
+      "L2",
+      "L10",
+      "L15",
+      "L20",
+      "L25",
+      "L30",
+      "L35",
+      "L40"
+     ],
+     "down_links": [
+      "L4"
+     ]
+    },
+    "tree_moved_in_failed_windows": true,
+    "distinct_failed_trees": 1,
+    "timeline_changes": [
+     {
+      "t_rel_inject_s": -24.485,
+      "t_rel_restore_s": -38.308,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L5",
+       "L10",
+       "L15",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [],
+      "transitional": [],
+      "stable": true
+     },
+     {
+      "t_rel_inject_s": 0.05,
+      "t_rel_restore_s": -13.773,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L10",
+       "L15",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [
+       "L4"
+      ],
+      "transitional": [],
+      "stable": true
+     },
+     {
+      "t_rel_inject_s": 14.059,
+      "t_rel_restore_s": 0.236,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L5",
+       "L10",
+       "L15",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [],
+      "transitional": [],
+      "stable": true
+     }
+    ]
+   },
+   "bpdu_failed_phase": {
+    "s1-eth3": {
+     "rx_per_s": 0.0,
+     "tx_per_s": -0.026,
+     "errors": 0,
+     "interval_s": 38.3
+    },
+    "s4-eth1": {
+     "rx_per_s": 0.392,
+     "tx_per_s": 0.0,
+     "errors": 0,
+     "interval_s": 38.3
+    }
+   },
+   "observed_effects": {
+    "icmp_impaired_failed": {
+     "sent": 0,
+     "received": 0,
+     "loss_pct": null
+    },
+    "icmp_other_failed": {
+     "sent": 324,
+     "received": 324,
+     "loss_pct": 0.0
+    },
+    "receiver_failed_mean_mbps": 4.9995,
+    "target_qdisc_drops_failed": 0
+   },
+   "timing": {
+    "window_total_s": [
+     4.1312,
+     4.1583
+    ],
+    "collect_s": [
+     0.1256,
+     0.2305
+    ],
+    "probes_s_max": 0.4779,
+    "overruns": 0,
+    "rstp_poll_median_s": 0.0056,
+    "rstp_polls": 284
+   },
+   "channels": {
+    "G1_probes": true,
+    "G2_passive": true,
+    "G3_operational": true,
+    "G2_interfaces_changed": 6,
+    "G2_changes": [
+     [
+      "s1-eth1",
+      "rx_mbps",
+      5.187,
+      0.11
+     ],
+     [
+      "s2-eth1",
+      "tx_mbps",
+      5.187,
+      0.11
+     ],
+     [
+      "s1-eth3",
+      "tx_mbps",
+      5.196,
+      0.0
+     ],
+     [
+      "s4-eth1",
+      "rx_mbps",
+      5.196,
+      0.0
+     ],
+     [
+      "s2-eth3",
+      "tx_mbps",
+      0.017,
+      5.201
+     ],
+     [
+      "s4-eth2",
+      "rx_mbps",
+      0.017,
+      5.201
+     ]
+    ],
+    "G2_kernel_changes": [],
+    "G2_flow_visible": false,
+    "G2_target_interface_changed": true,
+    "G3_state_interfaces": [
+     "s1-eth3",
+     "s4-eth1"
+    ],
+    "G3_qdisc_drop_interfaces": [],
+    "G3_route_unreachable_probes": 0,
+    "lowest_primary_channel": "G1"
+   },
+   "campaign": "v6-stopped-inventory",
+   "condition": {
+    "condition_id": "c_afcd675700",
+    "flow_id": "F3",
+    "family": "link_failure_reroute",
+    "study": "predicted +/-2 ms"
+   },
+   "raw_relative_path": "data/raw/large_v1/scn_20261201T174726Z_264ecc"
+  },
+  {
+   "experiment_id": "scn_20261201T174934Z_b3bd20",
+   "fault_type": "NONE",
+   "target": null,
+   "params": {},
+   "load_mbps": 40,
+   "repetition": 1,
+   "seed": 1974095149,
+   "status": "completed",
+   "audit_passed": true,
+   "audit_failed_checks": [],
+   "audit_warnings": [],
+   "n_checks": 55,
+   "injection_verified": true,
+   "observability": "unobservable",
+   "expected": {
+    "disrupted": 0,
+    "impaired": 0,
+    "flow_relation": "no_fault"
+   },
+   "connectivity": {
+    "unreachable_healthy": 0,
+    "unreachable_failed": 0,
+    "unreachable_recovered": 0,
+    "failed_matches_expected": true,
+    "unexpected": [],
+    "missing": []
+   },
+   "probes": {
+    "delay_shift_pairs": [],
+    "loss_pairs": [],
+    "impaired_mean_shift_ms": null,
+    "other_max_abs_shift_ms": 0.187,
+    "impaired_failed_loss_pct": null
+   },
+   "flow": {
+    "receiver_mbps": {
+     "healthy": 39.999,
+     "failed": 40.007,
+     "recovered": 40.0
+    },
+    "receiver_lost_packets": {
+     "healthy": 0,
+     "failed": 0,
+     "recovered": 0
+    },
+    "visible": false
+   },
+   "interfaces": {
+    "target_interfaces": [],
+    "per_phase": {
+     "healthy": {
+      "tx_mbps": null,
+      "rx_mbps": null,
+      "down_or_no_carrier": 0
+     },
+     "failed": {
+      "tx_mbps": null,
+      "rx_mbps": null,
+      "down_or_no_carrier": 0
+     },
+     "recovered": {
+      "tx_mbps": null,
+      "rx_mbps": null,
+      "down_or_no_carrier": 0
+     }
+    },
+    "state_visible": false,
+    "counters_visible": false
+   },
+   "forwarding": {
+    "tree_after_inject": {
+     "t_rel_inject_s": 1.0,
+     "stable": true,
+     "blocked_links": [
+      "L2",
+      "L5",
+      "L10",
+      "L15",
+      "L20",
+      "L25",
+      "L30",
+      "L35",
+      "L40"
+     ],
+     "down_links": []
+    },
+    "tree_moved_in_failed_windows": false,
+    "distinct_failed_trees": 1,
+    "timeline_changes": [
+     {
+      "t_rel_inject_s": -24.444,
+      "t_rel_restore_s": -37.932,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L5",
+       "L10",
+       "L15",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [],
+      "transitional": [],
+      "stable": true
+     }
+    ]
+   },
+   "bpdu_failed_phase": {},
+   "observed_effects": {
+    "icmp_impaired_failed": {
+     "sent": 0,
+     "received": 0,
+     "loss_pct": null
+    },
+    "icmp_other_failed": {
+     "sent": 324,
+     "received": 324,
+     "loss_pct": 0.0
+    },
+    "receiver_failed_mean_mbps": 40.0068,
+    "target_qdisc_drops_failed": 0
+   },
+   "timing": {
+    "window_total_s": [
+     4.1407,
+     4.1686
+    ],
+    "collect_s": [
+     0.1406,
+     0.1794
+    ],
+    "probes_s_max": 0.4636,
+    "overruns": 0,
+    "rstp_poll_median_s": 0.0053,
+    "rstp_polls": 284
+   },
+   "channels": {
+    "G1_probes": false,
+    "G2_passive": false,
+    "G3_operational": false,
+    "G2_interfaces_changed": 0,
+    "G2_changes": [],
+    "G2_kernel_changes": [],
+    "G2_flow_visible": false,
+    "G2_target_interface_changed": null,
+    "G3_state_interfaces": [],
+    "G3_qdisc_drop_interfaces": [],
+    "G3_route_unreachable_probes": 0,
+    "lowest_primary_channel": "none"
+   },
+   "campaign": "v6-stopped-inventory",
+   "condition": {
+    "condition_id": "c_96f7601aa8",
+    "flow_id": "F3",
+    "family": "healthy",
+    "study": "new flow at congestion load"
+   },
+   "raw_relative_path": "data/raw/large_v1/scn_20261201T174934Z_b3bd20"
+  },
+  {
+   "experiment_id": "scn_20261201T175141Z_644c46",
+   "fault_type": "LINK_FAILURE",
+   "target": "L14",
+   "params": {},
+   "load_mbps": 5,
+   "repetition": 1,
+   "seed": 393810494,
+   "status": "completed",
+   "audit_passed": true,
+   "audit_failed_checks": [],
+   "audit_warnings": [],
+   "n_checks": 54,
+   "injection_verified": true,
+   "observability": "probe_degradation",
+   "expected": {
+    "disrupted": 0,
+    "impaired": 0,
+    "flow_relation": "flow_on_failed_path"
+   },
+   "connectivity": {
+    "unreachable_healthy": 0,
+    "unreachable_failed": 0,
+    "unreachable_recovered": 0,
+    "failed_matches_expected": true,
+    "unexpected": [],
+    "missing": []
+   },
+   "probes": {
+    "delay_shift_pairs": [
+     "CAMERA-02~PC-SHOP-04",
+     "POS-RETAIL-02~SRV-MONITOR"
+    ],
+    "loss_pairs": [],
+    "impaired_mean_shift_ms": null,
+    "other_max_abs_shift_ms": 4.075,
+    "impaired_failed_loss_pct": null
+   },
+   "flow": {
+    "receiver_mbps": {
+     "healthy": 4.992,
+     "failed": 4.999,
+     "recovered": 5.0
+    },
+    "receiver_lost_packets": {
+     "healthy": 0,
+     "failed": 0,
+     "recovered": 0
+    },
+    "visible": false
+   },
+   "interfaces": {
+    "target_interfaces": [
+     "s2-eth4",
+     "s6-eth1"
+    ],
+    "per_phase": {
+     "healthy": {
+      "tx_mbps": 2.598,
+      "rx_mbps": 2.597,
+      "down_or_no_carrier": 0
+     },
+     "failed": {
+      "tx_mbps": 0.0,
+      "rx_mbps": 0.0,
+      "down_or_no_carrier": 6
+     },
+     "recovered": {
+      "tx_mbps": 2.592,
+      "rx_mbps": 2.592,
+      "down_or_no_carrier": 0
+     }
+    },
+    "state_visible": true,
+    "counters_visible": true
+   },
+   "forwarding": {
+    "tree_after_inject": {
+     "t_rel_inject_s": 1.347,
+     "stable": true,
+     "blocked_links": [
+      "L2",
+      "L5",
+      "L10",
+      "L20",
+      "L25",
+      "L30",
+      "L35",
+      "L40"
+     ],
+     "down_links": [
+      "L14"
+     ]
+    },
+    "tree_moved_in_failed_windows": true,
+    "distinct_failed_trees": 1,
+    "timeline_changes": [
+     {
+      "t_rel_inject_s": -24.433,
+      "t_rel_restore_s": -38.238,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L5",
+       "L10",
+       "L15",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [],
+      "transitional": [],
+      "stable": true
+     },
+     {
+      "t_rel_inject_s": 0.085,
+      "t_rel_restore_s": -13.72,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L5",
+       "L10",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [
+       "L14"
+      ],
+      "transitional": [],
+      "stable": true
+     },
+     {
+      "t_rel_inject_s": 13.85,
+      "t_rel_restore_s": 0.045,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L5",
+       "L10",
+       "L15",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [],
+      "transitional": [],
+      "stable": true
+     }
+    ]
+   },
+   "bpdu_failed_phase": {
+    "s2-eth4": {
+     "rx_per_s": 0.0,
+     "tx_per_s": 0.0,
+     "errors": 0,
+     "interval_s": 38.2
+    },
+    "s6-eth1": {
+     "rx_per_s": 0.392,
+     "tx_per_s": 0.0,
+     "errors": 0,
+     "interval_s": 38.2
+    }
+   },
+   "observed_effects": {
+    "icmp_impaired_failed": {
+     "sent": 0,
+     "received": 0,
+     "loss_pct": null
+    },
+    "icmp_other_failed": {
+     "sent": 324,
+     "received": 324,
+     "loss_pct": 0.0
+    },
+    "receiver_failed_mean_mbps": 4.9988,
+    "target_qdisc_drops_failed": 0
+   },
+   "timing": {
+    "window_total_s": [
+     4.1277,
+     4.1595
+    ],
+    "collect_s": [
+     0.1276,
+     0.1594
+    ],
+    "probes_s_max": 0.4618,
+    "overruns": 0,
+    "rstp_poll_median_s": 0.0054,
+    "rstp_polls": 284
+   },
+   "channels": {
+    "G1_probes": true,
+    "G2_passive": true,
+    "G3_operational": true,
+    "G2_interfaces_changed": 8,
+    "G2_changes": [
+     [
+      "s1-eth1",
+      "rx_mbps",
+      5.189,
+      0.012
+     ],
+     [
+      "s2-eth1",
+      "tx_mbps",
+      5.19,
+      0.012
+     ],
+     [
+      "s3-eth2",
+      "tx_mbps",
+      0.005,
+      5.181
+     ],
+     [
+      "s1-eth2",
+      "rx_mbps",
+      0.005,
+      5.181
+     ],
+     [
+      "s2-eth4",
+      "rx_mbps",
+      5.182,
+      0.0
+     ],
+     [
+      "s6-eth1",
+      "tx_mbps",
+      5.182,
+      0.0
+     ],
+     [
+      "s3-eth4",
+      "rx_mbps",
+      0.002,
+      5.179
+     ],
+     [
+      "s6-eth2",
+      "tx_mbps",
+      0.002,
+      5.179
+     ]
+    ],
+    "G2_kernel_changes": [],
+    "G2_flow_visible": false,
+    "G2_target_interface_changed": true,
+    "G3_state_interfaces": [
+     "s2-eth4",
+     "s6-eth1"
+    ],
+    "G3_qdisc_drop_interfaces": [],
+    "G3_route_unreachable_probes": 0,
+    "lowest_primary_channel": "G1"
+   },
+   "campaign": "v6-stopped-inventory",
+   "condition": {
+    "condition_id": "c_b1e707671b",
+    "flow_id": "F3",
+    "family": "link_failure_reroute",
+    "study": "predicted +4 ms on 2 pairs"
+   },
+   "raw_relative_path": "data/raw/large_v1/scn_20261201T175141Z_644c46"
+  },
+  {
+   "experiment_id": "scn_20261201T175346Z_84cff0",
+   "fault_type": "LINK_DELAY",
+   "target": "L1",
+   "params": {
+    "added_delay_ms": 20.0
+   },
+   "load_mbps": 5,
+   "repetition": 1,
+   "seed": 615467013,
+   "status": "completed",
+   "audit_passed": true,
+   "audit_failed_checks": [],
+   "audit_warnings": [],
+   "n_checks": 57,
+   "injection_verified": true,
+   "observability": "probe_degradation",
+   "expected": {
+    "disrupted": 0,
+    "impaired": 15,
+    "flow_relation": "flow_impaired"
+   },
+   "connectivity": {
+    "unreachable_healthy": 0,
+    "unreachable_failed": 0,
+    "unreachable_recovered": 0,
+    "failed_matches_expected": true,
+    "unexpected": [],
+    "missing": []
+   },
+   "probes": {
+    "delay_shift_pairs": [
+     "CAMERA-01~CLIENT-STAFF-01",
+     "CAMERA-01~PC-ADM-02",
+     "CAMERA-01~PC-SHOP-02",
+     "CAMERA-02~SENSOR-01",
+     "CLIENT-GUEST-01~SRV-DNS",
+     "CLIENT-GUEST-02~PC-SHOP-03",
+     "HVAC-CONTROLLER~PC-SHOP-04",
+     "NVR-01~POS-01",
+     "PAYMENT-TERMINAL~POS-RETAIL-02",
+     "PC-ADM-01~PC-SHOP-03",
+     "PC-SHOP-01~PC-SHOP-03",
+     "POS-02~SRV-WEB",
+     "POS-RETAIL-01~SRV-DNS",
+     "PRINTER-ADM~SRV-DNS",
+     "SENSOR-02~SRV-MONITOR"
+    ],
+    "loss_pairs": [],
+    "impaired_mean_shift_ms": 40.014,
+    "other_max_abs_shift_ms": 0.114,
+    "impaired_failed_loss_pct": 0.0
+   },
+   "flow": {
+    "receiver_mbps": {
+     "healthy": 5.0,
+     "failed": 5.0,
+     "recovered": 5.0
+    },
+    "receiver_lost_packets": {
+     "healthy": 0,
+     "failed": 6.42,
+     "recovered": 0
+    },
+    "visible": true
+   },
+   "interfaces": {
+    "target_interfaces": [
+     "s1-eth1",
+     "s2-eth1"
+    ],
+    "per_phase": {
+     "healthy": {
+      "tx_mbps": 2.603,
+      "rx_mbps": 2.603,
+      "down_or_no_carrier": 0
+     },
+     "failed": {
+      "tx_mbps": 2.597,
+      "rx_mbps": 2.597,
+      "down_or_no_carrier": 0
+     },
+     "recovered": {
+      "tx_mbps": 2.596,
+      "rx_mbps": 2.596,
+      "down_or_no_carrier": 0
+     }
+    },
+    "state_visible": false,
+    "counters_visible": false
+   },
+   "forwarding": {
+    "tree_after_inject": {
+     "t_rel_inject_s": 1.285,
+     "stable": true,
+     "blocked_links": [
+      "L2",
+      "L5",
+      "L10",
+      "L15",
+      "L20",
+      "L25",
+      "L30",
+      "L35",
+      "L40"
+     ],
+     "down_links": []
+    },
+    "tree_moved_in_failed_windows": false,
+    "distinct_failed_trees": 1,
+    "timeline_changes": [
+     {
+      "t_rel_inject_s": -24.508,
+      "t_rel_restore_s": -38.401,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L5",
+       "L10",
+       "L15",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [],
+      "transitional": [],
+      "stable": true
+     }
+    ]
+   },
+   "bpdu_failed_phase": {
+    "s1-eth1": {
+     "rx_per_s": 0.052,
+     "tx_per_s": 0.0,
+     "errors": 0,
+     "interval_s": 38.3
+    },
+    "s2-eth1": {
+     "rx_per_s": 0.548,
+     "tx_per_s": 0.0,
+     "errors": 0,
+     "interval_s": 38.3
+    }
+   },
+   "observed_effects": {
+    "icmp_impaired_failed": {
+     "sent": 135,
+     "received": 135,
+     "loss_pct": 0.0
+    },
+    "icmp_other_failed": {
+     "sent": 189,
+     "received": 189,
+     "loss_pct": 0.0
+    },
+    "receiver_failed_mean_mbps": 4.9995,
+    "target_qdisc_drops_failed": 0,
+    "rtt_impaired_increase_ms": 40.014,
+    "rtt_expected_increase_ms": 40.0
+   },
+   "timing": {
+    "window_total_s": [
+     4.1315,
+     4.1718
+    ],
+    "collect_s": [
+     0.1315,
+     0.1817
+    ],
+    "probes_s_max": 0.5101,
+    "overruns": 0,
+    "rstp_poll_median_s": 0.0051,
+    "rstp_polls": 284
+   },
+   "channels": {
+    "G1_probes": true,
+    "G2_passive": true,
+    "G3_operational": false,
+    "G2_interfaces_changed": 0,
+    "G2_changes": [],
+    "G2_kernel_changes": [],
+    "G2_flow_visible": true,
+    "G2_target_interface_changed": false,
+    "G3_state_interfaces": [],
+    "G3_qdisc_drop_interfaces": [],
+    "G3_route_unreachable_probes": 0,
+    "lowest_primary_channel": "G1"
+   },
+   "campaign": "v6-stopped-inventory",
+   "condition": {
+    "condition_id": "c_1852690a50",
+    "flow_id": "F3",
+    "family": "latency",
+    "study": "distribution link, 15 pairs"
+   },
+   "raw_relative_path": "data/raw/large_v1/scn_20261201T175346Z_84cff0"
+  },
+  {
+   "experiment_id": "scn_20261201T175552Z_14ef08",
+   "fault_type": "NONE",
+   "target": null,
+   "params": {},
+   "load_mbps": 5,
+   "repetition": 1,
+   "seed": 1588226464,
+   "status": "completed",
+   "audit_passed": true,
+   "audit_failed_checks": [],
+   "audit_warnings": [],
+   "n_checks": 55,
+   "injection_verified": true,
+   "observability": "unobservable",
+   "expected": {
+    "disrupted": 0,
+    "impaired": 0,
+    "flow_relation": "no_fault"
+   },
+   "connectivity": {
+    "unreachable_healthy": 0,
+    "unreachable_failed": 0,
+    "unreachable_recovered": 0,
+    "failed_matches_expected": true,
+    "unexpected": [],
+    "missing": []
+   },
+   "probes": {
+    "delay_shift_pairs": [],
+    "loss_pairs": [],
+    "impaired_mean_shift_ms": null,
+    "other_max_abs_shift_ms": 0.089,
+    "impaired_failed_loss_pct": null
+   },
+   "flow": {
+    "receiver_mbps": {
+     "healthy": 5.0,
+     "failed": 5.0,
+     "recovered": 5.0
+    },
+    "receiver_lost_packets": {
+     "healthy": 0,
+     "failed": 0,
+     "recovered": 0
+    },
+    "visible": false
+   },
+   "interfaces": {
+    "target_interfaces": [],
+    "per_phase": {
+     "healthy": {
+      "tx_mbps": null,
+      "rx_mbps": null,
+      "down_or_no_carrier": 0
+     },
+     "failed": {
+      "tx_mbps": null,
+      "rx_mbps": null,
+      "down_or_no_carrier": 0
+     },
+     "recovered": {
+      "tx_mbps": null,
+      "rx_mbps": null,
+      "down_or_no_carrier": 0
+     }
+    },
+    "state_visible": false,
+    "counters_visible": false
+   },
+   "forwarding": {
+    "tree_after_inject": {
+     "t_rel_inject_s": 1.0,
+     "stable": true,
+     "blocked_links": [
+      "L2",
+      "L5",
+      "L10",
+      "L15",
+      "L20",
+      "L25",
+      "L30",
+      "L35",
+      "L40"
+     ],
+     "down_links": []
+    },
+    "tree_moved_in_failed_windows": false,
+    "distinct_failed_trees": 1,
+    "timeline_changes": [
+     {
+      "t_rel_inject_s": -24.42,
+      "t_rel_restore_s": -37.881,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L5",
+       "L10",
+       "L15",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [],
+      "transitional": [],
+      "stable": true
+     }
+    ]
+   },
+   "bpdu_failed_phase": {},
+   "observed_effects": {
+    "icmp_impaired_failed": {
+     "sent": 0,
+     "received": 0,
+     "loss_pct": null
+    },
+    "icmp_other_failed": {
+     "sent": 324,
+     "received": 324,
+     "loss_pct": 0.0
+    },
+    "receiver_failed_mean_mbps": 4.9996,
+    "target_qdisc_drops_failed": 0
+   },
+   "timing": {
+    "window_total_s": [
+     4.1307,
+     4.1635
+    ],
+    "collect_s": [
+     0.1302,
+     0.1634
+    ],
+    "probes_s_max": 0.465,
+    "overruns": 0,
+    "rstp_poll_median_s": 0.0053,
+    "rstp_polls": 284
+   },
+   "channels": {
+    "G1_probes": false,
+    "G2_passive": false,
+    "G3_operational": false,
+    "G2_interfaces_changed": 0,
+    "G2_changes": [],
+    "G2_kernel_changes": [],
+    "G2_flow_visible": false,
+    "G2_target_interface_changed": null,
+    "G3_state_interfaces": [],
+    "G3_qdisc_drop_interfaces": [],
+    "G3_route_unreachable_probes": 0,
+    "lowest_primary_channel": "none"
+   },
+   "campaign": "v6-stopped-inventory",
+   "condition": {
+    "condition_id": "c_6af09f4f7c",
+    "flow_id": "F5",
+    "family": "healthy",
+    "study": "new flow"
+   },
+   "raw_relative_path": "data/raw/large_v1/scn_20261201T175552Z_14ef08"
+  },
+  {
+   "experiment_id": "scn_20261201T175759Z_bb673e",
+   "fault_type": "NONE",
+   "target": null,
+   "params": {},
+   "load_mbps": 40,
+   "repetition": 1,
+   "seed": 986561565,
+   "status": "completed",
+   "audit_passed": true,
+   "audit_failed_checks": [],
+   "audit_warnings": [],
+   "n_checks": 55,
+   "injection_verified": true,
+   "observability": "unobservable",
+   "expected": {
+    "disrupted": 0,
+    "impaired": 0,
+    "flow_relation": "no_fault"
+   },
+   "connectivity": {
+    "unreachable_healthy": 0,
+    "unreachable_failed": 0,
+    "unreachable_recovered": 0,
+    "failed_matches_expected": true,
+    "unexpected": [],
+    "missing": []
+   },
+   "probes": {
+    "delay_shift_pairs": [],
+    "loss_pairs": [],
+    "impaired_mean_shift_ms": null,
+    "other_max_abs_shift_ms": 0.169,
+    "impaired_failed_loss_pct": null
+   },
+   "flow": {
+    "receiver_mbps": {
+     "healthy": 40.0,
+     "failed": 39.999,
+     "recovered": 40.002
+    },
+    "receiver_lost_packets": {
+     "healthy": 0,
+     "failed": 0,
+     "recovered": 0
+    },
+    "visible": false
+   },
+   "interfaces": {
+    "target_interfaces": [],
+    "per_phase": {
+     "healthy": {
+      "tx_mbps": null,
+      "rx_mbps": null,
+      "down_or_no_carrier": 0
+     },
+     "failed": {
+      "tx_mbps": null,
+      "rx_mbps": null,
+      "down_or_no_carrier": 0
+     },
+     "recovered": {
+      "tx_mbps": null,
+      "rx_mbps": null,
+      "down_or_no_carrier": 0
+     }
+    },
+    "state_visible": false,
+    "counters_visible": false
+   },
+   "forwarding": {
+    "tree_after_inject": {
+     "t_rel_inject_s": 1.0,
+     "stable": true,
+     "blocked_links": [
+      "L2",
+      "L5",
+      "L10",
+      "L15",
+      "L20",
+      "L25",
+      "L30",
+      "L35",
+      "L40"
+     ],
+     "down_links": []
+    },
+    "tree_moved_in_failed_windows": false,
+    "distinct_failed_trees": 1,
+    "timeline_changes": [
+     {
+      "t_rel_inject_s": -24.839,
+      "t_rel_restore_s": -38.414,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L5",
+       "L10",
+       "L15",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [],
+      "transitional": [],
+      "stable": true
+     }
+    ]
+   },
+   "bpdu_failed_phase": {},
+   "observed_effects": {
+    "icmp_impaired_failed": {
+     "sent": 0,
+     "received": 0,
+     "loss_pct": null
+    },
+    "icmp_other_failed": {
+     "sent": 324,
+     "received": 324,
+     "loss_pct": 0.0
+    },
+    "receiver_failed_mean_mbps": 39.9993,
+    "target_qdisc_drops_failed": 0
+   },
+   "timing": {
+    "window_total_s": [
+     4.1631,
+     4.2378
+    ],
+    "collect_s": [
+     0.1554,
+     0.2777
+    ],
+    "probes_s_max": 0.5029,
+    "overruns": 0,
+    "rstp_poll_median_s": 0.0069,
+    "rstp_polls": 286
+   },
+   "channels": {
+    "G1_probes": false,
+    "G2_passive": false,
+    "G3_operational": false,
+    "G2_interfaces_changed": 0,
+    "G2_changes": [],
+    "G2_kernel_changes": [],
+    "G2_flow_visible": false,
+    "G2_target_interface_changed": null,
+    "G3_state_interfaces": [],
+    "G3_qdisc_drop_interfaces": [],
+    "G3_route_unreachable_probes": 0,
+    "lowest_primary_channel": "none"
+   },
+   "campaign": "v6-stopped-inventory",
+   "condition": {
+    "condition_id": "c_629024bdc6",
+    "flow_id": "F2",
+    "family": "healthy",
+    "study": "new flow at congestion load"
+   },
+   "raw_relative_path": "data/raw/large_v1/scn_20261201T175759Z_bb673e"
+  },
+  {
+   "experiment_id": "scn_20261201T180006Z_f4726f",
+   "fault_type": "NODE_FAILURE",
+   "target": "DSW-3",
+   "params": {},
+   "load_mbps": 5,
+   "repetition": 1,
+   "seed": 1715069450,
+   "status": "completed",
+   "audit_passed": true,
+   "audit_failed_checks": [],
+   "audit_warnings": [],
+   "n_checks": 54,
+   "injection_verified": true,
+   "observability": "interface_only",
+   "expected": {
+    "disrupted": 0,
+    "impaired": 0,
+    "flow_relation": "flow_not_on_fault_path"
+   },
+   "connectivity": {
+    "unreachable_healthy": 0,
+    "unreachable_failed": 0,
+    "unreachable_recovered": 0,
+    "failed_matches_expected": true,
+    "unexpected": [],
+    "missing": []
+   },
+   "probes": {
+    "delay_shift_pairs": [],
+    "loss_pairs": [],
+    "impaired_mean_shift_ms": null,
+    "other_max_abs_shift_ms": 0.258,
+    "impaired_failed_loss_pct": null
+   },
+   "flow": {
+    "receiver_mbps": {
+     "healthy": 5.0,
+     "failed": 5.0,
+     "recovered": 4.998
+    },
+    "receiver_lost_packets": {
+     "healthy": 0,
+     "failed": 0,
+     "recovered": 0
+    },
+    "visible": false
+   },
+   "interfaces": {
+    "target_interfaces": [
+     "s1-eth2",
+     "s11-eth2",
+     "s2-eth2",
+     "s3-eth1",
+     "s3-eth2",
+     "s3-eth3",
+     "s3-eth4",
+     "s3-eth5",
+     "s3-eth6",
+     "s3-eth7",
+     "s5-eth2",
+     "s6-eth2",
+     "s8-eth2",
+     "s9-eth2"
+    ],
+    "per_phase": {
+     "healthy": {
+      "tx_mbps": 0.003,
+      "rx_mbps": 0.003,
+      "down_or_no_carrier": 0
+     },
+     "failed": {
+      "tx_mbps": 0.0,
+      "rx_mbps": 0.0,
+      "down_or_no_carrier": 42
+     },
+     "recovered": {
+      "tx_mbps": 0.002,
+      "rx_mbps": 0.002,
+      "down_or_no_carrier": 0
+     }
+    },
+    "state_visible": true,
+    "counters_visible": false
+   },
+   "forwarding": {
+    "tree_after_inject": {
+     "t_rel_inject_s": 1.745,
+     "stable": false,
+     "blocked_links": [
+      "L5",
+      "L20",
+      "L35"
+     ],
+     "down_links": [
+      "L2",
+      "L3",
+      "L10",
+      "L15",
+      "L25",
+      "L30",
+      "L40"
+     ]
+    },
+    "tree_moved_in_failed_windows": true,
+    "distinct_failed_trees": 1,
+    "timeline_changes": [
+     {
+      "t_rel_inject_s": -27.141,
+      "t_rel_restore_s": -41.869,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L5",
+       "L10",
+       "L15",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [],
+      "transitional": [],
+      "stable": true
+     },
+     {
+      "t_rel_inject_s": 0.158,
+      "t_rel_restore_s": -14.57,
+      "root": [
+       "DSW-1",
+       "DSW-3"
+      ],
+      "blocked": [
+       "L5",
+       "L20",
+       "L35"
+      ],
+      "down": [
+       "L2",
+       "L3",
+       "L10",
+       "L15",
+       "L25",
+       "L30",
+       "L40"
+      ],
+      "transitional": [],
+      "stable": false
+     },
+     {
+      "t_rel_inject_s": 14.706,
+      "t_rel_restore_s": -0.022,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L5",
+       "L20",
+       "L35"
+      ],
+      "down": [],
+      "transitional": [
+       "L2",
+       "L10",
+       "L15",
+       "L25",
+       "L30",
+       "L40"
+      ],
+      "stable": false
+     },
+     {
+      "t_rel_inject_s": 20.525,
+      "t_rel_restore_s": 5.797,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L5",
+       "L15",
+       "L20",
+       "L35"
+      ],
+      "down": [],
+      "transitional": [
+       "L2",
+       "L10",
+       "L25",
+       "L30",
+       "L40"
+      ],
+      "stable": false
+     },
+     {
+      "t_rel_inject_s": 36.792,
+      "t_rel_restore_s": 22.064,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L5",
+       "L10",
+       "L15",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [],
+      "transitional": [],
+      "stable": true
+     }
+    ]
+   },
+   "bpdu_failed_phase": {
+    "s3-eth6": {
+     "rx_per_s": 0.0,
+     "tx_per_s": -0.024,
+     "errors": 0,
+     "interval_s": 41.8
+    },
+    "s2-eth2": {
+     "rx_per_s": 0.0,
+     "tx_per_s": -0.024,
+     "errors": 0,
+     "interval_s": 41.8
+    },
+    "s5-eth2": {
+     "rx_per_s": 0.335,
+     "tx_per_s": 0.0,
+     "errors": 0,
+     "interval_s": 41.8
+    },
+    "s3-eth1": {
+     "rx_per_s": 0.335,
+     "tx_per_s": 0.0,
+     "errors": 0,
+     "interval_s": 41.8
+    },
+    "s1-eth2": {
+     "rx_per_s": 0.048,
+     "tx_per_s": -0.024,
+     "errors": 0,
+     "interval_s": 41.8
+    },
+    "s3-eth7": {
+     "rx_per_s": 0.0,
+     "tx_per_s": -0.024,
+     "errors": 0,
+     "interval_s": 41.8
+    },
+    "s3-eth5": {
+     "rx_per_s": 0.0,
+     "tx_per_s": -0.024,
+     "errors": 0,
+     "interval_s": 41.8
+    },
+    "s3-eth3": {
+     "rx_per_s": 0.0,
+     "tx_per_s": -0.024,
+     "errors": 0,
+     "interval_s": 41.8
+    },
+    "s3-eth4": {
+     "rx_per_s": 0.0,
+     "tx_per_s": -0.024,
+     "errors": 0,
+     "interval_s": 41.8
+    },
+    "s9-eth2": {
+     "rx_per_s": 0.335,
+     "tx_per_s": 0.0,
+     "errors": 0,
+     "interval_s": 41.8
+    },
+    "s3-eth2": {
+     "rx_per_s": 0.359,
+     "tx_per_s": 0.0,
+     "errors": 0,
+     "interval_s": 41.8
+    },
+    "s6-eth2": {
+     "rx_per_s": 0.359,
+     "tx_per_s": 0.0,
+     "errors": 0,
+     "interval_s": 41.8
+    },
+    "s8-eth2": {
+     "rx_per_s": 0.359,
+     "tx_per_s": 0.0,
+     "errors": 0,
+     "interval_s": 41.8
+    },
+    "s11-eth2": {
+     "rx_per_s": 0.359,
+     "tx_per_s": 0.0,
+     "errors": 0,
+     "interval_s": 41.8
+    }
+   },
+   "observed_effects": {
+    "icmp_impaired_failed": {
+     "sent": 0,
+     "received": 0,
+     "loss_pct": null
+    },
+    "icmp_other_failed": {
+     "sent": 324,
+     "received": 324,
+     "loss_pct": 0.0
+    },
+    "receiver_failed_mean_mbps": 4.9999,
+    "target_qdisc_drops_failed": 0
+   },
+   "timing": {
+    "window_total_s": [
+     4.1846,
+     4.4786
+    ],
+    "collect_s": [
+     0.1845,
+     0.6923
+    ],
+    "probes_s_max": 0.571,
+    "overruns": 0,
+    "rstp_poll_median_s": 0.0116,
+    "rstp_polls": 347
+   },
+   "channels": {
+    "G1_probes": false,
+    "G2_passive": false,
+    "G3_operational": true,
+    "G2_interfaces_changed": 0,
+    "G2_changes": [],
+    "G2_kernel_changes": [],
+    "G2_flow_visible": false,
+    "G2_target_interface_changed": false,
+    "G3_state_interfaces": [
+     "s1-eth2",
+     "s11-eth2",
+     "s2-eth2",
+     "s3-eth1",
+     "s3-eth2",
+     "s3-eth3",
+     "s3-eth4",
+     "s3-eth5",
+     "s3-eth6",
+     "s3-eth7",
+     "s5-eth2",
+     "s6-eth2",
+     "s8-eth2",
+     "s9-eth2"
+    ],
+    "G3_qdisc_drop_interfaces": [],
+    "G3_route_unreachable_probes": 0,
+    "lowest_primary_channel": "G3_only"
+   },
+   "campaign": "v6-stopped-inventory",
+   "condition": {
+    "condition_id": "c_f95d16c62c",
+    "flow_id": "F1",
+    "family": "switch_failure",
+    "study": "predicted invisible"
+   },
+   "raw_relative_path": "data/raw/large_v1/scn_20261201T180006Z_f4726f"
+  }
+ ],
+ "design_comparison": [
+  {
+   "experiment_id": "scn_20261201T173025Z_fd2558",
+   "condition_id": "c_c6cb9f1c9a",
+   "fault": "NONE None {}",
+   "predicted": "probe_invisible",
+   "measured": "unobservable",
+   "agrees": true
+  },
+  {
+   "experiment_id": "scn_20261201T173232Z_eb1b48",
+   "condition_id": "c_0660f54872",
+   "fault": "LINK_BANDWIDTH L6 {\"bw_mbps\": 20.0, \"queue_pkts\": 100}",
+   "predicted": "probe_visible",
+   "measured": "disruption",
+   "agrees": true
+  },
+  {
+   "experiment_id": "scn_20261201T173439Z_4c8e56",
+   "condition_id": "c_770d20a5c5",
+   "fault": "LINK_BANDWIDTH L28 {\"bw_mbps\": 10.0, \"queue_pkts\": 100}",
+   "predicted": "probe_visible",
+   "measured": "disruption",
+   "agrees": true
+  },
+  {
+   "experiment_id": "scn_20261201T173646Z_f6bd71",
+   "condition_id": "c_dfb7b630f6",
+   "fault": "LINK_LOSS L42 {\"loss_pct\": 20.0}",
+   "predicted": "probe_visible",
+   "measured": "probe_degradation",
+   "agrees": true
+  },
+  {
+   "experiment_id": "scn_20261201T173853Z_759e83",
+   "condition_id": "c_59ef0419af",
+   "fault": "SWITCH_BLACKHOLE SW-SECURITY {}",
+   "predicted": "probe_disruption",
+   "measured": "disruption",
+   "agrees": true
+  },
+  {
+   "experiment_id": "scn_20261201T174059Z_1cc714",
+   "condition_id": "c_10237aada8",
+   "fault": "LINK_BANDWIDTH L42 {\"bw_mbps\": 50.0, \"queue_pkts\": 100}",
+   "predicted": "probe_invisible",
+   "measured": "unobservable",
+   "agrees": true
+  },
+  {
+   "experiment_id": "scn_20261201T174309Z_34b053",
+   "condition_id": "c_2280c49ce7",
+   "fault": "NODE_FAILURE SRV-MONITOR {}",
+   "predicted": "probe_disruption",
+   "measured": "disruption",
+   "agrees": true
+  },
+  {
+   "experiment_id": "scn_20261201T174516Z_a41545",
+   "condition_id": "c_9a453c20a3",
+   "fault": "LINK_FAILURE L1 {}",
+   "predicted": "probe_invisible",
+   "measured": "interface_only",
+   "agrees": true
+  },
+  {
+   "experiment_id": "scn_20261201T174726Z_264ecc",
+   "condition_id": "c_afcd675700",
+   "fault": "LINK_FAILURE L4 {}",
+   "predicted": "probe_marginal",
+   "measured": "probe_degradation",
+   "agrees": true
+  },
+  {
+   "experiment_id": "scn_20261201T174934Z_b3bd20",
+   "condition_id": "c_96f7601aa8",
+   "fault": "NONE None {}",
+   "predicted": "probe_invisible",
+   "measured": "unobservable",
+   "agrees": true
+  },
+  {
+   "experiment_id": "scn_20261201T175141Z_644c46",
+   "condition_id": "c_b1e707671b",
+   "fault": "LINK_FAILURE L14 {}",
+   "predicted": "probe_visible",
+   "measured": "probe_degradation",
+   "agrees": true
+  },
+  {
+   "experiment_id": "scn_20261201T175346Z_84cff0",
+   "condition_id": "c_1852690a50",
+   "fault": "LINK_DELAY L1 {\"added_delay_ms\": 20.0}",
+   "predicted": "probe_visible",
+   "measured": "probe_degradation",
+   "agrees": true
+  },
+  {
+   "experiment_id": "scn_20261201T175552Z_14ef08",
+   "condition_id": "c_6af09f4f7c",
+   "fault": "NONE None {}",
+   "predicted": "probe_invisible",
+   "measured": "unobservable",
+   "agrees": true
+  },
+  {
+   "experiment_id": "scn_20261201T175759Z_bb673e",
+   "condition_id": "c_629024bdc6",
+   "fault": "NONE None {}",
+   "predicted": "probe_invisible",
+   "measured": "unobservable",
+   "agrees": true
+  },
+  {
+   "experiment_id": "scn_20261201T180006Z_f4726f",
+   "condition_id": "c_f95d16c62c",
+   "fault": "NODE_FAILURE DSW-3 {}",
+   "predicted": "probe_invisible",
+   "measured": "interface_only",
+   "agrees": true
+  }
+ ]
+}

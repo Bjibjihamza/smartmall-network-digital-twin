@@ -1,0 +1,250 @@
+{
+  "campaign_id": "campaign_LARGE_phase4_precheck_20261201T164655Z_da8e54",
+  "protocol_version": "scenario_v3",
+  "config_file": "configs/large_phase4_precheck.json",
+  "config_sha256": "7194b67b777015fbff9975e736def9cc020c65f53f995e70ab131f68e56b4faf",
+  "seed": 2026112902,
+  "started_at_utc": "2026-12-01T16:46:55.008+00:00",
+  "status": "running",
+  "planned_runs": 16,
+  "tranche": null,
+  "estimate": {
+    "minutes": 29.0,
+    "raw_mb": 12.2
+  },
+  "topology_file": "topologies/large.json",
+  "source_sha256": {
+    "scripts/run_small_scenario.py": "078b44f904c734773e40545f3c99d7c579cff346f0324bbf12006564af2d8edb",
+    "scripts/run_small_scenario_campaign.py": "289edcaf5130254e67833f4c60d9d7bd320076ab002c72a74e061ef157bdb885",
+    "src/smartmall/audit.py": "28ed72803c4366bc56ad8a97d19ed11e4110d815190c8ea8eaf621e5d03e4af9",
+    "src/smartmall/scenarios.py": "81d4fb85e9878666844bc6181cd8a4d190417c8d723b5db71d73060a7453004a",
+    "src/smartmall/telemetry.py": "2ab49249f03507c18c7023fe8cf933ba8e71049c11b82b2e188dd6a8269a661d",
+    "src/smartmall/topology.py": "39acdbd5af152136619228a46c5368abc3004fc96ebaf1e1f8a10bc66ad94911",
+    "src/smartmall/iperf_receiver.py": "460d3b2b2ebfa47d1467055e35828ed1b4d89593ae8a90ab7b37d0f706d82f12",
+    "src/smartmall/experiment.py": "0c13f020d2cf0d3f09f5b7df56406641eb74ba1351bad4dc07769602aaacec1b",
+    "src/smartmall/forwarding.py": "21346f5edd8b6c3a7a135131fcf3159c95d764008663cac2f6d1ebbf888e0e79",
+    "src/smartmall/probes.py": "2198925d3537da8fd02b52b3a660661feb0dbd6888951c1043a83b8d5ac79a79",
+    "src/smartmall/emulation.py": "2daa9cf5294de5fde376a0d9f3ebd6d55b1f414753b1c56b66509bcb8c8ab41e",
+    "src/smartmall/l2safety.py": "d130d877099732f0afd0942b2caf8d6dab1e96df702337ae0d438e4d1d9f6b3f",
+    "src/smartmall/collector.py": "cb944f5d0b25709c407baff87baca542ee08e94597acb749bca4a7a99d71b181",
+    "src/smartmall/campaign_design.py": "cc34725be58224675cd32fca93ece048e4dafa9aa1299eee490527952a45b963",
+    "src/smartmall/clockcheck.py": "b5231270e45c15a1cde2f4ac9f558f6f14c7613c86bc09ffcd25296a099951fa",
+    "topologies/large.json": "a000646ed532711da95d81ac50bf40cec2e6b0bfd68d9abf77c7569eb5684d6a"
+  },
+  "runs": [
+    {
+      "order": 1,
+      "fault_type": "NONE",
+      "target": null,
+      "params": {},
+      "load_mbps": 5,
+      "repetition": 1,
+      "run_seed": 1977883380,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_c6cb9f1c9a",
+        "flow_id": "F4",
+        "family": "healthy",
+        "study": "new flow"
+      },
+      "elapsed_s": 127.6,
+      "experiment_id": "scn_20261201T164655Z_8561c6",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T164655Z_8561c6",
+      "audit": "PASS",
+      "failed_checks": []
+    },
+    {
+      "order": 2,
+      "fault_type": "LINK_BANDWIDTH",
+      "target": "L6",
+      "params": {
+        "bw_mbps": 20.0,
+        "queue_pkts": 100
+      },
+      "load_mbps": 40,
+      "repetition": 1,
+      "run_seed": 889574331,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_0660f54872",
+        "flow_id": "F3",
+        "family": "congestion",
+        "study": "2x overload"
+      },
+      "elapsed_s": 130.2,
+      "experiment_id": "scn_20261201T164902Z_f2c75d",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T164902Z_f2c75d",
+      "audit": "PASS",
+      "failed_checks": []
+    },
+    {
+      "order": 3,
+      "fault_type": "LINK_BANDWIDTH",
+      "target": "L28",
+      "params": {
+        "bw_mbps": 10.0,
+        "queue_pkts": 100
+      },
+      "load_mbps": 40,
+      "repetition": 1,
+      "run_seed": 118211995,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_770d20a5c5",
+        "flow_id": "F2",
+        "family": "congestion",
+        "study": "local flow congestion"
+      },
+      "elapsed_s": 121.1,
+      "experiment_id": "scn_20261201T165112Z_b35fac",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T165112Z_b35fac",
+      "audit": "PASS",
+      "failed_checks": []
+    },
+    {
+      "order": 4,
+      "fault_type": "LINK_LOSS",
+      "target": "L42",
+      "params": {
+        "loss_pct": 20.0
+      },
+      "load_mbps": 5,
+      "repetition": 1,
+      "run_seed": 248028076,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_dfb7b630f6",
+        "flow_id": "F1",
+        "family": "packet_loss",
+        "study": "access link, high"
+      },
+      "elapsed_s": 136.0,
+      "experiment_id": "scn_20261201T165314Z_62a9ef",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T165314Z_62a9ef",
+      "audit": "PASS",
+      "failed_checks": []
+    },
+    {
+      "order": 5,
+      "fault_type": "SWITCH_BLACKHOLE",
+      "target": "SW-SECURITY",
+      "params": {},
+      "load_mbps": 5,
+      "repetition": 1,
+      "run_seed": 1278161960,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_59ef0419af",
+        "flow_id": "F2",
+        "family": "silent_switch",
+        "study": "access-switch black hole"
+      },
+      "elapsed_s": 127.6,
+      "experiment_id": "scn_20261201T165530Z_826329",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T165530Z_826329",
+      "audit": "PASS",
+      "failed_checks": []
+    },
+    {
+      "order": 6,
+      "fault_type": "LINK_BANDWIDTH",
+      "target": "L42",
+      "params": {
+        "bw_mbps": 50.0,
+        "queue_pkts": 100
+      },
+      "load_mbps": 5,
+      "repetition": 1,
+      "run_seed": 1631109788,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_10237aada8",
+        "flow_id": "F1",
+        "family": "capacity_not_binding",
+        "study": "predicted invisible"
+      },
+      "elapsed_s": 126.4,
+      "experiment_id": "scn_20261201T165737Z_1497ed",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T165737Z_1497ed",
+      "audit": "PASS",
+      "failed_checks": []
+    },
+    {
+      "order": 7,
+      "fault_type": "NODE_FAILURE",
+      "target": "SRV-MONITOR",
+      "params": {},
+      "load_mbps": 5,
+      "repetition": 1,
+      "run_seed": 645287226,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_2280c49ce7",
+        "flow_id": "F4",
+        "family": "host_failure",
+        "study": "first host failure on LARGE"
+      },
+      "elapsed_s": 124.2,
+      "experiment_id": "scn_20261201T165944Z_393bc5",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T165944Z_393bc5",
+      "audit": "PASS",
+      "failed_checks": []
+    },
+    {
+      "order": 8,
+      "fault_type": "LINK_FAILURE",
+      "target": "L1",
+      "params": {},
+      "load_mbps": 5,
+      "repetition": 1,
+      "run_seed": 1898334695,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_9a453c20a3",
+        "flow_id": "F1",
+        "family": "link_failure_reroute",
+        "study": "predicted invisible (equal length)"
+      },
+      "elapsed_s": 139.3,
+      "experiment_id": "scn_20261201T170148Z_93bdf0",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T170148Z_93bdf0",
+      "audit": "PASS",
+      "failed_checks": []
+    },
+    {
+      "order": 9,
+      "fault_type": "LINK_FAILURE",
+      "target": "L4",
+      "params": {},
+      "load_mbps": 5,
+      "repetition": 1,
+      "run_seed": 33995620,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_afcd675700",
+        "flow_id": "F3",
+        "family": "link_failure_reroute",
+        "study": "predicted +/-2 ms"
+      },
+      "elapsed_s": 132.5,
+      "experiment_id": "scn_20261201T170407Z_646043",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T170407Z_646043",
+      "audit": "PASS",
+      "failed_checks": []
+    },
+    {
+      "order": 10,
+      "experiment_id": "scn_20261201T170620Z_16a2d7",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T170620Z_16a2d7",
+      "condition": {
+        "condition_id": "c_96f7601aa8",
+        "flow_id": "F3"
+      },
+      "fault_type": "NONE",
+      "target": null,
+      "audit": "PASS",
+      "metadata_source": "incident.json and standalone audit"
+    }
+  ],
+  "derived_inventory_note": "Offline inventory. Rows 1\u20139 are from the original campaign manifest. Row 10 is from the completed incident and standalone audit. The original manifest was preserved unchanged."
+}

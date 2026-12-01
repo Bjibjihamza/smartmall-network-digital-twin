@@ -190,6 +190,11 @@ def audit_experiment(folder):
     checks.add("cleanup_ports_up", cleanup.get("all_ports_admin_up_with_carrier") is True)
     checks.add("cleanup_no_ovs_bridges", cleanup.get("ovs_bridges_after_stop") == [],
                str(cleanup.get("ovs_bridges_after_stop")))
+    if "resources_after_stop" in cleanup:
+        resources = cleanup["resources_after_stop"]
+        checks.add("cleanup_resources_and_ovs_health",
+                   resources.get("clean") is True and resources.get("ovs_daemon_unchanged") is True
+                   and not cleanup.get("stop_error"), str(resources))
     checks.add("no_emergency_restore", not cleanup.get("emergency_restore"))
 
     inj_ok, inj_detail = _check_injector(gt, spec)

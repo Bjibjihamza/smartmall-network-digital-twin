@@ -1,0 +1,722 @@
+{
+  "campaign_id": "campaign_LARGE_phase4_precheck_20261201T164655Z_da8e54",
+  "planned_runs": 16,
+  "recorded_runs": 10,
+  "accepted_at_collection": 10,
+  "independent_acceptances": 10,
+  "prediction_matches": 10,
+  "collection_s": {
+    "vmware": {
+      "n": 180,
+      "min": 0.6216,
+      "median": 0.7121,
+      "p95": 1.0035,
+      "max": 1.4438
+    },
+    "wsl2_precheck": {
+      "n": 288,
+      "min": 0.251,
+      "median": 0.2907,
+      "p95": 0.4863,
+      "max": 0.8422
+    }
+  },
+  "best_possible_full_collection_median_s": 0.67625,
+  "window_s": {
+    "vmware": {
+      "n": 90,
+      "min": 4.6424,
+      "median": 4.71095,
+      "p95": 4.9606,
+      "max": 5.4319
+    },
+    "wsl2_precheck": {
+      "n": 144,
+      "min": 4.2386,
+      "median": 4.2865,
+      "p95": 4.4896,
+      "max": 4.8454
+    }
+  },
+  "overruns": 0,
+  "max_abs_step_s": 6e-06,
+  "max_abs_monotonic_raw_rate_dev": 3e-06,
+  "runs": [
+    {
+      "order": 1,
+      "id": "scn_20261201T164655Z_8561c6",
+      "fault": "NONE",
+      "target": null,
+      "collection_s": [
+        0.6449,
+        0.7116
+      ],
+      "audit": "PASS",
+      "prediction": {
+        "experiment_id": "scn_20261201T164655Z_8561c6",
+        "condition_id": "c_c6cb9f1c9a",
+        "fault": "NONE None {}",
+        "predicted": "probe_invisible",
+        "measured": "unobservable",
+        "agrees": true
+      },
+      "clock": {
+        "check": "clock_integrity",
+        "pass": true,
+        "detail": "max |step|=0.0000s (tol 0.005), max |rate dev|=0.000% (tol 0.2%)"
+      },
+      "guard": {
+        "max_pps_threshold": 30000.0,
+        "period_s": 0.25,
+        "samples": 387,
+        "peak_pps": 580.5,
+        "peak_interface": "s2-eth6",
+        "tripped": null
+      },
+      "bridges_after": [],
+      "cleanup_fallback": null,
+      "htb_quantum_warnings": 148,
+      "observed_effects": {
+        "vmware": {
+          "icmp_impaired_failed": {
+            "sent": 0,
+            "received": 0,
+            "loss_pct": null
+          },
+          "icmp_other_failed": {
+            "sent": 324,
+            "received": 324,
+            "loss_pct": 0.0
+          },
+          "receiver_failed_mean_mbps": 4.9996,
+          "target_qdisc_drops_failed": 0
+        },
+        "wsl2": {
+          "icmp_impaired_failed": {
+            "sent": 0,
+            "received": 0,
+            "loss_pct": null
+          },
+          "icmp_other_failed": {
+            "sent": 324,
+            "received": 324,
+            "loss_pct": 0.0
+          },
+          "receiver_failed_mean_mbps": 5.0,
+          "target_qdisc_drops_failed": 0
+        }
+      }
+    },
+    {
+      "order": 2,
+      "id": "scn_20261201T164902Z_f2c75d",
+      "fault": "LINK_BANDWIDTH",
+      "target": "L6",
+      "collection_s": [
+        0.6654,
+        0.938
+      ],
+      "audit": "PASS",
+      "prediction": {
+        "experiment_id": "scn_20261201T164902Z_f2c75d",
+        "condition_id": "c_0660f54872",
+        "fault": "LINK_BANDWIDTH L6 {\"bw_mbps\": 20.0, \"queue_pkts\": 100}",
+        "predicted": "probe_visible",
+        "measured": "disruption",
+        "agrees": true
+      },
+      "clock": {
+        "check": "clock_integrity",
+        "pass": true,
+        "detail": "max |step|=0.0000s (tol 0.005), max |rate dev|=0.000% (tol 0.2%)"
+      },
+      "guard": {
+        "max_pps_threshold": 30000.0,
+        "period_s": 0.25,
+        "samples": 387,
+        "peak_pps": 4872.2,
+        "peak_interface": "s1-eth1",
+        "tripped": null
+      },
+      "bridges_after": [],
+      "cleanup_fallback": null,
+      "htb_quantum_warnings": 152,
+      "observed_effects": {
+        "vmware": {
+          "icmp_impaired_failed": {
+            "sent": 27,
+            "received": 10,
+            "loss_pct": 62.96
+          },
+          "icmp_other_failed": {
+            "sent": 297,
+            "received": 297,
+            "loss_pct": 0.0
+          },
+          "receiver_failed_mean_mbps": 19.3542,
+          "target_qdisc_drops_failed": 26094,
+          "congestion_evidence": {
+            "receiver_mbps": 19.3542,
+            "receiver_lost_packets": 30543.3,
+            "qdisc_drops": 26094,
+            "rtt_impaired_increase_ms": 48.565
+          }
+        },
+        "wsl2": {
+          "icmp_impaired_failed": {
+            "sent": 27,
+            "received": 18,
+            "loss_pct": 33.33
+          },
+          "icmp_other_failed": {
+            "sent": 297,
+            "received": 297,
+            "loss_pct": 0.0
+          },
+          "receiver_failed_mean_mbps": 19.1481,
+          "target_qdisc_drops_failed": 26149,
+          "congestion_evidence": {
+            "receiver_mbps": 19.1481,
+            "receiver_lost_packets": 28432.4,
+            "qdisc_drops": 26149,
+            "rtt_impaired_increase_ms": 50.333
+          }
+        }
+      }
+    },
+    {
+      "order": 3,
+      "id": "scn_20261201T165112Z_b35fac",
+      "fault": "LINK_BANDWIDTH",
+      "target": "L28",
+      "collection_s": [
+        0.7048,
+        1.4318
+      ],
+      "audit": "PASS",
+      "prediction": {
+        "experiment_id": "scn_20261201T165112Z_b35fac",
+        "condition_id": "c_770d20a5c5",
+        "fault": "LINK_BANDWIDTH L28 {\"bw_mbps\": 10.0, \"queue_pkts\": 100}",
+        "predicted": "probe_visible",
+        "measured": "disruption",
+        "agrees": true
+      },
+      "clock": {
+        "check": "clock_integrity",
+        "pass": true,
+        "detail": "max |step|=0.0000s (tol 0.005), max |rate dev|=0.000% (tol 0.2%)"
+      },
+      "guard": {
+        "max_pps_threshold": 30000.0,
+        "period_s": 0.25,
+        "samples": 389,
+        "peak_pps": 5313.5,
+        "peak_interface": "s8-eth3",
+        "tripped": null
+      },
+      "bridges_after": [],
+      "cleanup_fallback": null,
+      "htb_quantum_warnings": 150,
+      "observed_effects": {
+        "vmware": {
+          "icmp_impaired_failed": {
+            "sent": 27,
+            "received": 3,
+            "loss_pct": 88.89
+          },
+          "icmp_other_failed": {
+            "sent": 297,
+            "received": 297,
+            "loss_pct": 0.0
+          },
+          "receiver_failed_mean_mbps": 9.6685,
+          "target_qdisc_drops_failed": 38830,
+          "congestion_evidence": {
+            "receiver_mbps": 9.6685,
+            "receiver_lost_packets": 47223.9,
+            "qdisc_drops": 38830,
+            "rtt_impaired_increase_ms": 99.316
+          }
+        },
+        "wsl2": {
+          "icmp_impaired_failed": {
+            "sent": 27,
+            "received": 10,
+            "loss_pct": 62.96
+          },
+          "icmp_other_failed": {
+            "sent": 297,
+            "received": 297,
+            "loss_pct": 0.0
+          },
+          "receiver_failed_mean_mbps": 9.5019,
+          "target_qdisc_drops_failed": 38731,
+          "congestion_evidence": {
+            "receiver_mbps": 9.5019,
+            "receiver_lost_packets": 43973.9,
+            "qdisc_drops": 38731,
+            "rtt_impaired_increase_ms": 108.374
+          }
+        }
+      }
+    },
+    {
+      "order": 4,
+      "id": "scn_20261201T165314Z_62a9ef",
+      "fault": "LINK_LOSS",
+      "target": "L42",
+      "collection_s": [
+        0.7051,
+        1.2905
+      ],
+      "audit": "PASS",
+      "prediction": {
+        "experiment_id": "scn_20261201T165314Z_62a9ef",
+        "condition_id": "c_dfb7b630f6",
+        "fault": "LINK_LOSS L42 {\"loss_pct\": 20.0}",
+        "predicted": "probe_visible",
+        "measured": "disruption",
+        "agrees": true
+      },
+      "clock": {
+        "check": "clock_integrity",
+        "pass": true,
+        "detail": "max |step|=0.0000s (tol 0.005), max |rate dev|=0.000% (tol 0.2%)"
+      },
+      "guard": {
+        "max_pps_threshold": 30000.0,
+        "period_s": 0.25,
+        "samples": 389,
+        "peak_pps": 698.1,
+        "peak_interface": "s2-eth1",
+        "tripped": null
+      },
+      "bridges_after": [],
+      "cleanup_fallback": null,
+      "htb_quantum_warnings": 152,
+      "observed_effects": {
+        "vmware": {
+          "icmp_impaired_failed": {
+            "sent": 27,
+            "received": 11,
+            "loss_pct": 59.26
+          },
+          "icmp_other_failed": {
+            "sent": 297,
+            "received": 297,
+            "loss_pct": 0.0
+          },
+          "receiver_failed_mean_mbps": 3.9735,
+          "target_qdisc_drops_failed": 1257,
+          "receiver_loss_failed_pct": 17.039
+        },
+        "wsl2": {
+          "icmp_impaired_failed": {
+            "sent": 27,
+            "received": 17,
+            "loss_pct": 37.04
+          },
+          "icmp_other_failed": {
+            "sent": 297,
+            "received": 297,
+            "loss_pct": 0.0
+          },
+          "receiver_failed_mean_mbps": 4.0278,
+          "target_qdisc_drops_failed": 1231,
+          "receiver_loss_failed_pct": 16.281
+        }
+      }
+    },
+    {
+      "order": 5,
+      "id": "scn_20261201T165530Z_826329",
+      "fault": "SWITCH_BLACKHOLE",
+      "target": "SW-SECURITY",
+      "collection_s": [
+        0.6868,
+        0.7872
+      ],
+      "audit": "PASS",
+      "prediction": {
+        "experiment_id": "scn_20261201T165530Z_826329",
+        "condition_id": "c_59ef0419af",
+        "fault": "SWITCH_BLACKHOLE SW-SECURITY {}",
+        "predicted": "probe_disruption",
+        "measured": "disruption",
+        "agrees": true
+      },
+      "clock": {
+        "check": "clock_integrity",
+        "pass": true,
+        "detail": "max |step|=0.0000s (tol 0.005), max |rate dev|=0.000% (tol 0.2%)"
+      },
+      "guard": {
+        "max_pps_threshold": 30000.0,
+        "period_s": 0.25,
+        "samples": 385,
+        "peak_pps": 588.1,
+        "peak_interface": "s8-eth5",
+        "tripped": null
+      },
+      "bridges_after": [],
+      "cleanup_fallback": null,
+      "htb_quantum_warnings": 148,
+      "observed_effects": {
+        "vmware": {
+          "icmp_impaired_failed": {
+            "sent": 0,
+            "received": 0,
+            "loss_pct": null
+          },
+          "icmp_other_failed": {
+            "sent": 324,
+            "received": 252,
+            "loss_pct": 22.22
+          },
+          "receiver_failed_mean_mbps": 0.0358,
+          "target_qdisc_drops_failed": 0
+        },
+        "wsl2": {
+          "icmp_impaired_failed": {
+            "sent": 0,
+            "received": 0,
+            "loss_pct": null
+          },
+          "icmp_other_failed": {
+            "sent": 324,
+            "received": 252,
+            "loss_pct": 22.22
+          },
+          "receiver_failed_mean_mbps": 0.0,
+          "target_qdisc_drops_failed": 0
+        }
+      }
+    },
+    {
+      "order": 6,
+      "id": "scn_20261201T165737Z_1497ed",
+      "fault": "LINK_BANDWIDTH",
+      "target": "L42",
+      "collection_s": [
+        0.6461,
+        0.8489
+      ],
+      "audit": "PASS",
+      "prediction": {
+        "experiment_id": "scn_20261201T165737Z_1497ed",
+        "condition_id": "c_10237aada8",
+        "fault": "LINK_BANDWIDTH L42 {\"bw_mbps\": 50.0, \"queue_pkts\": 100}",
+        "predicted": "probe_invisible",
+        "measured": "unobservable",
+        "agrees": true
+      },
+      "clock": {
+        "check": "clock_integrity",
+        "pass": true,
+        "detail": "max |step|=0.0000s (tol 0.005), max |rate dev|=0.000% (tol 0.2%)"
+      },
+      "guard": {
+        "max_pps_threshold": 30000.0,
+        "period_s": 0.25,
+        "samples": 386,
+        "peak_pps": 715.2,
+        "peak_interface": "s2-eth1",
+        "tripped": null
+      },
+      "bridges_after": [],
+      "cleanup_fallback": null,
+      "htb_quantum_warnings": 152,
+      "observed_effects": {
+        "vmware": {
+          "icmp_impaired_failed": {
+            "sent": 27,
+            "received": 27,
+            "loss_pct": 0.0
+          },
+          "icmp_other_failed": {
+            "sent": 297,
+            "received": 297,
+            "loss_pct": 0.0
+          },
+          "receiver_failed_mean_mbps": 4.9999,
+          "target_qdisc_drops_failed": 0
+        },
+        "wsl2": {
+          "icmp_impaired_failed": {
+            "sent": 27,
+            "received": 27,
+            "loss_pct": 0.0
+          },
+          "icmp_other_failed": {
+            "sent": 297,
+            "received": 297,
+            "loss_pct": 0.0
+          },
+          "receiver_failed_mean_mbps": 4.9991,
+          "target_qdisc_drops_failed": 0
+        }
+      }
+    },
+    {
+      "order": 7,
+      "id": "scn_20261201T165944Z_393bc5",
+      "fault": "NODE_FAILURE",
+      "target": "SRV-MONITOR",
+      "collection_s": [
+        0.659,
+        1.0035
+      ],
+      "audit": "PASS",
+      "prediction": {
+        "experiment_id": "scn_20261201T165944Z_393bc5",
+        "condition_id": "c_2280c49ce7",
+        "fault": "NODE_FAILURE SRV-MONITOR {}",
+        "predicted": "probe_disruption",
+        "measured": "disruption",
+        "agrees": true
+      },
+      "clock": {
+        "check": "clock_integrity",
+        "pass": true,
+        "detail": "max |step|=0.0000s (tol 0.005), max |rate dev|=0.000% (tol 0.2%)"
+      },
+      "guard": {
+        "max_pps_threshold": 30000.0,
+        "period_s": 0.25,
+        "samples": 388,
+        "peak_pps": 624.1,
+        "peak_interface": "s2-eth8",
+        "tripped": null
+      },
+      "bridges_after": [],
+      "cleanup_fallback": null,
+      "htb_quantum_warnings": 148,
+      "observed_effects": {
+        "vmware": {
+          "icmp_impaired_failed": {
+            "sent": 0,
+            "received": 0,
+            "loss_pct": null
+          },
+          "icmp_other_failed": {
+            "sent": 315,
+            "received": 297,
+            "loss_pct": 5.71
+          },
+          "receiver_failed_mean_mbps": 0.0291,
+          "target_qdisc_drops_failed": 0
+        },
+        "wsl2": {
+          "icmp_impaired_failed": {
+            "sent": 0,
+            "received": 0,
+            "loss_pct": null
+          },
+          "icmp_other_failed": {
+            "sent": 315,
+            "received": 297,
+            "loss_pct": 5.71
+          },
+          "receiver_failed_mean_mbps": 0.0,
+          "target_qdisc_drops_failed": 0
+        }
+      }
+    },
+    {
+      "order": 8,
+      "id": "scn_20261201T170148Z_93bdf0",
+      "fault": "LINK_FAILURE",
+      "target": "L1",
+      "collection_s": [
+        0.6216,
+        0.7119
+      ],
+      "audit": "PASS",
+      "prediction": {
+        "experiment_id": "scn_20261201T170148Z_93bdf0",
+        "condition_id": "c_9a453c20a3",
+        "fault": "LINK_FAILURE L1 {}",
+        "predicted": "probe_invisible",
+        "measured": "interface_only",
+        "agrees": true
+      },
+      "clock": {
+        "check": "clock_integrity",
+        "pass": true,
+        "detail": "max |step|=0.0000s (tol 0.005), max |rate dev|=0.000% (tol 0.2%)"
+      },
+      "guard": {
+        "max_pps_threshold": 30000.0,
+        "period_s": 0.25,
+        "samples": 428,
+        "peak_pps": 718.7,
+        "peak_interface": "s3-eth2",
+        "tripped": null
+      },
+      "bridges_after": [],
+      "cleanup_fallback": null,
+      "htb_quantum_warnings": 148,
+      "observed_effects": {
+        "vmware": {
+          "icmp_impaired_failed": {
+            "sent": 0,
+            "received": 0,
+            "loss_pct": null
+          },
+          "icmp_other_failed": {
+            "sent": 324,
+            "received": 324,
+            "loss_pct": 0.0
+          },
+          "receiver_failed_mean_mbps": 4.9996,
+          "target_qdisc_drops_failed": 0
+        },
+        "wsl2": {
+          "icmp_impaired_failed": {
+            "sent": 0,
+            "received": 0,
+            "loss_pct": null
+          },
+          "icmp_other_failed": {
+            "sent": 324,
+            "received": 324,
+            "loss_pct": 0.0
+          },
+          "receiver_failed_mean_mbps": 5.0004,
+          "target_qdisc_drops_failed": 0
+        }
+      }
+    },
+    {
+      "order": 9,
+      "id": "scn_20261201T170407Z_646043",
+      "fault": "LINK_FAILURE",
+      "target": "L4",
+      "collection_s": [
+        0.6422,
+        1.4438
+      ],
+      "audit": "PASS",
+      "prediction": {
+        "experiment_id": "scn_20261201T170407Z_646043",
+        "condition_id": "c_afcd675700",
+        "fault": "LINK_FAILURE L4 {}",
+        "predicted": "probe_marginal",
+        "measured": "probe_degradation",
+        "agrees": true
+      },
+      "clock": {
+        "check": "clock_integrity",
+        "pass": true,
+        "detail": "max |step|=0.0000s (tol 0.005), max |rate dev|=0.000% (tol 0.2%)"
+      },
+      "guard": {
+        "max_pps_threshold": 30000.0,
+        "period_s": 0.25,
+        "samples": 388,
+        "peak_pps": 662.2,
+        "peak_interface": "s2-eth3",
+        "tripped": null
+      },
+      "bridges_after": [],
+      "cleanup_fallback": null,
+      "htb_quantum_warnings": 148,
+      "observed_effects": {
+        "vmware": {
+          "icmp_impaired_failed": {
+            "sent": 0,
+            "received": 0,
+            "loss_pct": null
+          },
+          "icmp_other_failed": {
+            "sent": 324,
+            "received": 324,
+            "loss_pct": 0.0
+          },
+          "receiver_failed_mean_mbps": 5.0004,
+          "target_qdisc_drops_failed": 0
+        },
+        "wsl2": {
+          "icmp_impaired_failed": {
+            "sent": 0,
+            "received": 0,
+            "loss_pct": null
+          },
+          "icmp_other_failed": {
+            "sent": 324,
+            "received": 324,
+            "loss_pct": 0.0
+          },
+          "receiver_failed_mean_mbps": 4.9997,
+          "target_qdisc_drops_failed": 0
+        }
+      }
+    },
+    {
+      "order": 10,
+      "id": "scn_20261201T170620Z_16a2d7",
+      "fault": "NONE",
+      "target": null,
+      "collection_s": [
+        0.667,
+        1.0279
+      ],
+      "audit": "PASS",
+      "prediction": {
+        "experiment_id": "scn_20261201T170620Z_16a2d7",
+        "condition_id": "c_96f7601aa8",
+        "fault": "NONE None {}",
+        "predicted": "probe_invisible",
+        "measured": "unobservable",
+        "agrees": true
+      },
+      "clock": {
+        "check": "clock_integrity",
+        "pass": true,
+        "detail": "max |step|=0.0000s (tol 0.005), max |rate dev|=0.000% (tol 0.2%)"
+      },
+      "guard": {
+        "max_pps_threshold": 30000.0,
+        "period_s": 0.25,
+        "samples": 389,
+        "peak_pps": 4465.7,
+        "peak_interface": "s1-eth1",
+        "tripped": null
+      },
+      "bridges_after": [],
+      "cleanup_fallback": null,
+      "htb_quantum_warnings": 148,
+      "observed_effects": {
+        "vmware": {
+          "icmp_impaired_failed": {
+            "sent": 0,
+            "received": 0,
+            "loss_pct": null
+          },
+          "icmp_other_failed": {
+            "sent": 324,
+            "received": 324,
+            "loss_pct": 0.0
+          },
+          "receiver_failed_mean_mbps": 40.0006,
+          "target_qdisc_drops_failed": 0
+        },
+        "wsl2": {
+          "icmp_impaired_failed": {
+            "sent": 0,
+            "received": 0,
+            "loss_pct": null
+          },
+          "icmp_other_failed": {
+            "sent": 324,
+            "received": 324,
+            "loss_pct": 0.0
+          },
+          "receiver_failed_mean_mbps": 39.9987,
+          "target_qdisc_drops_failed": 0
+        }
+      }
+    }
+  ]
+}

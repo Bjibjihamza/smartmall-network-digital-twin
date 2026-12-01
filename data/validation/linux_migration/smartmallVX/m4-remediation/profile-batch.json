@@ -1,0 +1,58 @@
+{
+  "root_interfaces": 62,
+  "namespace_groups": 25,
+  "interfaces": 86,
+  "profile": [
+    {
+      "case": "original",
+      "wall_s": 0.804895,
+      "python_cpu_s": 0.047424,
+      "max_group_subprocess_s": 0.801911,
+      "sum_parser_wall_s": 0.006942,
+      "child_user_s": 0.34547,
+      "child_sys_s": 0.74686,
+      "child_involuntary_switches": 1016,
+      "child_voluntary_switches": 426
+    },
+    {
+      "case": "batch",
+      "wall_s": 0.206722,
+      "python_cpu_s": 0.03238,
+      "max_group_subprocess_s": 0.202908,
+      "sum_parser_wall_s": 0.003798,
+      "child_user_s": 0.228888,
+      "child_sys_s": 0.311921,
+      "child_involuntary_switches": 818,
+      "child_voluntary_switches": 465
+    },
+    {
+      "case": "batch_split_2",
+      "wall_s": 0.163957,
+      "python_cpu_s": 0.033672,
+      "max_group_subprocess_s": 0.143172,
+      "sum_parser_wall_s": 0.004485,
+      "child_user_s": 0.253188,
+      "child_sys_s": 0.305596,
+      "child_involuntary_switches": 907,
+      "child_voluntary_switches": 471
+    },
+    {
+      "case": "batch_split_4",
+      "wall_s": 0.175046,
+      "python_cpu_s": 0.037041,
+      "max_group_subprocess_s": 0.111672,
+      "sum_parser_wall_s": 0.010346,
+      "child_user_s": 0.237263,
+      "child_sys_s": 0.336738,
+      "child_involuntary_switches": 1049,
+      "child_voluntary_switches": 473
+    }
+  ],
+  "direct_command_median_s": {
+    "true": 0.00145,
+    "tc_qdisc": 0.004448,
+    "tc_class": 0.004817,
+    "ovsdb": 0.006812,
+    "ovs_appctl": 0.004414
+  }
+}

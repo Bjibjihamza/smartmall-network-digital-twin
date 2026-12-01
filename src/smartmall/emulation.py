@@ -313,14 +313,28 @@ def bpdu_stats(ports):
     return {"time_unix": round(time.time(), 4), "ports": out}
 
 
-def emergency_stop_bridges(bridges):
-    """Delete the given OVS bridges in one transaction (stops all forwarding at once)."""
-    if not bridges:
-        return
+def _delete_bridges_command(bridges):
     cmd = ["ovs-vsctl"]
     for b in bridges:
         cmd += ["--", "--if-exists", "del-br", b]
-    subprocess.run(cmd, capture_output=True, text=True, timeout=20)
+    return cmd
+
+
+def emergency_stop_bridges(bridges):
+    """Delete the given OVS bridges in one transaction (stops all forwarding at once)."""
+    if bridges:
+        subprocess.run(_delete_bridges_command(bridges), capture_output=True, text=True, timeout=20)
+
+
+def stop_network(net, rstp_bridges=()):
+    """Detach RSTP bridges before Mininet deletes their backing veth ports."""
+    try:
+        if rstp_bridges:
+            # Mininet normally deletes links first. During RSTP teardown this can
+            # leave OVS processing a root-port change with missing port bundles.
+            _run(_delete_bridges_command(rstp_bridges), timeout=20)
+    finally:
+        net.stop()
 
 
 def wait_rstp_stable(spec, names, timeout_s=60.0, hold_s=2.0, poll_s=0.2, guard=None):
@@ -415,7 +429,8 @@ def cleanup_report(spec, names):
     brs = _run(["ovs-vsctl", "list-br"]).split()
     links = json.loads(_run(["ip", "-j", "link", "show"]))
     left = sorted(l["ifname"] for l in links
-                  if "-eth" in l["ifname"] and l["ifname"].split("-eth")[0] in ours)
+                  if l["ifname"] in switch_names
+                  or ("-eth" in l["ifname"] and l["ifname"].split("-eth")[0] in ours))
     procs = subprocess.run(["pgrep", "-f", "mininet:"], capture_output=True, text=True).stdout.split()
     return {"bridges_left": sorted(set(brs) & switch_names), "all_bridges": brs,
             "interfaces_left": left, "mininet_shells_left": len(procs),

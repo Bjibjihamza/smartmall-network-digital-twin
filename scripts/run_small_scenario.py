@@ -145,9 +145,12 @@ class Lab:
                                    "expectations derived from the declared tree would be wrong")
 
     def stop(self):
+        from smartmall.emulation import stop_network
+
         if self.guard is not None:
             self.guard.stop()
-        self.net.stop()
+        bridges = sorted(self.switch_names) if self.fwd["mode"] == "rstp" else ()
+        stop_network(self.net, bridges)
 
     def check_guard(self):
         if self.guard is not None and self.guard.tripped:
@@ -220,16 +223,16 @@ class Lab:
         return groups
 
     def collect(self):
-        """Batched sample of every interface -> (ports, tcs); same commands and parsers as legacy."""
+        """Batched sample of every interface -> the same port and tc fields as legacy."""
         from concurrent.futures import ThreadPoolExecutor
 
         def run_group(group):
             key, pid, ifs = group
-            out = subprocess.run(C.group_command(pid, C.group_script(key, ifs)),
+            out = subprocess.run(C.group_command(pid, C.group_script(key, ifs, tc_batch=True)),
                                  capture_output=True, text=True, timeout=30)
             if out.returncode != 0:
                 raise RuntimeError(f"collector group {key} failed rc={out.returncode}: {out.stderr.strip()[:300]}")
-            return key, C.parse_group_output(out.stdout, ifs)
+            return key, C.parse_group_output(out.stdout, ifs, tc_batch=True)
 
         t_start = time.time()
         with ThreadPoolExecutor(max_workers=max(1, self.workers)) as pool:
@@ -612,6 +615,7 @@ class Experiment:
         self.gt = gt
         print(f"Experiment {self.exp_id}: {self.sc['fault_type']} {self.sc['target'] or ''} "
               f"{self.sc['params'] or ''} load={args.load_mbps} Mb/s", flush=True)
+        ovs_before = subprocess.check_output(["pgrep", "-x", "ovs-vswitchd"], text=True).split()
         lab = Lab(self.spec, self.fwd, telemetry=self.telemetry, workers=args.telemetry_workers)
         injector = Injector(lab, self.sc)
         segment = None
@@ -719,9 +723,20 @@ class Experiment:
                     gt["rstp_timeline"] = tl
                 if lab.guard is not None:
                     gt["cleanup"]["storm_guard"] = lab.guard.report()
-                lab.stop()
-            gt["cleanup"]["ovs_bridges_after_stop"] = subprocess.run(
-                ["ovs-vsctl", "list-br"], capture_output=True, text=True).stdout.split()
+                try:
+                    lab.stop()
+                except Exception as exc:
+                    gt["cleanup"]["stop_error"] = str(exc)
+            try:
+                from smartmall.emulation import cleanup_report
+
+                resources = cleanup_report(self.spec, lab.names)
+                ovs_after = subprocess.check_output(["pgrep", "-x", "ovs-vswitchd"], text=True).split()
+                resources["ovs_daemon_unchanged"] = sorted(ovs_after) == sorted(ovs_before)
+                gt["cleanup"]["resources_after_stop"] = resources
+                gt["cleanup"]["ovs_bridges_after_stop"] = resources["all_bridges"]
+            except Exception as exc:
+                gt["cleanup"]["resources_after_stop"] = {"clean": False, "error": str(exc)}
             gt["windows"] = self.windows
             gt["finished_at_utc"] = utc_now()
             (self.folder / "incident.json").write_text(

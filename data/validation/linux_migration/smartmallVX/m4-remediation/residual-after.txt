@@ -1,0 +1,5 @@
+2026-12-01T17:14:06,642817956+00:00
+7256b422-255a-4e83-90c8-36de5c20ca72
+    ovs_version: "3.7.1"
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+ens33            UP             00:0c:29:05:6a:28 <BROADCAST,MULTICAST,UP,LOWER_UP> 

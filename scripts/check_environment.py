@@ -265,9 +265,9 @@ def functional_checks(r, print_only=False):
         sleeper = subprocess.Popen(["ip", "netns", "exec", "smchkA", "sleep", "120"])
         time.sleep(0.3)
         pid = sh("ip netns pids smchkA")[1].split()[0]
-        _, gout = sh(C.group_command(pid, C.group_script("smchkA", ["smchk0"])), timeout=30)
+        _, gout = sh(C.group_command(pid, C.group_script("smchkA", ["smchk0"], tc_batch=True)), timeout=30)
         try:
-            ports, tcs, timing = C.parse_group_output(gout, ["smchk0"])
+            ports, tcs, timing = C.parse_group_output(gout, ["smchk0"], tc_batch=True)
             ok = "smchk0" in ports and ports["smchk0"].get("tx_bytes") is not None and tcs.get("smchk0", {}).get("cfg_rate_mbps") == 10
             r.add("parser:batched_collector", ok, {"port": ports.get("smchk0"), "tc": tcs.get("smchk0")})
         except Exception as exc:              # format drift in ip -j / tc output

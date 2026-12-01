@@ -1,0 +1,177 @@
+2026-12-01T16:37:51.249Z build network large_v1 forwarding=rstp priorities={'DSW-1': 4096, 'DSW-2': 8192} expected_root=DSW-1
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+2026-12-01T16:38:41.505Z bring-up: net.start 3.857 s, stable after 20.211 s (start->stable 24.099 s), 109 polls, guard peak 63.2 pkt/s
+2026-12-01T16:38:41.505Z --- step inventory
+2026-12-01T16:38:41.577Z inventory: 24+11 nodes, 43 links, 86 interfaces, map==inventory True, not-up []
+2026-12-01T16:38:41.577Z --- step tree
+2026-12-01T16:38:41.577Z tree: root ['DSW-1'] forwarding 34 blocked ['L2', 'L5', 'L10', 'L15', 'L20', 'L25', 'L30', 'L35', 'L40'] components 1 spanning True; phase1 blocked-set match True
+2026-12-01T16:38:41.578Z --- step connectivity
+2026-12-01T16:38:55.216Z connectivity: probe pairs unreachable [] (1.7s); all 276 pairs unreachable 0 lossy 0 rtt-outside-band 0 (5.4s); pingAll loss 0.0% (6.6s); mean RTT 12.51 ms
+2026-12-01T16:38:55.216Z --- step paths
+2026-12-01T16:38:55.748Z paths: 72 directed probe paths, incomplete 0, mismatch vs observed tree 0; active links not on any probe path ['L3']
+2026-12-01T16:38:55.748Z --- step events
+2026-12-01T16:39:10.793Z event active_link_L9_down: first tree change +0.023 s, final stable +0.023 s (stable=True), lost {'CAMERA-01~PC-SHOP-02': (4, 0), 'CLIENT-GUEST-01~PC-SHOP-01': (3, 0), 'PC-SHOP-01~PC-SHOP-03': (5, 0), 'CAMERA-01~CLIENT-STAFF-01': (0, 0)}, gaps {'CAMERA-01~PC-SHOP-02': [0.059], 'CLIENT-GUEST-01~PC-SHOP-01': [0.054], 'PC-SHOP-01~PC-SHOP-03': [0.074], 'CAMERA-01~CLIENT-STAFF-01': []}
+2026-12-01T16:39:25.812Z event active_link_L9_restore: first tree change +0.032 s, final stable +0.032 s (stable=True), lost {'CAMERA-01~PC-SHOP-02': (176, 7), 'CLIENT-GUEST-01~PC-SHOP-01': (2, 0), 'PC-SHOP-01~PC-SHOP-03': (1, 0), 'CAMERA-01~CLIENT-STAFF-01': (0, 0)}, gaps {'CAMERA-01~PC-SHOP-02': [2.014], 'CLIENT-GUEST-01~PC-SHOP-01': [0.03], 'PC-SHOP-01~PC-SHOP-03': [0.023], 'CAMERA-01~CLIENT-STAFF-01': []}
+2026-12-01T16:39:40.840Z event blocked_link_L10_down: first tree change +0.027 s, final stable +0.027 s (stable=True), lost {'PC-SHOP-01~SRV-WEB': (0, 0), 'CAMERA-01~PC-SHOP-02': (0, 0), 'CLIENT-GUEST-01~PC-SHOP-01': (0, 0), 'CAMERA-01~CLIENT-STAFF-01': (0, 0)}, gaps {'PC-SHOP-01~SRV-WEB': [], 'CAMERA-01~PC-SHOP-02': [], 'CLIENT-GUEST-01~PC-SHOP-01': [], 'CAMERA-01~CLIENT-STAFF-01': []}
+2026-12-01T16:40:07.268Z event blocked_link_L10_restore: first tree change +0.022 s, final stable +22.409 s (stable=True), lost {'PC-SHOP-01~SRV-WEB': (0, 0), 'CAMERA-01~PC-SHOP-02': (0, 0), 'CLIENT-GUEST-01~PC-SHOP-01': (0, 0), 'CAMERA-01~CLIENT-STAFF-01': (0, 0)}, gaps {'PC-SHOP-01~SRV-WEB': [], 'CAMERA-01~PC-SHOP-02': [], 'CLIENT-GUEST-01~PC-SHOP-01': [], 'CAMERA-01~CLIENT-STAFF-01': []}
+2026-12-01T16:40:29.890Z event core_link_L1_down: first tree change +0.033 s, final stable +18.555 s (stable=True), lost {'CAMERA-01~CLIENT-STAFF-01': (4, 1), 'CAMERA-01~PC-ADM-02': (4, 1), 'CAMERA-01~PC-SHOP-02': (4, 1), 'CAMERA-02~NVR-01': (0, 0)}, gaps {'CAMERA-01~CLIENT-STAFF-01': [0.059], 'CAMERA-01~PC-ADM-02': [0.056], 'CAMERA-01~PC-SHOP-02': [0.056], 'CAMERA-02~NVR-01': []}
+2026-12-01T16:40:51.534Z event core_link_L1_restore: first tree change +0.009 s, final stable +17.567 s (stable=True), lost {'CAMERA-01~CLIENT-STAFF-01': (2, 0), 'CAMERA-01~PC-ADM-02': (2, 0), 'CAMERA-01~PC-SHOP-02': (2, 0), 'CAMERA-02~NVR-01': (0, 0)}, gaps {'CAMERA-01~CLIENT-STAFF-01': [0.035], 'CAMERA-01~PC-ADM-02': [0.034], 'CAMERA-01~PC-SHOP-02': [0.034], 'CAMERA-02~NVR-01': []}
+2026-12-01T16:41:06.562Z event blackhole_DSW-2: first tree change +None s, final stable +None s (stable=True), lost {'PC-SHOP-01~SRV-WEB': (726, 51), 'CAMERA-01~CLIENT-STAFF-01': (1016, 51), 'CAMERA-01~PC-ADM-02': (941, 51), 'CAMERA-02~NVR-01': (0, 0)}, gaps {'PC-SHOP-01~SRV-WEB': [None], 'CAMERA-01~CLIENT-STAFF-01': [None], 'CAMERA-01~PC-ADM-02': [None], 'CAMERA-02~NVR-01': []}
+2026-12-01T16:41:21.597Z event blackhole_DSW-2_restore: first tree change +None s, final stable +None s (stable=True), lost {'PC-SHOP-01~SRV-WEB': (73, 0), 'CAMERA-01~CLIENT-STAFF-01': (181, 0), 'CAMERA-01~PC-ADM-02': (181, 0), 'CAMERA-02~NVR-01': (0, 0)}, gaps {'PC-SHOP-01~SRV-WEB': [0.005], 'CAMERA-01~CLIENT-STAFF-01': [None], 'CAMERA-01~PC-ADM-02': [None], 'CAMERA-02~NVR-01': []}
+2026-12-01T16:41:21.604Z events: final tree equals baseline tree: True
+2026-12-01T16:41:22.479Z events: post-event probe-pair check [{'t_rel_s': 0.87, 'unreachable': []}]
+2026-12-01T16:41:22.479Z --- step telemetry
+2026-12-01T16:42:08.960Z telemetry: legacy [0.9645, 0.8546, 0.8394] s; batched w=1 [0.9515, 0.9024, 1.0155] w=8 [0.7036, 0.7199, 0.9216] w=16 [0.7548, 0.7956, 0.7362]; probes [0.467, 0.459, 0.463]; equivalence cfg-diff 0 state-diff 0 decreases 0; overruns {'4.0': 0, '5.0': 0}
+2026-12-01T16:42:08.960Z --- step iperf
+2026-12-01T16:42:18.773Z iperf 5 Mb/s: receiver verified 4.9932 Mb/s lost 0 (0.0%), path ['L1', 'L9', 'L11', 'L39', 'L42'] matches tree True
+2026-12-01T16:42:28.545Z iperf 40 Mb/s: receiver verified 39.9461 Mb/s lost 0 (0.0%), path ['L1', 'L9', 'L11', 'L39', 'L42'] matches tree True
+2026-12-01T16:42:38.311Z iperf 80 Mb/s: receiver verified 79.8855 Mb/s lost 0 (0.0%), path ['L1', 'L9', 'L11', 'L39', 'L42'] matches tree True
+2026-12-01T16:42:39.643Z cleanup: clean=True bridges_left=[] interfaces_left=0 shells_left=0 guard peak 9107.4 pkt/s tripped None
+2026-12-01T16:42:39.646Z session completed in 288.4 s -> data/validation/linux_migration/smartmallVX/m4/p2_smoke

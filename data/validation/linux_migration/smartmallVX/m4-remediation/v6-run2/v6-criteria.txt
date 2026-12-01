@@ -1,0 +1,82 @@
+PASS 16/16 collection audits
+PASS 16/16 design predictions agree
+PASS scn_20261201T181015Z_6e0589 re-audit including clock
+PASS scn_20261201T181015Z_6e0589 cleanup and storm guard
+PASS scn_20261201T181222Z_711e9e re-audit including clock
+PASS scn_20261201T181222Z_711e9e cleanup and storm guard
+PASS scn_20261201T181425Z_48418b re-audit including clock
+PASS scn_20261201T181425Z_48418b cleanup and storm guard
+PASS scn_20261201T181631Z_53f020 re-audit including clock
+PASS scn_20261201T181631Z_53f020 cleanup and storm guard
+PASS scn_20261201T181849Z_0cc1db re-audit including clock
+PASS scn_20261201T181849Z_0cc1db cleanup and storm guard
+PASS scn_20261201T182052Z_e4a67d re-audit including clock
+PASS scn_20261201T182052Z_e4a67d cleanup and storm guard
+PASS scn_20261201T182255Z_1f37ac re-audit including clock
+PASS scn_20261201T182255Z_1f37ac cleanup and storm guard
+PASS scn_20261201T182456Z_afc9ca re-audit including clock
+PASS scn_20261201T182456Z_afc9ca cleanup and storm guard
+PASS scn_20261201T182708Z_e9ee4e re-audit including clock
+PASS scn_20261201T182708Z_e9ee4e cleanup and storm guard
+PASS scn_20261201T182908Z_d9f09a re-audit including clock
+PASS scn_20261201T182908Z_d9f09a cleanup and storm guard
+PASS scn_20261201T183110Z_2464bb re-audit including clock
+PASS scn_20261201T183110Z_2464bb cleanup and storm guard
+PASS scn_20261201T183313Z_0fbbdb re-audit including clock
+PASS scn_20261201T183313Z_0fbbdb cleanup and storm guard
+PASS scn_20261201T183517Z_98939f re-audit including clock
+PASS scn_20261201T183517Z_98939f cleanup and storm guard
+PASS scn_20261201T183719Z_119015 re-audit including clock
+PASS scn_20261201T183719Z_119015 cleanup and storm guard
+PASS scn_20261201T183922Z_05ced2 re-audit including clock
+PASS scn_20261201T183922Z_05ced2 cleanup and storm guard
+PASS scn_20261201T184138Z_322f34 re-audit including clock
+PASS scn_20261201T184138Z_322f34 cleanup and storm guard
+{
+  "collection_s": {
+    "vmware": {
+      "min": 0.1126,
+      "median": 0.13874999999999998,
+      "p95": 0.1886,
+      "max": 0.3043
+    },
+    "wsl2": {
+      "min": 0.251,
+      "median": 0.2907,
+      "p95": 0.4863,
+      "max": 0.8422
+    }
+  },
+  "window_s": {
+    "vmware": {
+      "min": 4.1127,
+      "median": 4.1384,
+      "p95": 4.1888,
+      "max": 4.3045
+    },
+    "wsl2": {
+      "min": 4.2386,
+      "median": 4.2865,
+      "p95": 4.4896,
+      "max": 4.8454
+    }
+  },
+  "max_step_ms": 0.01,
+  "max_rate_dev_pct": 0.00039999999999999996,
+  "guard_peak_pps": 4554.6
+}
+PASS zero overruns across 144 windows
+PASS median collection time at or below accepted WSL2 precheck
+LINK_DELAY L1: {"vmware": {"observed_effects": {"icmp_impaired_failed": {"sent": 135, "received": 135, "loss_pct": 0.0}, "icmp_other_failed": {"sent": 189, "received": 189, "loss_pct": 0.0}, "receiver_failed_mean_mbps": 4.9997, "target_qdisc_drops_failed": 0, "rtt_impaired_increase_ms": 40.028, "rtt_expected_increase_ms": 40.0}, "probes": {"delay_shift_pairs": ["CAMERA-01~CLIENT-STAFF-01", "CAMERA-01~PC-ADM-02", "CAMERA-01~PC-SHOP-02", "CAMERA-02~SENSOR-01", "CLIENT-GUEST-01~SRV-DNS", "CLIENT-GUEST-02~PC-SHOP-03", "HVAC-CONTROLLER~PC-SHOP-04", "NVR-01~POS-01", "PAYMENT-TERMINAL~POS-RETAIL-02", "PC-ADM-01~PC-SHOP-03", "PC-SHOP-01~PC-SHOP-03", "POS-02~SRV-WEB", "POS-RETAIL-01~SRV-DNS", "PRINTER-ADM~SRV-DNS", "SENSOR-02~SRV-MONITOR"], "loss_pairs": [], "impaired_mean_shift_ms": 40.028, "other_max_abs_shift_ms": 0.092, "impaired_failed_loss_pct": 0.0}}, "wsl2": {"observed_effects": {"icmp_impaired_failed": {"sent": 135, "received": 135, "loss_pct": 0.0}, "icmp_other_failed": {"sent": 189, "received": 189, "loss_pct": 0.0}, "receiver_failed_mean_mbps": 5.0004, "target_qdisc_drops_failed": 0, "rtt_impaired_increase_ms": 39.975, "rtt_expected_increase_ms": 40.0}, "probes": {"delay_shift_pairs": ["CAMERA-01~CLIENT-STAFF-01", "CAMERA-01~PC-ADM-02", "CAMERA-01~PC-SHOP-02", "CAMERA-02~SENSOR-01", "CLIENT-GUEST-01~SRV-DNS", "CLIENT-GUEST-02~PC-SHOP-03", "HVAC-CONTROLLER~PC-SHOP-04", "NVR-01~POS-01", "PAYMENT-TERMINAL~POS-RETAIL-02", "PC-ADM-01~PC-SHOP-03", "PC-SHOP-01~PC-SHOP-03", "POS-02~SRV-WEB", "POS-RETAIL-01~SRV-DNS", "PRINTER-ADM~SRV-DNS", "SENSOR-02~SRV-MONITOR"], "loss_pairs": [], "impaired_mean_shift_ms": 39.975, "other_max_abs_shift_ms": 0.104, "impaired_failed_loss_pct": 0.0}}}
+PASS L1 delay on same 15 pairs
+LINK_FAILURE L14: {"vmware": {"observed_effects": {"icmp_impaired_failed": {"sent": 0, "received": 0, "loss_pct": null}, "icmp_other_failed": {"sent": 324, "received": 324, "loss_pct": 0.0}, "receiver_failed_mean_mbps": 5.0005, "target_qdisc_drops_failed": 0}, "probes": {"delay_shift_pairs": ["CAMERA-02~PC-SHOP-04", "POS-RETAIL-02~SRV-MONITOR"], "loss_pairs": [], "impaired_mean_shift_ms": null, "other_max_abs_shift_ms": 4.136, "impaired_failed_loss_pct": null}}, "wsl2": {"observed_effects": {"icmp_impaired_failed": {"sent": 0, "received": 0, "loss_pct": null}, "icmp_other_failed": {"sent": 324, "received": 324, "loss_pct": 0.0}, "receiver_failed_mean_mbps": 5.0004, "target_qdisc_drops_failed": 0}, "probes": {"delay_shift_pairs": ["CAMERA-02~PC-SHOP-04", "POS-RETAIL-02~SRV-MONITOR"], "loss_pairs": [], "impaired_mean_shift_ms": null, "other_max_abs_shift_ms": 4.154, "impaired_failed_loss_pct": null}}}
+Reference-sensitive pairs and VMware shifts: {"CAMERA-02~PC-SHOP-04": {"vmware": 4.135999999999999, "wsl2": 4.154}, "POS-RETAIL-02~SRV-MONITOR": {"vmware": 4.106, "wsl2": 4.075999999999999}}
+PASS L14 reroute RTT magnitude
+LINK_FAILURE L4: {"vmware": {"observed_effects": {"icmp_impaired_failed": {"sent": 0, "received": 0, "loss_pct": null}, "icmp_other_failed": {"sent": 324, "received": 324, "loss_pct": 0.0}, "receiver_failed_mean_mbps": 4.9995, "target_qdisc_drops_failed": 0}, "probes": {"delay_shift_pairs": ["CAMERA-01~PC-ADM-02", "CLIENT-GUEST-01~PC-ADM-01", "HVAC-CONTROLLER~PC-ADM-01", "PAYMENT-TERMINAL~PC-ADM-02", "PC-ADM-01~PC-SHOP-03", "PC-SHOP-01~PRINTER-ADM", "PRINTER-ADM~SRV-DNS"], "loss_pairs": [], "impaired_mean_shift_ms": null, "other_max_abs_shift_ms": 2.179, "impaired_failed_loss_pct": null}}, "wsl2": {"observed_effects": {"icmp_impaired_failed": {"sent": 0, "received": 0, "loss_pct": null}, "icmp_other_failed": {"sent": 324, "received": 324, "loss_pct": 0.0}, "receiver_failed_mean_mbps": 4.9997, "target_qdisc_drops_failed": 0}, "probes": {"delay_shift_pairs": ["CAMERA-01~PC-ADM-02", "CLIENT-GUEST-01~PC-ADM-01", "HVAC-CONTROLLER~PC-ADM-01", "PAYMENT-TERMINAL~PC-ADM-02", "PC-SHOP-01~PRINTER-ADM"], "loss_pairs": [], "impaired_mean_shift_ms": null, "other_max_abs_shift_ms": 2.077, "impaired_failed_loss_pct": null}}}
+Reference-sensitive pairs and VMware shifts: {"CAMERA-01~PC-ADM-02": {"vmware": -2.1790000000000003, "wsl2": -2.077}, "CLIENT-GUEST-01~PC-ADM-01": {"vmware": 2.0969999999999995, "wsl2": 2.0760000000000005}, "HVAC-CONTROLLER~PC-ADM-01": {"vmware": 2.0790000000000006, "wsl2": 2.049999999999999}, "PAYMENT-TERMINAL~PC-ADM-02": {"vmware": 2.0570000000000004, "wsl2": 2.019}, "PC-SHOP-01~PRINTER-ADM": {"vmware": 2.0470000000000006, "wsl2": 2.0540000000000003}}
+PASS L4 reroute RTT magnitude
+LINK_LOSS L14: {"vmware": {"observed_effects": {"icmp_impaired_failed": {"sent": 63, "received": 59, "loss_pct": 6.35}, "icmp_other_failed": {"sent": 261, "received": 261, "loss_pct": 0.0}, "receiver_failed_mean_mbps": 4.7444, "target_qdisc_drops_failed": 323, "receiver_loss_failed_pct": 4.858}, "probes": {"delay_shift_pairs": [], "loss_pairs": ["CAMERA-02~PC-SHOP-04", "HVAC-CONTROLLER~PC-SHOP-04", "POS-RETAIL-02~SRV-MONITOR"], "impaired_mean_shift_ms": -0.037, "other_max_abs_shift_ms": 0.109, "impaired_failed_loss_pct": 6.349}}, "wsl2": {"observed_effects": {"icmp_impaired_failed": {"sent": 63, "received": 57, "loss_pct": 9.52}, "icmp_other_failed": {"sent": 261, "received": 261, "loss_pct": 0.0}, "receiver_failed_mean_mbps": 4.7485, "target_qdisc_drops_failed": 319, "receiver_loss_failed_pct": 4.795}, "probes": {"delay_shift_pairs": [], "loss_pairs": ["CLIENT-GUEST-02~PC-SHOP-03", "HVAC-CONTROLLER~PC-SHOP-04", "PC-SHOP-01~PC-SHOP-03", "POS-RETAIL-02~SRV-MONITOR"], "impaired_mean_shift_ms": -0.007, "other_max_abs_shift_ms": 0.12, "impaired_failed_loss_pct": 9.523}}}
+LINK_BANDWIDTH L28: {"vmware": {"observed_effects": {"icmp_impaired_failed": {"sent": 27, "received": 6, "loss_pct": 77.78}, "icmp_other_failed": {"sent": 297, "received": 297, "loss_pct": 0.0}, "receiver_failed_mean_mbps": 9.8813, "target_qdisc_drops_failed": 38034, "congestion_evidence": {"receiver_mbps": 9.8813, "receiver_lost_packets": 39307.5, "qdisc_drops": 38034, "rtt_impaired_increase_ms": 98.19}}, "probes": {"delay_shift_pairs": ["CAMERA-02~NVR-01", "NVR-01~POS-01", "NVR-01~SRV-WEB"], "loss_pairs": [], "impaired_mean_shift_ms": 97.33, "other_max_abs_shift_ms": 0.297, "impaired_failed_loss_pct": 77.78}}, "wsl2": {"observed_effects": {"icmp_impaired_failed": {"sent": 27, "received": 10, "loss_pct": 62.96}, "icmp_other_failed": {"sent": 297, "received": 297, "loss_pct": 0.0}, "receiver_failed_mean_mbps": 9.5019, "target_qdisc_drops_failed": 38731, "congestion_evidence": {"receiver_mbps": 9.5019, "receiver_lost_packets": 43973.9, "qdisc_drops": 38731, "rtt_impaired_increase_ms": 108.374}}, "probes": {"delay_shift_pairs": ["CAMERA-02~NVR-01", "NVR-01~POS-01", "NVR-01~SRV-WEB"], "loss_pairs": ["CAMERA-02~NVR-01"], "impaired_mean_shift_ms": 107.624, "other_max_abs_shift_ms": 0.215, "impaired_failed_loss_pct": 62.963}}}
+L28 receiver fraction of cap: 0.988130
+LINK_BANDWIDTH L6: {"vmware": {"observed_effects": {"icmp_impaired_failed": {"sent": 27, "received": 10, "loss_pct": 62.96}, "icmp_other_failed": {"sent": 297, "received": 297, "loss_pct": 0.0}, "receiver_failed_mean_mbps": 19.4163, "target_qdisc_drops_failed": 25904, "congestion_evidence": {"receiver_mbps": 19.4163, "receiver_lost_packets": 26803.9, "qdisc_drops": 25904, "rtt_impaired_increase_ms": 48.372}}, "probes": {"delay_shift_pairs": ["CLIENT-GUEST-01~PC-ADM-01", "HVAC-CONTROLLER~PC-ADM-01", "PC-ADM-01~PC-SHOP-03"], "loss_pairs": [], "impaired_mean_shift_ms": 48.261, "other_max_abs_shift_ms": 0.215, "impaired_failed_loss_pct": 62.967}}, "wsl2": {"observed_effects": {"icmp_impaired_failed": {"sent": 27, "received": 18, "loss_pct": 33.33}, "icmp_other_failed": {"sent": 297, "received": 297, "loss_pct": 0.0}, "receiver_failed_mean_mbps": 19.1481, "target_qdisc_drops_failed": 26149, "congestion_evidence": {"receiver_mbps": 19.1481, "receiver_lost_packets": 28432.4, "qdisc_drops": 26149, "rtt_impaired_increase_ms": 50.333}}, "probes": {"delay_shift_pairs": ["CLIENT-GUEST-01~PC-ADM-01", "HVAC-CONTROLLER~PC-ADM-01", "PC-ADM-01~PC-SHOP-03"], "loss_pairs": ["CLIENT-GUEST-01~PC-ADM-01", "HVAC-CONTROLLER~PC-ADM-01", "PC-ADM-01~PC-SHOP-03"], "impaired_mean_shift_ms": 47.989, "other_max_abs_shift_ms": 0.129, "impaired_failed_loss_pct": 33.33}}}
+L6 receiver fraction of cap: 0.970815

@@ -1,0 +1,12 @@
+scn_20261201T164655Z_8561c6 NONE             None         {}                                 load= 5 audit=PASS obs=unobservable unreach=0/0 tree_moved=False
+scn_20261201T164902Z_f2c75d LINK_BANDWIDTH   L6           {"bw_mbps": 20.0, "queue_pkts": 100} load=40 audit=PASS obs=disruption unreach=3/0 tree_moved=False
+scn_20261201T165112Z_b35fac LINK_BANDWIDTH   L28          {"bw_mbps": 10.0, "queue_pkts": 100} load=40 audit=PASS obs=disruption unreach=3/0 tree_moved=False
+scn_20261201T165314Z_62a9ef LINK_LOSS        L42          {"loss_pct": 20.0}                 load= 5 audit=PASS obs=disruption unreach=2/0 tree_moved=False
+scn_20261201T165530Z_826329 SWITCH_BLACKHOLE SW-SECURITY  {}                                 load= 5 audit=PASS obs=disruption unreach=8/8 tree_moved=False
+scn_20261201T165737Z_1497ed LINK_BANDWIDTH   L42          {"bw_mbps": 50.0, "queue_pkts": 100} load= 5 audit=PASS obs=unobservable unreach=0/0 tree_moved=False
+scn_20261201T165944Z_393bc5 NODE_FAILURE     SRV-MONITOR  {}                                 load= 5 audit=PASS obs=disruption unreach=3/3 tree_moved=True
+scn_20261201T170148Z_93bdf0 LINK_FAILURE     L1           {}                                 load= 5 audit=PASS obs=interface_only unreach=0/0 tree_moved=True
+scn_20261201T170407Z_646043 LINK_FAILURE     L4           {}                                 load= 5 audit=PASS obs=probe_degradation unreach=0/0 tree_moved=True
+scn_20261201T170620Z_16a2d7 NONE             None         {}                                 load=40 audit=PASS obs=unobservable unreach=0/0 tree_moved=False
+design comparison: 10/10 experiments agree with the predicted class
+-> data/validation/linux_migration/smartmallVX/m4/v6-analysis-partial.json

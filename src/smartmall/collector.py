@@ -5,11 +5,10 @@ The legacy sampler (validated on SMALL) issues one Mininet ``node.cmd`` per name
 ``tc class show dev X``). On LARGE (86 interfaces, 25 namespaces) that is 197 round trips
 through Mininet's per-node shells per sample, twice per window.
 
-The batched sampler runs EXACTLY the same commands and parses their output with the SAME
-parsers (smartmall.telemetry), but groups them: one bash process per namespace group
-(entered with ``nsenter -t <pid> -n``), several groups run in parallel. Every group records
-its own timestamps with bash's $EPOCHREALTIME immediately before each command, so the sample
-time of every interface is measured, not inferred. Only the transport changes.
+The batched sampler groups the same kernel queries by namespace. A bash process enters
+the namespace and sends each qdisc and class query to one line-buffered tc process in
+batch mode. Multiple namespaces run in parallel. Bash records $EPOCHREALTIME immediately
+before submitting each query. JSON results map to the same fields as the legacy sampler.
 
 Pure functions here: script construction and output parsing (unit-tested offline). The
 Mininet side (process spawning) lives in the runner's Lab.
@@ -18,19 +17,35 @@ Mininet side (process spawning) lives in the runner's Lab.
 from __future__ import annotations
 
 import json
+import shlex
 
 from . import telemetry as T
 
 MARK = "@@SMC"
 
 
-def group_script(key, interfaces, with_tc=True):
+def group_script(key, interfaces, with_tc=True, *, tc_batch=False):
     """Bash script for one namespace: link counters for all interfaces, then tc per interface."""
     lines = [f'echo "{MARK} G {key} $EPOCHREALTIME"',
              f'echo "{MARK} L {key} $EPOCHREALTIME"',
              "ip -j -s link show",
              f'echo "{MARK} LE {key} $EPOCHREALTIME"']
-    if with_tc:
+    if with_tc and tc_batch and interfaces:
+        lines = ["set -e", *lines,
+                 "coproc TC { exec stdbuf -oL tc -j -s -batch -; }",
+                 'tc_read=${TC[0]} tc_write=${TC[1]} tc_pid=$TC_PID',
+                 f"for dev in {shlex.join(interfaces)}; do",
+                 '  for op in Q C; do',
+                 f'    echo "{MARK} $op $dev $EPOCHREALTIME"',
+                 '    if [[ $op == Q ]]; then kind=qdisc; else kind=class; fi',
+                 '    printf "%s show dev %s\\n" "$kind" "$dev" >&"$tc_write"',
+                 '    IFS= read -r reply <&"$tc_read"',
+                 '    printf "%s\\n" "$reply"',
+                 "  done",
+                 "done",
+                 "exec {tc_write}>&-",
+                 'wait "$tc_pid"']
+    elif with_tc:
         for dev in interfaces:
             lines += [f'echo "{MARK} Q {dev} $EPOCHREALTIME"', f"tc -s qdisc show dev {dev}",
                       f'echo "{MARK} C {dev} $EPOCHREALTIME"', f"tc class show dev {dev}"]
@@ -44,7 +59,7 @@ def group_command(pid, script):
     return base if pid is None else ["nsenter", "-t", str(int(pid)), "-n"] + base
 
 
-def parse_group_output(text, interfaces, with_tc=True):
+def parse_group_output(text, interfaces, with_tc=True, *, tc_batch=False):
     """Parse one group's output into (port_rows, tc_rows, timing).
 
     port_rows/tc_rows have the same keys as the legacy Lab.read_ports / Lab.read_tc rows.
@@ -87,7 +102,8 @@ def parse_group_output(text, interfaces, with_tc=True):
         for name in interfaces:
             if name not in q or name not in c:
                 raise RuntimeError(f"tc output missing for {name}")
-            tcs[name] = tc_row("\n".join(q[name][3]), "\n".join(c[name][3]), q[name][2])
+            parse_tc = _tc_batch_row if tc_batch else tc_row
+            tcs[name] = parse_tc("\n".join(q[name][3]), "\n".join(c[name][3]), q[name][2])
     timing = {"group_start_unix": sections[0][2], "link_sample_unix": t_link,
               "link_sample_end_unix": t_link_end, "group_end_unix": sections[-1][2]}
     return ports, tcs, timing
@@ -126,6 +142,36 @@ def tc_row(qdisc_text, class_text, stamp):
         "netem_sent_pkts": netem.get("sent_pkts"), "netem_dropped": netem.get("dropped"),
         "netem_backlog_pkts": netem.get("backlog_pkts"),
     }
+
+
+def _tc_batch_row(qdisc_json, class_json, stamp):
+    """Translate iproute2 JSON units to the existing telemetry fields."""
+    try:
+        qdiscs = json.loads(qdisc_json)
+        classes = json.loads(class_json)
+        if not isinstance(qdiscs, list) or not isinstance(classes, list):
+            raise ValueError("expected qdisc and class arrays")
+        htb = next((q for q in qdiscs if q["kind"] == "htb"), {})
+        netem = next((q for q in qdiscs if q["kind"] == "netem"), {})
+        options = netem.get("options", {})
+        delay_s = options.get("delay", {}).get("delay")
+        loss_fraction = options.get("loss-random", {}).get("loss")
+        rate_bytes_s = next((c["rate"] for c in classes if c["class"] == "htb"), None)
+        return {
+            "sample_unix": stamp,
+            "cfg_rate_mbps": round(rate_bytes_s * 8e-6, 6) if rate_bytes_s is not None else None,
+            "cfg_delay_ms": round(delay_s * 1000, 6) if delay_s is not None else None,
+            "cfg_loss_pct": round(loss_fraction * 100, 6) if loss_fraction is not None else None,
+            "cfg_limit_pkts": options.get("limit"),
+            "htb_sent_pkts": htb.get("packets"),
+            "htb_dropped": htb.get("drops"),
+            "htb_overlimits": htb.get("overlimits"),
+            "netem_sent_pkts": netem.get("packets"),
+            "netem_dropped": netem.get("drops"),
+            "netem_backlog_pkts": netem.get("qlen"),
+        }
+    except (ValueError, KeyError, TypeError, AttributeError) as exc:
+        raise RuntimeError(f"invalid tc batch JSON: {exc}") from exc
 
 
 def split_groups(groups, workers):

@@ -1,0 +1,9 @@
+#0  bundle_move (old=0x…, new=0x…) at ../ofproto/ofproto-dpif.c:3320
+#0  bundle_move (old=0x…, new=0x…) at ../ofproto/ofproto-dpif.c:3320
+#0  bundle_move (old=0x…, new=0x…) at ../ofproto/ofproto-dpif.c:3320
+#1  rstp_run (ofproto=<optimized out>) at ../ofproto/ofproto-dpif.c:2929
+#2  run (ofproto_=<optimized out>) at ../ofproto/ofproto-dpif.c:2052
+#3  0x… in ofproto_run (p=0x…) at ../ofproto/ofproto.c:1924
+#4  bridge_run__ () at ../vswitchd/bridge.c:3357
+#5  0x… in bridge_run () at ../vswitchd/bridge.c:3419
+#6  0x… in main (argc=<optimized out>, argv=<optimized out>) at ../vswitchd/ovs-vswitchd.c:137

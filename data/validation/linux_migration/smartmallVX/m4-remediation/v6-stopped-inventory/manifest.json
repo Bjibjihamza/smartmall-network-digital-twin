@@ -1,0 +1,365 @@
+{
+  "campaign_id": "campaign_LARGE_phase4_precheck_20261201T173025Z_861dc0",
+  "protocol_version": "scenario_v3",
+  "config_file": "configs/large_phase4_precheck.json",
+  "config_sha256": "7194b67b777015fbff9975e736def9cc020c65f53f995e70ab131f68e56b4faf",
+  "seed": 2026112902,
+  "started_at_utc": "2026-12-01T17:30:25.138+00:00",
+  "status": "running",
+  "planned_runs": 16,
+  "tranche": null,
+  "estimate": {
+    "minutes": 29.0,
+    "raw_mb": 12.2
+  },
+  "topology_file": "topologies/large.json",
+  "source_sha256": {
+    "scripts/run_small_scenario.py": "dd19bf955177de4fb15c40bd37a71f92917947ccae8383f8b85d56860d1d4f18",
+    "scripts/run_small_scenario_campaign.py": "289edcaf5130254e67833f4c60d9d7bd320076ab002c72a74e061ef157bdb885",
+    "src/smartmall/audit.py": "91eca48b30669e1fdc79656eac319948635ca1d60c1bdcc9c90b1e5140c5ff69",
+    "src/smartmall/scenarios.py": "81d4fb85e9878666844bc6181cd8a4d190417c8d723b5db71d73060a7453004a",
+    "src/smartmall/telemetry.py": "2ab49249f03507c18c7023fe8cf933ba8e71049c11b82b2e188dd6a8269a661d",
+    "src/smartmall/topology.py": "39acdbd5af152136619228a46c5368abc3004fc96ebaf1e1f8a10bc66ad94911",
+    "src/smartmall/iperf_receiver.py": "460d3b2b2ebfa47d1467055e35828ed1b4d89593ae8a90ab7b37d0f706d82f12",
+    "src/smartmall/experiment.py": "0c13f020d2cf0d3f09f5b7df56406641eb74ba1351bad4dc07769602aaacec1b",
+    "src/smartmall/forwarding.py": "21346f5edd8b6c3a7a135131fcf3159c95d764008663cac2f6d1ebbf888e0e79",
+    "src/smartmall/probes.py": "2198925d3537da8fd02b52b3a660661feb0dbd6888951c1043a83b8d5ac79a79",
+    "src/smartmall/emulation.py": "6510952fb805449b6a324ea656a2b1ce03ffdf6d2f2446b829beb8e0ebd17c8c",
+    "src/smartmall/l2safety.py": "d130d877099732f0afd0942b2caf8d6dab1e96df702337ae0d438e4d1d9f6b3f",
+    "src/smartmall/collector.py": "b4c25f0f0fd37ac6f86ac2e0d099d1d99c578b46c309f2ccd70cd4158199b90d",
+    "src/smartmall/campaign_design.py": "cc34725be58224675cd32fca93ece048e4dafa9aa1299eee490527952a45b963",
+    "src/smartmall/clockcheck.py": "b5231270e45c15a1cde2f4ac9f558f6f14c7613c86bc09ffcd25296a099951fa",
+    "topologies/large.json": "a000646ed532711da95d81ac50bf40cec2e6b0bfd68d9abf77c7569eb5684d6a"
+  },
+  "runs": [
+    {
+      "order": 1,
+      "fault_type": "NONE",
+      "target": null,
+      "params": {},
+      "load_mbps": 5,
+      "repetition": 1,
+      "run_seed": 1977883380,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_c6cb9f1c9a",
+        "flow_id": "F4",
+        "family": "healthy",
+        "study": "new flow"
+      },
+      "elapsed_s": 127.3,
+      "experiment_id": "scn_20261201T173025Z_fd2558",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T173025Z_fd2558",
+      "audit": "PASS",
+      "failed_checks": []
+    },
+    {
+      "order": 2,
+      "fault_type": "LINK_BANDWIDTH",
+      "target": "L6",
+      "params": {
+        "bw_mbps": 20.0,
+        "queue_pkts": 100
+      },
+      "load_mbps": 40,
+      "repetition": 1,
+      "run_seed": 889574331,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_0660f54872",
+        "flow_id": "F3",
+        "family": "congestion",
+        "study": "2x overload"
+      },
+      "elapsed_s": 127.4,
+      "experiment_id": "scn_20261201T173232Z_eb1b48",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T173232Z_eb1b48",
+      "audit": "PASS",
+      "failed_checks": []
+    },
+    {
+      "order": 3,
+      "fault_type": "LINK_BANDWIDTH",
+      "target": "L28",
+      "params": {
+        "bw_mbps": 10.0,
+        "queue_pkts": 100
+      },
+      "load_mbps": 40,
+      "repetition": 1,
+      "run_seed": 118211995,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_770d20a5c5",
+        "flow_id": "F2",
+        "family": "congestion",
+        "study": "local flow congestion"
+      },
+      "elapsed_s": 126.8,
+      "experiment_id": "scn_20261201T173439Z_4c8e56",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T173439Z_4c8e56",
+      "audit": "PASS",
+      "failed_checks": []
+    },
+    {
+      "order": 4,
+      "fault_type": "LINK_LOSS",
+      "target": "L42",
+      "params": {
+        "loss_pct": 20.0
+      },
+      "load_mbps": 5,
+      "repetition": 1,
+      "run_seed": 248028076,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_dfb7b630f6",
+        "flow_id": "F1",
+        "family": "packet_loss",
+        "study": "access link, high"
+      },
+      "elapsed_s": 126.4,
+      "experiment_id": "scn_20261201T173646Z_f6bd71",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T173646Z_f6bd71",
+      "audit": "PASS",
+      "failed_checks": []
+    },
+    {
+      "order": 5,
+      "fault_type": "SWITCH_BLACKHOLE",
+      "target": "SW-SECURITY",
+      "params": {},
+      "load_mbps": 5,
+      "repetition": 1,
+      "run_seed": 1278161960,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_59ef0419af",
+        "flow_id": "F2",
+        "family": "silent_switch",
+        "study": "access-switch black hole"
+      },
+      "elapsed_s": 126.0,
+      "experiment_id": "scn_20261201T173853Z_759e83",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T173853Z_759e83",
+      "audit": "PASS",
+      "failed_checks": []
+    },
+    {
+      "order": 6,
+      "fault_type": "LINK_BANDWIDTH",
+      "target": "L42",
+      "params": {
+        "bw_mbps": 50.0,
+        "queue_pkts": 100
+      },
+      "load_mbps": 5,
+      "repetition": 1,
+      "run_seed": 1631109788,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_10237aada8",
+        "flow_id": "F1",
+        "family": "capacity_not_binding",
+        "study": "predicted invisible"
+      },
+      "elapsed_s": 129.9,
+      "experiment_id": "scn_20261201T174059Z_1cc714",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T174059Z_1cc714",
+      "audit": "PASS",
+      "failed_checks": []
+    },
+    {
+      "order": 7,
+      "fault_type": "NODE_FAILURE",
+      "target": "SRV-MONITOR",
+      "params": {},
+      "load_mbps": 5,
+      "repetition": 1,
+      "run_seed": 645287226,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_2280c49ce7",
+        "flow_id": "F4",
+        "family": "host_failure",
+        "study": "first host failure on LARGE"
+      },
+      "elapsed_s": 127.8,
+      "experiment_id": "scn_20261201T174309Z_34b053",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T174309Z_34b053",
+      "audit": "PASS",
+      "failed_checks": []
+    },
+    {
+      "order": 8,
+      "fault_type": "LINK_FAILURE",
+      "target": "L1",
+      "params": {},
+      "load_mbps": 5,
+      "repetition": 1,
+      "run_seed": 1898334695,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_9a453c20a3",
+        "flow_id": "F1",
+        "family": "link_failure_reroute",
+        "study": "predicted invisible (equal length)"
+      },
+      "elapsed_s": 129.8,
+      "experiment_id": "scn_20261201T174516Z_a41545",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T174516Z_a41545",
+      "audit": "PASS",
+      "failed_checks": []
+    },
+    {
+      "order": 9,
+      "fault_type": "LINK_FAILURE",
+      "target": "L4",
+      "params": {},
+      "load_mbps": 5,
+      "repetition": 1,
+      "run_seed": 33995620,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_afcd675700",
+        "flow_id": "F3",
+        "family": "link_failure_reroute",
+        "study": "predicted +/-2 ms"
+      },
+      "elapsed_s": 127.6,
+      "experiment_id": "scn_20261201T174726Z_264ecc",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T174726Z_264ecc",
+      "audit": "PASS",
+      "failed_checks": []
+    },
+    {
+      "order": 10,
+      "fault_type": "NONE",
+      "target": null,
+      "params": {},
+      "load_mbps": 40,
+      "repetition": 1,
+      "run_seed": 1974095149,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_96f7601aa8",
+        "flow_id": "F3",
+        "family": "healthy",
+        "study": "new flow at congestion load"
+      },
+      "elapsed_s": 127.3,
+      "experiment_id": "scn_20261201T174934Z_b3bd20",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T174934Z_b3bd20",
+      "audit": "PASS",
+      "failed_checks": []
+    },
+    {
+      "order": 11,
+      "fault_type": "LINK_FAILURE",
+      "target": "L14",
+      "params": {},
+      "load_mbps": 5,
+      "repetition": 1,
+      "run_seed": 393810494,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_b1e707671b",
+        "flow_id": "F3",
+        "family": "link_failure_reroute",
+        "study": "predicted +4 ms on 2 pairs"
+      },
+      "elapsed_s": 124.7,
+      "experiment_id": "scn_20261201T175141Z_644c46",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T175141Z_644c46",
+      "audit": "PASS",
+      "failed_checks": []
+    },
+    {
+      "order": 12,
+      "fault_type": "LINK_DELAY",
+      "target": "L1",
+      "params": {
+        "added_delay_ms": 20.0
+      },
+      "load_mbps": 5,
+      "repetition": 1,
+      "run_seed": 615467013,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_1852690a50",
+        "flow_id": "F3",
+        "family": "latency",
+        "study": "distribution link, 15 pairs"
+      },
+      "elapsed_s": 125.6,
+      "experiment_id": "scn_20261201T175346Z_84cff0",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T175346Z_84cff0",
+      "audit": "PASS",
+      "failed_checks": []
+    },
+    {
+      "order": 13,
+      "fault_type": "NONE",
+      "target": null,
+      "params": {},
+      "load_mbps": 5,
+      "repetition": 1,
+      "run_seed": 1588226464,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_6af09f4f7c",
+        "flow_id": "F5",
+        "family": "healthy",
+        "study": "new flow"
+      },
+      "elapsed_s": 127.8,
+      "experiment_id": "scn_20261201T175552Z_14ef08",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T175552Z_14ef08",
+      "audit": "PASS",
+      "failed_checks": []
+    },
+    {
+      "order": 14,
+      "fault_type": "NONE",
+      "target": null,
+      "params": {},
+      "load_mbps": 40,
+      "repetition": 1,
+      "run_seed": 986561565,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_629024bdc6",
+        "flow_id": "F2",
+        "family": "healthy",
+        "study": "new flow at congestion load"
+      },
+      "elapsed_s": 126.2,
+      "experiment_id": "scn_20261201T175759Z_bb673e",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T175759Z_bb673e",
+      "audit": "PASS",
+      "failed_checks": []
+    },
+    {
+      "order": 15,
+      "fault_type": "NODE_FAILURE",
+      "target": "DSW-3",
+      "params": {},
+      "load_mbps": 5,
+      "repetition": 1,
+      "run_seed": 1715069450,
+      "returncode": 0,
+      "condition": {
+        "condition_id": "c_f95d16c62c",
+        "flow_id": "F1",
+        "family": "switch_failure",
+        "study": "predicted invisible"
+      },
+      "elapsed_s": null,
+      "experiment_id": "scn_20261201T180006Z_f4726f",
+      "raw_relative_path": "data/raw/large_v1/scn_20261201T180006Z_f4726f",
+      "audit": "PASS",
+      "failed_checks": []
+    }
+  ],
+  "derived_inventory_note": "Offline inventory. Rows 1-14 are copied from the original corrected campaign manifest, which is preserved unchanged with status running. Row 15 is reconstructed from the completed incident, its runner log and its standalone collection audit; elapsed_s is unknown. Run 16 (c_8cb0fbdcb8) was never attempted. Not an accepted V6 campaign."
+}

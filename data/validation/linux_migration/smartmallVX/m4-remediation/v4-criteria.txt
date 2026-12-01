@@ -1,0 +1,98 @@
+PASS session completed
+PASS 35 nodes, 43 links, 86 interfaces
+PASS DSW-1 root, expected nine blocked links, 34 active links, one component
+PASS full connectivity, RTT tree band and pingAll
+PASS all 72 probe directions match the tree
+PASS all eight events and final forwarding states reproduced
+PASS blocked-link operations preserve traffic
+PASS black hole disrupts through-switch paths without moving the tree
+PASS restored tree and post-event connectivity
+PASS telemetry equivalence and zero overruns
+PASS all three receiver runs verified and follow tree
+PASS storm guard clear and cleanup complete
+{
+  "startup_s": 23.985,
+  "reference_startup_s": 22.429,
+  "convergence_s": {
+    "active_link_L9_down": {
+      "vmware": 0.021,
+      "wsl2": 0.105
+    },
+    "active_link_L9_restore": {
+      "vmware": 0.01,
+      "wsl2": 1.921
+    },
+    "blocked_link_L10_down": {
+      "vmware": 0.01,
+      "wsl2": 0.092
+    },
+    "blocked_link_L10_restore": {
+      "vmware": 21.434,
+      "wsl2": 21.64
+    },
+    "core_link_L1_down": {
+      "vmware": 19.383,
+      "wsl2": 18.926
+    },
+    "core_link_L1_restore": {
+      "vmware": 16.83,
+      "wsl2": 17.317
+    },
+    "blackhole_DSW-2": {
+      "vmware": null,
+      "wsl2": null
+    },
+    "blackhole_DSW-2_restore": {
+      "vmware": null,
+      "wsl2": null
+    }
+  },
+  "iperf": [
+    {
+      "offered_mbps": 5,
+      "client_rc": 0,
+      "links_carrying_flow": [
+        "L1",
+        "L9",
+        "L11",
+        "L39",
+        "L42"
+      ],
+      "path_matches_tree": true,
+      "receiver_mbps": 4.9932,
+      "loss_pct": 0.0,
+      "status": "verified"
+    },
+    {
+      "offered_mbps": 40,
+      "client_rc": 0,
+      "links_carrying_flow": [
+        "L1",
+        "L9",
+        "L11",
+        "L39",
+        "L42"
+      ],
+      "path_matches_tree": true,
+      "receiver_mbps": 39.9437,
+      "loss_pct": 0.0,
+      "status": "verified"
+    },
+    {
+      "offered_mbps": 80,
+      "client_rc": 0,
+      "links_carrying_flow": [
+        "L1",
+        "L9",
+        "L11",
+        "L39",
+        "L42"
+      ],
+      "path_matches_tree": true,
+      "receiver_mbps": 79.8843,
+      "loss_pct": 0.0,
+      "status": "verified"
+    }
+  ],
+  "guard_peak_pps": 9422.8
+}

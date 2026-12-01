@@ -1,0 +1,24 @@
+{
+ "reference": "ntp",
+ "window_reference": "monotonic_raw (validated against ntp)",
+ "reference_elapsed_s": 321.4475,
+ "raw_vs_host": 2.2e-05,
+ "mono_vs_host": 2.4e-05,
+ "real_vs_host": 2.4e-05,
+ "reference_uncertainty": 0.0001886,
+ "realtime_steps": 0,
+ "max_abs_step_s": 0.0,
+ "windows": 74,
+ "max_abs_window_mono_vs_host": 2e-06,
+ "flow_rate_dev_unloaded": [
+  -0.00042,
+  0.00067
+ ],
+ "tick_range": [
+  10000,
+  10000
+ ],
+ "unbracketed_reads": 0,
+ "verdict": "PASS",
+ "failures": []
+}

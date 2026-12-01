@@ -1,0 +1,126 @@
+{
+ "interfaces": 86,
+ "namespaces": 25,
+ "legacy_durations_s": [
+  0.9645,
+  0.8546,
+  0.8394
+ ],
+ "batched": {
+  "1": {
+   "durations_s": [
+    0.9515,
+    0.9024,
+    1.0155
+   ],
+   "spread_s": 1.0022
+  },
+  "4": {
+   "durations_s": [
+    0.6765,
+    0.732,
+    0.7392
+   ],
+   "spread_s": 0.173
+  },
+  "8": {
+   "durations_s": [
+    0.7036,
+    0.7199,
+    0.9216
+   ],
+   "spread_s": 0.1676
+  },
+  "16": {
+   "durations_s": [
+    0.7548,
+    0.7956,
+    0.7362
+   ],
+   "spread_s": 0.1026
+  }
+ },
+ "equivalence": {
+  "same_interfaces": true,
+  "cfg_differences": [],
+  "state_differences": [],
+  "counter_decreases": []
+ },
+ "probe_durations_s": [
+  0.467,
+  0.459,
+  0.463
+ ],
+ "windows": {
+  "4.0": [
+   {
+    "nominal_window_s": 4.0,
+    "before_collect_s": 0.6931,
+    "probes_s": 0.4557,
+    "after_collect_s": 0.7362,
+    "counter_interval_s": 4.0001,
+    "total_s": 4.7364,
+    "after_start_lateness_s": 0.0001,
+    "overrun": false,
+    "overrun_tolerance_s": 0.2
+   },
+   {
+    "nominal_window_s": 4.0,
+    "before_collect_s": 0.6361,
+    "probes_s": 0.458,
+    "after_collect_s": 0.6708,
+    "counter_interval_s": 4.0001,
+    "total_s": 4.6709,
+    "after_start_lateness_s": 0.0001,
+    "overrun": false,
+    "overrun_tolerance_s": 0.2
+   },
+   {
+    "nominal_window_s": 4.0,
+    "before_collect_s": 0.6699,
+    "probes_s": 0.4545,
+    "after_collect_s": 0.7068,
+    "counter_interval_s": 4.0001,
+    "total_s": 4.7069,
+    "after_start_lateness_s": 0.0001,
+    "overrun": false,
+    "overrun_tolerance_s": 0.2
+   }
+  ],
+  "5.0": [
+   {
+    "nominal_window_s": 5.0,
+    "before_collect_s": 0.697,
+    "probes_s": 0.4562,
+    "after_collect_s": 0.6901,
+    "counter_interval_s": 5.0001,
+    "total_s": 5.6902,
+    "after_start_lateness_s": 0.0001,
+    "overrun": false,
+    "overrun_tolerance_s": 0.25
+   },
+   {
+    "nominal_window_s": 5.0,
+    "before_collect_s": 0.6918,
+    "probes_s": 0.4552,
+    "after_collect_s": 0.651,
+    "counter_interval_s": 5.0001,
+    "total_s": 5.6512,
+    "after_start_lateness_s": 0.0001,
+    "overrun": false,
+    "overrun_tolerance_s": 0.25
+   },
+   {
+    "nominal_window_s": 5.0,
+    "before_collect_s": 0.6574,
+    "probes_s": 0.4574,
+    "after_collect_s": 0.7114,
+    "counter_interval_s": 5.0001,
+    "total_s": 5.7115,
+    "after_start_lateness_s": 0.0001,
+    "overrun": false,
+    "overrun_tolerance_s": 0.25
+   }
+  ]
+ }
+}

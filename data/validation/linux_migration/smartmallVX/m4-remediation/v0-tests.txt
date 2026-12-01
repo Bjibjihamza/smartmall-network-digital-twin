@@ -1,0 +1,55 @@
+....................................../home/lover/projects/smartmall-network-digital-twin/tests/test_dataset.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp92iqof80/ds/pair_window.csv' mode='r' encoding='utf-8'>
+  header = next(csv.reader((self.tmp / f"{name}.csv").open(encoding="utf-8")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/lover/projects/smartmall-network-digital-twin/tests/test_dataset.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp92iqof80/ds/interface_window.csv' mode='r' encoding='utf-8'>
+  header = next(csv.reader((self.tmp / f"{name}.csv").open(encoding="utf-8")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/lover/projects/smartmall-network-digital-twin/tests/test_dataset.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp92iqof80/ds/flow_window.csv' mode='r' encoding='utf-8'>
+  header = next(csv.reader((self.tmp / f"{name}.csv").open(encoding="utf-8")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/lover/projects/smartmall-network-digital-twin/tests/test_dataset.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp92iqof80/ds/labels_window.csv' mode='r' encoding='utf-8'>
+  header = next(csv.reader((self.tmp / f"{name}.csv").open(encoding="utf-8")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/lover/projects/smartmall-network-digital-twin/tests/test_dataset.py:57: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp92iqof80/ds/experiments.csv' mode='r' encoding='utf-8'>
+  header = next(csv.reader((self.tmp / f"{name}.csv").open(encoding="utf-8")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/lover/projects/smartmall-network-digital-twin/tests/test_dataset.py:51: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp92iqof80/ds/pair_window.csv' mode='r' encoding='utf-8'>
+  header = next(csv.reader((self.tmp / name).open(encoding="utf-8")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/lover/projects/smartmall-network-digital-twin/tests/test_dataset.py:51: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp92iqof80/ds/interface_window.csv' mode='r' encoding='utf-8'>
+  header = next(csv.reader((self.tmp / name).open(encoding="utf-8")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/lover/projects/smartmall-network-digital-twin/tests/test_dataset.py:51: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp92iqof80/ds/flow_window.csv' mode='r' encoding='utf-8'>
+  header = next(csv.reader((self.tmp / name).open(encoding="utf-8")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.............................................................................................................................................................
+----------------------------------------------------------------------
+Ran 196 tests in 6.625s
+
+OK
+225 runs, 45 conditions; problems: 0; notes: 0
+families: {'access_link_failure': {'conditions': 4, 'runs': 20}, 'capacity_not_binding': {'conditions': 1, 'runs': 5}, 'congestion': {'conditions': 3, 'runs': 15}, 'healthy': {'conditions': 9, 'runs': 45}, 'host_failure': {'conditions': 3, 'runs': 15}, 'latency': {'conditions': 5, 'runs': 25}, 'link_failure_reroute': {'conditions': 6, 'runs': 30}, 'link_failure_standby': {'conditions': 2, 'runs': 10}, 'packet_loss': {'conditions': 5, 'runs': 25}, 'silent_switch': {'conditions': 3, 'runs': 15}, 'switch_failure': {'conditions': 4, 'runs': 20}}
+predicted probe observability (runs): {'probe_invisible': 80, 'probe_disruption': 55, 'probe_visible': 80, 'probe_marginal': 10}
+flows (runs): {'F1': 90, 'F2': 40, 'F3': 35, 'F4': 30, 'F5': 25, 'None': 5}
+probe-invisible faults: ['LINK_BANDWIDTH L42 {"bw_mbps": 50.0, "queue_pkts": 100}', 'LINK_FAILURE L1', 'LINK_FAILURE L10', 'LINK_FAILURE L40', 'NODE_FAILURE DSW-2', 'NODE_FAILURE DSW-3', 'SWITCH_BLACKHOLE DSW-3']
+ambiguity groups: [['LINK_BANDWIDTH L42 {"bw_mbps": 50.0, "queue_pkts": 100}', 'LINK_FAILURE L1', 'LINK_FAILURE L10', 'LINK_FAILURE L40', 'NODE_FAILURE DSW-2', 'NODE_FAILURE DSW-3', 'SWITCH_BLACKHOLE DSW-3'], ['NODE_FAILURE SW-SECURITY', 'SWITCH_BLACKHOLE SW-SECURITY'], ['LINK_FAILURE L43', 'NODE_FAILURE SRV-MONITOR'], ['LINK_FAILURE L8', 'NODE_FAILURE PRINTER-ADM']]
+tranches: {'1/5': {'link_failure_reroute': 6, 'host_failure': 3, 'healthy': 9, 'latency': 5, 'switch_failure': 4, 'silent_switch': 3, 'packet_loss': 5, 'link_failure_standby': 2, 'congestion': 3, 'access_link_failure': 4, 'capacity_not_binding': 1}, '2/5': {'packet_loss': 5, 'link_failure_reroute': 6, 'switch_failure': 4, 'healthy': 9, 'silent_switch': 3, 'congestion': 3, 'latency': 5, 'host_failure': 3, 'link_failure_standby': 2, 'access_link_failure': 4, 'capacity_not_binding': 1}, '3/5': {'healthy': 9, 'access_link_failure': 4, 'silent_switch': 3, 'latency': 5, 'host_failure': 3, 'packet_loss': 5, 'switch_failure': 4, 'capacity_not_binding': 1, 'link_failure_reroute': 6, 'link_failure_standby': 2, 'congestion': 3}, '4/5': {'host_failure': 3, 'access_link_failure': 4, 'healthy': 9, 'congestion': 3, 'switch_failure': 4, 'latency': 5, 'link_failure_reroute': 6, 'silent_switch': 3, 'packet_loss': 5, 'link_failure_standby': 2, 'capacity_not_binding': 1}, '5/5': {'silent_switch': 3, 'packet_loss': 5, 'healthy': 9, 'access_link_failure': 4, 'link_failure_reroute': 6, 'switch_failure': 4, 'latency': 5, 'congestion': 3, 'link_failure_standby': 2, 'capacity_not_binding': 1, 'host_failure': 3}}
+estimate: {'hours': 6.88, 'raw_mb': 172.0, 'windows': 2025, 'icmp_rows': 72900, 'interface_window_rows': 174150, 'port_sample_rows': 348300}
+-> /tmp/tmp1wl5lq21/check.json
+20 runs, 4 conditions; problems: 8; notes: 0
+  - c_297ae6e269: no family label in the condition metadata
+  - c_297ae6e269: fault on the RSTP root DSW-1 (not validated)
+  - c_2adc29dc6e: no family label in the condition metadata
+  - c_2adc29dc6e: congestion on inter-switch link L39 (BPDU tail drop)
+  - c_4e6c4c97ae: no family label in the condition metadata
+  - c_4e6c4c97ae: inter-switch loss 20.0 % > validated 5.0 %
+  - c_4519619e51: no family label in the condition metadata
+  - c_4519619e51: LINK_DELAY L28 not on its flow's path (flow_not_on_fault_path)
+families: {'None': {'conditions': 4, 'runs': 20}}
+predicted probe observability (runs): {'probe_disruption': 5, 'probe_visible': 15}
+flows (runs): {'F1': 20}
+probe-invisible faults: []
+ambiguity groups: []
+tranches: {'1/5': {'None': 4}, '2/5': {'None': 4}, '3/5': {'None': 4}, '4/5': {'None': 4}, '5/5': {'None': 4}}
+estimate: {'hours': 0.58, 'raw_mb': 15.3, 'windows': 180, 'icmp_rows': 6480, 'interface_window_rows': 15480, 'port_sample_rows': 30960}
+-> /tmp/tmpff5_lm1s/o.json

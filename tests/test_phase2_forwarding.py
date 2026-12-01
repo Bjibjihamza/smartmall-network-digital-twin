@@ -12,6 +12,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -279,6 +280,27 @@ class BatchedCollectorTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             C.parse_group_output(self.output("root", ["s1-eth1"]), ["s1-eth1", "s9-eth9"])
 
+    def test_json_batch_preserves_units_counters_and_query_timestamp(self):
+        name = "s1-eth1"
+        qdisc = [
+            {"kind": "htb", "packets": 21, "drops": 2, "overlimits": 8},
+            {"kind": "netem", "packets": 19, "drops": 1, "qlen": 3, "options": {
+                "delay": {"delay": 0.02}, "loss-random": {"loss": 0.05}, "limit": 100}},
+        ]
+        out = "\n".join([
+            f"{C.MARK} G root 100", f"{C.MARK} L root 101", self.link_json([name]),
+            f"{C.MARK} LE root 102", f"{C.MARK} Q {name} 103", json.dumps(qdisc),
+            f"{C.MARK} C {name} 104", '[{"class":"htb","rate":1250000}]', f"{C.MARK} E root 105",
+        ])
+        _, tc, _ = C.parse_group_output(out, [name], tc_batch=True)
+        self.assertEqual(tc[name], {
+            "sample_unix": 103, "cfg_rate_mbps": 10, "cfg_delay_ms": 20, "cfg_loss_pct": 5,
+            "cfg_limit_pkts": 100, "htb_sent_pkts": 21, "htb_dropped": 2, "htb_overlimits": 8,
+            "netem_sent_pkts": 19, "netem_dropped": 1, "netem_backlog_pkts": 3,
+        })
+        with self.assertRaises(RuntimeError):
+            C.parse_group_output(out.replace(json.dumps(qdisc), "{"), [name], tc_batch=True)
+
     def test_split_groups_deterministic(self):
         groups = [(f"g{i}", None, []) for i in range(25)]
         chunks = C.split_groups(groups, 8)
@@ -405,6 +427,11 @@ class Phase2AuditTests(unittest.TestCase):
                      "storm_guard_never_tripped"):
             self.assertIn(name, res["failed_checks"])
 
+    def test_cleanup_rejects_an_ovs_restart_even_with_no_bridges(self):
+        self.edit(lambda gt: gt["cleanup"].update(
+            resources_after_stop={"clean": True, "ovs_daemon_unchanged": False}))
+        self.assertIn("cleanup_resources_and_ovs_health", audit_experiment(self.exp)["failed_checks"])
+
 
 try:
     import mininet  # noqa: F401
@@ -460,6 +487,18 @@ class EmulationRSTPTests(unittest.TestCase):
     def test_emergency_stop_noop(self):
         from smartmall import emulation as E
         E.emergency_stop_bridges([])                          # nothing to delete, no command run
+
+    def test_stop_detaches_rstp_bridges_before_links_are_deleted(self):
+        from smartmall import emulation as E
+        operations = Mock()
+        with patch.object(E, "_run", operations.command):
+            E.stop_network(operations.network, ["s1", "s2"])
+        self.assertEqual([call[0] for call in operations.mock_calls], ["command", "network.stop"])
+        self.assertIn("del-br", operations.command.call_args.args[0])
+        operations.command.side_effect = RuntimeError("OVS unreachable")
+        with patch.object(E, "_run", operations.command), self.assertRaises(RuntimeError):
+            E.stop_network(operations.network, ["s1"])
+        self.assertEqual(operations.network.stop.call_count, 2)
 
 
 if __name__ == "__main__":

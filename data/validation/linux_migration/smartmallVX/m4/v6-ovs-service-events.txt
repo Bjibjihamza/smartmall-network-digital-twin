@@ -1,0 +1,12 @@
+Dec 01 16:51:11 smartmallVX systemd[1]: ovs-vswitchd.service: Main process exited, code=dumped, status=11/SEGV
+Dec 01 16:51:11 smartmallVX systemd[1]: ovs-vswitchd.service: Failed with result 'core-dump'.
+Dec 01 16:51:11 smartmallVX systemd[1]: ovs-vswitchd.service: Scheduled restart job, restart counter is at 1.
+Dec 01 16:55:28 smartmallVX systemd[1]: ovs-vswitchd.service: Main process exited, code=dumped, status=11/SEGV
+Dec 01 16:55:28 smartmallVX systemd[1]: ovs-vswitchd.service: Failed with result 'core-dump'.
+Dec 01 16:55:28 smartmallVX systemd[1]: ovs-vswitchd.service: Scheduled restart job, restart counter is at 1.
+Dec 01 17:01:46 smartmallVX systemd[1]: ovs-vswitchd.service: Main process exited, code=dumped, status=11/SEGV
+Dec 01 17:01:46 smartmallVX systemd[1]: ovs-vswitchd.service: Failed with result 'core-dump'.
+Dec 01 17:01:47 smartmallVX systemd[1]: ovs-vswitchd.service: Scheduled restart job, restart counter is at 1.
+Dec 01 17:08:30 smartmallVX systemd[1]: ovs-vswitchd.service: Main process exited, code=dumped, status=11/SEGV
+Dec 01 17:08:30 smartmallVX systemd[1]: ovs-vswitchd.service: Failed with result 'core-dump'.
+Dec 01 17:08:31 smartmallVX systemd[1]: ovs-vswitchd.service: Scheduled restart job, restart counter is at 1.
