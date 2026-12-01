@@ -383,3 +383,7 @@ closed, and this assistant not working at the same time. The tranche command als
 **Preserved evidence:** all 30 raw folders, the manifest, the audits at collection
 (`data/audits/`), the re-audit, the stop record and the gate outputs. Nothing was deleted, no
 threshold changed, and no retry or new campaign was started.
+
+## 10. Outcome on VMware (2026-12-01)
+
+Tranche 1 was executed on the qualified VMware host `smartmallVX` and **passed**: 45/45 accepted, 45/45 predictions, 0 overruns, archived. Both WSL2 attempts remain excluded. See [the tranche 1 report](../data/validation/linux_migration/smartmallVX/production/tranche1/README.md) and [LINUX_ENVIRONMENT_VALIDATION.md §8a](LINUX_ENVIRONMENT_VALIDATION.md).

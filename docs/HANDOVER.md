@@ -1,6 +1,6 @@
 # SmartMall VMware handover
 
-**Boundary: V6 PASSED on a full clean rerun (2026-12-01, `campaign_LARGE_phase4_precheck_20261201T181015Z_5eb079`) and was accepted by the operator. V7 approved; `--resume-of` done. Production ready but NOT launched (awaiting launch instruction).** This is a handover of existing results. Do not treat partial V6 results as an accepted precheck.
+**Boundary: V6 PASSED on a full clean rerun (2026-12-01, `campaign_LARGE_phase4_precheck_20261201T181015Z_5eb079`) and was accepted by the operator. V7 approved; `--resume-of` done. Production running: tranche 1/5 PASS; tranche 2 awaiting operator instruction.** This is a handover of existing results. Do not treat partial V6 results as an accepted precheck.
 
 ## Checkout and completed phases
 
@@ -67,8 +67,8 @@ Modified, uncommitted source: `scripts/check_environment.py`, `scripts/run_small
 - **V6 PASS.** Rerun 18:10–18:43 UTC with wrapper exit 0. Results: 16/16 audits, re-audit and predictions; 0/144 overruns; median collection **0.1387 s** (≤0.29070); zero leftovers; OVS PID unchanged; clock synchronized; all fault magnitudes within criteria. Details are in `m4-remediation/README.md` § V6 rerun and in `m4-remediation/v6-run2/`. Both blockers are resolved by the existing, uncommitted remediation (no code change in this checkpoint).
 - **V7 report written:** `docs/LINUX_ENVIRONMENT_VALIDATION.md` (V6 accepted by the operator). The remediation, tests, docs and M4 evidence are committed locally (raw canary folders and private crash files excluded; not pushed).
 - **V7 APPROVED** by the operator. **`--resume-of` implemented and tested.** It covers never-attempted keys and adopts completed-but-unrecorded experiments. Shared lineage, exclusion and live-process guards apply to `--retry-of` too. Tests: `tests/test_resume.py`; V0 now **221/221**, 0 skipped. Procedure: `docs/OPERATIONS.md` §2.10 and V7 report §8. Committed locally, not pushed.
-- **Tranche 1/5 ran** (`campaign_LARGE_phase4_dataset_20261201T191101Z_2aecc9`, 19:11–20:43 UTC). **44/45 valid**, predictions 45/45. Pre-flight, clock and cleanup passed; OVS unchanged. **HOLD:** `c_60b7f142ea` rep 1 fails `traffic_failed_phase_explained` deterministically, because iperf3 3.22.1 does not abort on "Network is unreachable" the way 3.9 did. Not retried. Awaiting the operator's decision on an audit equivalence rule versus pinning iperf3. See `data/validation/linux_migration/smartmallVX/production/tranche1/README.md`. Wrapper and checker: `~/smartmall-production/` (copies in the tranche folder). The `analyze_large_pilot.py` idle-control crash is fixed.
-- **Next:** apply the operator's decision, then retry or re-audit `c_60b7f142ea` within tranche 1, write the final tranche 1 report, and archive. No tranche 2 and no push without authorization.
+- **Tranche 1/5 PASS** (`campaign_LARGE_phase4_dataset_20261201T191101Z_2aecc9`). 45/45 accepted, 45/45 predictions, 0/405 overruns, archived 674/674 (receipt `receipt_20261201T205431Z.json`). `c_60b7f142ea` is valid under the operator-approved iperf3 3.22.1 source-isolation rule (`audit.py` `sender_observed_isolation`). Its manifest row stays `FAIL` (immutable), so **do not `--retry-of` tranche 1**. Report: `data/validation/linux_migration/smartmallVX/production/tranche1/README.md`. Wrapper and checker: `~/smartmall-production/` (copies in the tranche folder). V0 is 237/237.
+- **Next:** tranche 2/5 only on the operator's instruction, using the same procedure (`run-step.sh <evidence dir> configs/large_phase4_dataset.json --tranche 2/5`, then `check-tranche.py 2/5 …`). No push without authorization.
 
 ## Final stop snapshot
 

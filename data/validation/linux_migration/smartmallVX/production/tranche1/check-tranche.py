@@ -35,20 +35,27 @@ def require(ok, label):
         fails.append(label)
 
 
-candidates, rows, chain = [], {}, []
+candidates, rows, chain, verdict_changes = [], {}, [], []
 for ev in map(Path, sys.argv[3:]):
     cdir = Path((ev / "campaign.txt").read_text().strip())
     m = json.loads((cdir / "manifest.json").read_text())
     chain.append(m)
-    analysis = json.loads((ev / "analysis.json").read_text())
+    reaudit_dir = ev / "re-audit-corrected" if (ev / "re-audit-corrected").is_dir() else ev / "re-audit"
+    analysis_file = ev / "analysis-corrected.json" if (ev / "analysis-corrected.json").is_file() else ev / "analysis.json"
+    analysis = json.loads(analysis_file.read_text())
     agree = {x["experiment_id"]: x["agrees"] for x in analysis["design_comparison"]}
     require(m["config_sha256"] == CAMP.sha256(config_path) and m["seed"] == config["seed"],
             f"{m['campaign_id']}: config and seed")
     for rec in m["runs"]:
         eid = rec.get("experiment_id")
-        reaudit = ev / "re-audit" / f"{eid}.json"
+        reaudit = reaudit_dir / f"{eid}.json"
         a = json.loads(reaudit.read_text()) if eid and reaudit.is_file() else None
-        passed = bool(a and a["passed"] and rec.get("audit") == "PASS")
+        # acceptance follows the independent re-audit with the current auditor, like the builder
+        passed = bool(a and a["passed"])
+        if a and a["passed"] != (rec.get("audit") == "PASS"):
+            verdict_changes.append({"experiment_id": eid, "key": CAMP.run_key(rec),
+                                    "collection_audit": rec.get("audit"), "current_audit": "PASS" if a["passed"] else "FAIL",
+                                    "collection_failed_checks": rec.get("failed_checks")})
         candidates.append({"campaign_id": m["campaign_id"], "started_at_utc": m["started_at_utc"],
                            "order": rec["order"], "experiment_id": eid, "key": CAMP.run_key(rec),
                            "passed": passed})
@@ -91,6 +98,7 @@ rejected = [{"experiment_id": c["experiment_id"], "key": c["key"],
 summary = {
     "tranche": f"{k}/{n}", "campaigns": [m["campaign_id"] for m in chain],
     "attempts": len(candidates), "accepted": len(accepted), "rejected_attempts": rejected,
+    "collection_vs_current_audit_changes": verdict_changes,
     "duplicates_excluded": [e for e, why in decision.items() if why],
     "collection_s": stats([w[x] for w in windows for x in ("before_collect_s", "after_collect_s")]) if windows else None,
     "window_s": stats([w["total_s"] for w in windows]) if windows else None,
@@ -105,6 +113,8 @@ out_path.write_text(json.dumps(summary, indent=1, default=str) + "\n")
 for verdict, label in results:
     if verdict == "FAIL" or "planned keys" in label or "overruns" in label or "lineage" in label:
         print(verdict, label)
+for v in verdict_changes:
+    print("VERDICT CHANGE (collection -> current auditor):", v["experiment_id"], v["collection_audit"], "->", v["current_audit"])
 print(json.dumps({x: summary[x] for x in ("attempts", "accepted", "overruns", "collection_s", "window_s",
                                           "max_step_ms", "max_rate_dev_pct", "guard_peak_pps")}, default=str))
 print("TRANCHE", "PASS" if not fails else f"FAIL ({len(fails)})")

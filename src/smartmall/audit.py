@@ -298,7 +298,7 @@ def audit_experiment(folder):
     traffic = _traffic_windows(gt, tables["receiver_intervals.csv"], deltas, windows)
     result["traffic_windows"] = traffic
     if gt["traffic"]["offered_mbps"] > 0:
-        _check_traffic(checks, gt, traffic, windows, rounds)
+        _check_traffic(checks, gt, traffic, windows, rounds, folder)
 
     # ---------------- family-specific observed effects
     effects = observed_effects(gt, spec, icmp, deltas, tables["tc_samples.csv"], traffic, wid_phase)
@@ -458,7 +458,73 @@ def _traffic_windows(gt, rx_rows, deltas, windows):
     return out
 
 
-def _check_traffic(checks, gt, traffic, windows, rounds):
+def alignment_margin(segments):
+    """Receiver/sender interval alignment margin (s) around a transition (see _traffic_windows)."""
+    precise = all("first_data_unix" in s for s in segments) if segments else False
+    return 0.5 if precise else 0.65
+
+
+def sender_observed_isolation(client_report, seg, gt, failed_windows, margin):
+    """Source isolation evidenced by a sender that keeps running but can no longer transmit.
+
+    iperf3 3.9 aborts with "Network is unreachable/down" when the source's access link fails;
+    iperf3 3.22.1 instead keeps running and reports zero transmitted bytes. Equivalent evidence
+    requires ALL of: a clean client exit (rc 0, no error); real transmission in every interval
+    entirely before the injection call; zero bytes and packets in every interval entirely inside
+    the failed phase; and gap-free sender intervals covering every failed window. Intervals
+    overlapping the injection (call start - margin to injection + margin) or the restore
+    (restore +/- margin) are transition intervals: they may carry legitimate pre-injection or
+    post-restore traffic and are exempt from the zero requirement. Interval times use the segment's alignment base, like the receiver.
+    Returns (ok, detail).
+    """
+    if not isinstance(client_report, dict) or client_report.get("error"):
+        return False, f"no usable client report ({(client_report or {}).get('error') if isinstance(client_report, dict) else 'missing'})"
+    if seg.get("client_rc") != 0 or seg.get("client_error"):
+        return False, f"client rc={seg.get('client_rc')} error={seg.get('client_error')}"
+    base, inj1, rest = seg.get("alignment_base_unix"), gt.get("injected_at_unix"), gt.get("restored_at_unix")
+    inj0 = gt.get("inject_call_started_unix") or inj1
+    if None in (base, inj1, rest) or not failed_windows:
+        return False, "missing alignment, injection or restore time"
+    ivs = []
+    for iv in client_report.get("intervals") or []:
+        sm = iv.get("sum") or {}
+        if sm.get("start") is None or sm.get("end") is None:
+            return False, "malformed sender interval"
+        ivs.append((base + sm["start"], base + sm["end"], sm.get("bytes") or 0, sm.get("packets") or 0))
+    inj_zone, rest_zone = (inj0 - margin, inj1 + margin), (rest - margin, rest + margin)
+    hits = lambda iv, z: iv[0] < z[1] and iv[1] > z[0]  # noqa: E731
+    first = min(w["start_unix"] for w in failed_windows)
+    last = max(w["end_unix"] for w in failed_windows)
+    pre = [iv for iv in ivs if iv[1] <= inj_zone[0]]
+    span = sorted(iv for iv in ivs if iv[0] < last and iv[1] > first)
+    transition = [iv for iv in ivs if hits(iv, inj_zone) or hits(iv, rest_zone)]
+    inside = [iv for iv in ivs if iv[0] >= inj_zone[1] and iv[1] <= rest_zone[0]]
+    problems = []
+    if not pre or any(b <= 0 for _, _, b, _ in pre):
+        problems.append("sender not transmitting before the injection")
+    if not inside:
+        problems.append("no sender interval entirely inside the failed phase")
+    elif any(b != 0 or p != 0 for _, _, b, p in inside):
+        problems.append(f"sender transmitted inside the failed phase "
+                        f"({sum(1 for _, _, b, p in inside if b or p)}/{len(inside)} intervals)")
+    if not span or span[0][0] > first or span[-1][1] < last or any(
+            b[0] - a[1] > 1e-3 for a, b in zip(span, span[1:])):
+        problems.append("sender intervals do not cover the failed windows")
+    detail = (f"sender reports zero: {len(pre)} pre-injection intervals sending, {len(inside)} failed-phase "
+              f"intervals at 0 bytes, {len(transition)} transition intervals at injection/restore")
+    return not problems, detail + ("" if not problems else " - " + "; ".join(problems))
+
+
+def _load_client_report(folder, segment_id):
+    if folder is None:
+        return None
+    try:
+        return json.loads((Path(folder) / "traffic" / f"iperf3_client_{segment_id}.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def _check_traffic(checks, gt, traffic, windows, rounds, folder=None):
     offered = gt["traffic"]["offered_mbps"]
     wire = udp_wire_factor(gt["traffic"].get("payload_bytes") or 1200)
     relation = gt["traffic"]["flow_relation"]["relation"]
@@ -519,9 +585,16 @@ def _check_traffic(checks, gt, traffic, windows, rounds):
     stderr = (seg1.get("client_stderr_tail") or "")
     endpoint = gt["traffic"]["flow_relation"].get("endpoint_isolated")
     if relation == "flow_disconnected" and endpoint == "source":
-        ok &= seg1.get("client_rc") not in (0, None) and any(
+        aborted = seg1.get("client_rc") not in (0, None) and any(
             msg in stderr.lower() for msg in ("network is unreachable", "network is down"))
-        detail.append(f"sender aborted rc={seg1.get('client_rc')} ({stderr.strip()})")
+        if aborted:                                   # iperf3 3.9 behaviour (unchanged rule)
+            detail.append(f"sender aborted rc={seg1.get('client_rc')} ({stderr.strip()})")
+        else:                                         # iperf3 3.22.1: running, transmitting nothing
+            zero_ok, zero_detail = sender_observed_isolation(
+                _load_client_report(folder, "seg1"), seg1, gt,
+                [w for w in windows if w["phase"] == "failed"], alignment_margin(list(segs.values())))
+            ok &= zero_ok
+            detail.append(f"sender aborted rc={seg1.get('client_rc')} ({stderr.strip()}); {zero_detail}")
     checks.add("traffic_failed_phase_explained", ok, "; ".join(detail))
 
 

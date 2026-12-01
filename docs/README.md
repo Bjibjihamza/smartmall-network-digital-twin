@@ -8,7 +8,7 @@
 | [`OPERATIONS.md`](OPERATIONS.md) | **Definitive command reference** (recommended vs legacy commands) |
 | [`SMALL_FINAL_VALIDATION.md`](SMALL_FINAL_VALIDATION.md) | **SMALL final validation report** (Stages A–F, findings, limitations, MEDIUM readiness) |
 | [`LARGE_PHASE4B_PRECHECK_VALIDATION.md`](LARGE_PHASE4B_PRECHECK_VALIDATION.md) | **LARGE Phase 4B**: verified archival of Phase 3 evidence, 16-run pre-campaign check (16/16 PASS, 16/16 predictions confirmed), G1/G2/G3 visibility |
-| [`LARGE_PHASE4C_TRANCHE1_VALIDATION.md`](LARGE_PHASE4C_TRANCHE1_VALIDATION.md) | **LARGE Phase 4C**: tranche-1 attempt excluded, WSL2 clock diagnosis, clock-integrity audit check and campaign clock gate; tranche 1 blocked |
+| [`LARGE_PHASE4C_TRANCHE1_VALIDATION.md`](LARGE_PHASE4C_TRANCHE1_VALIDATION.md) | **LARGE Phase 4C**: tranche-1 attempt excluded, WSL2 clock diagnosis, clock-integrity audit check and campaign clock gate; tranche 1 blocked on WSL2 (VMware tranche 1 PASS: see `LINUX_ENVIRONMENT_VALIDATION.md` §8a) |
 | [`GRAPH_AI_NEXT_PHASE_PLAN.md`](GRAPH_AI_NEXT_PHASE_PLAN.md) | Plan: graph construction, leakage register, splits, baselines, GCN/GraphSAGE, Digital Twin preparation (nothing trained yet) |
 | [`LINUX_EXPERIMENT_ENVIRONMENT_MIGRATION.md`](LINUX_EXPERIMENT_ENVIRONMENT_MIGRATION.md) | Plan for generating the LARGE dataset on dedicated Ubuntu 22.04: portability audit, requirements, setup, portable clock gate, evidence migration, go/no-go validation (V0-V7), campaign launch steps |
 | [`LINUX_ENVIRONMENT_VALIDATION.md`](LINUX_ENVIRONMENT_VALIDATION.md) | **V7**: VMware `smartmallVX` qualification V0–V6, OVS teardown crash and collector overhead root causes and fixes, WSL2 equivalence, production readiness and tranche/recovery strategy |
