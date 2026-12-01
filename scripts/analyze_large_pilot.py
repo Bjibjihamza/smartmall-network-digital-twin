@@ -191,7 +191,7 @@ def analyse(folder):
         "audit_warnings": audit.get("warnings"), "n_checks": len(audit["checks"]),
         "injection_verified": injection_ok, "observability": cls,
         "expected": {"disrupted": len(exp_dis), "impaired": len(impaired),
-                     "flow_relation": gt["traffic"]["flow_relation"]["relation"]},
+                     "flow_relation": (gt["traffic"].get("flow_relation") or {}).get("relation")},
         "connectivity": {"unreachable_healthy": len(unreach.get("healthy", ())),
                          "unreachable_failed": len(obs_dis), "unreachable_recovered": len(unreach.get("recovered", ())),
                          "failed_matches_expected": obs_dis == exp_dis,

@@ -1,0 +1,188 @@
+Tranche 1/5: 45 of 225 planned runs
+Campaign 'LARGE_phase4_dataset': 45 runs, seed=2026112901
+Estimated duration ~82.5 min, raw disk ~34.4 MB
+Topology topologies/large.json (large_v1): 35 nodes, 43 links, 86 interfaces, tree=False, independent cycles=9
+Protocol scenario_v3; probes: access_coverage (36/276 pairs); forwarding: rstp (path model declared_spanning_tree); flows: 5 named (F1, F2, F3, F4, F5)
+  #001 LINK_FAILURE     L1                                                 load= 5 rep=1 flow=F1 c_9a453c20a3
+  #008 NODE_FAILURE     PC-SHOP-02                                          load= 5 rep=1 flow=F1 c_d1d68d9c2b
+  #012 NONE             -                                                  load=40 rep=1 flow=F1 c_dc1a58a4f2
+  #015 LINK_DELAY       L29       {"added_delay_ms": 20.0}                 load= 5 rep=1 flow=F5 c_dc051e7b70
+  #017 LINK_DELAY       L28       {"added_delay_ms": 20.0}                 load= 5 rep=1 flow=F2 c_ef5f33caa7
+  #030 NODE_FAILURE     DSW-3                                              load= 5 rep=1 flow=F1 c_f95d16c62c
+  #031 SWITCH_BLACKHOLE SW-SECURITY                                          load= 5 rep=1 flow=F2 c_59ef0419af
+  #032 NONE             -                                                  load= 0 rep=1 flow=- c_5ad32e20cb
+  #045 NODE_FAILURE     SRV-MONITOR                                          load= 5 rep=1 flow=F4 c_2280c49ce7
+  #047 LINK_LOSS        L29       {"loss_pct": 5.0}                        load= 5 rep=1 flow=F5 c_50745c6a86
+  #048 LINK_LOSS        L28       {"loss_pct": 5.0}                        load= 5 rep=1 flow=F2 c_79bb32f929
+  #064 NONE             -                                                  load=40 rep=1 flow=F3 c_96f7601aa8
+  #075 LINK_FAILURE     L40                                                load= 5 rep=1 flow=F4 c_8b4da00858
+  #081 NONE             -                                                  load= 5 rep=1 flow=F2 c_606677b6f7
+  #082 LINK_LOSS        L14       {"loss_pct": 5.0}                        load= 5 rep=1 flow=F3 c_8cb0fbdcb8
+  #083 LINK_BANDWIDTH   L6        {"bw_mbps": 20.0, "queue_pkts": 100}     load=40 rep=1 flow=F3 c_0660f54872
+  #094 NODE_FAILURE     SW-RETAIL-A                                          load= 5 rep=1 flow=F1 c_c6a3df7b70
+  #098 LINK_DELAY       L1        {"added_delay_ms": 20.0}                 load= 5 rep=1 flow=F3 c_1852690a50
+  #109 NODE_FAILURE     DSW-2                                              load= 5 rep=1 flow=F1 c_d2f0655a8c
+  #122 NONE             -                                                  load= 5 rep=1 flow=F1 c_442cc53fdc
+  #126 LINK_FAILURE     L9                                                 load= 5 rep=1 flow=F1 c_5d0e045303
+  #139 NONE             -                                                  load= 5 rep=1 flow=F3 c_ec7be38d94
+  #143 NONE             -                                                  load= 5 rep=1 flow=F5 c_6af09f4f7c
+  #145 LINK_FAILURE     L43                                                load= 5 rep=1 flow=F4 c_8ba625d45f
+  #148 LINK_LOSS        L42       {"loss_pct": 20.0}                       load= 5 rep=1 flow=F1 c_dfb7b630f6
+  #153 LINK_FAILURE     L24                                                load= 5 rep=1 flow=F4 c_13fdefff14
+  #154 LINK_FAILURE     L14                                                load= 5 rep=1 flow=F3 c_b1e707671b
+  #158 LINK_LOSS        L39       {"loss_pct": 2.0}                        load= 5 rep=1 flow=F4 c_7684880faa
+  #162 NODE_FAILURE     SW-SECURITY                                          load= 5 rep=1 flow=F2 c_8e70f66273
+  #164 LINK_FAILURE     L11                                                load= 5 rep=1 flow=F1 c_60b7f142ea
+  #168 LINK_DELAY       L39       {"added_delay_ms": 10.0}                 load= 5 rep=1 flow=F1 c_00fc4aa8c9
+  #169 SWITCH_BLACKHOLE DSW-3                                              load= 5 rep=1 flow=F1 c_a2d83a3824
+  #170 LINK_FAILURE     L28                                                load= 5 rep=1 flow=F2 c_4df0650d81
+  #176 LINK_FAILURE     L4                                                 load= 5 rep=1 flow=F3 c_afcd675700
+  #177 LINK_BANDWIDTH   L42       {"bw_mbps": 50.0, "queue_pkts": 100}     load= 5 rep=1 flow=F1 c_10237aada8
+  #183 NONE             -                                                  load= 5 rep=1 flow=F4 c_c6cb9f1c9a
+  #186 SWITCH_BLACKHOLE DSW-2                                              load= 5 rep=1 flow=F1 c_06cdf5b7b6
+  #191 LINK_FAILURE     L8                                                 load= 5 rep=1 flow=F5 c_874885a109
+  #200 LINK_FAILURE     L39                                                load= 5 rep=1 flow=F1 c_fbe97d87d7
+  #201 LINK_DELAY       L39       {"added_delay_ms": 40.0}                 load= 5 rep=1 flow=F1 c_1adc20546b
+  #202 LINK_BANDWIDTH   L42       {"bw_mbps": 10.0, "queue_pkts": 100}     load=40 rep=1 flow=F1 c_d33429d78b
+  #207 NONE             -                                                  load=40 rep=1 flow=F2 c_629024bdc6
+  #216 LINK_FAILURE     L10                                                load= 5 rep=1 flow=F1 c_85d5a11062
+  #219 NODE_FAILURE     PRINTER-ADM                                          load= 5 rep=1 flow=F5 c_f0a7d14b22
+  #220 LINK_BANDWIDTH   L28       {"bw_mbps": 10.0, "queue_pkts": 100}     load=40 rep=1 flow=F2 c_770d20a5c5
+
+[1/45] LINK_FAILURE L1  load=5 rep=1
+  -> rc=0 audit=PASS  (123.9 s) scn_20261201T191101Z_c77ddc
+
+[8/45] NODE_FAILURE PC-SHOP-02  load=5 rep=1
+  -> rc=0 audit=PASS  (123.4 s) scn_20261201T191305Z_e7d09a
+
+[12/45] NONE   load=40 rep=1
+  -> rc=0 audit=PASS  (107.3 s) scn_20261201T191508Z_a5a8d3
+
+[15/45] LINK_DELAY L29 {'added_delay_ms': 20.0} load=5 rep=1
+  -> rc=0 audit=PASS  (124.7 s) scn_20261201T191656Z_0c3b34
+
+[17/45] LINK_DELAY L28 {'added_delay_ms': 20.0} load=5 rep=1
+  -> rc=0 audit=PASS  (122.0 s) scn_20261201T191900Z_c0e4cf
+
+[30/45] NODE_FAILURE DSW-3  load=5 rep=1
+  -> rc=0 audit=PASS  (136.6 s) scn_20261201T192102Z_e64ad3
+
+[31/45] SWITCH_BLACKHOLE SW-SECURITY  load=5 rep=1
+  -> rc=0 audit=PASS  (122.8 s) scn_20261201T192319Z_042a14
+
+[32/45] NONE   load=0 rep=1
+  -> rc=0 audit=PASS  (102.2 s) scn_20261201T192522Z_6261d0
+
+[45/45] NODE_FAILURE SRV-MONITOR  load=5 rep=1
+  -> rc=0 audit=PASS  (119.8 s) scn_20261201T192704Z_addd46
+
+[47/45] LINK_LOSS L29 {'loss_pct': 5.0} load=5 rep=1
+  -> rc=0 audit=PASS  (123.1 s) scn_20261201T192904Z_c3c649
+
+[48/45] LINK_LOSS L28 {'loss_pct': 5.0} load=5 rep=1
+  -> rc=0 audit=PASS  (122.0 s) scn_20261201T193107Z_788424
+
+[64/45] NONE   load=40 rep=1
+  -> rc=0 audit=PASS  (122.5 s) scn_20261201T193309Z_e2354d
+
+[75/45] LINK_FAILURE L40  load=5 rep=1
+  -> rc=0 audit=PASS  (137.6 s) scn_20261201T193512Z_d75af9
+
+[81/45] NONE   load=5 rep=1
+  -> rc=0 audit=PASS  (121.8 s) scn_20261201T193729Z_e05e3d
+
+[82/45] LINK_LOSS L14 {'loss_pct': 5.0} load=5 rep=1
+  -> rc=0 audit=PASS  (123.5 s) scn_20261201T193931Z_4513ed
+
+[83/45] LINK_BANDWIDTH L6 {'bw_mbps': 20.0, 'queue_pkts': 100} load=40 rep=1
+  -> rc=0 audit=PASS  (123.6 s) scn_20261201T194135Z_b17c00
+
+[94/45] NODE_FAILURE SW-RETAIL-A  load=5 rep=1
+  -> rc=0 audit=PASS  (134.6 s) scn_20261201T194338Z_25be1e
+
+[98/45] LINK_DELAY L1 {'added_delay_ms': 20.0} load=5 rep=1
+  -> rc=0 audit=PASS  (125.1 s) scn_20261201T194553Z_ecdfe6
+
+[109/45] NODE_FAILURE DSW-2  load=5 rep=1
+  -> rc=0 audit=PASS  (138.0 s) scn_20261201T194758Z_ad9cf8
+
+[122/45] NONE   load=5 rep=1
+  -> rc=0 audit=PASS  (122.3 s) scn_20261201T195016Z_6e371a
+
+[126/45] LINK_FAILURE L9  load=5 rep=1
+  -> rc=0 audit=PASS  (120.7 s) scn_20261201T195218Z_dd33c0
+
+[139/45] NONE   load=5 rep=1
+  -> rc=0 audit=PASS  (123.0 s) scn_20261201T195419Z_23b753
+
+[143/45] NONE   load=5 rep=1
+  -> rc=0 audit=PASS  (124.0 s) scn_20261201T195622Z_705129
+
+[145/45] LINK_FAILURE L43  load=5 rep=1
+  -> rc=0 audit=PASS  (123.5 s) scn_20261201T195826Z_0a37dc
+
+[148/45] LINK_LOSS L42 {'loss_pct': 20.0} load=5 rep=1
+  -> rc=0 audit=PASS  (124.7 s) scn_20261201T200030Z_66754d
+
+[153/45] LINK_FAILURE L24  load=5 rep=1
+  -> rc=0 audit=PASS  (122.9 s) scn_20261201T200234Z_6cf385
+
+[154/45] LINK_FAILURE L14  load=5 rep=1
+  -> rc=0 audit=PASS  (123.1 s) scn_20261201T200437Z_705ce9
+
+[158/45] LINK_LOSS L39 {'loss_pct': 2.0} load=5 rep=1
+  -> rc=0 audit=PASS  (122.8 s) scn_20261201T200640Z_22a220
+
+[162/45] NODE_FAILURE SW-SECURITY  load=5 rep=1
+  -> rc=0 audit=PASS  (121.8 s) scn_20261201T200843Z_498198
+
+[164/45] LINK_FAILURE L11  load=5 rep=1
+  -> rc=0 audit=FAIL ['traffic_failed_phase_explained'] (123.3 s) scn_20261201T201045Z_e43af3
+
+[168/45] LINK_DELAY L39 {'added_delay_ms': 10.0} load=5 rep=1
+  -> rc=0 audit=PASS  (120.8 s) scn_20261201T201248Z_3744ec
+
+[169/45] SWITCH_BLACKHOLE DSW-3  load=5 rep=1
+  -> rc=0 audit=PASS  (122.6 s) scn_20261201T201449Z_86f2cf
+
+[170/45] LINK_FAILURE L28  load=5 rep=1
+  -> rc=0 audit=PASS  (119.5 s) scn_20261201T201652Z_632a6a
+
+[176/45] LINK_FAILURE L4  load=5 rep=1
+  -> rc=0 audit=PASS  (122.5 s) scn_20261201T201851Z_bb5249
+
+[177/45] LINK_BANDWIDTH L42 {'bw_mbps': 50.0, 'queue_pkts': 100} load=5 rep=1
+  -> rc=0 audit=PASS  (122.4 s) scn_20261201T202054Z_37ab2d
+
+[183/45] NONE   load=5 rep=1
+  -> rc=0 audit=PASS  (121.8 s) scn_20261201T202256Z_80e959
+
+[186/45] SWITCH_BLACKHOLE DSW-2  load=5 rep=1
+  -> rc=0 audit=PASS  (121.4 s) scn_20261201T202458Z_473b6a
+
+[191/45] LINK_FAILURE L8  load=5 rep=1
+  -> rc=0 audit=PASS  (122.2 s) scn_20261201T202700Z_78e594
+
+[200/45] LINK_FAILURE L39  load=5 rep=1
+  -> rc=0 audit=PASS  (122.9 s) scn_20261201T202902Z_3c7589
+
+[201/45] LINK_DELAY L39 {'added_delay_ms': 40.0} load=5 rep=1
+  -> rc=0 audit=PASS  (121.6 s) scn_20261201T203105Z_a444b4
+
+[202/45] LINK_BANDWIDTH L42 {'bw_mbps': 10.0, 'queue_pkts': 100} load=40 rep=1
+  -> rc=0 audit=PASS  (119.3 s) scn_20261201T203306Z_70b9d6
+
+[207/45] NONE   load=40 rep=1
+  -> rc=0 audit=PASS  (123.2 s) scn_20261201T203506Z_44b01a
+
+[216/45] LINK_FAILURE L10  load=5 rep=1
+  -> rc=0 audit=PASS  (137.4 s) scn_20261201T203709Z_cf964f
+
+[219/45] NODE_FAILURE PRINTER-ADM  load=5 rep=1
+  -> rc=0 audit=PASS  (121.7 s) scn_20261201T203926Z_a3fa36
+
+[220/45] LINK_BANDWIDTH L28 {'bw_mbps': 10.0, 'queue_pkts': 100} load=40 rep=1
+  -> rc=0 audit=PASS  (124.7 s) scn_20261201T204128Z_4520c9
+
+Campaign campaign_LARGE_phase4_dataset_20261201T191101Z_2aecc9: 44/45 PASS in 92.5 min
+Manifest: /home/lover/projects/smartmall-network-digital-twin/data/campaigns/campaign_LARGE_phase4_dataset_20261201T191101Z_2aecc9/manifest.json

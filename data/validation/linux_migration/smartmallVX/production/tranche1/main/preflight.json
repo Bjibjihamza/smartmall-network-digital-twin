@@ -1,0 +1,316 @@
+{
+ "host": "smartmallVX",
+ "checked_at_unix": 1796151950.5512476,
+ "python": "/usr/bin/python3",
+ "reference": {
+  "os": "Ubuntu 22.04",
+  "python": "3.10",
+  "mininet": "2.3.0",
+  "openvswitch": "2.17",
+  "iperf3": "3.9",
+  "iproute2": "5.15",
+  "iputils": "20211215",
+  "bash": "5.1"
+ },
+ "versions": {
+  "openvswitch": "3.7.1-2",
+  "iperf3": null,
+  "iproute2": "6.19.0-1ubuntu1.1",
+  "iputils": "3:20250605-1ubuntu1",
+  "net-tools": "2.10-2ubuntu1",
+  "psmisc": "23.7-2ubuntu2"
+ },
+ "verdict": "READY (equivalence validation required: V4-V6 mandatory)",
+ "differs_from_reference": [
+  "os_reference_profile",
+  "python_reference_3.10",
+  "reference_version:openvswitch=2.17",
+  "reference_version:iperf3=3.9",
+  "reference_version:iproute2=5.15",
+  "reference_version:iputils=20211215"
+ ],
+ "items": [
+  {
+   "check": "os_reference_profile",
+   "ok": false,
+   "blocking": false,
+   "detail": "Ubuntu 26.04.1 LTS (not the reference OS: equivalence validation required)"
+  },
+  {
+   "check": "not_wsl",
+   "ok": true,
+   "blocking": true,
+   "detail": "kernel 7.0.0-44-generic"
+  },
+  {
+   "check": "virtualization_reported",
+   "ok": true,
+   "blocking": false,
+   "detail": "vmware"
+  },
+  {
+   "check": "python>=3.10",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/bin/python3: 3.14.4"
+  },
+  {
+   "check": "python_reference_3.10",
+   "ok": false,
+   "blocking": false,
+   "detail": "3.14.4"
+  },
+  {
+   "check": "mininet_imports_with_python",
+   "ok": true,
+   "blocking": true,
+   "detail": "2.3.0"
+  },
+  {
+   "check": "mininet_reference_2.3.0",
+   "ok": true,
+   "blocking": false,
+   "detail": "2.3.0"
+  },
+  {
+   "check": "bash>=5_epochrealtime",
+   "ok": true,
+   "blocking": true,
+   "detail": "5.3.9(1)-release 1796151943.098672"
+  },
+  {
+   "check": "command:mnexec",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/bin/mnexec"
+  },
+  {
+   "check": "command:ovs-vsctl",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/bin/ovs-vsctl"
+  },
+  {
+   "check": "command:ovs-appctl",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/bin/ovs-appctl"
+  },
+  {
+   "check": "command:ovs-ofctl",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/bin/ovs-ofctl"
+  },
+  {
+   "check": "command:tc",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/sbin/tc"
+  },
+  {
+   "check": "command:ip",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/sbin/ip"
+  },
+  {
+   "check": "command:ping",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/bin/ping"
+  },
+  {
+   "check": "command:iperf3",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/local/bin/iperf3"
+  },
+  {
+   "check": "command:nsenter",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/bin/nsenter"
+  },
+  {
+   "check": "command:sha256sum",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/bin/sha256sum"
+  },
+  {
+   "check": "command:bash",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/bin/bash"
+  },
+  {
+   "check": "command:ifconfig",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/sbin/ifconfig"
+  },
+  {
+   "check": "command:route",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/sbin/route"
+  },
+  {
+   "check": "command:killall",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/bin/killall"
+  },
+  {
+   "check": "command:pgrep",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/bin/pgrep"
+  },
+  {
+   "check": "command:modinfo",
+   "ok": true,
+   "blocking": true,
+   "detail": "/usr/sbin/modinfo"
+  },
+  {
+   "check": "reference_version:openvswitch=2.17",
+   "ok": false,
+   "blocking": false,
+   "detail": "3.7.1-2"
+  },
+  {
+   "check": "reference_version:iperf3=3.9",
+   "ok": false,
+   "blocking": false,
+   "detail": "not found by package manager"
+  },
+  {
+   "check": "reference_version:iproute2=5.15",
+   "ok": false,
+   "blocking": false,
+   "detail": "6.19.0-1ubuntu1.1"
+  },
+  {
+   "check": "reference_version:iputils=20211215",
+   "ok": false,
+   "blocking": false,
+   "detail": "3:20250605-1ubuntu1"
+  },
+  {
+   "check": "openvswitch>=2.17",
+   "ok": true,
+   "blocking": true,
+   "detail": "ovs-vsctl (Open vSwitch) 3.7.1"
+  },
+  {
+   "check": "iproute2_json",
+   "ok": true,
+   "blocking": true,
+   "detail": "[{\"ifindex\":1,\"ifname\":\"lo\",\"flags\":[\"LOOPBACK\",\"UP\",\"LOWER_UP\"],\"mtu\":65536,\"qd"
+  },
+  {
+   "check": "kernel_module:openvswitch",
+   "ok": true,
+   "blocking": true,
+   "detail": "/lib/modules/7.0.0-44-generic/kernel/net/openvswitch/openvswitch.ko.zst"
+  },
+  {
+   "check": "kernel_module:sch_netem",
+   "ok": true,
+   "blocking": true,
+   "detail": "/lib/modules/7.0.0-44-generic/kernel/net/sched/sch_netem.ko.zst"
+  },
+  {
+   "check": "kernel_module:sch_htb",
+   "ok": true,
+   "blocking": true,
+   "detail": "/lib/modules/7.0.0-44-generic/kernel/net/sched/sch_htb.ko.zst"
+  },
+  {
+   "check": "kernel_module:veth",
+   "ok": true,
+   "blocking": true,
+   "detail": "/lib/modules/7.0.0-44-generic/kernel/drivers/net/veth.ko.zst"
+  },
+  {
+   "check": "network_namespaces",
+   "ok": true,
+   "blocking": true,
+   "detail": "/proc/self/ns/net"
+  },
+  {
+   "check": "ovs_services_active",
+   "ok": true,
+   "blocking": true,
+   "detail": "{'openvswitch-switch': 'active', 'ovs-vswitchd': 'active', 'ovsdb-server': 'active'}"
+  },
+  {
+   "check": "root_or_passwordless_sudo",
+   "ok": true,
+   "blocking": true,
+   "detail": "root"
+  },
+  {
+   "check": "single_time_discipline",
+   "ok": true,
+   "blocking": true,
+   "detail": "ntp_daemons=['chrony.service'] hyperv_implicit_sync=False guest_agents=[] (exactly one wanted; a guest agent's time sync counts if enabled: disable it or the NTP daemon)"
+  },
+  {
+   "check": "clocksource_stable",
+   "ok": true,
+   "blocking": false,
+   "detail": "tsc"
+  },
+  {
+   "check": "cpus>=4",
+   "ok": true,
+   "blocking": true,
+   "detail": "4"
+  },
+  {
+   "check": "memory>=4GB_available",
+   "ok": true,
+   "blocking": true,
+   "detail": "10839 MB available"
+  },
+  {
+   "check": "disk>=10GB_free",
+   "ok": true,
+   "blocking": true,
+   "detail": "13 GB free at /home/lover/projects/smartmall-network-digital-twin"
+  },
+  {
+   "check": "cpu_steal<2%",
+   "ok": true,
+   "blocking": true,
+   "detail": "0.00 % steal over 5 s"
+  },
+  {
+   "check": "host_idle_busy<10%",
+   "ok": true,
+   "blocking": false,
+   "detail": "2.4 % busy over 5 s"
+  },
+  {
+   "check": "scheduling_jitter_p99<1ms_max<5ms",
+   "ok": true,
+   "blocking": false,
+   "detail": "{'p50_ms': 0.103, 'p99_ms': 0.389, 'max_ms': 3.148}"
+  },
+  {
+   "check": "git_commit_recorded",
+   "ok": true,
+   "blocking": true,
+   "detail": "674c39d"
+  },
+  {
+   "check": "git_worktree_clean",
+   "ok": false,
+   "blocking": false,
+   "detail": "?? data/validation/linux_migration/smartmallVX/m4-remediation/canary/delay/raw/\n?? data/validation/linux_migration/smartmallVX/m4-remediation/canary/none/raw/\n?? data/validation/linux_migration/smartm"
+  }
+ ]
+}

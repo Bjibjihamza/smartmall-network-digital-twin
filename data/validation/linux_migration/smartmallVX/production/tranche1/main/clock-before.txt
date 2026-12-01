@@ -1,0 +1,15 @@
+2026-12-01T19:05:42,729525151+00:00
+Reference ID    : B97DBE7A (ntp-nts-2.ps5.canonical.com)
+Stratum         : 3
+Ref time (UTC)  : Tue Dec 01 18:56:25 2026
+System time     : 0.000301597 seconds fast of NTP time
+Last offset     : +0.000609072 seconds
+RMS offset      : 108.021141052 seconds
+Frequency       : 1.242 ppm slow
+Residual freq   : +0.011 ppm
+Skew            : 0.099 ppm
+Root delay      : 0.060746986 seconds
+Root dispersion : 0.001464219 seconds
+Update interval : 1043.4 seconds
+Leap status     : Normal
+NTPSynchronized=yes
