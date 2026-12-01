@@ -1,0 +1,15 @@
+2026-12-01T16:24:33,914164884+00:00
+NTPSynchronized=yes
+Reference ID    : B97DBE7A (122.190.125.185.in-addr.arpa)
+Stratum         : 3
+Ref time (UTC)  : Tue Dec 01 16:20:53 2026
+System time     : 0.000505122 seconds slow of NTP time
+Last offset     : +0.000043112 seconds
+RMS offset      : 182.934753418 seconds
+Frequency       : 1.328 ppm slow
+Residual freq   : +0.003 ppm
+Skew            : 0.178 ppm
+Root delay      : 0.060038097 seconds
+Root dispersion : 0.001403512 seconds
+Update interval : 259.5 seconds
+Leap status     : Normal
