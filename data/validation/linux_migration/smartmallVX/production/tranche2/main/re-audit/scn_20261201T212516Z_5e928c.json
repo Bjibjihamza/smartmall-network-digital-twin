@@ -1,0 +1,562 @@
+{
+ "experiment_id": "scn_20261201T212516Z_5e928c",
+ "fault_type": "NODE_FAILURE",
+ "target": "PC-SHOP-02",
+ "params": {},
+ "offered_mbps": 5,
+ "campaign_id": "campaign_LARGE_phase4_dataset_20261201T210437Z_1e0481",
+ "repetition": 2,
+ "auditor_sha256": "771f30bd2a11eb7caf7b23bac37a4876f73f0b026d4438c0997de81bc29eae8d",
+ "observed_disrupted_pairs": {
+  "w01": [],
+  "w02": [],
+  "w03": [],
+  "w04": [
+   [
+    "CAMERA-01",
+    "PC-SHOP-02"
+   ],
+   [
+    "PC-SHOP-02",
+    "POS-RETAIL-01"
+   ],
+   [
+    "PC-SHOP-02",
+    "SENSOR-02"
+   ]
+  ],
+  "w05": [
+   [
+    "CAMERA-01",
+    "PC-SHOP-02"
+   ],
+   [
+    "PC-SHOP-02",
+    "POS-RETAIL-01"
+   ],
+   [
+    "PC-SHOP-02",
+    "SENSOR-02"
+   ]
+  ],
+  "w06": [
+   [
+    "CAMERA-01",
+    "PC-SHOP-02"
+   ],
+   [
+    "PC-SHOP-02",
+    "POS-RETAIL-01"
+   ],
+   [
+    "PC-SHOP-02",
+    "SENSOR-02"
+   ]
+  ],
+  "w07": [],
+  "w08": [],
+  "w09": []
+ },
+ "transient_unreachable_pairs": {},
+ "traffic_windows": [
+  {
+   "window_id": "w01",
+   "phase": "healthy",
+   "offered_mbps": 5,
+   "segment_id": "seg1",
+   "flow_active_s": 4.158,
+   "receiver_mbps": 4.999,
+   "receiver_lost_packets": 0.0,
+   "receiver_packets": 2165.39,
+   "receiver_coverage": 1.0,
+   "dst_nic_rx_mbps": 5.18983,
+   "src_nic_tx_mbps": 5.18297,
+   "client_alive_at_window_end": true,
+   "receiver_alignment_reliable": 1
+  },
+  {
+   "window_id": "w02",
+   "phase": "healthy",
+   "offered_mbps": 5,
+   "segment_id": "seg1",
+   "flow_active_s": 4.124,
+   "receiver_mbps": 5.0004,
+   "receiver_lost_packets": 0.0,
+   "receiver_packets": 2147.97,
+   "receiver_coverage": 1.0,
+   "dst_nic_rx_mbps": 5.18006,
+   "src_nic_tx_mbps": 5.16136,
+   "client_alive_at_window_end": true,
+   "receiver_alignment_reliable": 1
+  },
+  {
+   "window_id": "w03",
+   "phase": "healthy",
+   "offered_mbps": 5,
+   "segment_id": "seg1",
+   "flow_active_s": 4.136,
+   "receiver_mbps": 4.9998,
+   "receiver_lost_packets": 0.0,
+   "receiver_packets": 2154.09,
+   "receiver_coverage": 1.0,
+   "dst_nic_rx_mbps": 5.18272,
+   "src_nic_tx_mbps": 5.16869,
+   "client_alive_at_window_end": true,
+   "receiver_alignment_reliable": 0
+  },
+  {
+   "window_id": "w04",
+   "phase": "failed",
+   "offered_mbps": 5,
+   "segment_id": "seg1",
+   "flow_active_s": 4.125,
+   "receiver_mbps": 5.0007,
+   "receiver_lost_packets": 0.0,
+   "receiver_packets": 2148.82,
+   "receiver_coverage": 1.0,
+   "dst_nic_rx_mbps": 5.17803,
+   "src_nic_tx_mbps": 5.17732,
+   "client_alive_at_window_end": true,
+   "receiver_alignment_reliable": 1,
+   "failed_window_cause": "unaffected"
+  },
+  {
+   "window_id": "w05",
+   "phase": "failed",
+   "offered_mbps": 5,
+   "segment_id": "seg1",
+   "flow_active_s": 4.123,
+   "receiver_mbps": 4.997,
+   "receiver_lost_packets": 0.0,
+   "receiver_packets": 2146.93,
+   "receiver_coverage": 1.0,
+   "dst_nic_rx_mbps": 5.18279,
+   "src_nic_tx_mbps": 5.17894,
+   "client_alive_at_window_end": true,
+   "receiver_alignment_reliable": 1,
+   "failed_window_cause": "unaffected"
+  },
+  {
+   "window_id": "w06",
+   "phase": "failed",
+   "offered_mbps": 5,
+   "segment_id": "seg1",
+   "flow_active_s": 4.128,
+   "receiver_mbps": 4.9999,
+   "receiver_lost_packets": 0.0,
+   "receiver_packets": 2149.78,
+   "receiver_coverage": 1.0,
+   "dst_nic_rx_mbps": 5.17525,
+   "src_nic_tx_mbps": 5.17727,
+   "client_alive_at_window_end": true,
+   "receiver_alignment_reliable": 0,
+   "failed_window_cause": "unaffected"
+  },
+  {
+   "window_id": "w07",
+   "phase": "recovered",
+   "offered_mbps": 5,
+   "segment_id": "seg2",
+   "flow_active_s": 4.124,
+   "receiver_mbps": 4.9995,
+   "receiver_lost_packets": 0.0,
+   "receiver_packets": 2147.49,
+   "receiver_coverage": 1.0,
+   "dst_nic_rx_mbps": 5.17539,
+   "src_nic_tx_mbps": 5.17378,
+   "client_alive_at_window_end": true,
+   "receiver_alignment_reliable": 1
+  },
+  {
+   "window_id": "w08",
+   "phase": "recovered",
+   "offered_mbps": 5,
+   "segment_id": "seg2",
+   "flow_active_s": 4.147,
+   "receiver_mbps": 5.0008,
+   "receiver_lost_packets": 0.0,
+   "receiver_packets": 2160.24,
+   "receiver_coverage": 1.0,
+   "dst_nic_rx_mbps": 5.17643,
+   "src_nic_tx_mbps": 5.17078,
+   "client_alive_at_window_end": true,
+   "receiver_alignment_reliable": 1
+  },
+  {
+   "window_id": "w09",
+   "phase": "recovered",
+   "offered_mbps": 5,
+   "segment_id": "seg2",
+   "flow_active_s": 4.143,
+   "receiver_mbps": 4.9999,
+   "receiver_lost_packets": 0.0,
+   "receiver_packets": 2157.67,
+   "receiver_coverage": 1.0,
+   "dst_nic_rx_mbps": 5.17673,
+   "src_nic_tx_mbps": 5.18023,
+   "client_alive_at_window_end": true,
+   "receiver_alignment_reliable": 1
+  }
+ ],
+ "observed_effects": {
+  "checks": [
+   [
+    "rtt_recovered_path_delay",
+    true,
+    "max |median(min RTT) recovered - healthy| over pairs = 0.107 ms"
+   ]
+  ],
+  "rtt_impaired_healthy_ms": null,
+  "rtt_other_healthy_ms": 8.255,
+  "icmp_impaired_healthy": {
+   "sent": 0,
+   "received": 0,
+   "loss_pct": null
+  },
+  "icmp_other_healthy": {
+   "sent": 324,
+   "received": 324,
+   "loss_pct": 0.0
+  },
+  "rtt_impaired_failed_ms": null,
+  "rtt_other_failed_ms": 8.32,
+  "icmp_impaired_failed": {
+   "sent": 0,
+   "received": 0,
+   "loss_pct": null
+  },
+  "icmp_other_failed": {
+   "sent": 306,
+   "received": 297,
+   "loss_pct": 2.94
+  },
+  "rtt_impaired_recovered_ms": null,
+  "rtt_other_recovered_ms": 8.23,
+  "icmp_impaired_recovered": {
+   "sent": 0,
+   "received": 0,
+   "loss_pct": null
+  },
+  "icmp_other_recovered": {
+   "sent": 324,
+   "received": 324,
+   "loss_pct": 0.0
+  },
+  "receiver_failed_mean_mbps": 4.9992,
+  "target_qdisc_drops_failed": 0,
+  "rtt_recovered_path_delay_shift_ms": {
+   "CAMERA-01~CLIENT-STAFF-01": -0.024,
+   "CAMERA-01~PC-ADM-02": -0.06,
+   "CAMERA-01~PC-SHOP-02": -0.042,
+   "CAMERA-02~NVR-01": 0.005,
+   "CAMERA-02~PC-SHOP-04": -0.028,
+   "CAMERA-02~SENSOR-01": 0.001,
+   "CLIENT-GUEST-01~PC-ADM-01": -0.033,
+   "CLIENT-GUEST-01~PC-SHOP-01": -0.098,
+   "CLIENT-GUEST-01~SRV-DNS": -0.051,
+   "CLIENT-GUEST-02~CLIENT-STAFF-01": 0.012,
+   "CLIENT-GUEST-02~HVAC-CONTROLLER": 0.086,
+   "CLIENT-GUEST-02~PC-SHOP-03": 0.106,
+   "CLIENT-STAFF-01~PAYMENT-TERMINAL": -0.036,
+   "HVAC-CONTROLLER~PC-ADM-01": 0.049,
+   "HVAC-CONTROLLER~PC-SHOP-04": -0.031,
+   "NVR-01~POS-01": -0.044,
+   "NVR-01~SRV-WEB": -0.016,
+   "PAYMENT-TERMINAL~PC-ADM-02": -0.051,
+   "PAYMENT-TERMINAL~POS-RETAIL-02": -0.019,
+   "PC-ADM-01~PC-SHOP-03": -0.099,
+   "PC-ADM-02~PRINTER-ADM": -0.048,
+   "PC-SHOP-01~PC-SHOP-03": 0.035,
+   "PC-SHOP-01~PRINTER-ADM": -0.045,
+   "PC-SHOP-02~POS-RETAIL-01": 0.01,
+   "PC-SHOP-02~SENSOR-02": 0.087,
+   "PC-SHOP-04~POS-RETAIL-02": 0.043,
+   "POS-01~POS-02": -0.001,
+   "POS-01~SENSOR-01": -0.045,
+   "POS-02~POS-RETAIL-01": 0.019,
+   "POS-02~SRV-WEB": -0.107,
+   "POS-RETAIL-01~SRV-DNS": -0.04,
+   "POS-RETAIL-02~SRV-MONITOR": -0.024,
+   "PRINTER-ADM~SRV-DNS": -0.011,
+   "SENSOR-01~SENSOR-02": -0.029,
+   "SENSOR-02~SRV-MONITOR": -0.024,
+   "SRV-MONITOR~SRV-WEB": -0.018
+  },
+  "rtt_transient_windows": []
+ },
+ "passed": true,
+ "checks": [
+  {
+   "check": "status_completed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "file_present:icmp_probes.csv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_label_columns:icmp_probes.csv",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "schema:icmp_probes.csv",
+   "pass": true,
+   "detail": "got ['experiment_id', 'window_id', 'source_node_id', 'target_node_id', 'probe_start_utc', 'probe_end_utc', 'packets_sent', 'packets_received', 'loss_pct', 'rtt_min_ms', 'rtt_avg_ms', 'rtt_max_ms', 'rtt_mdev_ms', 'icmp_errors', 'reachable', 'probe_status']"
+  },
+  {
+   "check": "experiment_id_consistent:icmp_probes.csv",
+   "pass": true,
+   "detail": "{'scn_20261201T212516Z_5e928c'}"
+  },
+  {
+   "check": "file_present:port_samples.csv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_label_columns:port_samples.csv",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "experiment_id_consistent:port_samples.csv",
+   "pass": true,
+   "detail": "{'scn_20261201T212516Z_5e928c'}"
+  },
+  {
+   "check": "file_present:port_window_deltas.csv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_label_columns:port_window_deltas.csv",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "experiment_id_consistent:port_window_deltas.csv",
+   "pass": true,
+   "detail": "{'scn_20261201T212516Z_5e928c'}"
+  },
+  {
+   "check": "file_present:tc_samples.csv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_label_columns:tc_samples.csv",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "experiment_id_consistent:tc_samples.csv",
+   "pass": true,
+   "detail": "{'scn_20261201T212516Z_5e928c'}"
+  },
+  {
+   "check": "file_present:receiver_intervals.csv",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_label_columns:receiver_intervals.csv",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "experiment_id_consistent:receiver_intervals.csv",
+   "pass": true,
+   "detail": "{'scn_20261201T212516Z_5e928c'}"
+  },
+  {
+   "check": "window_count",
+   "pass": true,
+   "detail": "9"
+  },
+  {
+   "check": "phase_order",
+   "pass": true,
+   "detail": "['healthy', 'healthy', 'healthy', 'failed', 'failed', 'failed', 'recovered', 'recovered', 'recovered']"
+  },
+  {
+   "check": "window_durations",
+   "pass": true,
+   "detail": "min=4.123 max=4.158"
+  },
+  {
+   "check": "windows_non_overlapping",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "no_sampling_overrun",
+   "pass": true,
+   "detail": "overrun windows []"
+  },
+  {
+   "check": "clock_integrity",
+   "pass": true,
+   "detail": "max |step|=0.0000s (tol 0.005), max |rate dev|=0.000% (tol 0.2%)"
+  },
+  {
+   "check": "rstp_startup_tree_matches_declared",
+   "pass": true,
+   "detail": "{'declared_blocked_links': ['L2', 'L5', 'L10', 'L15', 'L20', 'L25', 'L30', 'L35', 'L40'], 'observed_blocked_links': ['L2', 'L5', 'L10', 'L15', 'L20', 'L25', 'L30', 'L35', 'L40'], 'observed_root': ['DSW-1'], 'expected_root': 'DSW-1', 'matches': True}"
+  },
+  {
+   "check": "rstp_tree_restored_before_recovered_phase",
+   "pass": true,
+   "detail": "{'converged': True, 'converged_after_s': 0.0, 'transitions': 1, 'restored_to_startup_tree': True}"
+  },
+  {
+   "check": "storm_guard_never_tripped",
+   "pass": true,
+   "detail": "{'max_pps_threshold': 30000.0, 'period_s': 0.25, 'samples': 381, 'peak_pps': 658.9, 'peak_interface': 's1-eth1', 'tripped': None}"
+  },
+  {
+   "check": "rstp_forwarding_constant_within_windows",
+   "pass": true,
+   "detail": "windows with forwarding changes or no state: {}"
+  },
+  {
+   "check": "rstp_startup_tree_in_healthy_and_recovered_windows",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "injection_between_phases",
+   "pass": true,
+   "detail": "2026-12-01T21:26:31.454+00:00"
+  },
+  {
+   "check": "restoration_between_phases",
+   "pass": true,
+   "detail": "2026-12-01T21:26:45.158+00:00"
+  },
+  {
+   "check": "recovery_verified",
+   "pass": true,
+   "detail": "{'all_pairs_reachable': True, 'attempts': 1, 'seconds_after_restore': 1.054, 'rstp': {'converged': True, 'converged_after_s': 0.0, 'transitions': 1, 'restored_to_startup_tree': True}}"
+  },
+  {
+   "check": "cleanup_tc_restored",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "cleanup_ports_up",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "cleanup_no_ovs_bridges",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "check": "cleanup_resources_and_ovs_health",
+   "pass": true,
+   "detail": "{'bridges_left': [], 'all_bridges': [], 'interfaces_left': [], 'mininet_shells_left': 0, 'clean': True, 'ovs_daemon_unchanged': True}"
+  },
+  {
+   "check": "no_emergency_restore",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "injector_effect_verified_and_reverted",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "icmp_row_count",
+   "pass": true,
+   "detail": "324"
+  },
+  {
+   "check": "icmp_status_semantics",
+   "pass": true,
+   "detail": "route_unreachable => 0 sent & undefined loss; icmp_stats => defined loss"
+  },
+  {
+   "check": "icmp_pairs_match_probe_policy",
+   "pass": true,
+   "detail": "36 observed vs 36 configured pairs"
+  },
+  {
+   "check": "expectations_determined",
+   "pass": true,
+   "detail": "undetermined: [] (path model declared_spanning_tree)"
+  },
+  {
+   "check": "connectivity_signature_matches_expectation",
+   "pass": true,
+   "detail": "{\"w04\": [[\"CAMERA-01\", \"PC-SHOP-02\"], [\"PC-SHOP-02\", \"POS-RETAIL-01\"], [\"PC-SHOP-02\", \"SENSOR-02\"]], \"w05\": [[\"CAMERA-01\", \"PC-SHOP-02\"], [\"PC-SHOP-02\", \"POS-RETAIL-01\"], [\"PC-SHOP-02\", \"SENSOR-02\"]], \"w06\": [[\"CAMERA-01\", \"PC-SHOP-02\"], [\"PC-SHOP-02\", \"POS-RETAIL-01\"], [\"PC-SHOP-02\", \"SENSOR-02\"]]}"
+  },
+  {
+   "check": "port_sample_count",
+   "pass": true,
+   "detail": "1548"
+  },
+  {
+   "check": "port_delta_count",
+   "pass": true,
+   "detail": "774"
+  },
+  {
+   "check": "interface_inventory_matches_topology",
+   "pass": true,
+   "detail": "86 sampled vs 86 topology interfaces"
+  },
+  {
+   "check": "no_counter_resets",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "delta_durations",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "interface_states_match_mechanism",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "tc_configuration_matches_phase",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "traffic_segments_present",
+   "pass": true,
+   "detail": "['seg1', 'seg2']"
+  },
+  {
+   "check": "traffic_overlaps_windows",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "traffic_healthy_recovered_rates",
+   "pass": true,
+   "detail": " (receiver check skipped near transitions: ['w03'])"
+  },
+  {
+   "check": "traffic_failed_phase_explained",
+   "pass": true,
+   "detail": "w04:unaffected nic=5.17803; w05:unaffected nic=5.18279; w06:unaffected nic=5.17525"
+  },
+  {
+   "check": "rtt_recovered_path_delay",
+   "pass": true,
+   "detail": "max |median(min RTT) recovered - healthy| over pairs = 0.107 ms"
+  }
+ ],
+ "failed_checks": [],
+ "warnings": []
+}

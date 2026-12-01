@@ -1,0 +1,208 @@
+{
+ "auditor_sha256": "771f30bd2a11eb7caf7b23bac37a4876f73f0b026d4438c0997de81bc29eae8d",
+ "campaigns": [
+  "/home/lover/projects/smartmall-network-digital-twin/data/campaigns/campaign_LARGE_phase4_dataset_retry_20261201T224435Z_8fcaf8"
+ ],
+ "experiments": [
+  {
+   "experiment_id": "scn_20261201T224435Z_48ef47",
+   "fault_type": "LINK_LOSS",
+   "target": "L39",
+   "params": {
+    "loss_pct": 2.0
+   },
+   "load_mbps": 5,
+   "repetition": 2,
+   "seed": 875543351,
+   "status": "completed",
+   "audit_passed": true,
+   "audit_failed_checks": [],
+   "audit_warnings": [],
+   "n_checks": 58,
+   "injection_verified": true,
+   "observability": "probe_degradation",
+   "expected": {
+    "disrupted": 0,
+    "impaired": 7,
+    "flow_relation": "flow_impaired"
+   },
+   "connectivity": {
+    "unreachable_healthy": 0,
+    "unreachable_failed": 0,
+    "unreachable_recovered": 0,
+    "failed_matches_expected": true,
+    "unexpected": [],
+    "missing": []
+   },
+   "probes": {
+    "delay_shift_pairs": [],
+    "loss_pairs": [
+     "POS-02~SRV-WEB",
+     "POS-RETAIL-02~SRV-MONITOR"
+    ],
+    "impaired_mean_shift_ms": -0.0,
+    "other_max_abs_shift_ms": 0.111,
+    "impaired_failed_loss_pct": 3.174
+   },
+   "flow": {
+    "receiver_mbps": {
+     "healthy": 5.0,
+     "failed": 4.888,
+     "recovered": 5.0
+    },
+    "receiver_lost_packets": {
+     "healthy": 0,
+     "failed": 145.27,
+     "recovered": 0
+    },
+    "visible": true
+   },
+   "interfaces": {
+    "target_interfaces": [
+     "s11-eth1",
+     "s2-eth8"
+    ],
+    "per_phase": {
+     "healthy": {
+      "tx_mbps": 2.598,
+      "rx_mbps": 2.598,
+      "down_or_no_carrier": 0
+     },
+     "failed": {
+      "tx_mbps": 2.535,
+      "rx_mbps": 2.535,
+      "down_or_no_carrier": 0
+     },
+     "recovered": {
+      "tx_mbps": 2.59,
+      "rx_mbps": 2.59,
+      "down_or_no_carrier": 0
+     }
+    },
+    "state_visible": false,
+    "counters_visible": false
+   },
+   "forwarding": {
+    "tree_after_inject": {
+     "t_rel_inject_s": 1.262,
+     "stable": true,
+     "blocked_links": [
+      "L2",
+      "L5",
+      "L10",
+      "L15",
+      "L20",
+      "L25",
+      "L30",
+      "L35",
+      "L40"
+     ],
+     "down_links": []
+    },
+    "tree_moved_in_failed_windows": false,
+    "distinct_failed_trees": 1,
+    "timeline_changes": [
+     {
+      "t_rel_inject_s": -24.342,
+      "t_rel_restore_s": -38.123,
+      "root": [
+       "DSW-1"
+      ],
+      "blocked": [
+       "L2",
+       "L5",
+       "L10",
+       "L15",
+       "L20",
+       "L25",
+       "L30",
+       "L35",
+       "L40"
+      ],
+      "down": [],
+      "transitional": [],
+      "stable": true
+     }
+    ]
+   },
+   "bpdu_failed_phase": {
+    "s2-eth8": {
+     "rx_per_s": 0.0,
+     "tx_per_s": 0.0,
+     "errors": 0,
+     "interval_s": 38.1
+    },
+    "s11-eth1": {
+     "rx_per_s": 0.526,
+     "tx_per_s": 0.0,
+     "errors": 0,
+     "interval_s": 38.1
+    }
+   },
+   "observed_effects": {
+    "icmp_impaired_failed": {
+     "sent": 63,
+     "received": 61,
+     "loss_pct": 3.17
+    },
+    "icmp_other_failed": {
+     "sent": 261,
+     "received": 261,
+     "loss_pct": 0.0
+    },
+    "receiver_failed_mean_mbps": 4.8878,
+    "target_qdisc_drops_failed": 142,
+    "receiver_loss_failed_pct": 2.194
+   },
+   "timing": {
+    "window_total_s": [
+     4.1269,
+     4.1737
+    ],
+    "collect_s": [
+     0.1215,
+     0.1736
+    ],
+    "probes_s_max": 0.643,
+    "overruns": 0,
+    "rstp_poll_median_s": 0.0051,
+    "rstp_polls": 283
+   },
+   "channels": {
+    "G1_probes": true,
+    "G2_passive": true,
+    "G3_operational": true,
+    "G2_interfaces_changed": 0,
+    "G2_changes": [],
+    "G2_kernel_changes": [],
+    "G2_flow_visible": true,
+    "G2_target_interface_changed": false,
+    "G3_state_interfaces": [],
+    "G3_qdisc_drop_interfaces": [
+     "s11-eth1",
+     "s2-eth8"
+    ],
+    "G3_route_unreachable_probes": 0,
+    "lowest_primary_channel": "G1"
+   },
+   "campaign": "campaign_LARGE_phase4_dataset_retry_20261201T224435Z_8fcaf8",
+   "condition": {
+    "condition_id": "c_7684880faa",
+    "flow_id": "F4",
+    "family": "packet_loss",
+    "study": "inter-switch, low"
+   },
+   "raw_relative_path": "data/raw/large_v1/scn_20261201T224435Z_48ef47"
+  }
+ ],
+ "design_comparison": [
+  {
+   "experiment_id": "scn_20261201T224435Z_48ef47",
+   "condition_id": "c_7684880faa",
+   "fault": "LINK_LOSS L39 {\"loss_pct\": 2.0}",
+   "predicted": "probe_visible",
+   "measured": "probe_degradation",
+   "agrees": true
+  }
+ ]
+}

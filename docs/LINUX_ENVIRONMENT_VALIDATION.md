@@ -168,9 +168,10 @@ The dataset build after five tranches, and the 45 × 5 key-completeness requirem
 | Tranche | Campaign | Verdict | Report |
 |---|---|---|---|
 | 1/5 | `campaign_LARGE_phase4_dataset_20261201T191101Z_2aecc9` | **PASS**: 45/45 accepted, 45/45 predictions, 0/405 overruns, median collection 0.1339 s, archived 674/674 | [tranche 1](../data/validation/linux_migration/smartmallVX/production/tranche1/README.md) |
+| 2/5 | `campaign_LARGE_phase4_dataset_20261201T210437Z_1e0481` + retry `campaign_LARGE_phase4_dataset_retry_20261201T224435Z_8fcaf8` | **PASS**: 45/45 accepted (46 attempts; 1 stochastic ICMP-loss miss retried), 45/45 predictions, 0/405 overruns, median collection 0.1333 s, archived 692/692 | [tranche 2](../data/validation/linux_migration/smartmallVX/production/tranche2/README.md) |
 
 **Audit equivalence rule added in tranche 1 (operator-approved).** iperf3 3.22.1 does not abort when a source-isolated sender loses its access link (3.9 exits with "Network is unreachable"). Instead it keeps running and transmits nothing. `traffic_failed_phase_explained` now also accepts that behaviour under the strict conditions documented in the tranche report. Intervals overlapping the injection or restore are exempt; zero transmission is required everywhere inside the failed phase. No threshold changed and the legacy rule is unchanged. The V4–V6 precheck has no source-isolated condition, which is why this surfaced only in production.
 
 ## 9. Approval
 
-V7 requires operator review and approval (migration plan §6). Approved by the operator on 2026-12-01. `--resume-of` was implemented afterwards as an approved precondition. Production has not been launched, and nothing has been pushed.
+V7 requires operator review and approval (migration plan §6). Approved by the operator on 2026-12-01. `--resume-of` was implemented afterwards as an approved precondition. Production was later authorized tranche by tranche (see §8a). Nothing has been pushed.

@@ -1,0 +1,8 @@
+Tranche 2/5: 45 of 225 planned runs
+Retry of campaign_LARGE_phase4_dataset_20261201T210437Z_1e0481: 1 run(s) (max 3 attempts per condition/repetition)
+Campaign 'LARGE_phase4_dataset': 1 runs, seed=2026112901
+Estimated duration ~1.7 min, raw disk ~0.8 MB
+Topology topologies/large.json (large_v1): 35 nodes, 43 links, 86 interfaces, tree=False, independent cycles=9
+Protocol scenario_v3; probes: access_coverage (36/276 pairs); forwarding: rstp (path model declared_spanning_tree); flows: 5 named (F1, F2, F3, F4, F5)
+  #007 LINK_LOSS        L39       {"loss_pct": 2.0}                        load= 5 rep=2 flow=F4 c_7684880faa attempt=2 after ['scn_20261201T210437Z_2c01f4']
+DRY RUN: nothing executed

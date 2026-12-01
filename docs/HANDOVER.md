@@ -1,6 +1,6 @@
 # SmartMall VMware handover
 
-**Boundary: V6 PASSED on a full clean rerun (2026-12-01, `campaign_LARGE_phase4_precheck_20261201T181015Z_5eb079`) and was accepted by the operator. V7 approved; `--resume-of` done. Production running: tranche 1/5 PASS; tranche 2 awaiting operator instruction.** This is a handover of existing results. Do not treat partial V6 results as an accepted precheck.
+**Boundary: V6 PASSED on a full clean rerun (2026-12-01, `campaign_LARGE_phase4_precheck_20261201T181015Z_5eb079`) and was accepted by the operator. V7 approved; `--resume-of` done. Production running: tranches 1/5 and 2/5 PASS; tranche 3 awaiting operator instruction.** This is a handover of existing results. Do not treat partial V6 results as an accepted precheck.
 
 ## Checkout and completed phases
 
@@ -68,7 +68,8 @@ Modified, uncommitted source: `scripts/check_environment.py`, `scripts/run_small
 - **V7 report written:** `docs/LINUX_ENVIRONMENT_VALIDATION.md` (V6 accepted by the operator). The remediation, tests, docs and M4 evidence are committed locally (raw canary folders and private crash files excluded; not pushed).
 - **V7 APPROVED** by the operator. **`--resume-of` implemented and tested.** It covers never-attempted keys and adopts completed-but-unrecorded experiments. Shared lineage, exclusion and live-process guards apply to `--retry-of` too. Tests: `tests/test_resume.py`; V0 now **221/221**, 0 skipped. Procedure: `docs/OPERATIONS.md` §2.10 and V7 report §8. Committed locally, not pushed.
 - **Tranche 1/5 PASS** (`campaign_LARGE_phase4_dataset_20261201T191101Z_2aecc9`). 45/45 accepted, 45/45 predictions, 0/405 overruns, archived 674/674 (receipt `receipt_20261201T205431Z.json`). `c_60b7f142ea` is valid under the operator-approved iperf3 3.22.1 source-isolation rule (`audit.py` `sender_observed_isolation`). Its manifest row stays `FAIL` (immutable), so **do not `--retry-of` tranche 1**. Report: `data/validation/linux_migration/smartmallVX/production/tranche1/README.md`. Wrapper and checker: `~/smartmall-production/` (copies in the tranche folder). V0 is 237/237.
-- **Next:** tranche 2/5 only on the operator's instruction, using the same procedure (`run-step.sh <evidence dir> configs/large_phase4_dataset.json --tranche 2/5`, then `check-tranche.py 2/5 …`). No push without authorization.
+- **Tranche 2/5 PASS** (main `campaign_LARGE_phase4_dataset_20261201T210437Z_1e0481` + retry `campaign_LARGE_phase4_dataset_retry_20261201T224435Z_8fcaf8`). 45/45 accepted from 46 attempts. `c_7684880faa` (LINK_LOSS L39 2%) attempt 1 saw 0/63 ICMP loss, which has a 7.8% chance at 2%/direction. UDP showed 2.04%, so the impairment was active. The targeted `--retry-of` passed. 45/45 predictions, 0/405 overruns, archived 692/692 (receipt `receipt_20261201T224734Z.json`). Report: `data/validation/linux_migration/smartmallVX/production/tranche2/README.md`.
+- **Next:** tranche 3/5 only on the operator's instruction, using the same procedure (`run-step.sh <evidence dir> configs/large_phase4_dataset.json --tranche 3/5`, then `check-tranche.py 3/5 OUT <all chain evidence dirs>`; for a retry, pass `--tranche 3/5 --retry-of <campaign> --max-attempts 3` to a new evidence subdir). No push without authorization.
 
 ## Final stop snapshot
 
