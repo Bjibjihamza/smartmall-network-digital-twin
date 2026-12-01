@@ -1,6 +1,6 @@
 # V7: Linux (VMware) experimental environment validation
 
-**Verdict: V0–V6 PASS on `smartmallVX`. The environment is experimentally equivalent to the accepted WSL2 Phase 4B reference within every pinned criterion. V7 is ready for operator approval.** The 225-run production campaign has not started. This report follows the validation sequence in [the migration plan, §6](LINUX_EXPERIMENT_ENVIRONMENT_MIGRATION.md). No acceptance threshold was relaxed at any step.
+**Verdict: V7 APPROVED by the operator (2026-12-01). V0–V6 PASS on `smartmallVX`. The environment is experimentally equivalent to the accepted WSL2 Phase 4B reference within every pinned criterion.** The 225-run production campaign has not started. This report follows the validation sequence in [the migration plan, §6](LINUX_EXPERIMENT_ENVIRONMENT_MIGRATION.md). No acceptance threshold was relaxed at any step.
 
 ## 1. Environment fingerprint
 
@@ -121,11 +121,11 @@ The impaired-pair ICMP loss under bandwidth caps (L28 77.8% vs 63.0%, L6 63.0% v
 3. **Host-specific timing.** Base RTT, startup (23.985 s vs 22.4–22.7 s) and collection speed differ from WSL2. That is why the dataset must be single-host. WSL2-era LARGE runs remain cross-environment references only.
 4. **First-V4 L9 restoration reply gap.** It was 2.014 s in the first VMware V4 versus 1.58 s in Phase 2, and **0.065 s maximum** after remediation. This is consistent with the collector stall contributing, but it was not separately attributed.
 5. **V1/V3 not rerun after remediation.** This is justified because they are code-independent. Each tranche's pre-flight reruns both (§8).
-6. **Interrupted-tranche resume is not implemented** (migration plan §9.1). See §8.
+6. **Interrupted-tranche resume:** resolved after V7 approval by `--resume-of` (§8). An interrupted raw folder *without* `incident.json` (parent and child both killed) cannot be attributed to a key. It stays evidence only and its key is simply resumed.
 
 ## 8. Production readiness and execution strategy
 
-**Assessment: READY, subject to operator approval of this V7 report. Recommended precondition: implement and test `--resume-of` before tranche 1.**
+**Assessment: READY.** V7 is approved and the `--resume-of` precondition is implemented and tested: V0 221/221, 0 skipped. It was dry-run validated against the real interrupted V6 attempt.
 
 - Configuration: `configs/large_phase4_dataset.json`, seed 2026112901, 45 conditions × 5 repetitions in 5 tranches of 45 runs. The dry run estimates about 82.5 min and 34.4 MB per tranche. VMware is about 2 min/run, so expect roughly 90 min per tranche including bring-up.
 - Resources: 14 GB disk free and about 10 GB RAM available, sufficient for about 175 MB of raw data. Use `screen` (installed; `tmux` is not).
@@ -143,11 +143,26 @@ The impaired-pair ICMP loss under bandwidth caps (L28 77.8% vs 63.0%, L6 63.0% v
 - *What survives:* every finished run already has a manifest row (written after each run), its raw folder, runner log and audit. The manifest keeps `status: running`. The run in flight at the interruption may have a raw folder but no manifest row.
 - *Never:* edit, append to or re-status an interrupted manifest, or merge attempts by hand. The interrupted campaign stays immutable evidence.
 - *Immediate steps:* (1) wait for or confirm the end of all experiment processes. Do not signal a child mid-run unless the host is unsafe. (2) Run the cleanup check: `ovs-vsctl list-br`, `ovs-dpctl show`, `ip netns`, `ip -br link`. If an OVS restart left an orphaned datapath, remove it only with `ovs-dpctl del-dp system@ovs-system` once OVSDB is verified empty and no workload is running (the M4 procedure). (3) Check that Chrony is synchronized and run a new 300 s clock gate. (4) SHA-256 the surviving files. (5) A raw folder without a manifest row is evidence only, recorded in a derived inventory as in V6. It does not count as an attempt.
-- *Completion:* finished but failed keys use `--retry-of`, which already preserves seeds and lineage. Keys **never attempted** are not covered by `--retry-of`. Recommended: add `--resume-of <campaign …>`. It would select exactly the keys of the same config (checked by SHA-256) and tranche that have no row anywhere in the chain, with original seeds and repetitions, and write a new linked campaign with a `resume_of` field. It would get unit tests mirroring `plan_retries`, followed by a V0 rerun. The change does not touch the experiment path, so V4–V6 do not need repeating.
-- *Fallback without new code:* rerun the whole tranche K as a new campaign. The dataset builder accepts the first PASS attempt per (condition_id, repetition), so finished keys from the interrupted campaign are kept and duplicates excluded. The cost is at most one tranche of machine time, plus duplicate runs that must be documented.
+- *Completion:* resume first, then retry, as separate linked campaigns (`OPERATIONS.md` §2.10):
+  1. `--resume-of <interrupted> [its earlier resumes/retries]` selects exactly the planned keys of the same config (SHA-256), seed and `--tranche` with **no manifest row anywhere in the chain**. Seeds, repetitions, order and runner commands are identical to the plan. Keys with any row (PASS, FAIL, NOT_RUN, AUDIT_ERROR) are never resumed.
+     - An unrecorded experiment is **adopted** into the new `_resume` manifest, without being re-run, only if its incident is `completed`, it belongs to the chain, its key and seed match, and a fresh independent audit passes. The manifest records it under `adopted.from_campaign`. Any other unrecorded folder stays evidence only and its key runs again.
+     - It refuses: a config/seed/tranche mismatch; rows outside the tranche; legacy rows without condition IDs; an **incomplete lineage** (a missing ancestor, or an existing campaign derived from the chain but not given); an excluded campaign; and any live campaign or runner process (its own sudo wrapper is ignored). It cannot be combined with `--retry-of`.
+  2. `--retry-of <whole chain incl. resumes> --max-attempts 3` handles the attempted non-PASS keys, unchanged. It now applies the same lineage, exclusion and live-process guards and points to `--resume-of` when never-attempted keys remain.
+  3. The dataset builder still accepts the first PASS per (condition_id, repetition). Resume keys are disjoint from attempted keys, so a resume never creates a duplicate valid attempt.
+- *Validation:* `tests/test_resume.py` adds 25 tests:
+  - selection, seeds and commands;
+  - every audit class excluded;
+  - a second interruption (resume of a resume), and complete chains with nothing to do;
+  - config, seed, row-seed, tranche and scope refusals;
+  - a full lineage of interruption → resume → second interruption → retry → resume → retry, ending with exactly one accepted PASS per key and identical seeds throughout;
+  - a retry before a resume;
+  - lineage closure in both directions, and the excluded registry;
+  - the unrecorded-folder scan and every adoption accept/reject case, including one adoption per key and adopted rows counting as attempted for later resume/retry;
+  - live-process detection, and dry-run CLI cases with the manifest byte-identical afterwards.
+- *Real-data check:* a dry run against the interrupted V6 attempt `…173025Z_861dc0` (14 rows, run 15 unrecorded, run 16 never started) adopted run 15 (`scn_20261201T180006Z_f4726f`) and scheduled only run 16. Its manifest SHA-256 was unchanged. Under `sudo`, a resume of the complete V6 campaign printed "Nothing to resume" and created nothing. This campaign is not resumed for qualification: V6 was accepted on the full rerun.
 
 The dataset build after five tranches, and the 45 × 5 key-completeness requirement, are unchanged from the migration plan §7.
 
 ## 9. Approval
 
-V7 requires operator review and approval (migration plan §6). Production may start only after that approval, and if the operator chooses, after the `--resume-of` precondition. Nothing has been pushed.
+V7 requires operator review and approval (migration plan §6). Approved by the operator on 2026-12-01. `--resume-of` was implemented afterwards as an approved precondition. Production has not been launched, and nothing has been pushed.

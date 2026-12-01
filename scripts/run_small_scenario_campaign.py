@@ -23,11 +23,21 @@ campaign, the (condition_id, repetition) keys of those campaigns that have no PA
 with the original seed and repetition (same config, checked by SHA-256). --conditions restricts
 the selection; --max-attempts bounds the total attempts per key (default 3, at most 5). Earlier
 attempts are never touched; the dataset builder accepts the first PASS attempt per key.
+
+Interrupted campaigns (LARGE Phase 4 production): --resume-of CAMPAIGN [CAMPAIGN ...] runs, as a
+NEW linked campaign ("_resume", manifest field "resume"), the planned keys of the same config and
+--tranche that have NO manifest row in the given chain, with the plan's seeds, repetitions and
+order. Keys with any row (PASS or not) are never resumed; non-PASS ones go to --retry-of. The
+chain (interrupted campaign + all its retries/resumes) must be complete, must not contain an
+excluded campaign, and no campaign may still be running. Raw folders of the interrupted campaign
+without a manifest row are listed as evidence only. Resume first, then retry, never both at once;
+interrupted manifests are never edited.
 """
 import argparse
 import csv
 import hashlib
 import json
+import os
 import random
 import subprocess
 import sys
@@ -204,6 +214,114 @@ def plan_retries(runs, chain, conditions=None, max_attempts=MAX_ATTEMPTS_DEFAULT
     return selected, problems
 
 
+def plan_resume(runs, chain, config_sha=None, seed=None, tranche=None):
+    """Select the never-attempted runs of an interrupted campaign (LARGE Phase 4 production).
+
+    runs: the plan of the SAME config and tranche scope (already filtered by --tranche).
+    chain: manifests of the interrupted campaign and of every campaign derived from it (earlier
+    resumes and retries). A key is selected only when NO manifest row in the chain carries it,
+    whatever that row's audit result: attempted keys belong to --retry-of, so completed
+    experiments are never repeated. Selected runs keep the plan's order, seed and repetition.
+    Returns (selected runs, problems); any problem refuses the whole resume.
+    """
+    problems, attempted = [], {}
+    plan = {run_key(r): r for r in runs}
+    for m in chain:
+        cid = m.get("campaign_id")
+        if config_sha is not None and m.get("config_sha256") != config_sha:
+            problems.append(f"{cid}: config differs from the resume config (SHA-256)")
+        if seed is not None and m.get("seed") != seed:
+            problems.append(f"{cid}: campaign seed {m.get('seed')} differs from the config seed {seed}")
+        mt = m.get("tranche")
+        if mt and (tranche is None or (mt["k"], mt["n"]) != (tranche["k"], tranche["n"])):
+            problems.append(f"{cid}: tranche {mt['k']}/{mt['n']} differs from the resume scope "
+                            f"{'%d/%d' % (tranche['k'], tranche['n']) if tranche else 'full plan'}")
+        for rec in m.get("runs", []):
+            key = run_key(rec)
+            if key is None:
+                problems.append(f"{cid}: run without condition_id (resume needs condition IDs)")
+                continue
+            if key not in plan:
+                problems.append(f"{cid}: {key[0]} rep {key[1]} is not in this resume's plan scope")
+                continue
+            if rec.get("run_seed") is not None and rec["run_seed"] != plan[key]["run_seed"]:
+                problems.append(f"{cid}: {key[0]} rep {key[1]} seed differs from the plan")
+            attempted.setdefault(key, []).append(rec.get("experiment_id"))
+    if problems:
+        return [], sorted(set(problems))
+    return [r for r in runs if run_key(r) not in attempted], []
+
+
+def unrecorded_experiments(campaign_ids, recorded=(), raw_root=None):
+    """Raw folders written for these campaigns that have no manifest row (run in flight when the
+    parent was interrupted). Evidence only: never an attempt, never a dataset input.
+    Returns {(condition_id, repetition) | None: [relative raw path, ...]}."""
+    raw_root = raw_root or ROOT / "data" / "raw"
+    ids, found = set(campaign_ids), {}
+    for incident in sorted(raw_root.glob("*/scn_*/incident.json")):
+        if incident.parent.name in recorded:
+            continue
+        text = incident.read_text(encoding="utf-8", errors="replace")
+        if not any(c in text for c in ids):
+            continue
+        try:
+            inc = json.loads(text)
+        except ValueError:
+            continue
+        if inc.get("campaign_id") in ids:
+            key = run_key({"condition": inc.get("condition"), "repetition": inc.get("repetition", 0)})
+            try:
+                rel = incident.parent.relative_to(ROOT).as_posix()
+            except ValueError:
+                rel = incident.parent.as_posix()
+            found.setdefault(key, []).append(rel)
+    return found
+
+
+def adopt_unrecorded(runs, unrecorded, chain_ids, audit=None):
+    """Adopt completed experiments that an interrupted parent never recorded, instead of re-running them.
+
+    runs: the resume selection. unrecorded: {key: [raw paths]} from unrecorded_experiments().
+    An experiment is adopted only if its incident is "completed", belongs to the chain, matches the
+    planned key and seed, and passes a fresh independent audit. Returns (runs still to execute,
+    adopted manifest records, notes). Anything not adopted stays evidence only and its key is run.
+    """
+    audit = audit or audit_experiment
+    remaining, adopted, notes = [], [], []
+    for r in runs:
+        record = None
+        for rel in unrecorded.get(run_key(r), []):
+            path = Path(rel) if Path(rel).is_absolute() else ROOT / rel
+            inc = json.loads((path / "incident.json").read_text(encoding="utf-8"))
+            why = ("incident not completed" if inc.get("status") != "completed"
+                   else "campaign outside the chain" if inc.get("campaign_id") not in chain_ids
+                   else "seed differs from the plan" if inc.get("seed") != r["run_seed"] else None)
+            res = None
+            if why is None:
+                res = audit(path)
+                why = None if res.get("passed") else f"independent audit FAIL {res.get('failed_checks')}"
+            if why is not None or record is not None:
+                notes.append(f"{rel}: evidence only ({why or 'another experiment already adopted'})")
+                continue
+            sc = r["scenario"]
+            record = {"order": r["order"], "fault_type": sc["fault_type"], "target": sc["target"],
+                      "params": sc["params"], "load_mbps": r["load_mbps"], "repetition": r["repetition"],
+                      "run_seed": r["run_seed"], "returncode": None,
+                      **({"condition": r["condition"]} if r.get("condition") else {}),
+                      "elapsed_s": None, "experiment_id": path.name, "raw_relative_path": rel,
+                      "audit": "PASS", "failed_checks": res.get("failed_checks", []),
+                      "adopted": {"from_campaign": inc["campaign_id"],
+                                  "reason": "completed experiment without a manifest row in its "
+                                            "interrupted parent; independently re-audited, not re-run"},
+                      "_audit_result": res}
+            notes.append(f"{rel}: adopted for {run_key(r)[0]} rep {run_key(r)[1]} (not re-run)")
+        if record is None:
+            remaining.append(r)
+        else:
+            adopted.append(record)
+    return remaining, adopted, notes
+
+
 def runner_cmd(run, campaign_id, config=None):
     sc, p = run["scenario"], run["protocol"]
     config = config or {}
@@ -251,6 +369,73 @@ def runner_cmd(run, campaign_id, config=None):
     return cmd
 
 
+EXCLUDED_REGISTRY = ROOT / "configs" / "excluded_campaigns.json"
+
+
+def load_chain(campaigns):
+    """Manifests of the given campaign folders or IDs; None for a missing manifest."""
+    chain = []
+    for c in campaigns:
+        cdir = c if (c / "manifest.json").is_file() else CAMPAIGN_ROOT / c
+        if not (cdir / "manifest.json").is_file():
+            return None, c
+        chain.append(json.loads((cdir / "manifest.json").read_text(encoding="utf-8")))
+    return chain, None
+
+
+def excluded_in_chain(chain, registry=EXCLUDED_REGISTRY):
+    """Chain campaigns listed in configs/excluded_campaigns.json (never a retry/resume ancestor)."""
+    banned = json.loads(registry.read_text(encoding="utf-8"))["campaigns"] if registry.is_file() else {}
+    return [f"{m['campaign_id']}: {banned[m['campaign_id']]}" for m in chain if m.get("campaign_id") in banned]
+
+
+def parents_of(manifest):
+    """Campaign IDs a retry or resume campaign was derived from."""
+    return set((manifest.get("retry") or {}).get("retry_of", [])) | set(
+        (manifest.get("resume") or {}).get("resume_of", []))
+
+
+def lineage_problems(chain, campaign_root=None):
+    """The chain must be closed: every ancestor of a chain campaign and every existing campaign
+    derived from one must be given too. Otherwise attempts would be missed and completed keys
+    could be run again."""
+    campaign_root = campaign_root or CAMPAIGN_ROOT
+    ids = {m["campaign_id"] for m in chain}
+    problems = [f"{m['campaign_id']}: derived from {p}, which is not given"
+                for m in chain for p in sorted(parents_of(m) - ids)]
+    for path in sorted(campaign_root.glob("*/manifest.json")):
+        try:
+            other = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if other.get("campaign_id") not in ids and parents_of(other) & ids:
+            problems.append(f"{other.get('campaign_id')}: derived from the given chain but not given")
+    return problems
+
+
+def live_campaign_processes():
+    """Other campaign parents or scenario runners still alive (excluding this process's ancestors,
+    e.g. its own sudo wrapper). A resume or retry must never overlap a running campaign."""
+    ancestors, pid = set(), os.getpid()
+    while pid > 1:
+        ancestors.add(pid)
+        try:
+            pid = int(Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[1])
+        except (OSError, IndexError, ValueError):
+            break
+    live = []
+    for proc in Path("/proc").glob("[0-9]*"):
+        if int(proc.name) in ancestors:
+            continue
+        try:
+            argv = (proc / "cmdline").read_bytes().split(b"\0")
+        except OSError:
+            continue
+        if any(a.endswith((b"run_small_scenario_campaign.py", b"run_small_scenario.py")) for a in argv):
+            live.append(f"{proc.name}: {b' '.join(argv).decode(errors='replace').strip()}")
+    return live
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("config", type=Path)
@@ -268,7 +453,13 @@ def main():
     ap.add_argument("--max-attempts", type=int, default=MAX_ATTEMPTS_DEFAULT,
                     help=f"with --retry-of: total attempts allowed per key (default {MAX_ATTEMPTS_DEFAULT}, "
                          f"max {MAX_ATTEMPTS_CAP})")
+    ap.add_argument("--resume-of", nargs="+", type=Path, default=None, metavar="CAMPAIGN",
+                    help="run, as a NEW linked campaign, the planned keys (same config and --tranche) that "
+                         "have no manifest row in the interrupted campaign or any campaign derived from it "
+                         "(see module doc); attempted keys are left to --retry-of")
     args = ap.parse_args()
+    if args.resume_of and args.retry_of:
+        ap.error("--resume-of and --retry-of are separate steps: resume first, then retry")
     if (args.conditions or args.max_attempts != MAX_ATTEMPTS_DEFAULT) and not args.retry_of:
         ap.error("--conditions/--max-attempts require --retry-of")
     config = json.loads(args.config.read_text(encoding="utf-8"))
@@ -289,15 +480,45 @@ def main():
         runs = [r for r in runs if (r["repetition"] - 1) % n == k - 1]
         tranche = {"k": k, "n": n, "runs": len(runs), "of_planned": planned_total}
         print(f"Tranche {k}/{n}: {len(runs)} of {planned_total} planned runs")
-    retry = None
+    retry = resume = None
+    adopted = []
+    if args.retry_of or args.resume_of:
+        chain, missing = load_chain(args.retry_of or args.resume_of)
+        if chain is None:
+            ap.error(f"no manifest for campaign {missing}")
+        for msg in lineage_problems(chain):
+            print(f"LINEAGE PROBLEM: {msg}")
+        if lineage_problems(chain):
+            ap.error("incomplete campaign chain: give the interrupted campaign and all its retries/resumes")
+        banned = excluded_in_chain(chain)
+        if banned:
+            ap.error("excluded campaign(s) cannot be retried or resumed: " + "; ".join(banned))
+        live = [] if args.dry_run else live_campaign_processes()
+        if live:
+            ap.error("a campaign or scenario runner is still running; wait for it to exit:\n  " + "\n  ".join(live))
+    if args.resume_of:
+        recorded = {rec.get("experiment_id") for m in chain for rec in m.get("runs", [])}
+        runs, problems = plan_resume(runs, chain, sha256(args.config), config["seed"], tranche)
+        for msg in problems:
+            print(f"RESUME PROBLEM: {msg}")
+        if problems:
+            ap.error(f"resume plan refused ({len(problems)} problem(s))")
+        chain_ids = [m["campaign_id"] for m in chain]
+        unrecorded = unrecorded_experiments(chain_ids, recorded)
+        selected = len(runs)
+        runs, adopted, notes = adopt_unrecorded(runs, unrecorded, set(chain_ids))
+        resume = {"resume_of": chain_ids, "never_attempted": selected, "runs": len(runs),
+                  "adopted": [a["experiment_id"] for a in adopted], "unrecorded_notes": notes}
+        print(f"Resume of {', '.join(chain_ids)}: {selected} never-attempted key(s), "
+              f"{len(adopted)} adopted without re-running, {len(runs)} to run")
+        for note in notes:
+            print(f"  unrecorded experiment {note}")
+        if not runs and not adopted:
+            print("Nothing to resume")
+            return
     if args.retry_of:
-        chain = []
-        for c in args.retry_of:
-            cdir = c if (c / "manifest.json").is_file() else CAMPAIGN_ROOT / c
-            if not (cdir / "manifest.json").is_file():
-                ap.error(f"no manifest for campaign {c}")
-            chain.append(json.loads((cdir / "manifest.json").read_text(encoding="utf-8")))
         conds = [x.strip() for x in args.conditions.split(",") if x.strip()] if args.conditions else None
+        full_scope = runs
         runs, problems = plan_retries(runs, chain, conds, args.max_attempts, sha256(args.config))
         for msg in problems:
             print(f"RETRY PROBLEM: {msg}")
@@ -307,6 +528,9 @@ def main():
                  "max_attempts": args.max_attempts, "runs": len(runs)}
         print(f"Retry of {', '.join(retry['retry_of'])}: {len(runs)} run(s) "
               f"(max {args.max_attempts} attempts per condition/repetition)")
+        never, _ = plan_resume(full_scope, chain, tranche=tranche)
+        if never:
+            print(f"Note: {len(never)} planned key(s) were never attempted; use --resume-of for them")
         if not runs:
             print("Nothing to retry")
             return
@@ -343,7 +567,7 @@ def main():
     if blocked:
         ap.error("refusing to start: campaign contains runs that cannot be instantiated safely")
 
-    campaign_id = (f"campaign_{config['campaign_name']}{'_retry' if retry else ''}_"
+    campaign_id = (f"campaign_{config['campaign_name']}{'_retry' if retry else ''}{'_resume' if resume else ''}_"
                    + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid.uuid4().hex[:6])
     folder = CAMPAIGN_ROOT / campaign_id
     folder.mkdir(parents=True, exist_ok=False)
@@ -351,7 +575,8 @@ def main():
     manifest = {"campaign_id": campaign_id, "protocol_version": runs[0]["plan"]["protocol_version"],
                 "config_file": str(args.config).replace("\\", "/"), "config_sha256": sha256(args.config),
                 "seed": config["seed"], "started_at_utc": now(), "status": "running",
-                "planned_runs": len(runs), "tranche": tranche, **({"retry": retry} if retry else {}),
+                "planned_runs": len(runs) + len(adopted), "tranche": tranche, **({"retry": retry} if retry else {}),
+                **({"resume": resume} if resume else {}),
                 "estimate": {"minutes": round(total_s / 60, 1), "raw_mb": round(total_kb / 1024, 1)},
                 "topology_file": X.relative(spec_path),
                 "source_sha256": {p: sha256(ROOT / p) for p in (
@@ -369,6 +594,14 @@ def main():
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     write()
     AUDIT_ROOT.mkdir(parents=True, exist_ok=True)
+    for record in adopted:
+        res = record.pop("_audit_result")
+        target = folder / "audits_at_collection" / f"{record['experiment_id']}.json"
+        target.parent.mkdir(exist_ok=True)
+        target.write_text(json.dumps(res, indent=1, default=str) + "\n", encoding="utf-8")
+        manifest["runs"].append(record)
+    if adopted:
+        write()
     t_start = time.time()
     for r in runs:
         sc = r["scenario"]
@@ -423,7 +656,7 @@ def main():
     manifest["finished_at_utc"] = now()
     manifest["elapsed_min"] = round((time.time() - t_start) / 60, 1)
     manifest["passed_runs"] = passed
-    manifest["status"] = "completed" if passed == len(runs) == len(manifest["runs"]) else "completed_with_failures"
+    manifest["status"] = "completed" if passed == manifest["planned_runs"] == len(manifest["runs"]) else "completed_with_failures"
     write()
     with (folder / "summary.csv").open("w", newline="", encoding="utf-8") as handle:
         fields = ["order", "experiment_id", "fault_type", "target", "params", "load_mbps",
@@ -433,7 +666,7 @@ def main():
         w.writeheader()
         for x in manifest["runs"]:
             w.writerow({**x, "params": json.dumps(x["params"]), "failed_checks": ";".join(x.get("failed_checks", []))})
-    print(f"\nCampaign {campaign_id}: {passed}/{len(runs)} PASS in {manifest['elapsed_min']} min")
+    print(f"\nCampaign {campaign_id}: {passed}/{manifest['planned_runs']} PASS in {manifest['elapsed_min']} min")
     print(f"Manifest: {folder / 'manifest.json'}")
     sys.exit(0 if manifest["status"] == "completed" else 1)
 

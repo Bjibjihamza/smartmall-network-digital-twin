@@ -204,10 +204,10 @@ validation.
 
 ## 9. Open items before the campaign
 
-1. **Resume of an interrupted tranche:** `--retry-of` covers only keys that were attempted. If a
-   tranche stops early, the unattempted keys need a small `--resume` extension: same plan and
-   seeds, keys never attempted in the chain. Implement and test it before V6, or rerun the
-   tranche dry-run filtered to those keys.
+1. **Resume of an interrupted tranche: DONE.** `--resume-of` runs the never-attempted keys of an
+   interrupted chain with the same plan and seeds, and adopts completed-but-unrecorded experiments
+   instead of re-running them. It is tested together with `--retry-of` (`tests/test_resume.py`).
+   Procedure: `OPERATIONS.md` §2.10 and `LINUX_ENVIRONMENT_VALIDATION.md` §8.
 2. **Delivery of the unpushed commits** (§5, push or bundle): your decision.
 3. **Archive the three in-repository campaigns** (step 0): needs your go-ahead to execute.
 4. **Choice of host:** a native machine, or a dedicated-CPU cloud VM. `check_environment.py`

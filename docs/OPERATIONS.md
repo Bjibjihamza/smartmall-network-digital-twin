@@ -173,7 +173,7 @@ Each campaign:
 | `configs/large_phase2_smoke.json` | 2 | ~5 min (LARGE runner smoke test, `rstp`; use outside the evidence tree) |
 | `configs/large_phase3_applicability.json` | 6 | 10.3 min (LARGE Phase 3 applicability pilot) |
 | `configs/large_phase3_pilot.json` | 18 | 31.6 min (LARGE Phase 3 main pilot) |
-| `configs/large_phase4_precheck.json` | 16 | ~29 min (LARGE Phase 4 pre-campaign check; NOT run) |
+| `configs/large_phase4_precheck.json` | 16 | ~29 min (LARGE Phase 4 pre-campaign check; VMware V6 PASS, see `LINUX_ENVIRONMENT_VALIDATION.md`) |
 | `configs/large_phase4_dataset.json` | 225 | ~6.9 h, run as `--tranche K/5` (one replicate each, ~82 min); NOT run |
 
 Optional campaign keys `topology`, `traffic`, `probe`, `forwarding` (with `bridge_priorities`
@@ -229,6 +229,25 @@ conda run -n cenv python scripts/catalog_small_data.py            # re-catalogue
 sudo -n ovs-vsctl list-br          # should print nothing
 sudo mn -c                         # [root] only if bridges or stale namespaces remain
 ```
+
+**Interrupted campaign or tranche (LARGE Phase 4 production).** Never edit the interrupted
+manifest. Once no campaign or runner process remains and clean-up is verified, finish the
+*never-attempted* keys with a resume first, then the *failed* keys with retries:
+
+```bash
+C=data/campaigns/<interrupted campaign>      # plus every earlier resume/retry of it, in any order
+python3 scripts/run_small_scenario_campaign.py configs/large_phase4_dataset.json --tranche K/5 --resume-of $C --dry-run
+sudo -n /usr/bin/python3 -B -u scripts/run_small_scenario_campaign.py configs/large_phase4_dataset.json --tranche K/5 --resume-of $C
+python3 scripts/run_small_scenario_campaign.py configs/large_phase4_dataset.json --tranche K/5 --retry-of $C <resume> --max-attempts 3 --dry-run
+```
+
+`--resume-of` selects only the planned keys with no manifest row in the chain, using the
+plan's seeds, repetitions and order. A completed, independently re-audited experiment that the
+interrupted parent never recorded is adopted into the new `_resume` manifest (`adopted` field)
+instead of being re-run. Any other unrecorded raw folder is listed as evidence only. The command
+refuses a config/seed/tranche mismatch, an incomplete chain (missing ancestor or derived
+campaign), an excluded campaign or a still-running campaign. `--resume-of` and `--retry-of`
+cannot be combined.
 
 ### 2.13 LARGE dataset campaign design (Phase 4A)
 

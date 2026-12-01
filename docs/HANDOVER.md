@@ -1,6 +1,6 @@
 # SmartMall VMware handover
 
-**Boundary: V6 PASSED on a full clean rerun (2026-12-01, `campaign_LARGE_phase4_precheck_20261201T181015Z_5eb079`) and was accepted by the operator. The V7 report awaits operator approval. The production campaign remains on hold.** This is a handover of existing results. Do not treat partial V6 results as an accepted precheck.
+**Boundary: V6 PASSED on a full clean rerun (2026-12-01, `campaign_LARGE_phase4_precheck_20261201T181015Z_5eb079`) and was accepted by the operator. V7 approved; `--resume-of` done. Production ready but NOT launched (awaiting launch instruction).** This is a handover of existing results. Do not treat partial V6 results as an accepted precheck.
 
 ## Checkout and completed phases
 
@@ -66,7 +66,8 @@ Modified, uncommitted source: `scripts/check_environment.py`, `scripts/run_small
 
 - **V6 PASS.** Rerun 18:10–18:43 UTC with wrapper exit 0. Results: 16/16 audits, re-audit and predictions; 0/144 overruns; median collection **0.1387 s** (≤0.29070); zero leftovers; OVS PID unchanged; clock synchronized; all fault magnitudes within criteria. Details are in `m4-remediation/README.md` § V6 rerun and in `m4-remediation/v6-run2/`. Both blockers are resolved by the existing, uncommitted remediation (no code change in this checkpoint).
 - **V7 report written:** `docs/LINUX_ENVIRONMENT_VALIDATION.md` (V6 accepted by the operator). The remediation, tests, docs and M4 evidence are committed locally (raw canary folders and private crash files excluded; not pushed).
-- **Next:** operator approval of V7. Recommended before tranche 1: implement and test `--resume-of` (unattempted keys of an interrupted tranche; report §8), then rerun V0 only. Do not launch production or push without authorization.
+- **V7 APPROVED** by the operator. **`--resume-of` implemented and tested.** It covers never-attempted keys and adopts completed-but-unrecorded experiments. Shared lineage, exclusion and live-process guards apply to `--retry-of` too. Tests: `tests/test_resume.py`; V0 now **221/221**, 0 skipped. Procedure: `docs/OPERATIONS.md` §2.10 and V7 report §8. Committed locally, not pushed.
+- **Next:** tranche 1 of `configs/large_phase4_dataset.json` (V7 report §8), only on explicit operator launch instruction. Do not push without authorization.
 
 ## Final stop snapshot
 
