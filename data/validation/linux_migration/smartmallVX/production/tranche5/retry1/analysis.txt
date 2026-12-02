@@ -1,0 +1,47 @@
+scn_20261202T115427Z_8e40dd SWITCH_BLACKHOLE DSW-2        {}                                 load= 5 audit=PASS obs=disruption unreach=18/18 tree_moved=False
+scn_20261202T115640Z_1d2890 LINK_LOSS        L42          {"loss_pct": 20.0}                 load= 5 audit=PASS obs=disruption unreach=2/0 tree_moved=False
+scn_20261202T115846Z_c16911 NONE             None         {}                                 load= 5 audit=PASS obs=unobservable unreach=0/0 tree_moved=False
+scn_20261202T120037Z_e7a674 LINK_FAILURE     L28          {}                                 load= 5 audit=PASS obs=disruption unreach=3/3 tree_moved=True
+scn_20261202T120246Z_f0431a LINK_FAILURE     L1           {}                                 load= 5 audit=FAIL connectivity_signature_matches_expectation obs=disruption unreach=3/0 tree_moved=True
+scn_20261202T120507Z_204241 NODE_FAILURE     DSW-3        {}                                 load= 5 audit=PASS obs=interface_only unreach=0/0 tree_moved=True
+scn_20261202T120732Z_8477b9 NONE             None         {}                                 load=40 audit=PASS obs=unobservable unreach=0/0 tree_moved=False
+scn_20261202T121007Z_f947bd LINK_DELAY       L29          {"added_delay_ms": 20.0}           load= 5 audit=PASS obs=probe_degradation unreach=0/0 tree_moved=False
+scn_20261202T121234Z_5c662f LINK_LOSS        L29          {"loss_pct": 5.0}                  load= 5 audit=PASS obs=probe_degradation unreach=0/0 tree_moved=False
+scn_20261202T121449Z_44e65c LINK_BANDWIDTH   L42          {"bw_mbps": 10.0, "queue_pkts": 100} load=40 audit=PASS obs=disruption unreach=3/0 tree_moved=False
+scn_20261202T121656Z_e15993 LINK_LOSS        L14          {"loss_pct": 5.0}                  load= 5 audit=PASS obs=probe_degradation unreach=0/0 tree_moved=False
+scn_20261202T121859Z_364c67 LINK_FAILURE     L24          {}                                 load= 5 audit=PASS obs=probe_degradation unreach=0/0 tree_moved=True
+scn_20261202T122050Z_4cd197 LINK_FAILURE     L40          {}                                 load= 5 audit=PASS obs=interface_only unreach=0/0 tree_moved=True
+scn_20261202T122304Z_cb669c LINK_BANDWIDTH   L42          {"bw_mbps": 50.0, "queue_pkts": 100} load= 5 audit=PASS obs=unobservable unreach=0/0 tree_moved=False
+scn_20261202T122510Z_1c9c7f NONE             None         {}                                 load= 0 audit=PASS obs=unobservable unreach=0/0 tree_moved=False
+scn_20261202T122708Z_45c281 LINK_FAILURE     L43          {}                                 load= 5 audit=PASS obs=disruption unreach=3/3 tree_moved=True
+scn_20261202T122922Z_c7c74b NODE_FAILURE     SW-SECURITY  {}                                 load= 5 audit=PASS obs=disruption unreach=8/8 tree_moved=True
+scn_20261202T123143Z_06c517 LINK_FAILURE     L9           {}                                 load= 5 audit=PASS obs=probe_degradation unreach=0/0 tree_moved=True
+scn_20261202T123354Z_478c16 LINK_DELAY       L28          {"added_delay_ms": 20.0}           load= 5 audit=PASS obs=probe_degradation unreach=0/0 tree_moved=False
+scn_20261202T123640Z_3e2cb7 NONE             None         {}                                 load= 5 audit=PASS obs=unobservable unreach=0/0 tree_moved=False
+scn_20261202T123904Z_e5f7ab LINK_DELAY       L39          {"added_delay_ms": 10.0}           load= 5 audit=PASS obs=probe_degradation unreach=0/0 tree_moved=False
+scn_20261202T124139Z_75d4cd LINK_DELAY       L1           {"added_delay_ms": 20.0}           load= 5 audit=PASS obs=probe_degradation unreach=0/0 tree_moved=False
+scn_20261202T124405Z_c63d73 NODE_FAILURE     PC-SHOP-02   {}                                 load= 5 audit=PASS obs=disruption unreach=3/3 tree_moved=True
+scn_20261202T124637Z_eb5a25 NONE             None         {}                                 load=40 audit=PASS obs=unobservable unreach=0/0 tree_moved=False
+scn_20261202T124847Z_3c6c1c NODE_FAILURE     DSW-2        {}                                 load= 5 audit=PASS obs=interface_only unreach=0/0 tree_moved=True
+scn_20261202T125131Z_8cf801 LINK_BANDWIDTH   L6           {"bw_mbps": 20.0, "queue_pkts": 100} load=40 audit=PASS obs=disruption unreach=2/0 tree_moved=False
+scn_20261202T125401Z_3937bd LINK_DELAY       L39          {"added_delay_ms": 40.0}           load= 5 audit=PASS obs=probe_degradation unreach=0/0 tree_moved=False
+scn_20261202T125616Z_51a695 LINK_LOSS        L39          {"loss_pct": 2.0}                  load= 5 audit=PASS obs=probe_degradation unreach=0/0 tree_moved=False
+scn_20261202T125847Z_9da8f5 LINK_BANDWIDTH   L28          {"bw_mbps": 10.0, "queue_pkts": 100} load=40 audit=PASS obs=disruption unreach=2/0 tree_moved=False
+scn_20261202T130121Z_bcb15e LINK_FAILURE     L8           {}                                 load= 5 audit=PASS obs=disruption unreach=3/3 tree_moved=True
+scn_20261202T130351Z_b1d1f7 LINK_FAILURE     L10          {}                                 load= 5 audit=PASS obs=interface_only unreach=0/0 tree_moved=True
+scn_20261202T130626Z_4797f2 LINK_FAILURE     L4           {}                                 load= 5 audit=PASS obs=probe_degradation unreach=0/0 tree_moved=True
+scn_20261202T130852Z_4bedac LINK_FAILURE     L11          {}                                 load= 5 audit=PASS obs=disruption unreach=3/3 tree_moved=True
+scn_20261202T131123Z_7223f0 LINK_FAILURE     L14          {}                                 load= 5 audit=PASS obs=probe_degradation unreach=0/0 tree_moved=True
+scn_20261202T131413Z_9e0fe5 NONE             None         {}                                 load=40 audit=PASS obs=unobservable unreach=0/0 tree_moved=False
+scn_20261202T131639Z_50f85a NONE             None         {}                                 load= 5 audit=PASS obs=unobservable unreach=0/0 tree_moved=False
+scn_20261202T131926Z_583b1e NONE             None         {}                                 load= 5 audit=PASS obs=unobservable unreach=0/0 tree_moved=False
+scn_20261202T132204Z_5b3d23 NODE_FAILURE     PRINTER-ADM  {}                                 load= 5 audit=PASS obs=disruption unreach=3/3 tree_moved=True
+scn_20261202T132424Z_caee38 NODE_FAILURE     SW-RETAIL-A  {}                                 load= 5 audit=PASS obs=disruption unreach=8/8 tree_moved=True
+scn_20261202T132712Z_7aa8c0 LINK_FAILURE     L39          {}                                 load= 5 audit=PASS obs=probe_degradation unreach=0/0 tree_moved=True
+scn_20261202T132951Z_672e09 LINK_LOSS        L28          {"loss_pct": 5.0}                  load= 5 audit=FAIL rtt_recovered_path_delay obs=probe_degradation unreach=0/0 tree_moved=False
+scn_20261202T133230Z_8dfce3 SWITCH_BLACKHOLE DSW-3        {}                                 load= 5 audit=PASS obs=unobservable unreach=0/0 tree_moved=False
+scn_20261202T133450Z_f3f8a7 NODE_FAILURE     SRV-MONITOR  {}                                 load= 5 audit=PASS obs=disruption unreach=3/3 tree_moved=True
+scn_20261202T133743Z_1b9b3c NONE             None         {}                                 load= 5 audit=PASS obs=unobservable unreach=0/0 tree_moved=False
+design comparison: 43/44 experiments agree with the predicted class
+  DISAGREE scn_20261202T120246Z_f0431a c_9a453c20a3: predicted probe_invisible, measured disruption
+-> data/validation/linux_migration/smartmallVX/production/tranche5/retry1/analysis.json

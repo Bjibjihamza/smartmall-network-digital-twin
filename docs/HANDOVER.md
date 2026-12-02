@@ -1,6 +1,6 @@
 # SmartMall VMware handover
 
-**Boundary: V6 PASSED on a full clean rerun (2026-12-01, `campaign_LARGE_phase4_precheck_20261201T181015Z_5eb079`) and was accepted by the operator. V7 approved; `--resume-of` done. Production running: tranches 1/5–4/5 PASS; tranche 5 awaiting operator instruction.** This is a handover of existing results. Do not treat partial V6 results as an accepted precheck.
+**Boundary: V6 PASSED on a full clean rerun (2026-12-01, `campaign_LARGE_phase4_precheck_20261201T181015Z_5eb079`) and was accepted by the operator. V7 approved; `--resume-of` done. Production running: all five tranches PASS. The production campaign is COMPLETE: 225/225 accepted, 224/225 predictions, 19/19 dataset quality checks, 4,080/4,080 files archived and verified.** This is a handover of existing results. Do not treat partial V6 results as an accepted precheck.
 
 ## Checkout and completed phases
 
@@ -71,7 +71,13 @@ Modified, uncommitted source: `scripts/check_environment.py`, `scripts/run_small
 - **Tranche 2/5 PASS** (main `campaign_LARGE_phase4_dataset_20261201T210437Z_1e0481` + retry `campaign_LARGE_phase4_dataset_retry_20261201T224435Z_8fcaf8`). 45/45 accepted from 46 attempts. `c_7684880faa` (LINK_LOSS L39 2%) attempt 1 saw 0/63 ICMP loss, which has a 7.8% chance at 2%/direction. UDP showed 2.04%, so the impairment was active. The targeted `--retry-of` passed. 45/45 predictions, 0/405 overruns, archived 692/692 (receipt `receipt_20261201T224734Z.json`). Report: `data/validation/linux_migration/smartmallVX/production/tranche2/README.md`.
 - **Tranche 3/5 PASS** (`campaign_LARGE_phase4_dataset_20261201T225545Z_11209e`, no retry). 45/45 accepted, 44/45 predictions, 0/405 overruns, archived 674/674 (receipt `receipt_20261202T003257Z.json`). One valid disagreement was accepted by the operator (option A): `c_d2f0655a8c`, `scn_20261201T234944Z_5c7263`, DSW-2 failure, measured `probe_degradation` from one lost echo on 3 PC-SHOP-04 pairs about 1.4 s after injection; the cause is not confirmed. The prediction and criteria are unchanged, and there was no rerun. Run the checker with `--accepted-disagreement=scn_20261201T234944Z_5c7263`. Collection was slower (p95 0.215 s, max 0.416 s) but within limits, 0 overruns. Compare tranche 4 timing against it. Report: `data/validation/linux_migration/smartmallVX/production/tranche3/README.md`.
 - **Tranche 4/5 PASS** (`campaign_LARGE_phase4_dataset_20261202T004243Z_250ed1`, no retry). 45/45 accepted, 45/45 predictions, 0/405 overruns, archived 674/674 (receipt `receipt_20261202T021646Z.json`). Collection timing recovered from tranche 3 (p95 0.160 s, max 0.20 s). Cumulative 1–4: 180/180 accepted, 179/180 predictions; builder 180 experiments, 19/19 quality checks, 1 expected exclusion. Report: `data/validation/linux_migration/smartmallVX/production/tranche4/README.md`.
-- **Next:** tranche 5/5 only on the operator's instruction, using the same procedure. Then a final cumulative validation over all six campaigns, with `--accepted-disagreement=scn_20261201T234944Z_5c7263` for tranche 3. No push without authorization.
+- **Tranche 5/5 PASS** (main `…20261202T024510Z_28bec1` + retry1 `…115427Z_ad4a77` + retry2b `…135230Z_1f15dd`; `retry2/` is a pre-flight gate refusal with no campaign). 45/45 accepted from 91 attempts, 45/45 predictions, 0/405 overruns, archived 1,366/1,366 (receipt `receipt_20261202T135928Z.json`).
+  - A VM pause (kernel soft lockup at guest time 02:38:39) left the guest clock 27,028 s behind. The pre-flight passed on stale chrony state. Chrony then slewed at +8.33 %, and `clock_integrity` rejected 44 runs. The clock was stepped with `chronyc makestep` and the affected keys retried.
+  - 2 transient retry1 failures (L1 connectivity, L28 recovered RTT) passed on attempt 3/3.
+  - The main campaign's timestamps are about 7.5 h behind real UTC (provenance only).
+  - Open item: the pre-flight does not check that chrony's state is fresh (procedure change pending the operator's decision).
+  - Report: `data/validation/linux_migration/smartmallVX/production/tranche5/README.md`.
+- **Production COMPLETE.** Consolidated report: `data/validation/linux_migration/smartmallVX/production/final/README.md`. Rerun the per-tranche checks with the chains listed there, including `--accepted-disagreement=scn_20261201T234944Z_5c7263` for tranche 3. Next steps (dataset build into the repository, analysis, push) only on the operator's instruction.
 
 ## Final stop snapshot
 
