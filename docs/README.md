@@ -3,6 +3,7 @@
 ```
 docs/
   README.md        this index
+  comptes_rendus/  progress reports for non-technical readers (French)
   OPERATIONS.md    command reference (recommended vs legacy commands)
   small/           SMALL topology: final validation, dataset card, stage reports
   large/           LARGE topology: phases 1-4, from engine generalisation to the dataset campaign
@@ -16,6 +17,7 @@ docs/
 | Document | Content |
 |---|---|
 | [`../README.md`](../README.md) | Project overview, status, repository layout, quick start |
+| [`comptes_rendus/`](comptes_rendus/README.md) | **Progress reports** (French, non-technical): latest status, problems and solutions, next steps |
 | [`OPERATIONS.md`](OPERATIONS.md) | **Definitive command reference** (recommended vs legacy commands) |
 | [`../data/README.md`](../data/README.md) | Datasets, evidence layout and integrity verification |
 | [LARGE production final report](../data/validation/linux_migration/smartmallVX/production/final/README.md) | **LARGE Phase 4C production: COMPLETE**. 225/225 accepted from 272 attempts, 224/225 prediction agreements, 47 preserved exclusions, dataset 19/19 quality checks, 4,080/4,080 files archived and verified; per-tranche reports alongside |

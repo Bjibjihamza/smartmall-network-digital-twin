@@ -8,6 +8,8 @@ background traffic runs, collects ICMP, interface, queue and receiver-side traff
 every experiment, and exports graph-ready datasets in which the ground truth is kept separate from
 the features.
 
+Progress reports for non-technical readers (French): [`docs/comptes_rendus/`](docs/comptes_rendus/README.md).
+
 ## How it works
 
 ```
@@ -80,7 +82,7 @@ data/
   validation/             evidence summaries per phase and environment (reports, checks, checksums)
   catalog/                evidence inventory and SHA-256 catalogue
 docs/                     reports, organised by topic (index: docs/README.md)
-  small/  large/  environment/  graph_ai/  figures/
+  comptes_rendus/  small/  large/  environment/  graph_ai/  figures/
 models/, notebooks/       reserved for the Graph AI phase
 ```
 
