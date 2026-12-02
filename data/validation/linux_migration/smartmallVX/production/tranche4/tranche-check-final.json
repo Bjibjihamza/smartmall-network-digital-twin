@@ -1,0 +1,234 @@
+{
+ "tranche": "4/5",
+ "campaigns": [
+  "campaign_LARGE_phase4_dataset_20261202T004243Z_250ed1"
+ ],
+ "attempts": 45,
+ "accepted": 45,
+ "rejected_attempts": [],
+ "collection_vs_current_audit_changes": [],
+ "prediction_agreement": "45/45",
+ "accepted_disagreements": [],
+ "duplicates_excluded": [],
+ "collection_s": {
+  "n": 810,
+  "min": 0.1157,
+  "median": 0.1372,
+  "p95": 0.1599,
+  "max": 0.2005
+ },
+ "window_s": {
+  "n": 405,
+  "min": 4.1161,
+  "median": 4.1373,
+  "p95": 4.16,
+  "max": 4.1865
+ },
+ "overruns": 0,
+ "max_step_ms": 0.017,
+ "max_rate_dev_pct": 0.0005,
+ "guard_peak_pps": 4696.0,
+ "results": [
+  [
+   "PASS",
+   "campaign_LARGE_phase4_dataset_20261202T004243Z_250ed1: config and seed"
+  ],
+  [
+   "PASS",
+   "closed lineage"
+  ],
+  [
+   "PASS",
+   "45/45 planned keys with exactly one accepted attempt"
+  ],
+  [
+   "PASS",
+   "scn_20261202T013453Z_64a54c c_00fc4aa8c9: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T011347Z_d53ac5 c_0660f54872: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T015539Z_e06ebe c_06cdf5b7b6: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T021139Z_5e3b3e c_10237aada8: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T005501Z_13964d c_13fdefff14: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T005300Z_dd4ec4 c_1852690a50: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T011143Z_b3723d c_1adc20546b: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T014715Z_4c9cf4 c_2280c49ce7: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T010736Z_173335 c_442cc53fdc: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T013902Z_b343ce c_4df0650d81: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T020737Z_7f9c1e c_50745c6a86: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T013659Z_0af3a2 c_59ef0419af: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T020352Z_2d874b c_5ad32e20cb: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T010941Z_ff478a c_5d0e045303: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T020145Z_2fd137 c_606677b6f7: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T013044Z_e9b227 c_60b7f142ea: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T004651Z_64de06 c_629024bdc6: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T021343Z_d3ed77 c_6af09f4f7c: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T020535Z_197091 c_7684880faa: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T014304Z_be8044 c_770d20a5c5: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T014511Z_cf07d0 c_79bb32f929: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T014915Z_db97e2 c_85d5a11062: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T004446Z_f9750b c_874885a109: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T012214Z_5a768c c_8b4da00858: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T015742Z_603a68 c_8ba625d45f: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T011552Z_7163ba c_8cb0fbdcb8: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T005056Z_2d3dc1 c_8e70f66273: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T012844Z_eba397 c_96f7601aa8: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T012004Z_39ff61 c_9a453c20a3: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T010117Z_aa6697 c_a2d83a3824: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T020939Z_2d161b c_afcd675700: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T015944Z_338e36 c_b1e707671b: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T010521Z_3ff509 c_c6a3df7b70: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T005702Z_7d1f56 c_c6cb9f1c9a: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T015133Z_d47ee5 c_d1d68d9c2b: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T005904Z_026b86 c_d2f0655a8c: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T004854Z_698ec6 c_d33429d78b: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T014102Z_57499d c_dc051e7b70: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T011757Z_69957b c_dc1a58a4f2: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T010319Z_043012 c_dfb7b630f6: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T013249Z_72ddca c_ec7be38d94: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T015335Z_c1bee0 c_ef5f33caa7: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T004243Z_63b8e5 c_f0a7d14b22: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T012631Z_87dd35 c_f95d16c62c: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "scn_20261202T012429Z_cad917 c_fbe97d87d7: re-audit, clock, OVS/cleanup, prediction, seed"
+  ],
+  [
+   "PASS",
+   "operator-accepted disagreements are accepted runs that disagree"
+  ],
+  [
+   "PASS",
+   "zero overruns across 405 accepted windows"
+  ]
+ ],
+ "passed": true
+}

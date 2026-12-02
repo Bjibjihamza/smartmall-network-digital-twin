@@ -1,0 +1,189 @@
+{
+  "checks": [
+    {
+      "check": "unique_experiment_ids",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "no_label_columns:pair_window",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "no_label_columns:interface_window",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "no_label_columns:flow_window",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "unique_label_keys",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "pair_rows_per_window_36",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "interface_rows_per_window_86",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "flow_rows_per_window_1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "experiments_referenced_consistently",
+      "pass": true,
+      "detail": "label experiments == experiment table"
+    },
+    {
+      "check": "interface_topology_mapping",
+      "pass": true,
+      "detail": "0 rows"
+    },
+    {
+      "check": "pair_nodes_are_hosts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "icmp_route_unreachable_vs_loss_semantics",
+      "pass": true,
+      "detail": "0 violations"
+    },
+    {
+      "check": "no_counter_resets",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "check": "no_negative_rates_or_deltas",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "check": "window_timestamps_monotonic_non_overlapping",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "check": "labels_consistent_with_phase_and_topology",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "check": "flow_table_receiver_metrics_only",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "each_experiment_in_exactly_one_fold",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "strata_cover_all_folds",
+      "pass": true,
+      "detail": "{}"
+    }
+  ],
+  "stats": {
+    "window_duration_s": {
+      "scenario_v3": {
+        "n": 1620,
+        "min": 4.111,
+        "mean": 4.141,
+        "max": 4.416
+      }
+    },
+    "missing_fraction": {
+      "pair_window.loss_pct[scenario_v3]": 0.0021,
+      "pair_window.rtt_avg_ms[scenario_v3]": 0.0138,
+      "pair_window.rtt_mdev_ms[scenario_v3]": 0.0138,
+      "flow_window.receiver_mbps[scenario_v3]": 0.0222,
+      "flow_window.receiver_lost_packets[scenario_v3]": 0.0222,
+      "flow_window.sender_alive_at_window_end[scenario_v3]": 0.0222
+    },
+    "windows_by_family": {
+      "NONE": 1188,
+      "LINK_FAILURE": 144,
+      "NODE_FAILURE": 84,
+      "LINK_DELAY": 60,
+      "SWITCH_BLACKHOLE": 36,
+      "LINK_LOSS": 60,
+      "LINK_BANDWIDTH": 48
+    },
+    "windows_by_target_active": {
+      "L1": 24,
+      "PC-SHOP-02": 12,
+      "L29": 24,
+      "L28": 48,
+      "DSW-3": 24,
+      "SW-SECURITY": 24,
+      "SRV-MONITOR": 12,
+      "L40": 12,
+      "L14": 24,
+      "L6": 12,
+      "SW-RETAIL-A": 12,
+      "DSW-2": 24,
+      "L9": 12,
+      "L43": 12,
+      "L42": 36,
+      "L24": 12,
+      "L39": 48,
+      "L11": 12,
+      "L4": 12,
+      "L8": 12,
+      "L10": 12,
+      "PRINTER-ADM": 12
+    },
+    "experiments_by_family_protocol": {
+      "LINK_FAILURE[scenario_v3]": 48,
+      "NODE_FAILURE[scenario_v3]": 28,
+      "NONE[scenario_v3]": 36,
+      "LINK_DELAY[scenario_v3]": 20,
+      "SWITCH_BLACKHOLE[scenario_v3]": 12,
+      "LINK_LOSS[scenario_v3]": 20,
+      "LINK_BANDWIDTH[scenario_v3]": 16
+    },
+    "experiments_by_fold": {
+      "1": 85,
+      "2": 48,
+      "3": 47
+    },
+    "leakage_interface_state": {
+      "rule": "fault_active := any interface admin_up==0 or carrier==0",
+      "true_positives": 228,
+      "false_positives": 0,
+      "admin_mechanism_fault_windows": 228,
+      "recall_on_admin_mechanism_faults": 1.0,
+      "interpretation": "Near-perfect detection from interface state alone = mechanism leakage, not learned diagnosis"
+    },
+    "leakage_localization_from_admin_state": {
+      "windows": 228,
+      "exact_target_recovered": 228,
+      "rule": "link faults: set of links with a down interface; node faults: nodes with admin-down interfaces"
+    },
+    "leakage_window_id_vs_phase_v2": {
+      "01->healthy": 180,
+      "02->healthy": 180,
+      "03->healthy": 180,
+      "04->failed": 180,
+      "05->failed": 180,
+      "06->failed": 180,
+      "07->recovered": 180,
+      "08->recovered": 180,
+      "09->recovered": 180
+    }
+  },
+  "passed": true
+}
