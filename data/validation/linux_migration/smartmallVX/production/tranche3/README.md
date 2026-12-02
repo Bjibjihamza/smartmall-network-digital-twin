@@ -5,7 +5,7 @@
 - **44/45 prediction agreements.**
 - **One valid prediction disagreement**: `scn_20261201T234944Z_5c7263`, accepted as measured. It was not rerun.
 
-The design prediction and the acceptance criteria are unchanged, and no replacement result was selected. The evidence is archived and verified. Tranche 4 has not started.
+The design prediction and the acceptance criteria are unchanged, and no replacement result was selected. The evidence is archived and verified. Tranche 4 had not started when this report was finalized (all five tranches later passed: see [the consolidated report](../final/README.md)).
 
 ## Execution
 

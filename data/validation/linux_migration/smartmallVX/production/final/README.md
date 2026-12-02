@@ -19,7 +19,7 @@
 | 5 | 3 (main + retry1 + retry2b) | 91 | 45/45 | 46 | 45/45 | PASS | [tranche5](../tranche5/README.md) |
 | **Total** | **8** | **272** | **225/225** | **47** | **224/225** | **PASS** | |
 
-- Each tranche was re-checked with the final checker ([checks/](checks/)). Tranche 3 used the documented `--accepted-disagreement=scn_20261201T234944Z_5c7263`.
+- Each tranche was re-checked with the final checker ([checks/](checks/)). The tranche 1 and 2 `tranche-check-final.json` files were produced by the earlier checker, before the `prediction_agreement` field existed. Their attempt and acceptance counts match `checks/`. Tranche 3 used the documented `--accepted-disagreement=scn_20261201T234944Z_5c7263`.
 - Every check shows a closed lineage, exactly one accepted attempt per key, and per-run clock, OVS/cleanup, storm-guard and plan-seed validity.
 - Prediction agreement never decides acceptance. Acceptance follows the independent re-audit with the current auditor, exactly as the builder does.
 
@@ -83,7 +83,31 @@ The limits are 5 ms per step and 0.2 % rate deviation; every accepted run is far
 
 **Open item: pre-flight procedure gap.** The gate does not check that chrony's tracking state is fresh, so it can pass on a stale state after a VM pause. The run-time check is the effective backstop. Hardening the pre-flight would be a procedure change for the operator to decide on.
 
-**Provenance note.** The tranche 5 main campaign ID and timestamps, including those of its one accepted run `scn_20261202T024510Z_e52127`, are about 7.5 h behind real UTC. Relative timing within each run is unaffected.
+**Provenance note.** The tranche 5 main campaign ID and timestamps, including those of its one accepted run `scn_20261202T024510Z_e52127`, are guest time **27,028 s (7 h 30 min 28 s) behind real UTC**. The accepted run actually ran at about 10:15:38–10:17:37 UTC.
+- This offset is carried unchanged into the dataset (`experiments.csv` timestamps, `experiment_id`, `campaign_id`), and the [dataset card](dataset/dataset-report.md) notes it.
+- Relative timing within the run is unaffected.
+- Chronological order across campaigns is preserved: guest 02:45 still falls after tranche 4's end (02:15) and before retry1 (11:54 UTC).
+- The timestamps were deliberately not altered.
+
+### 5a. Proposed pre-flight hardening (not implemented; operator decision)
+
+**Why the current gate missed it.** The wrapper's `NTPSynchronized` check read chrony's pre-pause state. The 300 s gate queries NTP itself, but it evaluates only elapsed-rate differences: each SNTP offset is taken against `CLOCK_MONOTONIC_RAW`, and the constant term is discarded by design. So a wall-clock offset of any size passes.
+
+**Proposal.** These are pre-flight refusals only. Run-time acceptance criteria and historical results are unchanged.
+1. **Absolute offset in the gate.** In `check_clock.py --reference ntp`, read `CLOCK_REALTIME` alongside each SNTP exchange. Compute `offset_real = server_time − realtime_mid` per server, and take the median across servers (≥ 2 agreeing) at the start and the end of the gate. Refuse if |offset_real| > 0.25 s; refusing if it exceeds max(0.25 s, the median exchange delay) is also acceptable.
+   - The check is independent of chrony, so it would have refused the tranche 5 main launch by about 27,000 s.
+   - 0.25 s is far above SNTP jitter (exchange delays here are 30–90 ms), so it does not add false refusals.
+2. **chrony freshness and agreement, immediately before the gate.**
+   - Run `chronyc -a burst 4/4` and wait at most 60 s.
+   - Require `chronyc -c tracking` to report a reference time no older than 120 s, |system-time offset| ≤ 5 ms (the existing step tolerance), `Leap status Normal`, and a residual frequency within the existing 0.2 % rate tolerance.
+   - Require `chronyc -c sources` to show at least 2 selectable sources with LastRx ≤ 120 s.
+   - Refuse while chrony is still slewing a large correction: |last offset| or |system time| > 5 ms.
+3. **Pause and slew evidence in the journal since the previous step.** Refuse if `journalctl -k` shows `soft lockup` or `clocksource` watchdog messages, or if chrony's journal shows `System clock wrong by`, `stepped` or `Can't synchronise` since the last completed step. The operator then decides whether to step the clock (`chronyc makestep`) and re-gate.
+4. **The same absolute-offset check in the wrapper's post-run `clock_status`**, recorded for provenance, so that a pause during a campaign is flagged even when the per-run rate check passes.
+
+Optional host configuration (also an operator decision): `makestep 1 -1` would let chrony step large offsets at any time rather than slewing for days. Any step during a run would still be rejected by `clock_integrity` (5 ms step tolerance), so acceptance would not change.
+
+Implementing items 1–4 is a procedure and code change. It would need its own tests: a simulated constant realtime offset must be refused, and a normal host must pass. A re-qualification gate should run before any further campaign.
 
 ## 6. OVS and cleanup
 
@@ -92,6 +116,8 @@ The limits are 5 ms per step and 0.2 % rate deviation; every accepted run is far
 - Every accepted run reports `cleanup_resources_and_ovs_health` PASS, `resources_after_stop.clean`, an unchanged OVS daemon, no post-run cleanup and an untripped storm guard. The highest guard peak was 6,937.8 pkt/s.
 - No OVS crash occurred during production.
 - The tranche 5 main wrapper exited `rc=1` only because its post-run clock status failed (`NTPSynchronized=no` during the slew). Its cleanup diff was empty, and the OVS daemon was unchanged.
+- The tranche 1 main wrapper also exited `rc=1`. The cause was the `analyze_large_pilot.py` crash on the load-0 idle control (`TypeError` on a missing `flow_relation`), which was fixed in `578bffa` and re-run as `analysis-corrected.json`. Its cleanup diff was empty, and the OVS daemon was unchanged.
+- **Step count, verified from the evidence:** 9 wrapper invocations. **8** of them ran a campaign (each has `campaign.txt`, an empty `cleanup.diff` and identical `ovs-before`/`ovs-after`), and 1 was the tranche 5 `retry2` pre-flight gate refusal with no campaign. Commit `33f53b3` stated "10" in error; `031f304` corrected it to 8.
 
 ## 7. Archive integrity ([archive-verification.json](archive-verification.json))
 

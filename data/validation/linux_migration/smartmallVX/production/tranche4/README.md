@@ -3,7 +3,7 @@
 **Verdict: PASS.**
 - **45/45 accepted experiments**: every planned key has exactly one accepted, fully valid attempt.
 - **45/45 prediction agreements.** No disagreement, no retry, no resume.
-- The evidence is archived and verified. Tranche 5 has not started.
+- The evidence is archived and verified. Tranche 5 had not started when this report was finalized (all five tranches later passed: see [the consolidated report](../final/README.md)).
 
 ## Execution
 

@@ -1,6 +1,6 @@
 # SmartMall VMware handover
 
-**Boundary: V6 PASSED on a full clean rerun (2026-12-01, `campaign_LARGE_phase4_precheck_20261201T181015Z_5eb079`) and was accepted by the operator. V7 approved; `--resume-of` done. Production running: all five tranches PASS. The production campaign is COMPLETE: 225/225 accepted, 224/225 predictions, 19/19 dataset quality checks, 4,080/4,080 files archived and verified.** This is a handover of existing results. Do not treat partial V6 results as an accepted precheck.
+**Boundary: V6 PASSED on a full clean rerun (2026-12-01, `campaign_LARGE_phase4_precheck_20261201T181015Z_5eb079`) and was accepted by the operator. V7 approved; `--resume-of` done. **Production COMPLETE (2026-12-02):** all five tranches PASS, 225/225 accepted, 224/225 predictions, 19/19 dataset quality checks, 4,080/4,080 files archived and verified.** This is a handover of existing results. Do not treat partial V6 results as an accepted precheck.
 
 ## Checkout and completed phases
 
@@ -50,7 +50,9 @@ The patch deletes all project RSTP bridges in one checked OVSDB transaction befo
 - V3 commands were `/usr/bin/python3 -B scripts/check_clock.py --reference ntp --duration 300 --out <gate.json>`, twice. V4 was `sudo -n /usr/bin/python3 -B scripts/validate_large_forwarding.py --steps all --out <p2_smoke>`. V5 uses the exact NONE and delay commands in `m4/V5.md`. Private run wrappers and offline criteria scripts are `/home/lover/smartmall-m4/remediation/v{4,5,6}.sh` and `/home/lover/smartmall-m4/check-v{4,5,6}.py`.
 - V6 was `sudo -n /usr/bin/python3 -B -u scripts/run_small_scenario_campaign.py configs/large_phase4_precheck.json --stop-on-fail`. The intended postprocessing is `scripts/audit_small_scenario.py --campaign <new-campaign> --out-dir <new-audits>` and `scripts/analyze_large_pilot.py <new-campaign> --compare-design data/validation/large_phase4/precheck_design_check.json --out <analysis.json>`. The operator stop intentionally prevents the success-only wrapper from reaching those steps.
 
-## Workspace and next actions
+## Workspace and next actions (historical: Codex handover state, superseded)
+
+> **Historical.** This section and the "Final stop snapshot" below describe the state at the Codex handover (2026-12-01), before V6 was rerun. Its statements ("uncommitted", "no M4 qualification commit", "the 225-run production campaign has not started") are no longer true. All four actions were completed. For the current status, see the boundary line above and the Claude Code checkpoint below.
 
 Modified, uncommitted source: `scripts/check_environment.py`, `scripts/run_small_scenario.py`, `src/smartmall/audit.py`, `src/smartmall/collector.py`, `src/smartmall/emulation.py`, `tests/test_phase2_forwarding.py`. Untracked: this handover and both VMware M4 evidence roots above. Raw data, campaign manifests and standalone audits are in ignored directories. Original historical artifacts and package installs were left unchanged. No M4 qualification commit or push.
 
@@ -74,8 +76,8 @@ Modified, uncommitted source: `scripts/check_environment.py`, `scripts/run_small
 - **Tranche 5/5 PASS** (main `…20261202T024510Z_28bec1` + retry1 `…115427Z_ad4a77` + retry2b `…135230Z_1f15dd`; `retry2/` is a pre-flight gate refusal with no campaign). 45/45 accepted from 91 attempts, 45/45 predictions, 0/405 overruns, archived 1,366/1,366 (receipt `receipt_20261202T135928Z.json`).
   - A VM pause (kernel soft lockup at guest time 02:38:39) left the guest clock 27,028 s behind. The pre-flight passed on stale chrony state. Chrony then slewed at +8.33 %, and `clock_integrity` rejected 44 runs. The clock was stepped with `chronyc makestep` and the affected keys retried.
   - 2 transient retry1 failures (L1 connectivity, L28 recovered RTT) passed on attempt 3/3.
-  - The main campaign's timestamps are about 7.5 h behind real UTC (provenance only).
-  - Open item: the pre-flight does not check that chrony's state is fresh (procedure change pending the operator's decision).
+  - The main campaign's timestamps, including accepted run `scn_20261202T024510Z_e52127`, are guest time about 27,028 s (7 h 30 min 28 s) behind real UTC; the run actually took place at about 10:15:38–10:17:37 UTC. Not altered (provenance only).
+  - Open item: the pre-flight cannot detect a wall-clock offset. The `NTPSynchronized` check read stale chrony state, and the 300 s gate checks only elapsed rate. The proposed hardening (absolute SNTP offset, chrony freshness, journal pause evidence) is in the consolidated report §5a, not implemented, pending the operator's decision.
   - Report: `data/validation/linux_migration/smartmallVX/production/tranche5/README.md`.
 - **Production COMPLETE.** Consolidated report: `data/validation/linux_migration/smartmallVX/production/final/README.md`. Rerun the per-tranche checks with the chains listed there, including `--accepted-disagreement=scn_20261201T234944Z_5c7263` for tranche 3. Next steps (dataset build into the repository, analysis, push) only on the operator's instruction.
 

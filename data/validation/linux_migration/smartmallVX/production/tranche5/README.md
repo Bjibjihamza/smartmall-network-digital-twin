@@ -38,10 +38,14 @@ Every step ran through [run-step.sh](run-step.sh) with the full pre-flight. Each
 - The retry's own pre-flight clock gate passed. Every retry run recorded a rate deviation of 0.0027 % or less.
 
 **Accepted run from main.** `scn_20261202T024510Z_e52127` (#1) ran at 02:45:10–02:47:09 guest time, which is before slewing began. It passed all audit checks, including `clock_integrity` (rate deviation 0.000 %, no step), so it is accepted under the unchanged criteria.
-- **Provenance note:** its absolute UTC timestamps are about 7.5 h behind real time. So are the main campaign's ID, start and finish timestamps, and the IDs of the 44 rejected runs.
+- **Provenance note:** its absolute timestamps are guest time, which was **27,028 s (7 h 30 min 28 s) behind real UTC**. That is chrony's measured offset at 02:47:22; the clock ran at its normal rate from the resume until slewing began. The run actually took place at about **10:15:38–10:17:37 UTC** on 2026-12-02. Its measurement windows span guest 02:46:09–02:47:02, so the last window ended 20 s before slewing began. The same offset applies to the main campaign's ID (`…20261202T024510Z…`), its start timestamp, the IDs of the 44 rejected runs, and the guest-time files in `main/`. While slewing, the offset shrank by about 8.3 % of elapsed time, so the main campaign's later timestamps are offset by slightly less (about 26,586 s when the clock was stepped at 11:46:19 UTC). The timestamps were deliberately not altered.
 - All measurements inside a run use one consistent guest clock, so no measured quantity is affected. Only the absolute wall-clock labels are.
 
-**Procedure gap (not changed here).** The pre-flight trusted chrony's tracking state without checking that it was fresh. A future hardening could require a recent chrony update, or a forced `chronyc burst`, before the gate. That would be a procedure change, and it needs operator approval.
+**Procedure gap (not changed here).** Two blind spots combined:
+1. The wrapper's `NTPSynchronized=yes` check read chrony's pre-pause state. Chrony had not yet polled since the resume.
+2. The 300 s gate (`check_clock.py --reference ntp`) queries NTP servers itself, but it records each SNTP offset against `CLOCK_MONOTONIC_RAW` and evaluates only differences over time, which is the elapsed rate. It never compares `CLOCK_REALTIME` with server time, so a constant wall-clock offset of any size passes it by design.
+
+A proposed freshness and offset check is in the [consolidated report §5a](../final/README.md). It is not implemented.
 
 ## Incident 2: two transient audit failures in retry1 under host load
 

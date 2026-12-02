@@ -1,6 +1,6 @@
 # LARGE Phase 4C tranche 2/5 on smartmallVX — final validation
 
-**Verdict: PASS. 45/45 planned keys each have exactly one accepted, fully valid attempt.** The lineage is main plus one targeted retry. The tranche is archived and verified. Tranche 3 has not started.
+**Verdict: PASS. 45/45 planned keys each have exactly one accepted, fully valid attempt.** The lineage is main plus one targeted retry. The tranche is archived and verified. Tranche 3 had not started when this report was finalized (all five tranches later passed: see [the consolidated report](../final/README.md)).
 
 ## Execution
 
