@@ -87,10 +87,11 @@ The limits are 5 ms per step and 0.2 % rate deviation; every accepted run is far
 
 ## 6. OVS and cleanup
 
-- Every one of the 10 wrapper steps that ran a campaign had a zero resource diff before and after: only `ens33` and `lo`, 0 datapaths, no namespaces and no leftover processes.
+- Every one of the 8 wrapper steps that ran a campaign had a zero resource diff before and after: only `ens33` and `lo`, 0 datapaths, no namespaces and no leftover processes.
 - The `ovs-vswitchd` PID and start time were unchanged for every step.
 - Every accepted run reports `cleanup_resources_and_ovs_health` PASS, `resources_after_stop.clean`, an unchanged OVS daemon, no post-run cleanup and an untripped storm guard. The highest guard peak was 6,937.8 pkt/s.
 - No OVS crash occurred during production.
+- The tranche 5 main wrapper exited `rc=1` only because its post-run clock status failed (`NTPSynchronized=no` during the slew). Its cleanup diff was empty, and the OVS daemon was unchanged.
 
 ## 7. Archive integrity ([archive-verification.json](archive-verification.json))
 
