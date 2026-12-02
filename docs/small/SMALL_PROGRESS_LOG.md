@@ -27,14 +27,14 @@ What I verified in the repository (not taken from earlier claims):
 | C — degradations | None | Everything |
 | D — node failures | None | Everything |
 | E — dataset quality | Per-experiment audits only; no unified dataset | Schema, labels, leakage policy, splits |
-| F — final report | None | `docs/SMALL_FINAL_VALIDATION.md` |
+| F — final report | None | `docs/small/SMALL_FINAL_VALIDATION.md` |
 
 Commit `136079f` snapshots all existing work, including the failed runs, as historical evidence.
 
 ## Stage A — DONE (PASS)
 
 - Root cause: iperf3 3.9's receiver `end.sum.bytes` is 0, and the old parser accepted that 0. See
-  `docs/small_receiver_verification_audit.md`.
+  `docs/small/small_receiver_verification_audit.md`.
 - Fix: `src/smartmall/iperf_receiver.py`, which uses byte-weighted server intervals. 13 regression
   tests pass in both cenv and WSL.
 - 3 live runs, each with 5 and 40 Mb/s: all PASS with 0 loss. The receiver rate was 4.97–4.97 and
@@ -63,11 +63,11 @@ Commit `136079f` snapshots all existing work, including the failed runs, as hist
   - The collection-time auditor `d2186428` gave 60/63 PASS. The 3 FAILs were all
     `rtt_recovered_close_to_healthy` at 40 Mb/s: single-window RTT transients under load, and 2 of the
     3 occurred in HEALTHY windows.
-  - Investigation: `docs/small_stageB_rtt_recovery_investigation.md`. The statistic was changed to the
+  - Investigation: `docs/small/small_stageB_rtt_recovery_investigation.md`. The statistic was changed to the
     per-pair median of minimum RTT; the threshold is unchanged.
   - Auditor `08ab341b5a59` gives 63/63 PASS with 3 warnings.
   - Collection-time audits are preserved in the campaign folder (`audits_at_collection/`).
-- Report: `docs/small_stageB_report.md`.
+- Report: `docs/small/small_stageB_report.md`.
 - Signatures were identical across all 9 runs (3 loads × 3 repetitions) of each link. L1 and L2 are
   indistinguishable by connectivity alone.
 
@@ -79,20 +79,20 @@ Commit `136079f` snapshots all existing work, including the failed runs, as hist
     statistic, caused by an idle RTT transient.
   - Auditor `993a4b44e694` gives 36/36.
 - Delay +40.0 ± 0.15 ms; UDP loss 4.7–5.0 %; congestion is demonstrated at a 10 Mb/s cap with
-  40 Mb/s offered. See `docs/small_stageC_report.md`.
+  40 Mb/s offered. See `docs/small/small_stageC_report.md`.
 - Transients also occur at idle, so the Stage B investigation was amended.
 
 ## Stage D — DONE
 
 - Pilot: 4/4 PASS.
 - Full campaign `campaign_D_full_20261125T173105Z_35c196`: 48/48 PASS, both at collection time and
-  now. See `docs/small_stageD_report.md`.
+  now. See `docs/small/small_stageD_report.md`.
 
 ## Stage E — DONE
 
 - `data/processed/small_dataset_v2`: 165 experiments and 1,431 windows; 19/19 quality checks PASS.
-  See `docs/SMALL_DATASET_CARD.md`.
+  See `docs/small/SMALL_DATASET_CARD.md`.
 
 ## Stage F — DONE
 
-- `docs/SMALL_FINAL_VALIDATION.md`.
+- `docs/small/SMALL_FINAL_VALIDATION.md`.

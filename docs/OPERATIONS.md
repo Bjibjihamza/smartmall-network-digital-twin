@@ -69,7 +69,7 @@ python3 -m unittest discover -s tests
 
 ```powershell
 conda run -n cenv python scripts/validate_topology.py topologies/small.json
-conda run -n cenv python scripts/visualize_topology.py topologies/small.json   # overwrites docs/topology_small.png
+conda run -n cenv python scripts/visualize_topology.py topologies/small.json   # overwrites docs/figures/topology_small.png
 ```
 
 `run_small_mininet.py --topology <json>` accepts other loop-free topologies; it refuses any
@@ -113,7 +113,7 @@ Fault types and their parameters are listed below. See `--help` for timing optio
 Without `--raw-root`, the experiment folder is created in `data/raw/<topology_id>/` (SMALL:
 `data/raw/small_v1/`), which is the evidence tree. Use that only for runs intended as evidence.
 
-**Other topologies** (LARGE Phase 1; see `docs/LARGE_PHASE1_ENGINE_GENERALIZATION.md`).
+**Other topologies** (LARGE Phase 1; see `docs/large/LARGE_PHASE1_ENGINE_GENERALIZATION.md`).
 
 | Option | Default | Meaning |
 |---|---|---|
@@ -128,7 +128,7 @@ Without `--raw-root`, the experiment folder is created in `data/raw/<topology_id
 | `--transient-grace-windows` | `0` | FAILED windows in which extra unreachability is tolerated (reconvergence) |
 
 `tree` and `rstp` can be instantiated; `static_tree` and `stp` are dry-run only. LARGE with the
-tree measured in Phase 2 (see `docs/LARGE_PHASE2_EMULATION_VALIDATION.md`):
+tree measured in Phase 2 (see `docs/large/LARGE_PHASE2_EMULATION_VALIDATION.md`):
 
 ```bash
 python3 scripts/run_small_scenario.py --topology topologies/large.json --forwarding rstp \
@@ -196,7 +196,7 @@ overwritten. The exit code is 1 if any experiment fails.
 conda run -n cenv python scripts/build_small_dataset.py `
   --v2-campaigns data/campaigns/campaign_B_full_20261125T155024Z_bef001 data/campaigns/campaign_C_full_20261125T165402Z_db0b5f data/campaigns/campaign_D_full_20261125T173105Z_35c196 `
   --v1-campaigns data/campaigns/campaign_20261125T134916Z_249a1c data/campaigns/campaign_20261125T140815Z_f24de3 `
-  --out data/processed/small_dataset_v2 --report docs/SMALL_DATASET_CARD.md
+  --out data/processed/small_dataset_v2 --report docs/small/SMALL_DATASET_CARD.md
 ```
 
 - To check reproducibility without touching the validated dataset, use `--out data/interim/rebuild_check`
@@ -207,13 +207,13 @@ conda run -n cenv python scripts/build_small_dataset.py `
 ### 2.8 Reproduce the SMALL reports
 
 ```powershell
-conda run -n cenv python scripts/analyze_small_scenarios.py --campaigns data/campaigns/campaign_B_full_20261125T155024Z_bef001 --title "SMALL Stage B - link failures under background UDP load (full campaign)" --out docs/small_stageB_report.md
-conda run -n cenv python scripts/analyze_small_scenarios.py --campaigns data/campaigns/campaign_C_full_20261125T165402Z_db0b5f --title "SMALL Stage C - degradations (delay, loss, bandwidth/congestion), full campaign" --out docs/small_stageC_report.md
-conda run -n cenv python scripts/analyze_small_scenarios.py --campaigns data/campaigns/campaign_D_full_20261125T173105Z_35c196 --title "SMALL Stage D - node failures (switch power-off, silent black hole, host power-off), full campaign" --out docs/small_stageD_report.md
+conda run -n cenv python scripts/analyze_small_scenarios.py --campaigns data/campaigns/campaign_B_full_20261125T155024Z_bef001 --title "SMALL Stage B - link failures under background UDP load (full campaign)" --out docs/small/small_stageB_report.md
+conda run -n cenv python scripts/analyze_small_scenarios.py --campaigns data/campaigns/campaign_C_full_20261125T165402Z_db0b5f --title "SMALL Stage C - degradations (delay, loss, bandwidth/congestion), full campaign" --out docs/small/small_stageC_report.md
+conda run -n cenv python scripts/analyze_small_scenarios.py --campaigns data/campaigns/campaign_D_full_20261125T173105Z_35c196 --title "SMALL Stage D - node failures (switch power-off, silent black hole, host power-off), full campaign" --out docs/small/small_stageD_report.md
 ```
 
 For the combined report, pass all three campaign folders and write to
-`docs/small_all_scenarios_report.md`. `docs/SMALL_FINAL_VALIDATION.md` is written by hand from
+`docs/small/small_all_scenarios_report.md`. `docs/small/SMALL_FINAL_VALIDATION.md` is written by hand from
 these reports.
 
 ### 2.9 Data catalogue and integrity
@@ -291,7 +291,7 @@ SIGINT/SIGTERM stop it cleanly, and the network is always stopped and checked fo
 ### Clock gate before any LARGE campaign (Phase 4C)
 
 WSL2 guest time can be stepped and mis-rated when the host clock and NTP disagree
-(`docs/LARGE_PHASE4C_TRANCHE1_VALIDATION.md`). Before a campaign, inside WSL:
+(`docs/large/LARGE_PHASE4C_TRANCHE1_VALIDATION.md`). Before a campaign, inside WSL:
 
 ```bash
 SMARTMALL_WINDOWS_PYTHON=/mnt/c/<path>/python.exe python3 scripts/check_clock.py --duration 120     --out data/validation/<phase>/clock_gate.json      # exit 0 = PASS; do not start on FAIL

@@ -7,12 +7,12 @@ simulated, extrapolated or planned. No machine-learning model was trained, and n
 claimed.
 
 Companion documents:
-- `docs/small_receiver_verification_audit.md` (Stage A)
-- `docs/small_stageB_report.md`, `docs/small_stageC_report.md`, `docs/small_stageD_report.md`
-- `docs/small_all_scenarios_report.md` (B + C + D combined)
-- `docs/small_stageB_rtt_recovery_investigation.md`
-- `docs/SMALL_DATASET_CARD.md`
-- `docs/SMALL_PROGRESS_LOG.md`
+- `docs/small/small_receiver_verification_audit.md` (Stage A)
+- `docs/small/small_stageB_report.md`, `docs/small/small_stageC_report.md`, `docs/small/small_stageD_report.md`
+- `docs/small/small_all_scenarios_report.md` (B + C + D combined)
+- `docs/small/small_stageB_rtt_recovery_investigation.md`
+- `docs/small/SMALL_DATASET_CARD.md`
+- `docs/small/SMALL_PROGRESS_LOG.md`
 
 ---
 
@@ -198,7 +198,7 @@ Auditor versions:
 - **Path delay recovered everywhere**: the largest healthy→recovered change over all 147 v2 runs is
   0.18 ms.
 
-The full investigation is in `docs/small_stageB_rtt_recovery_investigation.md`.
+The full investigation is in `docs/small/small_stageB_rtt_recovery_investigation.md`.
 
 ### 4.3 Automated tests
 
@@ -342,7 +342,7 @@ Further points:
 # Windows (cenv): unit tests, audits, analysis, dataset
 conda run -n cenv python -m unittest discover -s tests
 conda run -n cenv python scripts/audit_small_scenario.py --campaign data/campaigns/campaign_B_full_20261125T155024Z_bef001
-conda run -n cenv python scripts/build_small_dataset.py --v2-campaigns <B_full> <C_full> <D_full> --v1-campaigns data/campaigns/campaign_20261125T134916Z_249a1c data/campaigns/campaign_20261125T140815Z_f24de3 --out data/processed/small_dataset_v2 --report docs/SMALL_DATASET_CARD.md
+conda run -n cenv python scripts/build_small_dataset.py --v2-campaigns <B_full> <C_full> <D_full> --v1-campaigns data/campaigns/campaign_20261125T134916Z_249a1c data/campaigns/campaign_20261125T140815Z_f24de3 --out data/processed/small_dataset_v2 --report docs/small/SMALL_DATASET_CARD.md
 ```
 
 ```bash
@@ -363,7 +363,7 @@ sudo /usr/bin/python3 scripts/verify_small_iperf_receiver.py            # Stage 
 
 ## 8. Dataset schema and labelling policy
 
-The dataset is in `data/processed/small_dataset_v2/`; see `docs/SMALL_DATASET_CARD.md` for details.
+The dataset is in `data/processed/small_dataset_v2/`; see `docs/small/SMALL_DATASET_CARD.md` for details.
 
 - **Grain**: one graph snapshot per (experiment, window). There are 1,431 snapshots.
 - **Feature tables**:

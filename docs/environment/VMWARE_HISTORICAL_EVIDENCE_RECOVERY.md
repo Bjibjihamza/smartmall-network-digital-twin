@@ -16,7 +16,7 @@ Counts are distinct manifest paths. The sets have no overlapping paths. Keep the
 
 The archive receipt records a Windows-side archive under the former user's `Projects/smartmall-data-archive`. Check that location, its `/mnt/c/Users/…/Projects/smartmall-data-archive` WSL equivalent, the old sibling directory and any custom archive path. `docs/history/` is unmanifested legacy documentation. Preserve it with the old archive if present. It is outside the counted recovery and V0.
 
-Sources: [SMALL catalogue](../data/catalog/SHA256SUMS), [SMALL roles](../data/catalog/small_v1_inventory.csv), [Phase 3 manifest](../data/validation/large_phase3/evidence_sha256.json), [archive receipt](../data/validation/archive_receipts/receipt_20261129T003553Z.json), [precheck manifest](../data/validation/large_phase4b/precheck_evidence_sha256.json), [attempt 1 manifest](../data/validation/large_phase4c/attempt1_evidence_sha256.json), [attempt 2 manifest](../data/validation/large_phase4c/attempt2_evidence_sha256.json).
+Sources: [SMALL catalogue](../../data/catalog/SHA256SUMS), [SMALL roles](../../data/catalog/small_v1_inventory.csv), [Phase 3 manifest](../../data/validation/large_phase3/evidence_sha256.json), [archive receipt](../../data/validation/archive_receipts/receipt_20261129T003553Z.json), [precheck manifest](../../data/validation/large_phase4b/precheck_evidence_sha256.json), [attempt 1 manifest](../../data/validation/large_phase4c/attempt1_evidence_sha256.json), [attempt 2 manifest](../../data/validation/large_phase4c/attempt2_evidence_sha256.json).
 
 ## 1. Generate trusted file lists
 

@@ -216,7 +216,7 @@ Canary evidence: `data/validation/large_phase4c/canary/` (2 runs, not part of an
   - Before launching: run `scripts/check_clock.py --duration 300` once more, and expect roughly
     4–6 `clock_integrity` rejections to replace.
 - **Independent of this:** the SMALL dataset and the LARGE pilot evidence remain valid, and
-  Graph-AI work can proceed (`docs/GRAPH_AI_NEXT_PHASE_PLAN.md`).
+  Graph-AI work can proceed (`docs/graph_ai/GRAPH_AI_NEXT_PHASE_PLAN.md`).
 
 ## 8. Tranche 1 execution: retry support and pre-flight (2026-11-30)
 
@@ -386,4 +386,4 @@ threshold changed, and no retry or new campaign was started.
 
 ## 10. Outcome on VMware (2026-12-01)
 
-Tranche 1 was executed on the qualified VMware host `smartmallVX` and **passed**: 45/45 accepted, 45/45 predictions, 0 overruns, archived. Both WSL2 attempts remain excluded. See [the tranche 1 report](../data/validation/linux_migration/smartmallVX/production/tranche1/README.md) and [LINUX_ENVIRONMENT_VALIDATION.md §8a](LINUX_ENVIRONMENT_VALIDATION.md).
+Tranche 1 was executed on the qualified VMware host `smartmallVX` and **passed**: 45/45 accepted, 45/45 predictions, 0 overruns, archived. Both WSL2 attempts remain excluded. See [the tranche 1 report](../../data/validation/linux_migration/smartmallVX/production/tranche1/README.md) and [LINUX_ENVIRONMENT_VALIDATION.md §8a](../environment/LINUX_ENVIRONMENT_VALIDATION.md).

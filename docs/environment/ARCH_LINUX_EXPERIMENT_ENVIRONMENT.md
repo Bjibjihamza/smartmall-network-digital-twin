@@ -1,7 +1,7 @@
 # Arch Linux (minimal, local VM): experiment environment adaptation
 
 **Status: instructions and risk review only. Nothing installed or changed.**
-- Adapts `docs/LINUX_EXPERIMENT_ENVIRONMENT_MIGRATION.md`, which assumed Ubuntu 22.04, to the
+- Adapts `docs/environment/LINUX_EXPERIMENT_ENVIRONMENT_MIGRATION.md`, which assumed Ubuntu 22.04, to the
   selected platform: **Arch Linux Minimal inside a local VM**.
 - Audit thresholds, gate thresholds and the V0–V7 validation sequence are **unchanged**.
 - Package facts: the official Arch package database (archlinux.org JSON API), 2026-11-30. The
@@ -143,7 +143,7 @@ The laptop host must be **idle**: browsers, IDEs, Docker stacks and this assista
 
 ## 6. Validation: same requirements, plus explicit equivalence with the reference
 
-The V0–V7 sequence of `docs/LINUX_EXPERIMENT_ENVIRONMENT_MIGRATION.md` §6 applies unchanged,
+The V0–V7 sequence of `docs/environment/LINUX_EXPERIMENT_ENVIRONMENT_MIGRATION.md` §6 applies unchanged,
 with the Arch interpreter, and these additions.
 
 - **V2 functional check** (`sudo /opt/smartmall-py310/bin/python scripts/check_environment.py --functional`):
@@ -151,13 +151,13 @@ with the Arch interpreter, and these additions.
 - **V4 RSTP smoke** (`validate_large_forwarding.py --steps all`):
   - the tree is identical to the declared and predicted one;
   - every event reconverges with the same forwarding outcome as in
-    `docs/LARGE_PHASE2_EMULATION_VALIDATION.md`;
+    `docs/large/LARGE_PHASE2_EMULATION_VALIDATION.md`;
   - convergence *times* are reported next to the WSL2 values. A different time is a finding to
     review, not a silent pass.
 - **V5 canaries:** as specified (audits incl. `clock_integrity` PASS; delay +40 ± 1 ms; receiver
   ≈ 5 Mb/s).
 - **V6 precheck, equivalence table.** Each must match the accepted WSL2 precheck
-  (`docs/LARGE_PHASE4B_PRECHECK_VALIDATION.md`) within the audit's own tolerances:
+  (`docs/large/LARGE_PHASE4B_PRECHECK_VALIDATION.md`) within the audit's own tolerances:
 
   | Condition | WSL2 reference | Required on Arch |
   |---|---|---|
@@ -172,7 +172,7 @@ with the Arch interpreter, and these additions.
 
   Any difference outside these bounds stops the migration and is investigated. It is never
   absorbed by changing a tolerance.
-- **V7 report:** `docs/LINUX_ENVIRONMENT_VALIDATION.md` gets an Arch section with the package
+- **V7 report:** `docs/environment/LINUX_ENVIRONMENT_VALIDATION.md` gets an Arch section with the package
   list, the built versions and the equivalence table.
 
 The 225-run launch steps are those of the migration plan §7, with

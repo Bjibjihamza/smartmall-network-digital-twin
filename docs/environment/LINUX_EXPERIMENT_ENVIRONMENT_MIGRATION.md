@@ -7,7 +7,7 @@
 > [`ARCH_LINUX_EXPERIMENT_ENVIRONMENT.md`](ARCH_LINUX_EXPERIMENT_ENVIRONMENT.md). The validation
 > sequence below applies unchanged.
 - No data migrated, no server provisioned, no system setting changed, no campaign run.
-- Decision context: `docs/LARGE_PHASE4C_TRANCHE1_VALIDATION.md` §9. LARGE data generation stopped on
+- Decision context: `docs/large/LARGE_PHASE4C_TRANCHE1_VALIDATION.md` §9. LARGE data generation stopped on
   WSL2 because of residual Hyper-V time-sync steps, which corrupt minimum RTTs, and host CPU
   contention, which causes window overruns.
 - **Goal:** generate the 225-run LARGE dataset on a dedicated Ubuntu machine, with **unchanged
@@ -144,10 +144,10 @@ first failure; never relax a threshold.**
 | V1 environment, read-only | `python3 scripts/check_environment.py --out .../env_readonly.json` | READY: Ubuntu 22.04, not WSL, toolchain = reference line, single time discipline, steal < 2 %, ≥ 4 CPUs, ≥ 4 GB, ≥ 10 GB |
 | V2 environment, functional | `sudo python3 scripts/check_environment.py --functional --out .../env_functional.json` (`--print-only` to review first) | netns + veth OK; netem adds 18–23 ms; htb caps 20 Mb/s offered at 8.5–10.5 Mb/s; OVS RSTP bridge reports; **cleanup complete** |
 | V3 clock gate | `python3 scripts/check_clock.py --reference ntp --duration 300 --out .../gate_1.json`, twice in a row | **2 consecutive PASS**, machine otherwise idle |
-| V4 RSTP / topology smoke | `sudo python3 scripts/validate_large_forwarding.py --steps all --out .../p2_smoke` | start-up tree = declared (root DSW-1, 9 blocked links), inventory 35/43/86, connectivity, events reconverge, telemetry without overrun, cleanup clean (same criteria as `docs/LARGE_PHASE2_EMULATION_VALIDATION.md`) |
-| V5 canaries | the two canary commands of `docs/LARGE_PHASE4C_TRANCHE1_VALIDATION.md` §7 (NONE F1; LINK_DELAY L1 +20 ms F3) with `--raw-root data/validation/linux_migration/<host>/canary` | both audits PASS **including `clock_integrity`**; delay +40 ± 1 ms; receiver ≈ 5 Mb/s; 0 leftovers |
+| V4 RSTP / topology smoke | `sudo python3 scripts/validate_large_forwarding.py --steps all --out .../p2_smoke` | start-up tree = declared (root DSW-1, 9 blocked links), inventory 35/43/86, connectivity, events reconverge, telemetry without overrun, cleanup clean (same criteria as `docs/large/LARGE_PHASE2_EMULATION_VALIDATION.md`) |
+| V5 canaries | the two canary commands of `docs/large/LARGE_PHASE4C_TRANCHE1_VALIDATION.md` §7 (NONE F1; LINK_DELAY L1 +20 ms F3) with `--raw-root data/validation/linux_migration/<host>/canary` | both audits PASS **including `clock_integrity`**; delay +40 ± 1 ms; receiver ≈ 5 Mb/s; 0 leftovers |
 | V6 16-run precheck | `sudo /usr/bin/python3 scripts/run_small_scenario_campaign.py configs/large_phase4_precheck.json` | **16/16 PASS** (incl. `clock_integrity`); `analyze_large_pilot.py --compare-design data/validation/large_phase4/precheck_design_check.json` → **16/16 agree**; 0 overruns; collection time ≤ WSL2 precheck (median 0.29 s); storm guard never tripped; 0 leftovers |
-| V7 report | write `docs/LINUX_ENVIRONMENT_VALIDATION.md`: V0–V6 results, environment fingerprint, comparison with the WSL2 precheck magnitudes | reviewed and approved by you |
+| V7 report | write `docs/environment/LINUX_ENVIRONMENT_VALIDATION.md`: V0–V6 results, environment fingerprint, comparison with the WSL2 precheck magnitudes | reviewed and approved by you |
 
 **Comparability:** base RTT and collection speed depend on the host. So **all 225 dataset runs
 come from this one host**, recorded in every incident (`tool_versions`, `clock.environment`,

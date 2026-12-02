@@ -203,6 +203,7 @@ class UnrecordedAndLiveProcessTests(unittest.TestCase):
         self.assertEqual(list(found), [CAMP.run_key(t1[1])])
         self.assertTrue(found[CAMP.run_key(t1[1])][0].endswith("large_v1/scn_b"))
 
+    @unittest.skipUnless(Path("/proc").is_dir(), "live-process detection reads Linux /proc")
     def test_live_runner_detected_and_own_ancestors_ignored(self):
         self.assertFalse(any(str(os.getpid()) + ":" in p for p in CAMP.live_campaign_processes()))
         proc = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)",

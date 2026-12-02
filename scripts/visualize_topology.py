@@ -148,7 +148,7 @@ def visualize(topology_path):
     ax.margins(0.15)
     ax.axis("off")
 
-    output = ROOT / "docs" / f"topology_{topology_path.stem}.png"
+    output = ROOT / "docs" / "figures" / f"topology_{topology_path.stem}.png"
 
     plt.savefig(
         output, dpi=220,

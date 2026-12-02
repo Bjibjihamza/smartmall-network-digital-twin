@@ -112,7 +112,7 @@ STP and RSTP cannot both be enabled on one bridge (`stp_enable=false` is set exp
 dry-run only, and plain bridges on a cyclic topology are refused before anything is created.
 
 **Evidence.** Three official sessions, each on its own freshly started network:
-- [`data/validation/large_phase2/p2_20261128T202532Z`](../data/validation/large_phase2/p2_20261128T202532Z)
+- [`data/validation/large_phase2/p2_20261128T202532Z`](../../data/validation/large_phase2/p2_20261128T202532Z)
 - `p2_20261128T202953Z`
 - `p2_20261128T203415Z`
 
@@ -127,7 +127,7 @@ folder holds:
 - `SHA256SUMS.json`.
 
 Runner smoke tests (section 8) are in
-[`data/validation/large_phase2_runner_smoke/`](../data/validation/large_phase2_runner_smoke).
+[`data/validation/large_phase2_runner_smoke/`](../../data/validation/large_phase2_runner_smoke).
 Unless stated otherwise, figures below are the range over the three official sessions.
 
 ## 3. Observed spanning tree and blocked links

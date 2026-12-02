@@ -1,7 +1,12 @@
 # Graph AI — next-phase plan (data engineering, baselines, GNNs, Digital Twin)
 
-**Purpose:** start using the data that is already validated, without waiting for the LARGE
-campaign, which is blocked by the WSL2 clock (`docs/LARGE_PHASE4C_TRANCHE1_VALIDATION.md`).
+**Purpose:** turn the validated SMALL and LARGE datasets into graph-learning experiments.
+
+**Update (2026-12-02):** the LARGE campaign is no longer blocked. It ran on VMware and is
+complete (225/225 accepted, 19/19 quality checks); the dataset is in
+`data/processed/dataset-large-phase4c-final/` (see the
+[production final report](../../data/validation/linux_migration/smartmallVX/production/final/README.md)).
+The plan below was written before that; step 8 is now unblocked.
 
 **Status:** this is a plan. No model has been trained, and no result below is a measurement of a
 model.
@@ -10,11 +15,11 @@ model.
 
 | Item | Status | Evidence |
 |---|---|---|
-| SMALL dataset `small_dataset_v2` | **Validated** | 165 experiments, 1431 windows, 3 folds; quality checks PASS; rebuilds byte-identical (2026-11-30). `docs/SMALL_DATASET_CARD.md` |
+| SMALL dataset `small_dataset_v2` | **Validated** | 165 experiments, 1431 windows, 3 folds; quality checks PASS; rebuilds byte-identical (2026-11-30). `docs/small/SMALL_DATASET_CARD.md` |
 | Leakage dictionary (`feature_dictionary.csv`) | **Validated**, with 2 inconsistencies to fix (§3) | |
 | `src/smartmall/graph_loader.py` (per-window snapshots, masks, labels on request) | **Works** on SMALL (7 nodes, 6 edges) and on a LARGE pilot build (35 nodes, 43 edges) | checked 2026-11-30 |
 | LARGE pilot evidence (Phase 3 pilot + 4B precheck) | **Validated, not a dataset** | 34 audited experiments, 306 windows, one repetition per condition. The builder runs (`--topology topologies/large.json`), but `strata_cover_all_folds` fails by design |
-| LARGE dataset (225 runs) | **Blocked** | tranche 1 not run; attempt 1 (8 runs) excluded |
+| LARGE dataset `dataset-large-phase4c-final` | **Validated** (2026-12-02) | 225 experiments (45 conditions × 5 replicates), 2,025 windows; 19/19 quality checks; 47 excluded attempts preserved. Built on VMware; rebuilt byte-identical on Windows from the archived evidence |
 | Python ML stack (local `cenv`) | numpy, pandas, scikit-learn, torch, networkx present; **torch_geometric absent** | |
 | Baselines, GNNs, Digital Twin UI | **Not started** | |
 
@@ -187,7 +192,7 @@ reported as mean ± std over folds, per family, and per observability class.
 | 5 | GCN and GraphSAGE on SMALL, S1 and S3 | 4 | ready after 4 |
 | 6 | LARGE pilot as a pipeline smoke test (shapes, runtime, qualitative); no metrics reported | 2 | ready |
 | 7 | Replay viewer prototype (SMALL, then LARGE pilot) | 2 | ready |
-| 8 | LARGE dataset build, LARGE training/evaluation, S4 SMALL→LARGE, RSTP-aware tomography | LARGE campaign | **blocked** |
+| 8 | LARGE dataset build, LARGE training/evaluation, S4 SMALL→LARGE, RSTP-aware tomography | LARGE campaign (done) | **ready** |
 
 **Expectations, stated plainly**
 - SMALL is a 7-node tree with 165 experiments. It is enough to build and debug the whole

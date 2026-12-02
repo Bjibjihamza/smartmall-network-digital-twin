@@ -4,7 +4,9 @@ The repository keeps **results only**:
 
 | Path | Content | Written by |
 |---|---|---|
-| `processed/small_dataset_v2/` | **Validated SMALL dataset**: 165 experiments, 1,431 windows. See `docs/SMALL_DATASET_CARD.md` | `scripts/build_small_dataset.py` |
+| `processed/small_dataset_v2/` | **Validated SMALL dataset**: 165 experiments, 1,431 windows. See `docs/small/SMALL_DATASET_CARD.md` | `scripts/build_small_dataset.py` |
+| `processed/dataset-large-phase4c-final/` | **Validated LARGE dataset**: 225 experiments, 2,025 windows, 19/19 quality checks. See `report.md` inside and the [production final report](validation/linux_migration/smartmallVX/production/final/README.md) | `scripts/build_small_dataset.py --topology topologies/large.json` |
+| `validation/` | Validation and production evidence summaries (reports, checks, analyses, checksums) for each LARGE phase and environment | phase scripts and operators |
 | `catalog/small_v1_inventory.csv` | Role of every raw experiment folder (dataset, pilot, smoke test, failed run…) | `scripts/catalog_small_data.py` |
 | `catalog/SHA256SUMS` | SHA-256 of every evidence file (raw, campaigns, audits, processed) | `scripts/catalog_small_data.py` |
 
