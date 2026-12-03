@@ -1,0 +1,13 @@
+case,perturbation,op,elements_changed,mask_patterns_seen,values_inside_observed_range,flagged_unrealistic,physical_note
+A_L1_vs_L39,residual_to_zero,zero_value,3,1,1,0,"L39 and L1 then both read 0 on every rate counter: this is what a double failure (L1 and L39) measures, not either single fault"
+A_L1_vs_L39,swap_twins,swap_links,6,1,1,0,"close to a measured L39 failure, but the swapped residual (12 pkt/s) is not the exact L39-failure value"
+B_L10_packet_rate,target_pps_unobserved,unobserved,3,0,1,1,a counter gap: occurs when a poll fails; Mb/s stays observed
+B_L10_packet_rate,target_pps_no_change,no_change,3,1,1,1,a down link that keeps its warm-up packet rate is impossible; Mb/s on L10 was already near 0
+B_L10_packet_rate,all_pps_unobserved,unobserved,129,0,1,1,every packet counter missing in one window while every byte counter is present: not seen in either dataset
+B_L40_packet_rate,target_pps_unobserved,unobserved,3,0,1,1,a counter gap: occurs when a poll fails; Mb/s stays observed
+B_L40_packet_rate,target_pps_no_change,no_change,3,1,1,1,a down link that keeps its warm-up packet rate is impossible
+B_L40_packet_rate,all_pps_unobserved,unobserved,129,0,1,1,every packet counter missing in one window while every byte counter is present: not seen in either dataset
+C_node_failure_SRV-MONITOR,probe_unobserved,unobserved,1,1,1,0,a probe gap: occurs in the data when a probe round is lost
+C_node_failure_SRV-MONITOR,access_link_no_change,no_change,3,1,1,1,an unreachable host whose only link keeps carrying its 5 Mb/s is impossible
+D_DSW-3_miss,incident_links_no_change,no_change,21,1,1,1,a failed switch whose links keep their packet rate is impossible
+D_DSW-3_miss,keep_L3_only,no_change,18,1,1,0,"measures like a failure of L3 alone (a link without data flow); realistic, but a different incident"

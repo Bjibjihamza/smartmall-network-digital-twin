@@ -1,0 +1,12 @@
+method,seed,windows,max_abs_score_diff,rank_mismatches
+GCN,0,540,5.00491e-07,0
+GCN,1,540,5.00493e-07,0
+GCN,2,540,5.00471e-07,0
+GCN,3,540,5.00487e-07,0
+GCN,4,540,5.00468e-07,0
+MLP_local,0,540,5.00499e-07,0
+MLP_local,1,540,5.00466e-07,0
+MLP_local,2,540,5.00462e-07,0
+MLP_local,3,540,5.00488e-07,0
+MLP_local,4,540,5.00499e-07,0
+B3_GB,,540,5.00474e-07,0

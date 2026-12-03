@@ -1,0 +1,188 @@
+{
+  "contract": "p5-explain-cases-v1",
+  "contract_sha256": "87e2253801426b625b4dd82192c1855c54f3be92075a2a9ed32746f2852bc9ab",
+  "frozen_inputs": {
+    "transfer_contract": "configs/p4_transfer_small_large.json",
+    "transfer_contract_sha256": "b6a379265a5732c3aadf9b46820cc0faf06b2a39861e5d47dcda16f665da43b8",
+    "transfer_protocol_sha256": "85d04e2e9f604311ef219fcb1ec126765a6592f8ce09683f2458bc80a1829c2d",
+    "transfer_run_manifest": "data/results/p4_transfer_v5/small_dataset_v2__to__dataset-large-phase4c-final/run_manifest.json",
+    "transfer_run_manifest_sha256": "4d1287fdce27f7f280fbec50f4b1b6e8314b32a98ad7ae59eb4906aac062cee9",
+    "code": {
+      "scripts/run_p4_transfer.py": "bf9da7aeca67536261393f2a518ecf9e5d37688f6a001172e7ff424dae784883",
+      "src/smartmall/transfer.py": "86f0bfcb11b7feadb153154ddc96ea4074806acb6bdbcfdcaf44af37d333acfa",
+      "src/smartmall/gnn.py": "9ca11543589ec03b6d10027f63f2e24bd1646dcd10c396bd6868f2d96a6f6834",
+      "scripts/run_p4_baselines.py": "41c1a0316b77744e09035b52f7e7e98847e7d9f6f1332385ad15f357ca847cdc"
+    }
+  },
+  "models": {
+    "params": {
+      "GCN": {
+        "layers": 3,
+        "weight_decay": 0.0001
+      },
+      "MLP_local": {
+        "layers": 1,
+        "weight_decay": 0.0001
+      },
+      "B3_GB": {
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "max_iter": 200
+      }
+    },
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "budget": {
+      "optimizer": "Adam",
+      "learning_rate": 0.01,
+      "epochs": 300,
+      "batch": "full batch",
+      "hidden": 32,
+      "dropout": 0.1,
+      "early_stopping": "none (fixed budget)"
+    },
+    "final_train_loss": {
+      "GCN_seed0": 0.546146,
+      "GCN_seed1": 0.541597,
+      "GCN_seed2": 0.545798,
+      "GCN_seed3": 0.567494,
+      "GCN_seed4": 0.63724,
+      "MLP_local_seed0": 1.749024,
+      "MLP_local_seed1": 1.831699,
+      "MLP_local_seed2": 1.795734,
+      "MLP_local_seed3": 1.805993,
+      "MLP_local_seed4": 1.825715
+    },
+    "checkpoints": "recreated (no weights were saved by the transfer run); verified against saved scores"
+  },
+  "verification": [
+    {
+      "method": "GCN",
+      "seed": 0,
+      "windows": 540,
+      "max_abs_score_diff": 5.004914021000673e-07,
+      "rank_mismatches": 0
+    },
+    {
+      "method": "GCN",
+      "seed": 1,
+      "windows": 540,
+      "max_abs_score_diff": 5.004930390128948e-07,
+      "rank_mismatches": 0
+    },
+    {
+      "method": "GCN",
+      "seed": 2,
+      "windows": 540,
+      "max_abs_score_diff": 5.004709975331423e-07,
+      "rank_mismatches": 0
+    },
+    {
+      "method": "GCN",
+      "seed": 3,
+      "windows": 540,
+      "max_abs_score_diff": 5.004868716129707e-07,
+      "rank_mismatches": 0
+    },
+    {
+      "method": "GCN",
+      "seed": 4,
+      "windows": 540,
+      "max_abs_score_diff": 5.004676872921721e-07,
+      "rank_mismatches": 0
+    },
+    {
+      "method": "MLP_local",
+      "seed": 0,
+      "windows": 540,
+      "max_abs_score_diff": 5.004988459234028e-07,
+      "rank_mismatches": 0
+    },
+    {
+      "method": "MLP_local",
+      "seed": 1,
+      "windows": 540,
+      "max_abs_score_diff": 5.00466324382387e-07,
+      "rank_mismatches": 0
+    },
+    {
+      "method": "MLP_local",
+      "seed": 2,
+      "windows": 540,
+      "max_abs_score_diff": 5.004621059789827e-07,
+      "rank_mismatches": 0
+    },
+    {
+      "method": "MLP_local",
+      "seed": 3,
+      "windows": 540,
+      "max_abs_score_diff": 5.004875660574726e-07,
+      "rank_mismatches": 0
+    },
+    {
+      "method": "MLP_local",
+      "seed": 4,
+      "windows": 540,
+      "max_abs_score_diff": 5.004986287637792e-07,
+      "rank_mismatches": 0
+    },
+    {
+      "method": "B3_GB",
+      "seed": "",
+      "windows": 540,
+      "max_abs_score_diff": 5.004738763874153e-07,
+      "rank_mismatches": 0
+    }
+  ],
+  "cases": [
+    {
+      "id": "A_L1_vs_L39",
+      "sample_index": 1
+    },
+    {
+      "id": "B_L10_packet_rate",
+      "sample_index": 655
+    },
+    {
+      "id": "B_L40_packet_rate",
+      "sample_index": 763
+    },
+    {
+      "id": "C_node_failure_SRV-MONITOR",
+      "sample_index": 1326
+    },
+    {
+      "id": "D_DSW-3_miss",
+      "sample_index": 937
+    }
+  ],
+  "labels_read_after_scoring": true,
+  "code": {
+    "scripts/run_p5_explain.py": "aeb46b6b94bc39f3397d86eefdbc0b88bdfbc4df66c02616beae0654bd430c60",
+    "src/smartmall/explain.py": "560acabe27491bf5d67a224908d254904acf7183d095c4644e2e2a7fd1f124d9",
+    "src/smartmall/transfer.py": "86f0bfcb11b7feadb153154ddc96ea4074806acb6bdbcfdcaf44af37d333acfa",
+    "src/smartmall/gnn.py": "9ca11543589ec03b6d10027f63f2e24bd1646dcd10c396bd6868f2d96a6f6834",
+    "scripts/run_p4_transfer.py": "bf9da7aeca67536261393f2a518ecf9e5d37688f6a001172e7ff424dae784883",
+    "scripts/run_p4_baselines.py": "41c1a0316b77744e09035b52f7e7e98847e7d9f6f1332385ad15f357ca847cdc"
+  },
+  "environment": {
+    "python": "3.12.15",
+    "numpy": "2.5.4",
+    "torch": "2.14.1+cpu",
+    "scikit-learn": "1.9.1"
+  },
+  "wall_seconds": 54,
+  "files": {
+    "CASES.md": "8a9bfd33b6b5d612752baced711b289a7240c1928f42a50b1faba3f3eebdd969",
+    "injected_fault.csv": "b52d8e7d11ff567ae8d0c97c9126d777abbdbd27a8e274e1f40b98f1745aa71a",
+    "measured.csv": "b618abed7238675227c736032c411d1152cac4a0b0f35433b68fc1faf1b81265",
+    "realism.csv": "c300a8cc95430e6623cea671eff80d872a3617792c52c46505d83d529f1a8eb3",
+    "scores.csv": "c8fc33465d56b7b89011ff92700de575babb84ed3ca138daf40ac70cb2e4dbcc",
+    "verification.csv": "5118c0686b435daa8ac8256e4c918fd484bf57b55af23db5106dff5fd0e26108"
+  }
+}

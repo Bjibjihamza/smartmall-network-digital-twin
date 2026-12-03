@@ -1,0 +1,129 @@
+{
+  "contract": "p5-explain-cases-v1",
+  "status": "Case set and perturbations fixed on 2026-12-03 before any perturbed score was computed. Cases were picked from the saved transfer predictions (per_sample_scores.csv, window_metrics.csv) of p4-transfer-v5.",
+  "frozen_inputs": {
+    "transfer_contract": "configs/p4_transfer_small_large.json",
+    "transfer_contract_sha256": "b6a379265a5732c3aadf9b46820cc0faf06b2a39861e5d47dcda16f665da43b8",
+    "transfer_protocol_sha256": "85d04e2e9f604311ef219fcb1ec126765a6592f8ce09683f2458bc80a1829c2d",
+    "transfer_run_manifest": "data/results/p4_transfer_v5/small_dataset_v2__to__dataset-large-phase4c-final/run_manifest.json",
+    "transfer_run_manifest_sha256": "4d1287fdce27f7f280fbec50f4b1b6e8314b32a98ad7ae59eb4906aac062cee9",
+    "code": {
+      "scripts/run_p4_transfer.py": "bf9da7aeca67536261393f2a518ecf9e5d37688f6a001172e7ff424dae784883",
+      "src/smartmall/transfer.py": "86f0bfcb11b7feadb153154ddc96ea4074806acb6bdbcfdcaf44af37d333acfa",
+      "src/smartmall/gnn.py": "9ca11543589ec03b6d10027f63f2e24bd1646dcd10c396bd6868f2d96a6f6834",
+      "scripts/run_p4_baselines.py": "41c1a0316b77744e09035b52f7e7e98847e7d9f6f1332385ad15f357ca847cdc"
+    }
+  },
+  "models": {
+    "source": "p4-transfer-v5: fitted only on SMALL, applied to LARGE",
+    "checkpoints": "none saved: the transfer run kept scores, not weights. Each model is refitted with the frozen selected configuration, all SMALL training windows and the same seed (GCN and MLP_local seeds 0-4, B3_GB v1 seed), then its scores on all 540 LARGE active windows are compared with the saved ones before any case is explained.",
+    "verification": {"max_abs_score_diff": 1e-6, "saved_score_decimals": 6, "ranks_must_match": true},
+    "methods": ["GCN", "MLP_local", "B3_GB"]
+  },
+  "evidence_operations": {
+    "zero_value": "the measured value is set to 0 (delta = 0 - warm-up mean); mask unchanged",
+    "no_change": "delta set to 0 (value = warm-up mean, as in a healthy window); mask unchanged",
+    "unobserved": "value 0 and mask 0, as the exporter writes a missing measurement (same rule as the v4 packet-rate ablation)",
+    "swap_links": "the measured rows of two links and their interface ends (end 0 with end 0, end 1 with end 1) are exchanged",
+    "rate_features": {"end": ["rx_mbps", "tx_mbps", "rx_pps", "tx_pps"], "link": ["end_pps_min", "end_pps_max", "end_mbps_min", "end_mbps_max"]},
+    "pps_features": {"end": ["rx_pps", "tx_pps"], "link": ["end_pps_min", "end_pps_max"]},
+    "probe_features": {"dev": ["probe_reachable_fraction", "probe_effective_loss_pct", "probe_mean_rtt_ms"]},
+    "scope": "only the case window is changed; training data, standardization statistics and the propagation operator are untouched"
+  },
+  "realism": {
+    "automatic": "every changed element is checked against the unperturbed LARGE inputs and the SMALL training inputs: is each value inside the observed range of that feature, and does the element's mask pattern occur anywhere?",
+    "manual": "each perturbation also carries a physical-consistency note; a perturbation is flagged unrealistic when the note says the combined input cannot come from one real network state"
+  },
+  "cases": [
+    {
+      "id": "A_L1_vs_L39",
+      "sample_index": 1,
+      "why": "LINK_FAILURE:L1 window where the transferred GCN ranks L39 first on all 5 seeds while MLP_local and B3_GB rank L1 first",
+      "watch": ["L1", "L39", "L3", "L40", "DSW-2"],
+      "perturbations": [
+        {"id": "residual_to_zero", "op": "zero_value", "links": ["L39"], "features": "rate_features",
+         "tests": "the residual rate left on L39 (0.06 Mb/s, about 12 pkt/s) is the only measured difference between the twins",
+         "physical_note": "L39 and L1 then both read 0 on every rate counter: this is what a double failure (L1 and L39) measures, not either single fault",
+         "unrealistic": false},
+        {"id": "swap_twins", "op": "swap_links", "links": ["L1", "L39"],
+         "tests": "moves the residual from L39 to L1; LINK_FAILURE:L39 measures a residual on L1 (audit: 0.14 Mb/s)",
+         "physical_note": "close to a measured L39 failure, but the swapped residual (12 pkt/s) is not the exact L39-failure value",
+         "unrealistic": false}
+      ]
+    },
+    {
+      "id": "B_L10_packet_rate",
+      "sample_index": 655,
+      "why": "LINK_FAILURE:L10 window ranked first by all three methods (GCN on 3 of 5 seeds); L10 carries no data flow, so its loss shows almost only in packet rate (-4.84 pkt/s, -0.01 Mb/s)",
+      "watch": ["L10", "L40", "DSW-3", "SW-RETAIL-A"],
+      "perturbations": [
+        {"id": "target_pps_unobserved", "op": "unobserved", "links": ["L10"], "features": "pps_features",
+         "tests": "removes the packet-rate measurement of L10 and its two ends",
+         "physical_note": "a counter gap: occurs when a poll fails; Mb/s stays observed",
+         "unrealistic": false},
+        {"id": "target_pps_no_change", "op": "no_change", "links": ["L10"], "features": "pps_features",
+         "tests": "L10 packet rate as in warm-up",
+         "physical_note": "a down link that keeps its warm-up packet rate is impossible; Mb/s on L10 was already near 0",
+         "unrealistic": true},
+        {"id": "all_pps_unobserved", "op": "unobserved", "links": "all", "features": "pps_features",
+         "tests": "inference-time version of the v4 packet-rate ablation (the model is not refitted)",
+         "physical_note": "every packet counter missing in one window while every byte counter is present: not seen in either dataset",
+         "unrealistic": true}
+      ]
+    },
+    {
+      "id": "B_L40_packet_rate",
+      "sample_index": 763,
+      "why": "LINK_FAILURE:L40 window ranked first by all three methods (GCN on 4 of 5 seeds); L40 is the standby uplink of SW-SERVICES and its loss shows in packet rate (-5.84 pkt/s, -0.01 Mb/s)",
+      "watch": ["L40", "L10", "DSW-3", "SW-SERVICES"],
+      "perturbations": [
+        {"id": "target_pps_unobserved", "op": "unobserved", "links": ["L40"], "features": "pps_features",
+         "tests": "removes the packet-rate measurement of L40 and its two ends",
+         "physical_note": "a counter gap: occurs when a poll fails; Mb/s stays observed",
+         "unrealistic": false},
+        {"id": "target_pps_no_change", "op": "no_change", "links": ["L40"], "features": "pps_features",
+         "tests": "L40 packet rate as in warm-up",
+         "physical_note": "a down link that keeps its warm-up packet rate is impossible",
+         "unrealistic": true},
+        {"id": "all_pps_unobserved", "op": "unobserved", "links": "all", "features": "pps_features",
+         "tests": "inference-time version of the v4 packet-rate ablation (the model is not refitted)",
+         "physical_note": "every packet counter missing in one window while every byte counter is present: not seen in either dataset",
+         "unrealistic": true}
+      ]
+    },
+    {
+      "id": "C_node_failure_SRV-MONITOR",
+      "sample_index": 1326,
+      "why": "NODE_FAILURE:SRV-MONITOR window (host): the transferred GCN ranks the host first on 3 of 5 seeds, B3_GB ranks it second behind its access link L43",
+      "watch": ["SRV-MONITOR", "L43", "SW-SERVICES", "SRV-DNS"],
+      "perturbations": [
+        {"id": "probe_unobserved", "op": "unobserved", "devices": ["SRV-MONITOR"], "features": "probe_features",
+         "tests": "removes the reachability probe evidence (G1) of the host",
+         "physical_note": "a probe gap: occurs in the data when a probe round is lost",
+         "unrealistic": false},
+        {"id": "access_link_no_change", "op": "no_change", "links": ["L43"], "features": "rate_features",
+         "tests": "the access link keeps its warm-up traffic",
+         "physical_note": "an unreachable host whose only link keeps carrying its 5 Mb/s is impossible",
+         "unrealistic": true}
+      ]
+    },
+    {
+      "id": "D_DSW-3_miss",
+      "sample_index": 937,
+      "why": "NODE_FAILURE:DSW-3 window missed by all three methods; DSW-3 is the standby core switch: no probes target switches and it carries no data flow in warm-up",
+      "watch": ["DSW-3", "L2", "L3", "L10", "L15", "L25", "L30", "L40"],
+      "perturbations": [
+        {"id": "incident_links_no_change", "op": "no_change", "links": ["L2", "L3", "L10", "L15", "L25", "L30", "L40"], "features": "rate_features",
+         "tests": "removes the only evidence: the small packet-rate loss (about 2 pkt/s) on each link of DSW-3",
+         "physical_note": "a failed switch whose links keep their packet rate is impossible",
+         "unrealistic": true},
+        {"id": "keep_L3_only", "op": "no_change", "links": ["L2", "L10", "L15", "L25", "L30", "L40"], "features": "rate_features",
+         "tests": "leaves the loss on L3 only: do the models treat 'every link of one switch lost packets' differently from one link losing packets?",
+         "physical_note": "measures like a failure of L3 alone (a link without data flow); realistic, but a different incident",
+         "unrealistic": false}
+      ]
+    }
+  ],
+  "output": "data/results/p5_explain_v1/small_dataset_v2__to__dataset-large-phase4c-final/",
+  "out_of_scope": ["viewer", "GraphSAGE", "deeper GCNs", "refitting on LARGE", "gradient or attention attributions"]
+}
