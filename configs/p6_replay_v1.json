@@ -1,0 +1,103 @@
+{
+  "contract": "p6-replay-v1",
+  "purpose": "Read-only incident replay of the five frozen P5 cases. Recorded windows only; no model runs in the viewer.",
+  "sources": {
+    "topology": "topologies/large.json",
+    "p5_contract": "configs/p5_explain_cases.json",
+    "p5_run_manifest": "data/results/p5_explain_v1/small_dataset_v2__to__dataset-large-phase4c-final/run_manifest.json",
+    "p5_run_manifest_sha256": "8a74e0e12f5c13b33583f5c46f0efd14806b51301cd8004aff67abfbc8436722",
+    "transfer_run_manifest": "data/results/p4_transfer_v5/small_dataset_v2__to__dataset-large-phase4c-final/run_manifest.json",
+    "export": "data/interim/graph_tensors/dataset-large-phase4c-final/G1_G2__recorded"
+  },
+  "output": "viewer/p6_replay/data",
+  "default_case": "B_L40_packet_rate",
+  "neutral_forbidden_regex": "\\b(fail\\w*|fault\\w*|inject\\w*|target\\w*|miss|missed|hit|hits|cause\\w*|culprit|broken|down|ground truth)\\b",
+  "cases": [
+    {
+      "p5_case": "B_L40_packet_rate",
+      "title": "Standby uplink",
+      "description": "One link that carried no data flow during warm-up now reads 0 on every counter (about -6 pkt/s). Most other links show small packet-rate rises; device byte totals barely move."
+    },
+    {
+      "p5_case": "B_L10_packet_rate",
+      "title": "Second standby uplink",
+      "description": "One link that carried no data flow during warm-up now reads 0 on every counter (about -5 pkt/s). Most other links show small packet-rate rises; device byte totals barely move."
+    },
+    {
+      "p5_case": "A_L1_vs_L39",
+      "title": "Primary path traffic shift",
+      "description": "A link that carried a 5 Mb/s flow now reads 0. A second link in series lost the same flow but keeps a small remaining rate, and two alternate links each gained about 5 Mb/s."
+    },
+    {
+      "p5_case": "C_node_failure_SRV-MONITOR",
+      "title": "Server unreachable",
+      "description": "Probes to one server get no answer and its only link reads 0 (-5.2 Mb/s); the links to the two other servers each gained about 5 Mb/s. Three other hosts answered 2 of 3 probes."
+    },
+    {
+      "p5_case": "D_DSW-3_miss",
+      "title": "Faint loss on seven links",
+      "description": "Seven links now read 0 on every counter. Each carried only about 2 pkt/s during warm-up, so no data flow and no probe result changed."
+    }
+  ],
+  "perturbations": {
+    "A_L1_vs_L39/residual_to_zero": {
+      "label": "L39 remaining rate set to 0",
+      "explanation": "Both links then read 0 on every rate counter. That can be measured, but it no longer matches the recorded window."
+    },
+    "A_L1_vs_L39/swap_twins": {
+      "label": "L1 and L39 measurements exchanged",
+      "explanation": "Close to another recorded window; the exchanged remaining rate (12 pkt/s) is not an exact recorded value."
+    },
+    "B_L10_packet_rate/target_pps_unobserved": {
+      "label": "L10 packet counters marked missing",
+      "explanation": "Packet counters missing while byte counters are present on the same interface never occurs in either dataset, so the models extrapolate."
+    },
+    "B_L10_packet_rate/target_pps_no_change": {
+      "label": "L10 packet rate set to its warm-up level",
+      "explanation": "A link whose counters read 0 cannot keep its warm-up packet rate: this input is not a consistent network state."
+    },
+    "B_L10_packet_rate/all_pps_unobserved": {
+      "label": "Every packet counter marked missing",
+      "explanation": "Every packet counter missing while every byte counter is present is not seen in either dataset."
+    },
+    "B_L40_packet_rate/target_pps_unobserved": {
+      "label": "L40 packet counters marked missing",
+      "explanation": "Packet counters missing while byte counters are present on the same interface never occurs in either dataset, so the models extrapolate."
+    },
+    "B_L40_packet_rate/target_pps_no_change": {
+      "label": "L40 packet rate set to its warm-up level",
+      "explanation": "A link whose counters read 0 cannot keep its warm-up packet rate: this input is not a consistent network state."
+    },
+    "B_L40_packet_rate/all_pps_unobserved": {
+      "label": "Every packet counter marked missing",
+      "explanation": "Every packet counter missing while every byte counter is present is not seen in either dataset."
+    },
+    "C_node_failure_SRV-MONITOR/probe_unobserved": {
+      "label": "SRV-MONITOR probe results marked missing",
+      "explanation": "Probe gaps occur in the recorded data, so this input is realistic."
+    },
+    "C_node_failure_SRV-MONITOR/access_link_no_change": {
+      "label": "L43 traffic set to its warm-up level",
+      "explanation": "A server that probes cannot reach while its only link keeps its traffic is not a consistent network state."
+    },
+    "D_DSW-3_miss/incident_links_no_change": {
+      "label": "Packet-rate loss on all seven links set to warm-up level",
+      "explanation": "This removes every measured change: the result is a quiet window, not a variant of the recorded one."
+    },
+    "D_DSW-3_miss/keep_L3_only": {
+      "label": "Packet-rate loss kept on L3 only",
+      "explanation": "Resembles a window where only L3 lost packets: a realistic input, but a different situation."
+    }
+  },
+  "change_thresholds": {
+    "link_mbps": 0.5,
+    "device_mbps": 0.5
+  },
+  "change_states": {
+    "silent_link": "link reads 0 on every rate counter and was active during warm-up",
+    "link_mbps_drop": "link lost at least 0.5 Mb/s",
+    "link_mbps_rise": "link gained at least 0.5 Mb/s",
+    "probe_loss": "host answered fewer probes than during warm-up",
+    "device_mbps_change": "device byte total moved by at least 0.5 Mb/s"
+  }
+}

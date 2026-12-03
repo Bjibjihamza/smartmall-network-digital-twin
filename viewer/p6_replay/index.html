@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartMall incident replay (P6 v1)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>SmartMall incident replay</h1>
+    <p class="notice" id="notice"></p>
+  </div>
+  <nav class="cases" id="case-bar" aria-label="Recorded windows"></nav>
+</header>
+
+<main class="layout">
+  <section class="stage">
+    <div class="case-head">
+      <h2 id="case-title"></h2>
+      <p id="case-desc"></p>
+      <p class="meta" id="case-meta"></p>
+    </div>
+    <div class="diagram-wrap">
+      <svg id="diagram" role="img" aria-label="Physical network diagram"></svg>
+    </div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <aside class="panels">
+    <section class="layer layer-measured" id="layer-measured" data-layer="measured">
+      <div class="layer-tag">Layer 1 · Measured telemetry</div>
+      <div id="measured-body"></div>
+    </section>
+
+    <section class="layer layer-model" id="layer-model" data-layer="model">
+      <div class="layer-tag">Layer 2 · Model rankings <span class="sub">saved model scores, not probabilities of a fault</span></div>
+      <div class="controls">
+        <label>Input
+          <select id="pert-select"></select>
+        </label>
+        <div class="tabs" id="method-tabs" role="tablist"></div>
+      </div>
+      <div id="realism"></div>
+      <div id="model-body"></div>
+    </section>
+
+    <section class="layer layer-truth" id="layer-truth" data-layer="truth">
+      <div class="layer-tag">Layer 3 · Injected fault (ground truth)</div>
+      <div id="truth-body"></div>
+    </section>
+  </aside>
+</main>
+
+<script src="data/bundle.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

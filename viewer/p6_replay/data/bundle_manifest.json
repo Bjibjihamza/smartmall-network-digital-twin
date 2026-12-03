@@ -1,0 +1,21 @@
+{
+  "contract": "p6-replay-v1",
+  "contract_sha256": "595a7e372d5c33fd83f5df90dec33019c3543b74e137ebc615eb35f0a6b84b1b",
+  "inputs": {
+    "topology": "a000646ed532711da95d81ac50bf40cec2e6b0bfd68d9abf77c7569eb5684d6a",
+    "p5_contract": "87e2253801426b625b4dd82192c1855c54f3be92075a2a9ed32746f2852bc9ab",
+    "p5_run_manifest": "8a74e0e12f5c13b33583f5c46f0efd14806b51301cd8004aff67abfbc8436722",
+    "transfer_run_manifest": "4d1287fdce27f7f280fbec50f4b1b6e8314b32a98ad7ae59eb4906aac062cee9",
+    "v5 per_sample_scores.csv": "52cfcea0429124cb88dd575be9d6797fa08a03991108bf328cd0120091a8a9b0",
+    "LARGE export manifest": "1c93226ad3020e5e3318cd49a6ed4b1f0b127640fb32f7cd375454b4aabc4920"
+  },
+  "code": {
+    "scripts/build_p6_replay_bundle.py": "7a5f92d086baa27f6585ec680757337ea24b3aacf87c936cb13d29ae33edd7f8",
+    "src/smartmall/explain.py": "560acabe27491bf5d67a224908d254904acf7183d095c4644e2e2a7fd1f124d9",
+    "src/smartmall/benchmark.py": "d8c27bebdbfc9e2ec1d1c21668e0e2f9a2a4bbf2dc4b83bac8f280f218bf0ef2"
+  },
+  "files": {
+    "bundle.json": "83387b43da17c8b9dd4c58526ebae4c20b2ae12112d8d6021ccda36ca95d283a",
+    "bundle.js": "4659cbf6ecfb6c6de9418f390b4f6a5415ae2132d37b005c93c9d5368d17d648"
+  }
+}
