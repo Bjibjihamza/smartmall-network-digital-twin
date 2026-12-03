@@ -6,6 +6,17 @@ The repository keeps **results only**:
 |---|---|---|
 | `processed/small_dataset_v2/` | **Validated SMALL dataset**: 165 experiments, 1,431 windows. See `docs/small/SMALL_DATASET_CARD.md` | `scripts/build_small_dataset.py` |
 | `processed/dataset-large-phase4c-final/` | **Validated LARGE dataset**: 225 experiments, 2,025 windows, 19/19 quality checks. See `report.md` inside and the [production final report](validation/linux_migration/smartmallVX/production/final/README.md) | `scripts/build_small_dataset.py --topology topologies/large.json` |
+| `processed/*/feature_dictionary_v3.csv` | v2 dictionary plus explicit feature groups (G1/G2/G3) and the P3 step 1 reclassifications; the v2 file is unchanged | `scripts/build_feature_dictionary_v3.py` |
+| `splits/<dataset>/` | Experiment-level split manifests S1 repetition, S2 severity, S3 location, with coverage report `SPLITS_REPORT.md` | `scripts/build_split_manifests.py` |
+| `splits/<dataset>/S3_grouped_G1G2/` | Separate outer split: S3 with targets that share an official G1+G2 structural set held out together | `scripts/build_eval_meta.py` |
+| `eval_meta/<dataset>/` | Evaluation metadata, never a model input: rule-based observability per sample (G1, G1+G2), structural candidate sets per experiment, empirical similarity, inner-validation assignments, `EVAL_REPORT.md` | `scripts/build_eval_meta.py` |
+| `results/p4_baselines/<dataset>/<split>/` | P4 baseline results (B0–B3) under contract `p4-baselines-v1` (`docs/graph_ai/P4_BASELINE_CONTRACT.md`): per-sample scores, per-fold metrics, inner selections, `RESULTS.md`, `run_manifest.json` with input/code hashes | `scripts/run_p4_baselines.py` |
+| `results/p4_baselines_v2/<dataset>/<split>/` | P4 baselines under contract `p4-baselines-v2` (`docs/graph_ai/P4_LOCATION_SPLITS_PROTOCOL.md`): S1, S3_location, S3_grouped_G1G2 with the F0_freq prior, breakouts, scorability, `COMPARISON.md`; the v1 S1 run is left untouched and reproduced exactly | `scripts/run_p4_location.py` |
+| `results/p4_gnn_v3/<dataset>/` | P4 GNN benchmark under contract `p4-gnn-v3` (`docs/graph_ai/P4_GNN_PROTOCOL.md`): plain-PyTorch GCN vs matched local MLP vs B3_GB (v2 rows) vs the K0_kind prior on recorded G1+G2, S1 / S3_location / S3_grouped_G1G2; per-window metrics, breakouts, paired differences, `RESULTS.md`, `run_manifest.json`; the v1 and v2 runs are read only | `scripts/run_p4_gnn.py` |
+| `results/p4_gnn_v3_audit/<dataset>/` | Diagnostic audit of SMALL v3 `S3_grouped_G1G2` outer fold 1 from saved predictions (by target and seed, inner-validation vs outer-test target groups, selection gap); the v3 results are read only | `scripts/audit_small_grouped_fold1.py` |
+| `results/p4_gnn_v4_large/<dataset>/` | LARGE within-topology GNN benchmark under contract `p4-gnn-v4-large` (`docs/graph_ai/P4_GNN_LARGE_PROTOCOL.md`): GCN, local MLP, B3_GB, K0_kind on recorded G1+G2, S1 / S3_location / S3_grouped_G1G2 (5 folds), paired differences, per-target results, packet-rate ablation; job checkpoints in `interim/p4_dev/gnn_v4_large/`. Frozen; interpretation notes in `docs/graph_ai/P4_GNN_LARGE_RESULTS.md` | `scripts/run_p4_gnn_large.py` |
+| `results/p4_gnn_v4_audit/<dataset>/` | Read-only audit of L1/L39 traffic direction in LARGE from saved telemetry, export deltas and saved v4 predictions | `scripts/audit_large_l1_l39.py` |
+| `results/p4_transfer_v5/<source>__to__<target>/` | SMALL → LARGE transfer under contract `p4-transfer-v5-small-to-large` (`docs/graph_ai/P4_TRANSFER_PROTOCOL.md`): GCN, local MLP, B3_GB, K0_kind fitted and selected on SMALL only, scored on every LARGE active window, with compatibility and permutation checks, paired differences by family and kind, and the frozen within-LARGE v4 results as a separate reference | `scripts/run_p4_transfer.py` |
 | `validation/` | Validation and production evidence summaries (reports, checks, analyses, checksums) for each LARGE phase and environment | phase scripts and operators |
 | `catalog/small_v1_inventory.csv` | Role of every raw experiment folder (dataset, pilot, smoke test, failed run…) | `scripts/catalog_small_data.py` |
 | `catalog/SHA256SUMS` | SHA-256 of every evidence file (raw, campaigns, audits, processed) | `scripts/catalog_small_data.py` |
@@ -53,4 +64,6 @@ locally. Move them to the same paths in the archive, then re-run `scripts/catalo
   verdicts are in each campaign's `manifest.json`. All later campaigns also keep `audits_at_collection/`.
 - **Transient outputs**: use `data/interim/` (git-ignored) or a temporary directory, for example
   `--raw-root /tmp/smoke` for `scripts/run_small_scenario.py`.
+- **Training tensors** are regenerated, not committed: `scripts/export_graph_tensors.py` writes them to
+  `data/interim/graph_tensors/<dataset>/<profile>__<availability>/`; a repeated export is byte-identical.
 - **Line endings**: `.gitattributes` keeps `data/**` byte-exact (`-text`).

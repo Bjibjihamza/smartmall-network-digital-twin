@@ -1,0 +1,65 @@
+{
+  "contract": "p4-transfer-v5-small-to-large",
+  "frozen": "2026-12-03, before any transfer score on LARGE was computed",
+  "document": "docs/graph_ai/P4_TRANSFER_PROTOCOL.md",
+  "source": {"dataset": "small_dataset_v2", "export": "data/interim/graph_tensors/small_dataset_v2/G1_G2__recorded"},
+  "target": {"dataset": "dataset-large-phase4c-final", "export": "data/interim/graph_tensors/dataset-large-phase4c-final/G1_G2__recorded"},
+  "profile": {"name": "G1+G2", "availability": "recorded", "ambiguity_set": "set_device_G1G2"},
+  "frozen_inputs": {
+    "small_v3": {
+      "config": "configs/p4_gnn_small.json", "config_sha256": "943ac0552b1bbfab7ca13c593a73d6471665b830b0f3462e39d08f6a3ee3a1af",
+      "models": "src/smartmall/gnn.py", "models_sha256": "9ca11543589ec03b6d10027f63f2e24bd1646dcd10c396bd6868f2d96a6f6834",
+      "run_manifest": "data/results/p4_gnn_v3/small_dataset_v2/run_manifest.json",
+      "run_manifest_sha256": "ac373dafce59daa81fd75ed464a5d8bfd9862185da8f9a6f6747e9a6f89c8c23"
+    },
+    "large_v4": {
+      "config": "configs/p4_gnn_large.json", "config_sha256": "9db19058e1f8df586dffa3131c6d76748aa0649bfb70ff9a5a71c3a2eebde803",
+      "document_sha256": "613a6eeaddb19345b70196ad956cb75c6d65832c33974dbec610034d7f6fd0fb",
+      "runner": "scripts/run_p4_gnn_large.py", "runner_sha256": "4dd0dff8816fb1b3f7c729a2fc3730110a7b766c0677ec9c519ac9f62e574c83",
+      "run_manifest": "data/results/p4_gnn_v4_large/dataset-large-phase4c-final/run_manifest.json",
+      "run_manifest_sha256": "876bda19690bf9c69c153bd525e8d919ded34a5046c3f9b661348de27f3ad02c"
+    },
+    "v1_code": {
+      "scripts/run_p4_baselines.py": "41c1a0316b77744e09035b52f7e7e98847e7d9f6f1332385ad15f357ca847cdc",
+      "src/smartmall/benchmark.py": "d8c27bebdbfc9e2ec1d1c21668e0e2f9a2a4bbf2dc4b83bac8f280f218bf0ef2"
+    },
+    "rule": "read only; the runner stops if any pinned file or any file listed in the v3 or v4 run manifest changed"
+  },
+  "compatibility_checks": [
+    "same export format, profile, availability policy, baseline policy and exporter code hashes",
+    "same feature names in the same order for device, interface_end and link blocks; same units in feature_dictionary_v3 (link summaries are min/max over ends of rx+tx pps and Mbps, same exporter code)",
+    "masks are booleans with the same meaning (value recorded AND warm-up reference available)",
+    "node_kind codes switch 0, host 1, link 2 in both exports",
+    "the model input width is the same (39 node features; the same B3 row width) and no input column encodes a candidate identity or index",
+    "every model ranks all 78 LARGE candidates: scores are permutation-equivariant under a random relabelling of the LARGE candidates (checked at run time)",
+    "LARGE inputs are built from a copy of the export with every label field removed (a label read raises)"
+  ],
+  "families": {
+    "rule": "score LARGE active windows whose fault family occurs among SMALL active training windows",
+    "common": ["LINK_BANDWIDTH", "LINK_DELAY", "LINK_FAILURE", "LINK_LOSS", "NODE_FAILURE", "SWITCH_BLACKHOLE"],
+    "family_kind_pairs_in_both": ["LINK_BANDWIDTH/link", "LINK_DELAY/link", "LINK_FAILURE/link", "LINK_LOSS/link",
+                                  "NODE_FAILURE/host", "NODE_FAILURE/switch", "SWITCH_BLACKHOLE/switch"]
+  },
+  "fitting": {
+    "data": "SMALL only: all 165 SMALL experiments (954 windows). No LARGE label, result or dataset-wide statistic is used in fitting, preprocessing or selection",
+    "preprocessing": "standardization statistics of the node input (observed values per feature) fitted on the SMALL fitting samples and applied unchanged to LARGE; B3_GB uses unstandardized deltas as in v1",
+    "causal_features": "LARGE deltas are the existing export deltas: value minus the mean of the experiment's own 3 known-normal warm-up windows (export baseline_policy); this is the only use of LARGE warm-up windows",
+    "graph": "the GCN is trained with A_hat of the SMALL incidence graph and applied with A_hat of the LARGE incidence graph (structure only, no data statistics)",
+    "selection_folds": "the 5 outer folds of SMALL S3_grouped_G1G2 (data/splits/small_dataset_v2/S3_grouped_G1G2/splits.csv): each config is fitted on 4 folds and validated on the held-out one; standardization fitted on the fitting part only",
+    "selection_rule": "GCN and MLP_local: highest pooled validation MRR over the 5 folds, mean over selection seeds [0, 1, 2], ties -> first grid point; B3_GB: the frozen v1 select() on the same 5 folds (localization MRR; its detection threshold is recorded and not used)",
+    "thresholds": "none used: every method is evaluated as a ranking",
+    "final_fit": "selected config refitted on all SMALL windows: GCN and MLP_local with outer seeds [0, 1, 2, 3, 4] (scores are per-seed, metrics averaged over seeds per window); B3_GB with the v1 seed",
+    "K0_kind": "floor: n_k from SMALL active targets, N_k = LARGE candidates of kind k"
+  },
+  "models": "GCN and MLP_local exactly as p4-gnn-v3 (src/smartmall/gnn.py, same architecture, budget and grid); B3_GB exactly as v1 (scripts/run_p4_baselines.py B3, GB grid)",
+  "evaluation": {
+    "windows": "all LARGE active windows of common families (540); pessimistic ties; exact Top-1, Top-3, MRR",
+    "breakouts": ["all_active", "family_<F> for each common family", "kind_switch", "kind_host", "kind_link",
+                  "mixed_host_link", "ambiguous", "unambiguous", "ping_missed_rate_flagged",
+                  "DSW-3 (NODE_FAILURE:DSW-3 and SWITCH_BLACKHOLE:DSW-3), also each separately"],
+    "paired": "GCN - MLP_local and GCN - B3_GB (and GCN - K0_kind) on the same windows, per breakout: delta Top-1, delta MRR, windows better / equal / worse",
+    "reference": "within-LARGE v4 results (frozen) on the same windows, per split pooled over folds, shown separately and never mixed into the transfer numbers"
+  },
+  "output": "data/results/p4_transfer_v5/small_dataset_v2__to__dataset-large-phase4c-final/",
+  "out_of_scope": ["GraphSAGE", "deeper GCNs or a new grid", "fine-tuning on LARGE", "G1 and G1+G2+G3 profiles", "detection", "family classification"]
+}
