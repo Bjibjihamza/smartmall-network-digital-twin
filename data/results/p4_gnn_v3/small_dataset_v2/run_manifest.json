@@ -1,0 +1,341 @@
+{
+  "contract": "p4-gnn-v3",
+  "contract_sha256": "943ac0552b1bbfab7ca13c593a73d6471665b830b0f3462e39d08f6a3ee3a1af",
+  "contract_doc_sha256": "6c6be26705818556679faad5a099ec6006b4f6a3545777cbf223063affd18b08",
+  "splits": [
+    "S1_repetition",
+    "S3_location",
+    "S3_grouped_G1G2"
+  ],
+  "profile": "G1+G2",
+  "frozen_baselines": {
+    "v1": {
+      "config": "configs/p4_baselines_small_S1.json",
+      "config_sha256": "fefe86a8b575a2cd6dd08c664cd80bbed358fc0a434cac1c9786f31d71dc12e6",
+      "run_manifest": "data/results/p4_baselines/small_dataset_v2/S1_repetition/run_manifest.json",
+      "run_manifest_sha256": "691a12b61c2c2e42b5acf66782239f7496fe1c7a16763f54e099281f55798f62"
+    },
+    "v2": {
+      "config": "configs/p4_baselines_small_location.json",
+      "config_sha256": "7bc2c1d1e79c4ddfdb3c94bc9bb3af389370855a8eaa64db81531354eebe33d0",
+      "runner": "scripts/run_p4_location.py",
+      "runner_sha256": "a501c8e594c5177ac5e050491bc6c9e277df12b750a386252dbe9d8708dffabb",
+      "run_manifest_sha256": {
+        "S1_repetition": "d7352c89df408b57442eb3e36a09a9a666106d340f37e326fd4eae4a8b39f2f8",
+        "S3_location": "479babaaba4cde52b0c5bee4a13e8eaf0a664dc35ad22e3cdada6016a47867e0",
+        "S3_grouped_G1G2": "e0aab4ba334657e3f0b6e65c293fb30cb71d262b853778249c087266ae408e52"
+      }
+    },
+    "rule": "read only. B3_GB (G1+G2) and B2_tomography (pair_G1) per-window scores are read from the v2 per_sample_scores.csv of each split after checking the v2 run manifest hash and its file hashes; nothing in data/results/p4_baselines* is written"
+  },
+  "inputs": {
+    "G1+G2 export manifest": "a7798c019c651fb18cd0cd5c288dad5f5027c9c851d4887d917eda76eaba26ce",
+    "G1+G2 labels manifest": "da67da42b459d844c90389aa7bd869f6f60bdce910074b6b03cd1d243e61a8c2",
+    "splits.csv": "0c57f1aff85073a8b5298bcc734f790789e408179cc14bd1224a1ab208254845",
+    "S3_grouped_G1G2 splits.csv": "a447b7c36d79798b7b7e57a1de6f2579ba53b40f235a5c752168b96f661af21a",
+    "inner_validation.csv": "af08cc78ba4c10ded39d2fd4348665dcfe841decc38c9ec27d71596677a98170",
+    "experiment_eval.csv": "53315a8a69f686fecc72e0df8bbd9eda38fa7901e434ab4f47548fee83d51bd4",
+    "eval_manifest.json": "b74df9686728b3594be08de8919f537b2ff91883f9392e573db93ec8656f0e91",
+    "v2 S1_repetition per_sample_scores.csv": "f8585a4dce91961572eed72730cca008ce77a39b59c8034289ab96d578d1cc6a",
+    "v2 S3_location per_sample_scores.csv": "2a32f06c61a3a39645940946e702f9a68576098e1f1c5c0de1db187e45e7cb91",
+    "v2 S3_grouped_G1G2 per_sample_scores.csv": "6248a0b4a882425e240228a09d4f39a53bd7e7f77ef4ac08521222201a8c1a1a"
+  },
+  "code": {
+    "scripts/run_p4_gnn.py": "b3ba33db0200d53ef60d0712809e2e228fcf087e185b6f57664de7c433f181ec",
+    "src/smartmall/gnn.py": "9ca11543589ec03b6d10027f63f2e24bd1646dcd10c396bd6868f2d96a6f6834",
+    "src/smartmall/benchmark.py": "d8c27bebdbfc9e2ec1d1c21668e0e2f9a2a4bbf2dc4b83bac8f280f218bf0ef2",
+    "scripts/run_p4_location.py": "a501c8e594c5177ac5e050491bc6c9e277df12b750a386252dbe9d8708dffabb",
+    "scripts/run_p4_baselines.py": "41c1a0316b77744e09035b52f7e7e98847e7d9f6f1332385ad15f357ca847cdc"
+  },
+  "environment": {
+    "python": "3.12.15",
+    "numpy": "2.5.4",
+    "torch": "2.14.1+cpu",
+    "scikit-learn": "1.9.1"
+  },
+  "seeds": {
+    "selection": [
+      0,
+      1,
+      2
+    ],
+    "outer": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "determinism": "torch.manual_seed(seed) per fit, float64, torch.use_deterministic_algorithms(True), 1 CPU thread"
+  },
+  "runtime_seconds": 1429,
+  "fold_counts": {
+    "S1_repetition/1": {
+      "train_experiments": 110,
+      "test_experiments": 55,
+      "train_active": 300,
+      "test_active": 150,
+      "test_targets": [
+        "DSW-1",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "PC-ADM",
+        "PC-SHOP",
+        "POS",
+        "SRV-LOCAL",
+        "SW-ADM",
+        "SW-COM"
+      ],
+      "families_absent_from_train": [],
+      "test_target_kinds": {
+        "link": 102,
+        "switch": 36,
+        "host": 12
+      }
+    },
+    "S1_repetition/2": {
+      "train_experiments": 110,
+      "test_experiments": 55,
+      "train_active": 300,
+      "test_active": 150,
+      "test_targets": [
+        "DSW-1",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "PC-ADM",
+        "PC-SHOP",
+        "POS",
+        "SRV-LOCAL",
+        "SW-ADM",
+        "SW-COM"
+      ],
+      "families_absent_from_train": [],
+      "test_target_kinds": {
+        "link": 102,
+        "host": 12,
+        "switch": 36
+      }
+    },
+    "S1_repetition/3": {
+      "train_experiments": 110,
+      "test_experiments": 55,
+      "train_active": 300,
+      "test_active": 150,
+      "test_targets": [
+        "DSW-1",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "PC-ADM",
+        "PC-SHOP",
+        "POS",
+        "SRV-LOCAL",
+        "SW-ADM",
+        "SW-COM"
+      ],
+      "families_absent_from_train": [],
+      "test_target_kinds": {
+        "link": 102,
+        "switch": 36,
+        "host": 12
+      }
+    },
+    "S3_location/1": {
+      "train_experiments": 108,
+      "test_experiments": 57,
+      "train_active": 294,
+      "test_active": 156,
+      "test_targets": [
+        "L5",
+        "L6",
+        "PC-ADM",
+        "SRV-LOCAL"
+      ],
+      "families_absent_from_train": [
+        "LINK_BANDWIDTH"
+      ],
+      "test_target_kinds": {
+        "link": 138,
+        "host": 18
+      }
+    },
+    "S3_location/2": {
+      "train_experiments": 111,
+      "test_experiments": 54,
+      "train_active": 303,
+      "test_active": 147,
+      "test_targets": [
+        "L2",
+        "L3",
+        "PC-SHOP",
+        "SW-ADM"
+      ],
+      "families_absent_from_train": [],
+      "test_target_kinds": {
+        "link": 102,
+        "switch": 36,
+        "host": 9
+      }
+    },
+    "S3_location/3": {
+      "train_experiments": 111,
+      "test_experiments": 54,
+      "train_active": 303,
+      "test_active": 147,
+      "test_targets": [
+        "DSW-1",
+        "L1",
+        "L4",
+        "POS",
+        "SW-COM"
+      ],
+      "families_absent_from_train": [],
+      "test_target_kinds": {
+        "link": 66,
+        "host": 9,
+        "switch": 72
+      }
+    },
+    "S3_grouped_G1G2/1": {
+      "train_experiments": 114,
+      "test_experiments": 51,
+      "train_active": 312,
+      "test_active": 138,
+      "test_targets": [
+        "DSW-1",
+        "L1",
+        "L2"
+      ],
+      "families_absent_from_train": [],
+      "test_target_kinds": {
+        "link": 102,
+        "switch": 36
+      }
+    },
+    "S3_grouped_G1G2/2": {
+      "train_experiments": 111,
+      "test_experiments": 54,
+      "train_active": 300,
+      "test_active": 150,
+      "test_targets": [
+        "L5",
+        "PC-SHOP",
+        "SW-ADM"
+      ],
+      "families_absent_from_train": [
+        "LINK_BANDWIDTH"
+      ],
+      "test_target_kinds": {
+        "link": 105,
+        "switch": 36,
+        "host": 9
+      }
+    },
+    "S3_grouped_G1G2/3": {
+      "train_experiments": 105,
+      "test_experiments": 60,
+      "train_active": 288,
+      "test_active": 162,
+      "test_targets": [
+        "L3",
+        "L4",
+        "L6",
+        "PC-ADM",
+        "POS",
+        "SRV-LOCAL",
+        "SW-COM"
+      ],
+      "families_absent_from_train": [],
+      "test_target_kinds": {
+        "link": 99,
+        "host": 27,
+        "switch": 36
+      }
+    }
+  },
+  "leak_checks": [
+    {
+      "split": "S1_repetition",
+      "outer_fold": "1",
+      "train_test_overlap": 0,
+      "inner_outside_outer_train": 0,
+      "test_targets_faulted_in_train": 13
+    },
+    {
+      "split": "S1_repetition",
+      "outer_fold": "2",
+      "train_test_overlap": 0,
+      "inner_outside_outer_train": 0,
+      "test_targets_faulted_in_train": 13
+    },
+    {
+      "split": "S1_repetition",
+      "outer_fold": "3",
+      "train_test_overlap": 0,
+      "inner_outside_outer_train": 0,
+      "test_targets_faulted_in_train": 13
+    },
+    {
+      "split": "S3_location",
+      "outer_fold": "1",
+      "train_test_overlap": 0,
+      "inner_outside_outer_train": 0,
+      "test_targets_faulted_in_train": 0
+    },
+    {
+      "split": "S3_location",
+      "outer_fold": "2",
+      "train_test_overlap": 0,
+      "inner_outside_outer_train": 0,
+      "test_targets_faulted_in_train": 0
+    },
+    {
+      "split": "S3_location",
+      "outer_fold": "3",
+      "train_test_overlap": 0,
+      "inner_outside_outer_train": 0,
+      "test_targets_faulted_in_train": 0
+    },
+    {
+      "split": "S3_grouped_G1G2",
+      "outer_fold": "1",
+      "train_test_overlap": 0,
+      "inner_outside_outer_train": 0,
+      "test_targets_faulted_in_train": 0
+    },
+    {
+      "split": "S3_grouped_G1G2",
+      "outer_fold": "2",
+      "train_test_overlap": 0,
+      "inner_outside_outer_train": 0,
+      "test_targets_faulted_in_train": 0
+    },
+    {
+      "split": "S3_grouped_G1G2",
+      "outer_fold": "3",
+      "train_test_overlap": 0,
+      "inner_outside_outer_train": 0,
+      "test_targets_faulted_in_train": 0
+    }
+  ],
+  "files": {
+    "fold_metrics.csv": "1947236b2cad0d4d211e2816fee6cdf33fd11e8e344117bdaf32915ffe13b74e",
+    "paired.csv": "befc8657ef37e205b276adc5480e730bc1353b6786921f10fc43a14b2684700c",
+    "per_sample_scores.csv": "4899c00e555c2ebe1063dcedd57afcc2074bf98afd0fe7b9b72b125b31bd61dd",
+    "RESULTS.md": "5a9773c3ceba499647b1c3b256324f613598d35acb326a0057a5f2e53ae6e91e",
+    "selection.csv": "6f80d4687dbc4946a39774a427afda56540e65ded63ccdf70d37258d6bfb5ee9",
+    "training.csv": "e4a0dcb50b6442664793eead87744b6bd76755110ac9ac61fd09efa6739ff8cb",
+    "window_metrics.csv": "b3d687a39bb2444af1820b6ddfd0c02d965af0ebf1a571099ae2103a574a2f6b"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "purpose": "diagnostic audit of SMALL v3 S3_grouped_G1G2 outer fold 1; no refit, v3 results untouched",
+  "inputs": {
+    "v3 run_manifest.json": "ac373dafce59daa81fd75ed464a5d8bfd9862185da8f9a6f6747e9a6f89c8c23",
+    "v2 S3_grouped_G1G2 run_manifest.json": "e0aab4ba334657e3f0b6e65c293fb30cb71d262b853778249c087266ae408e52",
+    "S3_grouped_G1G2 splits.csv": "a447b7c36d79798b7b7e57a1de6f2579ba53b40f235a5c752168b96f661af21a",
+    "inner_validation.csv": "af08cc78ba4c10ded39d2fd4348665dcfe841decc38c9ec27d71596677a98170",
+    "experiments.csv": "f5c032d187cf247a462cba23928003f10cb8ae1fdbc1a1e8d85dc0511640e952"
+  },
+  "code": {
+    "scripts/audit_small_grouped_fold1.py": "bec00c24124ef96ec175c5d60c108127e4a44eb67395fcf2a14cac0047ea89e9"
+  },
+  "files": {
+    "AUDIT.md": "a75f4ecd14a9d96ab535e4b2dfdd80fc8666c2b3e5c6afdae0c52fe083f72734",
+    "by_target_seed.csv": "baa8662056fd1cfd1f555cab121af732ac7299282b1445be7eba54749dc689c6",
+    "inner_vs_outer.csv": "ee0a4aca1b5cdd0b3c7051aa8df690c24834b1a211bd631273db2d814c17098a",
+    "selection_gap.csv": "307c157c5fbca5dda44627dcd08a16e118cf313a3c28c6deb35b6d0c33c6be69"
+  }
+}

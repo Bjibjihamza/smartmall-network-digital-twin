@@ -1,0 +1,95 @@
+{
+  "contract": "p4-gnn-v3",
+  "frozen": "2026-12-03, before any GCN or local-MLP outer-test score was computed",
+  "document": "docs/graph_ai/P4_GNN_PROTOCOL.md",
+  "dataset": "small_dataset_v2",
+  "profile": {"name": "G1+G2", "export": "data/interim/graph_tensors/small_dataset_v2/G1_G2__recorded", "availability": "recorded",
+              "ambiguity_set": "set_device_G1G2"},
+  "frozen_baselines": {
+    "v1": {"config": "configs/p4_baselines_small_S1.json",
+           "config_sha256": "fefe86a8b575a2cd6dd08c664cd80bbed358fc0a434cac1c9786f31d71dc12e6",
+           "run_manifest": "data/results/p4_baselines/small_dataset_v2/S1_repetition/run_manifest.json",
+           "run_manifest_sha256": "691a12b61c2c2e42b5acf66782239f7496fe1c7a16763f54e099281f55798f62"},
+    "v2": {"config": "configs/p4_baselines_small_location.json",
+           "config_sha256": "7bc2c1d1e79c4ddfdb3c94bc9bb3af389370855a8eaa64db81531354eebe33d0",
+           "runner": "scripts/run_p4_location.py",
+           "runner_sha256": "a501c8e594c5177ac5e050491bc6c9e277df12b750a386252dbe9d8708dffabb",
+           "run_manifest_sha256": {
+             "S1_repetition": "d7352c89df408b57442eb3e36a09a9a666106d340f37e326fd4eae4a8b39f2f8",
+             "S3_location": "479babaaba4cde52b0c5bee4a13e8eaf0a664dc35ad22e3cdada6016a47867e0",
+             "S3_grouped_G1G2": "e0aab4ba334657e3f0b6e65c293fb30cb71d262b853778249c087266ae408e52"}},
+    "rule": "read only. B3_GB (G1+G2) and B2_tomography (pair_G1) per-window scores are read from the v2 per_sample_scores.csv of each split after checking the v2 run manifest hash and its file hashes; nothing in data/results/p4_baselines* is written"
+  },
+  "splits": {
+    "S1_repetition": {"role": "reference: every target seen in training"},
+    "S3_location": {"role": "unseen physical targets"},
+    "S3_grouped_G1G2": {"role": "stricter sensitivity check: targets sharing a G1+G2 structural set held out together"},
+    "folds": "outer and inner folds exactly as in p4-baselines-v2 (scripts/run_p4_location.py folds(), imported, not copied)"
+  },
+  "candidates": "the 13 export candidates (7 devices then 6 links); graph node index = candidate index",
+  "tie_policy": "pessimistic rank after rounding scores to 9 decimals (src/smartmall/benchmark.py, unchanged)",
+  "node_input": {
+    "source": "recorded G1+G2 deltas D and delta masks MD of the export (dev, end, link); labels are never read by the feature builder",
+    "standardization": "per feature, mean and std over observed (MD = 1) entries of the fitting samples only (inner_train in selection, outer train in the final fit); std < 1e-9 -> 1; masked entries -> 0 after standardization",
+    "blocks": [
+      "kind one-hot [switch, host, link] (3)",
+      "own device deltas and masks (5 + 5; zero for link nodes)",
+      "own link deltas and masks (4 + 4; zero for device nodes)",
+      "incident interface ends: mean and max |.| of observed standardized deltas, and observed fraction, per end feature (6 + 6 + 6)"
+    ],
+    "width": 39,
+    "shared": "the GCN and the local MLP receive the identical [S, 13, 39] tensor and the same node mask (all 13 candidates)"
+  },
+  "graph": {
+    "edges": "physical incidence graph of the export: device <-> link for every interface (graph/edge_index.npy, 12 undirected edges)",
+    "operator": "A_hat = D^-1/2 (A + I) D^-1/2, fixed, no learned edge weights"
+  },
+  "models": {
+    "architecture": "x -> Linear(39, h) -> ReLU -> L blocks [h <- h + Dropout(ReLU(Linear(h, h)(P h)))] -> Linear(h, 1) = one logit per candidate",
+    "GCN": "P = A_hat (one message-passing hop per block)",
+    "MLP_local": "P = I (each candidate scored from its own row only); identical parameter count to the GCN with the same L and h",
+    "loss": "softmax cross-entropy over the 13 candidate logits, active training windows only, unweighted",
+    "budget": {"optimizer": "Adam", "learning_rate": 0.01, "epochs": 300, "batch": "full batch", "hidden": 32, "dropout": 0.1,
+               "early_stopping": "none (fixed budget)"},
+    "grid": {"layers": [1, 2, 3], "weight_decay": [0.0001, 0.01]},
+    "scores": "the candidate logits; detection is not trained or reported in v3"
+  },
+  "seeds": {
+    "selection": [0, 1, 2],
+    "outer": [0, 1, 2, 3, 4],
+    "determinism": "torch.manual_seed(seed) per fit, float64, torch.use_deterministic_algorithms(True), 1 CPU thread"
+  },
+  "selection": {
+    "rule": "for each model, split and outer fold: the grid point with the highest inner MRR, where inner MRR = mean over selection seeds of the MRR pooled over that fold's inner validation sets (active windows, pessimistic ties); ties -> first grid point in grid order (layers, then weight_decay)",
+    "outer_fit": "the selected grid point refitted on the whole outer training set once per outer seed",
+    "never": "no outer test window is used for selection, standardization or stopping"
+  },
+  "added_baseline": {
+    "K0_kind": {
+      "fit": "n_k = active outer-training windows whose target has kind k (switch, host, link)",
+      "score": "candidate c of kind k scores n_k / N_k, where N_k is the number of candidates of kind k (switch 3, host 4, link 6): the expected per-candidate count if training windows were spread evenly over the candidates of their kind",
+      "ties": "all candidates of one kind tie, so under the pessimistic tie policy its exact Top-1 is 0 by construction; its kind hit and MRR carry its information",
+      "detection": "none"
+    }
+  },
+  "comparison": {
+    "methods": ["GCN", "MLP_local", "B3_GB (v2 rows)", "K0_kind"],
+    "reference": "B2_tomography (pair_G1, v2 rows) in a separate table, never ranked",
+    "windows": "the same active G1+G2 test windows of each split and outer fold for every method (checked by sample index)",
+    "per_window": "GCN and MLP_local: Top-1 indicator, Top-3 indicator and reciprocal rank averaged over the 5 outer seeds",
+    "paired": "per split and fold: mean over windows of (GCN - other) for Top-1 and reciprocal rank, with windows better / equal / worse",
+    "breakouts": {
+      "all_active": "every active window",
+      "target_kind": "switch / host / link target",
+      "mixed_host_link": "active windows whose set_device_G1G2 holds at least one host and at least one link",
+      "ambiguous": "set_device_G1G2 holds more than one candidate",
+      "unambiguous": "set of size 1",
+      "family_absent": "fault family with no experiment in that fold's outer training (SMALL: LINK_BANDWIDTH in S3_location fold 1 and S3_grouped_G1G2 fold 2)"
+    },
+    "extra_metrics": {
+      "kind_hit": "every top-tied candidate has the target's kind",
+      "top_is_link": "every top-tied candidate is a link (reported on mixed_host_link)"
+    }
+  },
+  "out_of_scope": ["GraphSAGE and other GNN variants", "LARGE", "G1 and G1+G2+G3 profiles", "S2", "detection", "family classification"]
+}

@@ -1,0 +1,67 @@
+{
+  "contract": "p4-gnn-v4-large",
+  "frozen": "2026-12-03, before any LARGE outer-test score was computed",
+  "document": "docs/graph_ai/P4_GNN_LARGE_PROTOCOL.md",
+  "dataset": "dataset-large-phase4c-final",
+  "scope": "within-topology: every model is trained and tested on LARGE only (no SMALL -> LARGE transfer)",
+  "profile": {"name": "G1+G2", "export": "data/interim/graph_tensors/dataset-large-phase4c-final/G1_G2__recorded",
+              "availability": "recorded", "ambiguity_set": "set_device_G1G2"},
+  "frozen_small_v3": {
+    "config": "configs/p4_gnn_small.json", "config_sha256": "943ac0552b1bbfab7ca13c593a73d6471665b830b0f3462e39d08f6a3ee3a1af",
+    "document_sha256": "6c6be26705818556679faad5a099ec6006b4f6a3545777cbf223063affd18b08",
+    "runner": "scripts/run_p4_gnn.py", "runner_sha256": "b3ba33db0200d53ef60d0712809e2e228fcf087e185b6f57664de7c433f181ec",
+    "models": "src/smartmall/gnn.py", "models_sha256": "9ca11543589ec03b6d10027f63f2e24bd1646dcd10c396bd6868f2d96a6f6834",
+    "run_manifest": "data/results/p4_gnn_v3/small_dataset_v2/run_manifest.json",
+    "run_manifest_sha256": "ac373dafce59daa81fd75ed464a5d8bfd9862185da8f9a6f6747e9a6f89c8c23",
+    "rule": "read only; the v4 runner stops if any of these files or any file listed in the v3 run manifest changed. src/smartmall/gnn.py is used as is (same GCN, local MLP, node input and kind prior code)"
+  },
+  "frozen_v1_code": {
+    "scripts/run_p4_baselines.py": "41c1a0316b77744e09035b52f7e7e98847e7d9f6f1332385ad15f357ca847cdc",
+    "src/smartmall/benchmark.py": "d8c27bebdbfc9e2ec1d1c21668e0e2f9a2a4bbf2dc4b83bac8f280f218bf0ef2",
+    "src/smartmall/tomography.py": "4f59262b9cfb5c3617b305b3345d4dee406214f16b5754493146cab15761c097",
+    "use": "B3_GB (features, model, inner selection) and the export loader are imported from the v1 runner; its module paths DATASET and EVAL are pointed at LARGE in the imported module object, the file is not edited"
+  },
+  "splits": {
+    "manifests": {"S1_repetition": "data/splits/dataset-large-phase4c-final/splits.csv",
+                  "S3_location": "data/splits/dataset-large-phase4c-final/splits.csv",
+                  "S3_grouped_G1G2": "data/splits/dataset-large-phase4c-final/S3_grouped_G1G2/splits.csv"},
+    "outer_folds": 5,
+    "inner": "data/eval_meta/dataset-large-phase4c-final/inner_validation.csv, rows of the same split and outer fold (4 inner folds each); each inner fold must split the outer-training experiments and the inner_val sets must cover them exactly once",
+    "fold_logic": "the v2 folds() logic with the dataset as a parameter; on SMALL it must return the v2 folds exactly (tested)"
+  },
+  "changes_for_78_candidates": {
+    "candidates": "78 = 35 devices (11 switches, 24 hosts) + 43 links, from the export; graph node index = candidate index",
+    "node_input": "unchanged 39-wide rows (same blocks, same standardization inside the fitting samples); 86 interfaces instead of 12",
+    "graph": "A_hat of the LARGE incidence graph (86 device-link edges, redundant core links -> cycles); unchanged formula",
+    "receptive_field": "unchanged grid layers {1,2,3}: up to 3 incidence hops; LARGE's diameter is larger, so the GCN still sees a local neighbourhood only",
+    "kind_prior": "N_k from the export: switch 11, host 24, link 43",
+    "selection_seeds": "[0] instead of [0, 1, 2]: one float64 fit on LARGE takes ~44 s (SMALL ~2 s); outer seeds stay [0, 1, 2, 3, 4]",
+    "execution": "jobs (split, fold, method) run in parallel worker processes, 1 torch thread each; every fit is seeded and deterministic, so results do not depend on the worker count",
+    "B3_GB": "the frozen v1 B3_GB (same grid, inner selection on the assigned inner folds) run on LARGE, since no LARGE baseline run exists"
+  },
+  "models": "GCN and MLP_local exactly as p4-gnn-v3 (architecture, loss, budget, grid, tie policy)",
+  "selection": "per split, outer fold and model: highest inner MRR pooled over that fold's 4 inner validation sets (seed 0); ties -> first grid point; standardization fitted on inner_train only; then refit on the outer training set with the 5 outer seeds",
+  "K0_kind": "n_k / N_k fitted on each outer training fold, as in v3",
+  "reference": "none: the frozen B2_tomography code (src/smartmall/tomography.py) requires a tree topology and LARGE has redundant core links (cycles); it is not modified, so LARGE has no pair-level reference",
+  "breakouts": {
+    "as_v3": ["all_active", "kind_switch", "kind_host", "kind_link", "mixed_host_link", "ambiguous", "unambiguous", "family_absent"],
+    "ping_missed_rate_flagged": "active windows that the G1 (ping) marginal rules miss (sample_eval_G1 observable_marginal = 0) while the G2 interface-rate rule fires (sample_eval_G1G2 g2_rate = 1)",
+    "rules_missed_pps_silenced": "active windows missed by the G1+G2 marginal rules (sample_eval_G1G2 observable_marginal = 0) that still show an interface whose packet rate fell to 0 (pps_silenced_interfaces > 0)"
+  },
+  "target_checks": {
+    "L1": "LINK_FAILURE:L1 windows: rank of L1 per method and the most frequent top candidates, against the predicted and observed rerouted links of experiment_eval (rerouting check)",
+    "L10_L40": "LINK_FAILURE:L10 and :L40 windows (structurally undetectable by the marginal rules, packet rate silenced): per-method results with and without packet-rate inputs (ablation below)"
+  },
+  "pps_ablation": {
+    "inputs_removed": "interface-end rx_pps, tx_pps and link end_pps_min, end_pps_max: values and masks set to 0 (unobserved) for every sample",
+    "fit": "the configuration selected with full inputs is refitted on the outer training set (same seeds) for GCN, MLP_local and B3_GB; no reselection",
+    "report": "diagnostic only, never a headline number: all_active, L10, L40, rules_missed_pps_silenced and ping_missed_rate_flagged, full vs no-pps, by fold"
+  },
+  "reporting": {
+    "headline": "exact Top-1, Top-3, MRR on all active windows (pessimistic ties), per fold and mean +- std over the 5 folds",
+    "paired": "GCN - MLP_local and GCN - B3_GB (and GCN - K0_kind) on the same windows, by fold and breakout",
+    "per_target": "per split, method and target, pooled over folds",
+    "output": "data/results/p4_gnn_v4_large/dataset-large-phase4c-final/"
+  },
+  "out_of_scope": ["GraphSAGE", "SMALL -> LARGE transfer", "G1 and G1+G2+G3 profiles", "S2", "detection", "family classification"]
+}

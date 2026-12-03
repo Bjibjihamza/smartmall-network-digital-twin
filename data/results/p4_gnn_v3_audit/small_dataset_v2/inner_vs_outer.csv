@@ -1,0 +1,29 @@
+set,target,kind,role,experiments,families,modes
+outer test,DSW-1,switch,core switch,12,NODE_FAILURE|SWITCH_BLACKHOLE,
+outer test,L1,link,uplink (switch-switch),12,LINK_FAILURE,
+outer test,L2,link,uplink (switch-switch),24,LINK_DELAY|LINK_FAILURE|LINK_LOSS,
+outer test,NONE,none,none,3,NONE,
+outer train,L3,link,access link (to host),12,LINK_FAILURE,
+outer train,L4,link,access link (to host),12,LINK_FAILURE,
+outer train,L5,link,access link (to host),36,LINK_BANDWIDTH|LINK_DELAY|LINK_FAILURE|LINK_LOSS,
+outer train,L6,link,access link (to host),12,LINK_FAILURE,
+outer train,NONE,none,none,6,NONE,
+outer train,PC-ADM,host,host,3,NODE_FAILURE,
+outer train,PC-SHOP,host,host,3,NODE_FAILURE,
+outer train,POS,host,host,3,NODE_FAILURE,
+outer train,SRV-LOCAL,host,host,3,NODE_FAILURE,
+outer train,SW-ADM,switch,access switch,12,NODE_FAILURE|SWITCH_BLACKHOLE,
+outer train,SW-COM,switch,access switch,12,NODE_FAILURE|SWITCH_BLACKHOLE,
+inner 1 val,L5,link,access link (to host),28,LINK_BANDWIDTH|LINK_DELAY|LINK_FAILURE|LINK_LOSS,fallback_repetition|holdout_group
+inner 1 val,NONE,none,none,3,NONE,repetition_for_none
+inner 1 val,PC-SHOP,host,host,3,NODE_FAILURE,holdout_group
+inner 1 val,SW-ADM,switch,access switch,12,NODE_FAILURE|SWITCH_BLACKHOLE,holdout_group
+inner 2 val,L3,link,access link (to host),12,LINK_FAILURE,holdout_group
+inner 2 val,L4,link,access link (to host),12,LINK_FAILURE,holdout_group
+inner 2 val,L5,link,access link (to host),8,LINK_BANDWIDTH|LINK_DELAY|LINK_LOSS,fallback_repetition
+inner 2 val,L6,link,access link (to host),12,LINK_FAILURE,holdout_group
+inner 2 val,NONE,none,none,3,NONE,repetition_for_none
+inner 2 val,PC-ADM,host,host,3,NODE_FAILURE,holdout_group
+inner 2 val,POS,host,host,3,NODE_FAILURE,holdout_group
+inner 2 val,SRV-LOCAL,host,host,3,NODE_FAILURE,holdout_group
+inner 2 val,SW-COM,switch,access switch,12,NODE_FAILURE|SWITCH_BLACKHOLE,holdout_group

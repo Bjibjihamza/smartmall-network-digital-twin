@@ -1,0 +1,21 @@
+{
+  "purpose": "read-only audit of L1/L39 traffic direction in LARGE; v4 results untouched, nothing refitted",
+  "inputs": {
+    "v4 run_manifest.json": "876bda19690bf9c69c153bd525e8d919ded34a5046c3f9b661348de27f3ad02c",
+    "interface_window.csv": "880be81798cf95baa1e7a55195e07b0c6c3f260fd3827da0a879e9a2521e8422",
+    "labels_window.csv": "e7ee4a6485e3f1d96925d0211af979f8de9d64c71de27c37f720827a589055c9",
+    "experiments.csv": "447bd2078297e34168f2b23566b5bbdbf40bf6ad2320d90e611a024fbf991d3a",
+    "graph_schema.json": "cdfe7feef3c89269c56d06b58f1a025059328007e68cfd99a7135bfd69d2559e",
+    "experiment_eval.csv": "a4304959c2fab1fb7653aede4d66244ee30fc0892b96f906c7dce59f084fec9e",
+    "G1+G2 export manifest": "1c93226ad3020e5e3318cd49a6ed4b1f0b127640fb32f7cd375454b4aabc4920"
+  },
+  "code": {
+    "scripts/audit_large_l1_l39.py": "36a4e402a7928cd25c5cd88e421f5d75492699b33d1738709be1fddb19fb36fb"
+  },
+  "files": {
+    "L1_L39.md": "0d03d40aeadfb68af47ab426733ee6b718ad79d05c6376b3358ce6c95068b246",
+    "l1_l39_ranks.csv": "c3645c34502f5fa3dee68a6fc280fc1f66fa832d9b918c8f70c82a503626c893",
+    "link_rates.csv": "4fed287ff1d37b2f0aa8e25d6c7b8ca30558a0d81a5c08fa5824586c27a5652f",
+    "model_inputs.csv": "cb5e6fca17066a3fbecf0b62cb2ae04078d8d94f6890baadbd6fd8c6fabaf329"
+  }
+}
