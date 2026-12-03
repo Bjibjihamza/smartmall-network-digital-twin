@@ -7,7 +7,8 @@ Le détail technique se trouve dans le reste de [`docs/`](../README.md).
 
 | Date | Document | Contenu |
 |---|---|---|
-| 2 déc. 2026 | [Point d'avancement](2026-12-02_point_avancement.md) | **Dernier en date.** SMALL et LARGE terminés, problème d'horloge et sa solution, résultats, prochaines étapes |
+| 3 déc. 2026 | [Point d'avancement](2026-12-03_point_avancement.md) | **Dernier en date.** Phases P3 à P8 terminées : modèles, explications, jumeau numérique, chaîne complète L40, évaluation finale, reproductibilité |
+| 2 déc. 2026 | [Point d'avancement](2026-12-02_point_avancement.md) | SMALL et LARGE terminés, problème d'horloge et sa solution, résultats, prochaines étapes |
 | 25 nov. 2026 | [Point d'avancement (annexe)](annexes/2026-11-25_point_avancement_chatgpt.md) | Fin de SMALL : problématique, choix des outils, premier dataset |
 
 ## Annexes
