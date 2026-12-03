@@ -1,0 +1,70 @@
+{
+  "contract": "p7-offline-inference-v1",
+  "experiment_id": "scn_20261202T001429Z_e6d6eb",
+  "features_vs_recorded_export": {
+    "graph_equal": true,
+    "feature_names_equal": true,
+    "windows_equal": true,
+    "arrays": {
+      "X_dev": true,
+      "X_end": true,
+      "X_link": true,
+      "M_dev": true,
+      "M_end": true,
+      "M_link": true,
+      "D_dev": true,
+      "D_end": true,
+      "D_link": true,
+      "MD_dev": true,
+      "MD_end": true,
+      "MD_link": true
+    },
+    "all_equal": true
+  },
+  "scores_vs_v5": {
+    "tolerance": 1e-06,
+    "note": "v5 saved scores to 6 decimals; v5 saved active windows only",
+    "windows": [
+      {
+        "window_id": "w04",
+        "v5_saved": true,
+        "max_abs_score_diff": 4.956546988399424e-07,
+        "v5_rank_of_its_target": 1,
+        "computed_rank_of_that_target": 1,
+        "top3_equal_at_v5_precision": true,
+        "full_order_equal_at_v5_precision": true
+      },
+      {
+        "window_id": "w05",
+        "v5_saved": true,
+        "max_abs_score_diff": 4.991103790263907e-07,
+        "v5_rank_of_its_target": 1,
+        "computed_rank_of_that_target": 1,
+        "top3_equal_at_v5_precision": true,
+        "full_order_equal_at_v5_precision": true
+      },
+      {
+        "window_id": "w06",
+        "v5_saved": true,
+        "max_abs_score_diff": 4.776268063277911e-07,
+        "v5_rank_of_its_target": 1,
+        "computed_rank_of_that_target": 1,
+        "top3_equal_at_v5_precision": true,
+        "full_order_equal_at_v5_precision": true
+      },
+      {
+        "window_id": "w07",
+        "v5_saved": false
+      },
+      {
+        "window_id": "w08",
+        "v5_saved": false
+      },
+      {
+        "window_id": "w09",
+        "v5_saved": false
+      }
+    ]
+  },
+  "passed": true
+}

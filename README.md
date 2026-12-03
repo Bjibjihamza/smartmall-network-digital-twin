@@ -36,7 +36,7 @@ configs/*.json    ──► campaign: seeded run order, HEALTHY → FAILED → R
 | **SMALL** topology (7 nodes, 6 links) | **Complete.** Dataset of 165 experiments, 1,431 windows | [`docs/small/SMALL_FINAL_VALIDATION.md`](docs/small/SMALL_FINAL_VALIDATION.md) |
 | **LARGE** topology (35 nodes, 43 links, RSTP) | **Complete.** Phases 1–4 done; production on VMware: 225/225 experiments accepted (45 conditions × 5 replicates), 2,025 windows, 19/19 quality checks | [LARGE production final report](data/validation/linux_migration/smartmallVX/production/final/README.md) |
 | **MEDIUM** topology | Defined (`topologies/medium.json`), not emulated | — |
-| **Graph AI / GNN** | **In progress.** Baselines B0–B3, GCN vs local MLP on SMALL (v3) and LARGE (v4, frozen), SMALL→LARGE transfer (v5), P5 explainability cases, P6 v1 incident-replay viewer. GraphSAGE not started | [`docs/graph_ai/P4_TRANSFER_PROTOCOL.md`](docs/graph_ai/P4_TRANSFER_PROTOCOL.md), [`docs/graph_ai/P5_EXPLAIN_CASES.md`](docs/graph_ai/P5_EXPLAIN_CASES.md), [`docs/graph_ai/P6_REPLAY.md`](docs/graph_ai/P6_REPLAY.md) |
+| **Graph AI / GNN** | **In progress.** Baselines B0–B3, GCN vs local MLP on SMALL (v3) and LARGE (v4, frozen), SMALL→LARGE transfer (v5), P5 explainability cases, P6 v1 incident-replay viewer, P7 v1 offline inference (one recorded experiment, B3_GB, from raw telemetry). GraphSAGE not started | [`docs/graph_ai/P4_TRANSFER_PROTOCOL.md`](docs/graph_ai/P4_TRANSFER_PROTOCOL.md), [`docs/graph_ai/P5_EXPLAIN_CASES.md`](docs/graph_ai/P5_EXPLAIN_CASES.md), [`docs/graph_ai/P6_REPLAY.md`](docs/graph_ai/P6_REPLAY.md), [`docs/graph_ai/P7_INFERENCE.md`](docs/graph_ai/P7_INFERENCE.md) |
 
 ## Datasets
 
@@ -145,6 +145,7 @@ Despite the `small` in their names, the scripts are topology-independent since L
 - [ ] **Graph AI**: done: feature profiles, graph tensors and splits, baselines, GCN on SMALL then
   LARGE, SMALL→LARGE transfer, explainability cases. Open: GraphSAGE. See [`docs/graph_ai/GRAPH_AI_NEXT_PHASE_PLAN.md`](docs/graph_ai/GRAPH_AI_NEXT_PHASE_PLAN.md).
 - [ ] **Digital Twin viewer**: P6 v1 replays five recorded LARGE windows (read-only, offline;
-  [`docs/graph_ai/P6_REPLAY.md`](docs/graph_ai/P6_REPLAY.md)). Open: more windows, live data.
+  [`docs/graph_ai/P6_REPLAY.md`](docs/graph_ai/P6_REPLAY.md)). P7 v1 adds one window scored end to end from
+  raw telemetry ([`docs/graph_ai/P7_INFERENCE.md`](docs/graph_ai/P7_INFERENCE.md)). Open: more windows, live data.
 - [ ] **MEDIUM**: emulation (generalise flow endpoints and probe policy; see section 12 of the
   SMALL final report).

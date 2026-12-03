@@ -5,7 +5,15 @@
  */
 (function () {
   "use strict";
-  const B = window.P6_BUNDLE;
+  /* P7: an optional computed bundle adds cases scored from recorded telemetry. The saved cases stay as they are. */
+  function withComputed(saved, computed) {
+    if (!computed) return saved;
+    const keys = new Set(saved.cases.map((c) => c.key));
+    computed.cases.forEach((c) => { if (keys.has(c.key)) throw new Error("duplicate case " + c.key); });
+    return Object.assign({}, saved, { cases: saved.cases.concat(computed.cases),
+      ground_truth: Object.assign({}, saved.ground_truth, computed.ground_truth) });
+  }
+  const B = withComputed(window.P6_BUNDLE, window.P6_COMPUTED);
   const L = window.P6Logic;
   const SVGNS = "http://www.w3.org/2000/svg";
   const byId = (id) => document.getElementById(id);
@@ -24,7 +32,7 @@
     if (h.get("case") && B.cases.some((c) => c.key === h.get("case"))) state.caseKey = h.get("case");
     const c = L.caseOf(B, state.caseKey);
     state.pertKey = c.perturbations.some((p) => p.key === h.get("pert")) ? h.get("pert") : null;
-    state.method = B.methods.includes(h.get("method")) ? h.get("method") : DEFAULT_METHOD;
+    state.method = L.methodsOf(B, state.caseKey).includes(h.get("method")) ? h.get("method") : methodFallback(state.caseKey);
     state.selected = B.candidates.includes(h.get("sel")) ? h.get("sel") : L.defaultSelection(B, state.caseKey);
     state.reveal = h.get("reveal") === "1";
     state.zoom = h.get("zoom") === "1";
@@ -40,8 +48,13 @@
   }
 
   // ---------------------------------------------------------------------------------------- actions
+  function methodFallback(key) {
+    const ms = L.methodsOf(B, key);
+    return ms.includes(DEFAULT_METHOD) ? DEFAULT_METHOD : ms[0];
+  }
   function setCase(key) {
     state.caseKey = key;
+    if (!L.methodsOf(B, key).includes(state.method)) state.method = methodFallback(key);
     state.pertKey = null;
     state.reveal = false;                       // the reveal resets on every case switch
     state.selected = L.defaultSelection(B, key);
@@ -52,12 +65,14 @@
 
   // ---------------------------------------------------------------------------------------- header
   function renderHeader() {
-    byId("notice").textContent = B.notice;
+    byId("notice").textContent = B.notice + (B.cases.some((c) => c.computed)
+      ? " Computed cases were scored offline in P7 from the recorded telemetry; the viewer only displays them." : "");
     const bar = byId("case-bar");
     bar.innerHTML = "";
     B.cases.forEach((c, i) => {
       const b = document.createElement("button");
       b.innerHTML = `<span class="n">${i + 1}</span>${esc(c.title)}`;
+      if (c.computed) b.classList.add("computed");
       b.setAttribute("aria-pressed", String(c.key === state.caseKey));
       b.dataset.case = c.key;
       b.onclick = () => setCase(c.key);
@@ -66,6 +81,15 @@
     const c = L.caseOf(B, state.caseKey);
     byId("case-title").textContent = c.title;
     byId("case-desc").textContent = c.description;
+    const pv = byId("case-prov");
+    if (c.computed) {
+      const p = c.provenance, q = p.parity;
+      pv.hidden = false;
+      pv.innerHTML = `<b>${esc(p.label)}</b> Scored here by the recreated ${esc(p.method)} model (sha256 ${esc(p.model_sha256.slice(0, 12))}…) ` +
+        `from ${esc(p.inputs_read.join(", "))}; warm-up ${esc(p.reference_windows.join(", "))}. ` +
+        `<span class="na">Separate parity check against the frozen results: features ${q.features_equal_recorded_export ? "equal" : "differ from"} the recorded export; ` +
+        `max |score difference| vs saved v5 ${q.max_abs_score_diff_vs_v5.toExponential(1)} on ${q.v5_windows_compared} windows.</span>`;
+    } else { pv.hidden = true; pv.innerHTML = ""; }
     byId("case-meta").textContent = `Recorded window ${c.window_id} of experiment ${c.experiment_id} · values compared with the experiment's own warm-up windows`;
     document.body.classList.toggle("zoom", state.zoom);
     const zb = byId("zoom-btn");
@@ -263,17 +287,21 @@
   function renderModel(view) {          // view = {caseKey, pertKey, method, selected}; no reveal state
     const c = L.caseOf(B, view.caseKey);
     const sel = byId("pert-select");
-    sel.innerHTML = `<option value="">Recorded window (measured input)</option>` +
+    sel.innerHTML = `<option value="">${c.computed ? "Computed from recorded telemetry (measured input)" : "Recorded window (measured input)"}</option>` +
       c.perturbations.map((p) => `<option value="${esc(p.key)}">Hypothetical: ${esc(p.label)}</option>`).join("");
     sel.value = view.pertKey || "";
     sel.onchange = () => { state.pertKey = sel.value || null; render(); };
     const tabs = byId("method-tabs");
-    tabs.innerHTML = ORDER.map((m) => `<button role="tab" data-m="${m}" aria-selected="${m === view.method}">${esc(METHOD_TEXT[m])}</button>`).join("");
+    byId("model-sub").textContent = c.computed ? "model scores computed offline from recorded telemetry, not probabilities of a fault"
+                                               : "saved model scores, not probabilities of a fault";
+    const order = ORDER.filter((m) => L.methodsOf(B, view.caseKey).includes(m));
+    tabs.innerHTML = order.map((m) => `<button role="tab" data-m="${m}" aria-selected="${m === view.method}">${esc(METHOD_TEXT[m])}</button>`).join("");
     tabs.querySelectorAll("button").forEach((b) => (b.onclick = () => { state.method = b.dataset.m; render(); }));
     const S = B.default_method.summary, dm = DEFAULT_METHOD;
     const best3 = B.methods.reduce((x, m) => (S[m].top3 > S[x].top3 ? m : x));
     byId("method-lead").textContent = `Opens on ${METHOD_TEXT[dm]}: best SMALL → LARGE Top-1 (${S[dm].top1.toFixed(3)}) and MRR (${S[dm].mrr.toFixed(3)}) ` +
       `over ${B.default_method.n_windows} active windows` + (best3 !== dm ? `; ${METHOD_TEXT[best3]} leads Top-3 (${S[best3].top3.toFixed(3)}).` : ".");
+    if (c.computed) byId("method-lead").textContent = `Only ${METHOD_TEXT[order[0]]} was run for this computed window (P7: one model, one experiment).`;
 
     const p = view.pertKey ? L.pertOf(c, view.pertKey) : null;
     const rz = byId("realism");
@@ -286,22 +314,22 @@
 
     const rv = L.rankingView(B, view);
     // all methods at a glance
-    let html = `<table class="allm"><tr><th></th><th>recorded top 3</th>${p ? '<th style="color:var(--hyp)">hypothetical top 3</th>' : ""}</tr>`;
-    for (const m of ORDER) {
+    let html = `<table class="allm"><tr><th></th><th>${c.computed ? "computed" : "recorded"} top 3</th>${p ? '<th style="color:var(--hyp)">hypothetical top 3</th>' : ""}</tr>`;
+    for (const m of order) {
       const rec = rv.methods[m].recorded.rows.map((r) => r.id).join(", ") + (rv.methods[m].recorded.cutoff.more > 0 ? ` <span class="tie">+${rv.methods[m].recorded.cutoff.more} tied</span>` : "");
       const hy = p ? rv.methods[m].hypothetical.rows.map((r) => r.id).join(", ") + (rv.methods[m].hypothetical.cutoff.possible ? ' <span class="tie">tie possible</span>' : "") : null;
       html += `<tr><td>${esc(METHOD_TEXT[m])}</td><td>${rec}</td>${p ? `<td style="color:var(--hyp)">${hy}</td>` : ""}</tr>`;
     }
     html += `</table>`;
     const M = rv.methods[view.method];
-    html += `<div class="cmp"><div><h4>Recorded window · ${esc(METHOD_TEXT[view.method])}</h4>${topTable(M.recorded, false, view.method)}</div>` +
+    html += `<div class="cmp"><div><h4>${c.computed ? "Computed from recorded telemetry" : "Recorded window"} · ${esc(METHOD_TEXT[view.method])}</h4>${topTable(M.recorded, false, view.method)}</div>` +
       (p ? `<div class="hyp"><h4>Hypothetical input · ${esc(METHOD_TEXT[view.method])}</h4>${topTable(M.hypothetical, true, view.method)}</div>` : "<div></div>") + `</div>`;
     html += `<p class="note">${esc(M.recorded.scoreKind)}. Ranks are pessimistic: a tie counts against the candidate.${view.method === "B3_GB" ? " Single fit: no seed agreement exists." : ` Seed agreement uses the ${M.recorded.seeds} saved seeds.`}</p>`;
 
     // watched + selected comparison
     const rows = M.watched.slice();
     if (view.selected && !c.watched.includes(view.selected)) rows.push([view.selected, M.selected]);
-    html += `<table style="margin-top:8px"><tr><th>candidate</th><th class="num">recorded rank · score${view.method === "B3_GB" ? "" : "<br>(per-seed ranks)"}</th>${p ? '<th class="num" style="color:var(--hyp)">hypothetical rank · score</th>' : ""}</tr>`;
+    html += `<table style="margin-top:8px"><tr><th>candidate</th><th class="num">${c.computed ? "computed" : "recorded"} rank · score${view.method === "B3_GB" ? "" : "<br>(per-seed ranks)"}</th>${p ? '<th class="num" style="color:var(--hyp)">hypothetical rank · score</th>' : ""}</tr>`;
     rows.forEach(([id, x]) => {
       const mark = id === view.selected ? " style=\"font-weight:700\"" : "";
       html += `<tr><td${mark}><a href="#" data-sel="${esc(id)}">${esc(id)}</a>${c.watched.includes(id) ? "" : ' <span class="na">(selected)</span>'}</td><td class="num">${cmpCell(x.recorded, view.method)}</td>` +
@@ -328,6 +356,7 @@
       `<div class="truth-box"><dl><dt>injected fault</dt><dd><b>${esc(t.fault_family)}</b> on <b>${esc(t.fault_target)}</b> (${esc(t.target_kind)})</dd>` +
       `<dt>phase</dt><dd>${esc(t.phase)}</dd><dt>G1+G2 structural set</dt><dd>${esc(t.structural_set_G1G2.join(", "))}</dd>` +
       `<dt>why this window</dt><dd>${esc(t.why_selected)}</dd>` +
+      (t.computed_rank_of_target != null ? `<dt>computed rank of the injected target</dt><dd>${t.computed_rank_of_target} <span class="na">(attached after scoring)</span></dd>` : "") +
       (note ? `<dt>perturbation (P5 id)</dt><dd>${esc(note.p5_id)}: ${esc(note.tests)}. ${esc(note.physical_note)}</dd>` : "") + `</dl></div>`;
     byId("reveal-btn").onclick = () => { state.reveal = false; render(); };
     return t;

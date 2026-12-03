@@ -134,7 +134,7 @@ class Bundle(unittest.TestCase):
                     self.assertEqual(p["realism"]["flagged_unrealistic"], r["flagged_unrealistic"] == "1")
 
     def test_viewer_is_offline_and_model_free(self):
-        for f in ("index.html", "app.js", "logic.js", "style.css", "data/bundle.js"):
+        for f in ("index.html", "app.js", "logic.js", "style.css", "data/bundle.js", "data/computed_bundle.js"):
             s = (VIEWER / f).read_text(encoding="utf-8")
             urls = set(re.findall(r"https?://[^\s\"'<>)]+", s)) - {"http://www.w3.org/2000/svg"}
             self.assertEqual(urls, set(), f)

@@ -44,7 +44,13 @@
     return { n: n, top1: top1, ranks: perSeed.slice(), text: "rank 1 on " + top1 + " of " + n + " seeds" };
   }
 
-  /** Recorded ranking (full, from the frozen saved scores): first n rows and how a tie at the cutoff continues. */
+  /** Methods with a ranking for this case: every bundle method, or only those a computed case was scored with. */
+  function methodsOf(bundle, caseKey) {
+    const c = caseOf(bundle, caseKey);
+    return c.methods || bundle.methods;
+  }
+
+  /** Recorded ranking (full, from the frozen saved scores, or computed in P7): first n rows and how a tie at the cutoff continues. */
   function recordedTop(bundle, caseKey, method, n) {
     const c = caseOf(bundle, caseKey);
     const R = c.rankings[method];
@@ -126,7 +132,7 @@
   /** Everything the ranking layer displays, as one plain object (used to prove reveal-independence). */
   function rankingView(bundle, view) {
     const out = { methods: {} };
-    for (const m of bundle.methods) {
+    for (const m of methodsOf(bundle, view.caseKey)) {
       out.methods[m] = {
         recorded: recordedTop(bundle, view.caseKey, m, 3),
         hypothetical: view.pertKey ? perturbedTop(bundle, view.caseKey, view.pertKey, m) : null,
@@ -138,5 +144,5 @@
   }
 
   return { NOT_SAVED, caseOf, pertOf, fmtScore, fmtRank, seedAgreement, recordedTop, perturbedTop, comparison,
-           telemetry, states, defaultSelection, rankingView };
+           telemetry, states, defaultSelection, rankingView, methodsOf };
 });

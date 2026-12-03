@@ -102,3 +102,21 @@ test("default method is the v5 Top-1 and MRR leader", () => {
     for (const m of B.methods) assert.ok(dm.summary[dm.method][k] >= dm.summary[m][k], k + " " + m);
   }
 });
+
+test("computed case (P7): only its model, full ranking, independent of the ground truth", (t) => {
+  const p = path.join(ROOT, "viewer", "p6_replay", "data", "computed_bundle.json");
+  if (!fs.existsSync(p)) return t.skip("no computed bundle");
+  const CB = JSON.parse(fs.readFileSync(p, "utf8"));
+  const M = Object.assign({}, B, { cases: B.cases.concat(CB.cases), ground_truth: Object.assign({}, B.ground_truth, CB.ground_truth) });
+  const key = CB.cases[0].key;
+  assert.deepEqual(L.methodsOf(M, key), ["B3_GB"]);
+  assert.deepEqual(L.methodsOf(M, "case-1"), B.methods);
+  const top = L.recordedTop(M, key, "B3_GB", 3);
+  assert.deepEqual(top.rows.map((r) => r.id), ["L40", "L8", "L11"]);
+  assert.equal(top.cutoff.more, 6);
+  assert.equal(L.defaultSelection(M, key), "L40");
+  const view = { caseKey: key, pertKey: null, method: "B3_GB", selected: "L40" };
+  const rv = L.rankingView(M, view);
+  assert.deepEqual(Object.keys(rv.methods), ["B3_GB"]);
+  assert.equal(JSON.stringify(L.rankingView(Object.assign({}, M, { ground_truth: undefined }), view)), JSON.stringify(rv));
+});

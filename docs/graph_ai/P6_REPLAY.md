@@ -9,6 +9,10 @@ A read-only viewer that replays the five frozen P5 windows on the LARGE physical
 - **Tests:** `tests/test_p6_replay.py` and `tests/js/p6_logic.test.js`.
 - **Screenshots:** [`p6_screens/`](p6_screens/). These are at 1280×900, except the enlarged diagram, which is at 1920×1080.
 
+**P7 addition:** an optional sixth case, "Standby uplink, computed", is loaded from
+`data/computed_bundle.js` when it exists. Its scores were computed offline from the raw telemetry (see
+[`P7_INFERENCE.md`](P7_INFERENCE.md)). The five saved cases are unchanged.
+
 **This is incident replay, not detection.** Every window is a recorded LARGE window in which a fault
 is known to be active. The rankings are the saved scores of the SMALL → LARGE transfer models.
 Nothing is recomputed: the viewer needs no PyTorch, no model refit and no network connection.

@@ -20,6 +20,7 @@
           <h2 id="case-title"></h2>
           <p id="case-desc"></p>
           <p class="meta" id="case-meta"></p>
+          <p class="prov" id="case-prov" hidden></p>
         </div>
         <button class="tool" id="zoom-btn" aria-pressed="false">Enlarge diagram</button>
       </div>
@@ -38,7 +39,7 @@
 
   <aside class="panels">
     <section class="layer layer-model" id="layer-model" data-layer="model">
-      <div class="layer-tag">Layer 2 · Model rankings <span class="sub">saved model scores, not probabilities of a fault</span></div>
+      <div class="layer-tag">Layer 2 · Model rankings <span class="sub" id="model-sub">saved model scores, not probabilities of a fault</span></div>
       <div class="controls">
         <div class="tabs" id="method-tabs" role="tablist"></div>
         <p class="lead" id="method-lead"></p>
@@ -58,6 +59,7 @@
 </main>
 
 <script src="data/bundle.js"></script>
+<script src="data/computed_bundle.js"></script>
 <script src="logic.js"></script>
 <script src="app.js"></script>
 </body>

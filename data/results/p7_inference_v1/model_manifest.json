@@ -1,0 +1,65 @@
+{
+  "contract": "p7-offline-inference-v1",
+  "contract_sha256": "5d8d9f3efd1c2c8748e9480a09f89ec38ac1f7d253b5808f5c120200c6a46084",
+  "method": "B3_GB",
+  "estimator": "sklearn HistGradientBoostingClassifier",
+  "params": {
+    "learning_rate": 0.05,
+    "max_depth": 3,
+    "max_iter": 200
+  },
+  "fixed_params": {
+    "early_stopping": false,
+    "class_weight": "balanced",
+    "random_state": 0
+  },
+  "fitted_preprocessing": "none (B3 candidate rows are fixed functions of the G1+G2 deltas and masks)",
+  "training": {
+    "dataset": "small_dataset_v2 (every SMALL window)",
+    "rows": 12402,
+    "features": 61,
+    "positives": 450,
+    "X_sha256": "ac6ecbf421057861fc286603e7fe76589b4274b9ea126a8f5dd122e62e266004",
+    "y_sha256": "e28b36fc8bfa29287474f9dca44436e6c346eb05bf1a3accc1af70f341757dd5"
+  },
+  "inputs": {
+    "transfer contract": "b6a379265a5732c3aadf9b46820cc0faf06b2a39861e5d47dcda16f665da43b8",
+    "transfer run manifest": "4d1287fdce27f7f280fbec50f4b1b6e8314b32a98ad7ae59eb4906aac062cee9",
+    "baseline config": "fefe86a8b575a2cd6dd08c664cd80bbed358fc0a434cac1c9786f31d71dc12e6",
+    "SMALL export manifest": "a7798c019c651fb18cd0cd5c288dad5f5027c9c851d4887d917eda76eaba26ce",
+    "LARGE export manifest (verification only)": "1c93226ad3020e5e3318cd49a6ed4b1f0b127640fb32f7cd375454b4aabc4920"
+  },
+  "code": {
+    "scripts/p7_prepare_model.py": "8c7ec774bf5588934cf4c3663cdda7ce38a7667abd220817d7b8969dc8dffe81",
+    "scripts/run_p4_baselines.py": "41c1a0316b77744e09035b52f7e7e98847e7d9f6f1332385ad15f357ca847cdc",
+    "scripts/run_p4_transfer.py": "bf9da7aeca67536261393f2a518ecf9e5d37688f6a001172e7ff424dae784883",
+    "src/smartmall/transfer.py": "86f0bfcb11b7feadb153154ddc96ea4074806acb6bdbcfdcaf44af37d333acfa",
+    "src/smartmall/benchmark.py": "d8c27bebdbfc9e2ec1d1c21668e0e2f9a2a4bbf2dc4b83bac8f280f218bf0ef2"
+  },
+  "versions": {
+    "python": "3.12.15",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "artifact": {
+    "path": "data/interim/p7_model/b3_gb_small_to_large.pkl",
+    "format": "pickle protocol 5 (load only after its sha256 matches)",
+    "sha256": "aca12e5219efb0a4f033a54ea2e1632caeb96f6bc426be68e214c0556870182c",
+    "bytes": 240429
+  },
+  "verification_against_v5": {
+    "windows": 540,
+    "max_abs_score_diff": 5.004738763874153e-07,
+    "target_rank_mismatches": 0,
+    "selected_window": {
+      "experiment_id": "scn_20261202T001429Z_e6d6eb",
+      "window_id": "w05",
+      "sample_index": 763,
+      "max_abs_score_diff": 4.991103790263907e-07,
+      "same_order": true,
+      "saved_rank_of_saved_target": 1,
+      "recreated_rank_of_saved_target": 1
+    }
+  }
+}
