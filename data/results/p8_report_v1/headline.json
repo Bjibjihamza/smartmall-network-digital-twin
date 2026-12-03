@@ -1,0 +1,209 @@
+[
+  {
+    "id": "H1",
+    "label": "LARGE repetition, GCN Top-1 (pooled)",
+    "value": "0.846",
+    "source": "data/results/p8_report_v1/main_table.csv",
+    "selector": "regime=repetition, dataset=LARGE, method=GCN, column=top1_pooled",
+    "upstream": "data/results/p4_gnn_v4_large/dataset-large-phase4c-final/window_metrics.csv",
+    "n_windows": 540,
+    "n_experiments": 180
+  },
+  {
+    "id": "H2",
+    "label": "LARGE repetition, B3_GB Top-1 (pooled)",
+    "value": "0.752",
+    "source": "data/results/p8_report_v1/main_table.csv",
+    "selector": "regime=repetition, dataset=LARGE, method=B3_GB, column=top1_pooled",
+    "upstream": "data/results/p4_gnn_v4_large/dataset-large-phase4c-final/window_metrics.csv",
+    "n_windows": 540,
+    "n_experiments": 180
+  },
+  {
+    "id": "H3",
+    "label": "SMALL repetition, B3_GB Top-1 (pooled)",
+    "value": "0.847",
+    "source": "data/results/p8_report_v1/main_table.csv",
+    "selector": "regime=repetition, dataset=SMALL, method=B3_GB, column=top1_pooled",
+    "upstream": "data/results/p4_gnn_v3/small_dataset_v2/window_metrics.csv",
+    "n_windows": 450,
+    "n_experiments": 156
+  },
+  {
+    "id": "H4",
+    "label": "LARGE unseen target, B3_GB Top-1 (pooled)",
+    "value": "0.507",
+    "source": "data/results/p8_report_v1/main_table.csv",
+    "selector": "regime=unseen target, dataset=LARGE, method=B3_GB, column=top1_pooled",
+    "upstream": "data/results/p4_gnn_v4_large/dataset-large-phase4c-final/window_metrics.csv",
+    "n_windows": 540,
+    "n_experiments": 180
+  },
+  {
+    "id": "H5",
+    "label": "LARGE unseen target, GCN Top-1 (pooled)",
+    "value": "0.432",
+    "source": "data/results/p8_report_v1/main_table.csv",
+    "selector": "regime=unseen target, dataset=LARGE, method=GCN, column=top1_pooled",
+    "upstream": "data/results/p4_gnn_v4_large/dataset-large-phase4c-final/window_metrics.csv",
+    "n_windows": 540,
+    "n_experiments": 180
+  },
+  {
+    "id": "H6",
+    "label": "LARGE grouped unseen target, GCN Top-1 (pooled)",
+    "value": "0.524",
+    "source": "data/results/p8_report_v1/main_table.csv",
+    "selector": "regime=grouped unseen target, dataset=LARGE, method=GCN, column=top1_pooled",
+    "upstream": "data/results/p4_gnn_v4_large/dataset-large-phase4c-final/window_metrics.csv",
+    "n_windows": 540,
+    "n_experiments": 180
+  },
+  {
+    "id": "H7",
+    "label": "SMALL grouped unseen target, B3_GB Top-1 (pooled)",
+    "value": "0.467",
+    "source": "data/results/p8_report_v1/main_table.csv",
+    "selector": "regime=grouped unseen target, dataset=SMALL, method=B3_GB, column=top1_pooled",
+    "upstream": "data/results/p4_gnn_v3/small_dataset_v2/window_metrics.csv",
+    "n_windows": 450,
+    "n_experiments": 156
+  },
+  {
+    "id": "H8",
+    "label": "Transfer, B3_GB Top-1",
+    "value": "0.557",
+    "source": "data/results/p8_report_v1/main_table.csv",
+    "selector": "regime=SMALL -> LARGE transfer, dataset=SMALL -> LARGE, method=B3_GB, column=top1_pooled",
+    "upstream": "data/results/p4_transfer_v5/small_dataset_v2__to__dataset-large-phase4c-final/window_metrics.csv",
+    "n_windows": 540,
+    "n_experiments": 180
+  },
+  {
+    "id": "H9",
+    "label": "Transfer, B3_GB MRR",
+    "value": "0.643",
+    "source": "data/results/p8_report_v1/main_table.csv",
+    "selector": "regime=SMALL -> LARGE transfer, dataset=SMALL -> LARGE, method=B3_GB, column=mrr_pooled",
+    "upstream": "data/results/p4_transfer_v5/small_dataset_v2__to__dataset-large-phase4c-final/window_metrics.csv",
+    "n_windows": 540,
+    "n_experiments": 180
+  },
+  {
+    "id": "H10",
+    "label": "Transfer, MLP_local Top-3",
+    "value": "0.701",
+    "source": "data/results/p8_report_v1/main_table.csv",
+    "selector": "regime=SMALL -> LARGE transfer, dataset=SMALL -> LARGE, method=MLP_local, column=top3_pooled",
+    "upstream": "data/results/p4_transfer_v5/small_dataset_v2__to__dataset-large-phase4c-final/window_metrics.csv",
+    "n_windows": 540,
+    "n_experiments": 180
+  },
+  {
+    "id": "H11",
+    "label": "Transfer, GCN Top-1",
+    "value": "0.431",
+    "source": "data/results/p8_report_v1/main_table.csv",
+    "selector": "regime=SMALL -> LARGE transfer, dataset=SMALL -> LARGE, method=GCN, column=top1_pooled",
+    "upstream": "data/results/p4_transfer_v5/small_dataset_v2__to__dataset-large-phase4c-final/window_metrics.csv",
+    "n_windows": 540,
+    "n_experiments": 180
+  },
+  {
+    "id": "H12a",
+    "label": "Transfer, DSW-3 windows, GCN Top-1",
+    "value": "0.000",
+    "source": "data/results/p4_transfer_v5/small_dataset_v2__to__dataset-large-phase4c-final/metrics.csv",
+    "selector": "method=GCN, breakout=DSW-3, column=top1",
+    "n_windows": 30,
+    "n_experiments": 10
+  },
+  {
+    "id": "H12b",
+    "label": "Transfer, DSW-3 windows, MLP_local Top-1",
+    "value": "0.000",
+    "source": "data/results/p4_transfer_v5/small_dataset_v2__to__dataset-large-phase4c-final/metrics.csv",
+    "selector": "method=MLP_local, breakout=DSW-3, column=top1",
+    "n_windows": 30,
+    "n_experiments": 10
+  },
+  {
+    "id": "H12c",
+    "label": "Transfer, DSW-3 windows, B3_GB Top-1",
+    "value": "0.000",
+    "source": "data/results/p4_transfer_v5/small_dataset_v2__to__dataset-large-phase4c-final/metrics.csv",
+    "selector": "method=B3_GB, breakout=DSW-3, column=top1",
+    "n_windows": 30,
+    "n_experiments": 10
+  },
+  {
+    "id": "H13",
+    "label": "L1 window: GCN rank of L39 per seed",
+    "value": "1|1|1|1|1",
+    "source": "data/results/p5_explain_v1/small_dataset_v2__to__dataset-large-phase4c-final/scores.csv",
+    "selector": "case=A_L1_vs_L39, perturbation=none, method=GCN, column=L39_rank_per_seed"
+  },
+  {
+    "id": "H14",
+    "label": "L1 window: MLP_local rank of L1 per seed",
+    "value": "1|1|1|1|1",
+    "source": "data/results/p5_explain_v1/small_dataset_v2__to__dataset-large-phase4c-final/scores.csv",
+    "selector": "case=A_L1_vs_L39, perturbation=none, method=MLP_local, column=L1_rank_per_seed"
+  },
+  {
+    "id": "H15",
+    "label": "L1 window: B3_GB rank of L1",
+    "value": "1",
+    "source": "data/results/p5_explain_v1/small_dataset_v2__to__dataset-large-phase4c-final/scores.csv",
+    "selector": "case=A_L1_vs_L39, perturbation=none, method=B3_GB, column=L1_rank_mean_prob"
+  },
+  {
+    "id": "H16",
+    "label": "DSW-3 window: GCN rank of DSW-3 (seed-mean score)",
+    "value": "44",
+    "source": "data/results/p5_explain_v1/small_dataset_v2__to__dataset-large-phase4c-final/scores.csv",
+    "selector": "case=D_DSW-3_miss, perturbation=none, method=GCN, column=DSW-3_rank_mean_prob"
+  },
+  {
+    "id": "H17",
+    "label": "DSW-3 window: MLP_local rank of DSW-3 (seed-mean score)",
+    "value": "8",
+    "source": "data/results/p5_explain_v1/small_dataset_v2__to__dataset-large-phase4c-final/scores.csv",
+    "selector": "case=D_DSW-3_miss, perturbation=none, method=MLP_local, column=DSW-3_rank_mean_prob"
+  },
+  {
+    "id": "H18",
+    "label": "DSW-3 window: B3_GB rank of DSW-3",
+    "value": "54",
+    "source": "data/results/p5_explain_v1/small_dataset_v2__to__dataset-large-phase4c-final/scores.csv",
+    "selector": "case=D_DSW-3_miss, perturbation=none, method=B3_GB, column=DSW-3_rank_mean_prob"
+  },
+  {
+    "id": "H19",
+    "label": "P7 L40 window w05: computed B3_GB top candidate and score",
+    "value": "L40 0.458651",
+    "source": "data/results/p7_inference_v1/inference.json",
+    "selector": "selected_top3.rows[0]"
+  },
+  {
+    "id": "H20",
+    "label": "P7 L40: candidates tied at the place-3 score beyond the top 3",
+    "value": "6",
+    "source": "data/results/p7_inference_v1/inference.json",
+    "selector": "selected_top3.more_at_cutoff"
+  },
+  {
+    "id": "H21",
+    "label": "P7 parity: max |computed - saved v5| over the saved windows",
+    "value": "5.0e-07",
+    "source": "data/results/p7_inference_v1/parity.json",
+    "selector": "max(scores_vs_v5.windows[].max_abs_score_diff)"
+  },
+  {
+    "id": "H22",
+    "label": "P7 parity: features equal the recorded export (12 arrays)",
+    "value": "true",
+    "source": "data/results/p7_inference_v1/parity.json",
+    "selector": "features_vs_recorded_export.all_equal"
+  }
+]
