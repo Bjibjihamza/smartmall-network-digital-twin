@@ -188,6 +188,17 @@ class AgainstSources(unittest.TestCase):
                         self.assertEqual(v["rank"], int(r[f"{w}_rank_mean_prob"]))
                         self.assertTrue(math.isclose(v["score"], float(r[f"{w}_prob"]), rel_tol=1e-6, abs_tol=1e-9))
 
+    def test_default_method_leads_v5_top1_and_mrr(self):
+        rows = [r for r in read(V5 / "metrics.csv") if r["outer_fold"] == "all" and r["breakout"] == "all_active"
+                and r["method"] in self.b["methods"]]
+        dm = self.b["default_method"]
+        self.assertEqual(dm["method"], "B3_GB")
+        for k in ("top1", "mrr"):
+            self.assertEqual(max(rows, key=lambda r: float(r[k]))["method"], dm["method"], k)
+        for r in rows:
+            for k in ("top1", "top3", "mrr"):
+                self.assertAlmostEqual(dm["summary"][r["method"]][k], float(r[k]), places=3)
+
     def test_target_rank_matches_v5_saved_rank(self):
         rows = [r for r in read(V5 / "window_metrics.csv") if r["method"] in ("GCN", "MLP_local", "B3_GB")]
         idx = {(r["experiment_id"], r["method"]): r for r in rows}
@@ -244,6 +255,17 @@ class Rendering(unittest.TestCase):
                     self.assertNotIn("injected fault</text>", hidden)
                     badges = lambda s: re.findall(r'<g class="badge[^"]*" transform="[^"]+"><circle r="12"></circle><text>\d</text>', s)  # noqa: E731
                     self.assertEqual(badges(hidden), badges(shown))
+
+    def test_default_view_and_compact_telemetry(self):
+        html = self.dom("")
+        self.assertIn('data-m="B3_GB" aria-selected="true"', html)                 # opens on B3_GB ...
+        self.assertIn('data-m="GCN" aria-selected="false"', html)                  # ... GCN and MLP one click away
+        self.assertIn('data-m="MLP_local" aria-selected="false"', html)
+        self.assertIn('id="reveal-btn"', html)
+        self.assertRegex(html, r'<details class="iface" id="iface-details"><summary>View interface details')   # closed by default
+        self.assertIn('id="iface-details" open', self.dom("case=case-1&sel=L40&iface=1"))
+        self.assertNotIn('class="zoom"', html)
+        self.assertIn('class="zoom"', self.dom("case=case-1&zoom=1"))
 
     def test_hypothetical_cells_are_marked_and_missing_never_zero(self):
         html = self.dom("case=case-3&method=MLP_local&sel=L39&pert=case-3-p1")

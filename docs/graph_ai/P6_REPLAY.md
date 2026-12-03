@@ -7,7 +7,7 @@ A read-only viewer that replays the five frozen P5 windows on the LARGE physical
 - **Viewer:** `viewer/p6_replay/` (`index.html`, `app.js`, `logic.js`, `style.css`).
 - **Data:** `viewer/p6_replay/data/` (`bundle.json`, `bundle.js`, `bundle_manifest.json`).
 - **Tests:** `tests/test_p6_replay.py` and `tests/js/p6_logic.test.js`.
-- **Screenshots:** [`p6_screens/`](p6_screens/).
+- **Screenshots:** [`p6_screens/`](p6_screens/). These are at 1280×900, except the enlarged diagram, which is at 1920×1080.
 
 **This is incident replay, not detection.** Every window is a recorded LARGE window in which a fault
 is known to be active. The rankings are the saved scores of the SMALL → LARGE transfer models.
@@ -34,8 +34,32 @@ conda run -n cenv python scripts/build_p6_replay_bundle.py
 ```
 
 **Deep links:** the state lives in the URL hash, for example
-`index.html#case=case-3&method=MLP_local&sel=L39&pert=case-3-p2&reveal=1`. Every screenshot is a
-deep link captured with headless Chrome from `file://`.
+`index.html#case=case-3&method=MLP_local&sel=L39&pert=case-3-p2&reveal=1&iface=1`. `iface=1` opens the
+interface details and `zoom=1` the enlarged diagram. Every screenshot is a deep link captured with
+headless Chrome from `file://`.
+
+## Presentation layout
+
+- **One screen at 1280×900:**
+  - The network diagram and measured telemetry sit on the left. The model rankings and the ground-truth
+    panel sit on the right, and the page itself does not scroll.
+  - Only the model panel scrolls inside itself, for the watched-candidate table.
+  - Checked in the browser pane for all 36 combinations of case, method and saved perturbation, with
+    the ground truth revealed. In each one the diagram, the all-methods table, the recorded top 3 and
+    the Reveal/Hide button are fully visible.
+- **Short telemetry summary by default:**
+  - the selected element's measured states and its link- or device-level features;
+  - the two interface-end tables of a link sit behind **View interface details**. The closed summary
+    says how many hypothetical values changed inside it.
+- **Enlarge diagram:** shows the diagram full-screen with larger labels, badges and switch boxes for a
+  projector. **Esc** closes it, and clicking elements still selects them.
+- **Opens on the standby-uplink window with B3_GB selected:**
+  - B3_GB led the frozen SMALL → LARGE benchmark over 540 active windows: Top-1 0.557 and MRR 0.643,
+    against 0.509 and 0.626 for MLP_local and 0.431 and 0.566 for the GCN. MLP_local leads Top-3
+    (0.701).
+  - The builder reads these values from v5 `metrics.csv`, refuses a default method that does not lead
+    on both Top-1 and MRR, and shows the summary under the method tabs.
+  - GCN and Local MLP are one click away.
 
 ## What the bundle contains, and from where
 
@@ -120,9 +144,9 @@ measured state, so it comes from the measurements, not the label.
 | test | checks |
 |---|---|
 | `Bundle` | manifest hashes; `bundle.js` equals `bundle.json`; every candidate, watched element, top-3 entry and ground-truth element resolves to the topology; ranks and tie sizes recomputed from the displayed scores; unsaved comparisons are `null`; neutral texts; realism flags equal P5; the viewer files contain no external URL, `fetch`, socket or torch, and the builder never fits a model |
-| `AgainstSources` | recorded top 3, ranks, scores and per-seed ranks equal P5 `scores.csv`; hypothetical top 3 and watched values equal P5; per-seed target ranks equal the v5 window metrics |
-| `Logic` (node) | `not saved` formatting; topology resolution; null comparisons; the B3 cutoff tie on L40; seed agreement only where saved; default case; ranking view independent of the ground truth |
-| `Rendering` (Chrome) | runs from `file://`; reveal leaves the ranking panel and badges unchanged; hypothetical columns and realism banners render; "not saved" appears where expected |
+| `AgainstSources` | recorded top 3, ranks, scores and per-seed ranks equal P5 `scores.csv`; hypothetical top 3 and watched values equal P5; per-seed target ranks equal the v5 window metrics; the default method leads v5 Top-1 and MRR (values equal `metrics.csv`) |
+| `Logic` (node) | default method is the Top-1/MRR leader; `not saved` formatting; topology resolution; null comparisons; the B3 cutoff tie on L40; seed agreement only where saved; default case; ranking view independent of the ground truth |
+| `Rendering` (Chrome) | opens on B3_GB with GCN and MLP tabs; interface details closed by default and opened by `iface=1`; `zoom=1` enlarges; runs from `file://`; reveal leaves the ranking panel and badges unchanged; hypothetical columns and realism banners render; "not saved" appears where expected |
 
 ## Limits
 

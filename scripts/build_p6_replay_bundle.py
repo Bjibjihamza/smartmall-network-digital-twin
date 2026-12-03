@@ -354,11 +354,23 @@ def main():
             if t not in cand:
                 raise SystemExit(f"{cid}: ground-truth candidate {t} is not in the topology")
 
+    # default method: the leader of the frozen SMALL -> LARGE benchmark on Top-1 and MRR (all active windows)
+    metrics_path = tr_man_path.parent / "metrics.csv"
+    overall = {r["method"]: r for r in read_csv(metrics_path)
+               if r["method"] in METHODS and r["outer_fold"] == "all" and r["breakout"] == "all_active"}
+    dm = c["default_method"]
+    for k in ("top1", "mrr"):
+        if max(overall, key=lambda m: float(overall[m][k])) != dm:
+            raise SystemExit(f"default method {dm} does not lead the v5 benchmark on {k}")
+    default_method = {"method": dm, "summary": {m: {k: round(float(overall[m][k]), 3) for k in ("top1", "top3", "mrr")}
+                                                for m in METHODS}, "n_windows": int(overall[dm]["n"])}
+
     bundle = {"contract": c["contract"],
               "notice": "Incident replay of recorded LARGE windows in which a fault is known to be active. Rankings are "
                         "saved model scores (SMALL -> LARGE transfer models); nothing is recomputed in the viewer.",
               "methods": list(METHODS), "candidates": cand, "n_devices": ex.n_dev, "change_states": c["change_states"],
-              "topology": topo, "default_case": "case-1", "cases": cases,
+              "topology": topo, "default_case": "case-1",
+              "default_method": default_method, "cases": cases,
               "ground_truth": truth}
     out = ROOT / c["output"]
     out.mkdir(parents=True, exist_ok=True)
@@ -368,6 +380,7 @@ def main():
     manifest = {"contract": c["contract"], "contract_sha256": sha256(CONTRACT_PATH),
                 "inputs": {"topology": sha256(topo_path), "p5_contract": sha256(p5c_path), "p5_run_manifest": sha256(p5_man_path),
                            "transfer_run_manifest": sha256(tr_man_path), "v5 per_sample_scores.csv": sha256(saved_path),
+                           "v5 metrics.csv": sha256(metrics_path),
                            "LARGE export manifest": sha256(ex_dir / "manifest.json")},
                 "code": {rel: sha256(ROOT / rel) for rel in ("scripts/build_p6_replay_bundle.py", "src/smartmall/explain.py",
                                                              "src/smartmall/benchmark.py")},

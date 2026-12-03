@@ -8,39 +8,43 @@
 </head>
 <body>
 <header class="top">
-  <div class="brand">
-    <h1>SmartMall incident replay</h1>
-    <p class="notice" id="notice"></p>
-  </div>
+  <h1>SmartMall incident replay</h1>
   <nav class="cases" id="case-bar" aria-label="Recorded windows"></nav>
 </header>
 
 <main class="layout">
-  <section class="stage">
-    <div class="case-head">
-      <h2 id="case-title"></h2>
-      <p id="case-desc"></p>
-      <p class="meta" id="case-meta"></p>
-    </div>
-    <div class="diagram-wrap">
-      <svg id="diagram" role="img" aria-label="Physical network diagram"></svg>
-    </div>
-    <div class="legend" id="legend"></div>
-  </section>
+  <div class="left">
+    <section class="stage" id="stage">
+      <div class="case-head">
+        <div>
+          <h2 id="case-title"></h2>
+          <p id="case-desc"></p>
+          <p class="meta" id="case-meta"></p>
+        </div>
+        <button class="tool" id="zoom-btn" aria-pressed="false">Enlarge diagram</button>
+      </div>
+      <div class="diagram-wrap">
+        <svg id="diagram" role="img" aria-label="Physical network diagram"></svg>
+      </div>
+      <div class="legend" id="legend"></div>
+    </section>
 
-  <aside class="panels">
     <section class="layer layer-measured" id="layer-measured" data-layer="measured">
       <div class="layer-tag">Layer 1 · Measured telemetry</div>
       <div id="measured-body"></div>
     </section>
+    <p class="notice" id="notice"></p>
+  </div>
 
+  <aside class="panels">
     <section class="layer layer-model" id="layer-model" data-layer="model">
       <div class="layer-tag">Layer 2 · Model rankings <span class="sub">saved model scores, not probabilities of a fault</span></div>
       <div class="controls">
+        <div class="tabs" id="method-tabs" role="tablist"></div>
+        <p class="lead" id="method-lead"></p>
         <label>Input
           <select id="pert-select"></select>
         </label>
-        <div class="tabs" id="method-tabs" role="tablist"></div>
       </div>
       <div id="realism"></div>
       <div id="model-body"></div>

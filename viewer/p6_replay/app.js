@@ -13,7 +13,10 @@
   const STATE_TEXT = B.change_states;
   const METHOD_TEXT = { GCN: "GCN", MLP_local: "Local MLP", B3_GB: "B3 gradient boosting" };
 
-  const state = { caseKey: B.default_case, pertKey: null, method: "GCN", selected: null, reveal: false };
+  const DEFAULT_METHOD = B.default_method.method;   // led the SMALL -> LARGE benchmark on Top-1 and MRR (see bundle)
+  const ORDER = [DEFAULT_METHOD].concat(B.methods.filter((m) => m !== DEFAULT_METHOD));   // display order only
+  const state = { caseKey: B.default_case, pertKey: null, method: DEFAULT_METHOD, selected: null, reveal: false,
+                  zoom: false, details: false };
 
   // ---------------------------------------------------------------------------------------- URL state
   function readHash() {
@@ -21,14 +24,18 @@
     if (h.get("case") && B.cases.some((c) => c.key === h.get("case"))) state.caseKey = h.get("case");
     const c = L.caseOf(B, state.caseKey);
     state.pertKey = c.perturbations.some((p) => p.key === h.get("pert")) ? h.get("pert") : null;
-    state.method = B.methods.includes(h.get("method")) ? h.get("method") : "GCN";
+    state.method = B.methods.includes(h.get("method")) ? h.get("method") : DEFAULT_METHOD;
     state.selected = B.candidates.includes(h.get("sel")) ? h.get("sel") : L.defaultSelection(B, state.caseKey);
     state.reveal = h.get("reveal") === "1";
+    state.zoom = h.get("zoom") === "1";
+    state.details = h.get("iface") === "1";
   }
   function writeHash() {
     const h = new URLSearchParams({ case: state.caseKey, method: state.method, sel: state.selected });
     if (state.pertKey) h.set("pert", state.pertKey);
     if (state.reveal) h.set("reveal", "1");
+    if (state.zoom) h.set("zoom", "1");
+    if (state.details) h.set("iface", "1");
     history.replaceState(null, "", "#" + h.toString());
   }
 
@@ -41,6 +48,7 @@
     render();
   }
   function select(id) { state.selected = id; render(); }
+  function setZoom(on) { state.zoom = on; render(); }
 
   // ---------------------------------------------------------------------------------------- header
   function renderHeader() {
@@ -59,6 +67,11 @@
     byId("case-title").textContent = c.title;
     byId("case-desc").textContent = c.description;
     byId("case-meta").textContent = `Recorded window ${c.window_id} of experiment ${c.experiment_id} · values compared with the experiment's own warm-up windows`;
+    document.body.classList.toggle("zoom", state.zoom);
+    const zb = byId("zoom-btn");
+    zb.textContent = state.zoom ? "Close enlarged view (Esc)" : "Enlarge diagram";
+    zb.setAttribute("aria-pressed", String(state.zoom));
+    zb.onclick = () => setZoom(!state.zoom);
   }
 
   // ---------------------------------------------------------------------------------------- diagram
@@ -173,33 +186,52 @@
     return (f.delta > 0 ? "+" : "") + d;
   }
 
+  function partTable(part, hypPart, changed) {
+    const showHyp = !!hypPart;
+    let h = `<table><tr><th>feature</th><th class="num">recorded value</th><th class="num">Δ vs warm-up</th>` +
+      (showHyp ? `<th class="num hypcol">hypothetical value</th><th class="num hypcol">hyp. Δ</th>` : "") + `</tr>`;
+    part.features.forEach((f, fi) => {
+      const key = part.part + "|" + part.end_device + "|" + f.feature;
+      const hf = showHyp ? hypPart.features[fi] : null;
+      h += `<tr class="${changed.has(key) ? "changed" : ""}"><td>${esc(f.feature)}</td><td class="num">${fmtVal(f)}</td><td class="num">${fmtDelta(f)}</td>` +
+        (showHyp ? `<td class="num hypcol">${changed.has(key) ? fmtVal(hf) : '<span class="na">same</span>'}</td><td class="num hypcol">${changed.has(key) ? fmtDelta(hf) : ""}</td>` : "") + `</tr>`;
+    });
+    return h + `</table>`;
+  }
+
+  /* Short summary by default: the element's measured states and its link- or device-level features.
+     The per-interface-end tables (two per link) sit behind "View interface details". */
   function renderMeasured() {
-    const c = L.caseOf(B, state.caseKey);
     const st = L.states(B, state.caseKey, state.pertKey);
     const chips = Object.keys(st.recorded).map((id) =>
       `<span class="chip" data-sel="${esc(id)}" title="${esc(st.recorded[id].map((x) => STATE_TEXT[x]).join("; "))}">${esc(id)}</span>`).join("");
     const tChips = st.touched.map((id) => `<span class="chip hyp" data-sel="${esc(id)}">${esc(id)}</span>`).join("");
     const tel = L.telemetry(B, state.caseKey, state.pertKey, state.selected);
     const changed = new Set(tel.changedCells.map((x) => x.part + "|" + x.end_device + "|" + x.feature));
-    const showHyp = !!tel.hypothetical;
-    let html = `<div class="note" style="margin:0 0 4px">Elements with a measured change in this window:</div><div class="chips">${chips || '<span class="na">none</span>'}</div>`;
-    if (state.pertKey) html += `<div class="note" style="margin:0 0 4px;color:var(--hyp)">Elements whose input the selected perturbation changes (hypothetical, not measured):</div><div class="chips">${tChips}</div>`;
-    html += `<div class="part-head" style="font-size:13px">${esc(state.selected)}</div>`;
+    const hypOf = (pi) => (tel.hypothetical ? tel.hypothetical[pi] : null);
+    let html = `<div class="note" style="margin:0 0 3px">Elements with a measured change in this window:</div><div class="chips">${chips || '<span class="na">none</span>'}</div>`;
+    if (state.pertKey) html += `<div class="note" style="margin:0 0 3px;color:var(--hyp)">Elements whose input the selected perturbation changes (hypothetical, not measured):</div><div class="chips">${tChips || '<span class="na">none</span>'}</div>`;
+    const sts = st.recorded[state.selected];
+    html += `<div class="sel-head"><b>${esc(state.selected)}</b><span class="sel-states">${sts ? esc(sts.map((x) => STATE_TEXT[x]).join("; ")) : '<span class="na">no measured change marked</span>'}</span></div>`;
+    const ends = [];
     tel.recorded.forEach((part, pi) => {
-      const head = part.part === "interface_end" ? `interface end on ${esc(part.end_device)}` : part.part;
-      html += `<div class="part-head">${head}</div><table><tr><th>feature</th><th class="num">recorded value</th><th class="num">Δ vs warm-up</th>` +
-        (showHyp ? `<th class="num hypcol">hypothetical value</th><th class="num hypcol">hyp. Δ</th>` : "") + `</tr>`;
-      part.features.forEach((f, fi) => {
-        const key = part.part + "|" + part.end_device + "|" + f.feature;
-        const h = showHyp ? tel.hypothetical[pi].features[fi] : null;
-        html += `<tr class="${changed.has(key) ? "changed" : ""}"><td>${esc(f.feature)}</td><td class="num">${fmtVal(f)}</td><td class="num">${fmtDelta(f)}</td>` +
-          (showHyp ? `<td class="num hypcol">${changed.has(key) ? fmtVal(h) : '<span class="na">same</span>'}</td><td class="num hypcol">${changed.has(key) ? fmtDelta(h) : ""}</td>` : "") + `</tr>`;
-      });
-      html += `</table>`;
+      if (part.part === "interface_end") { ends.push(pi); return; }
+      html += partTable(part, hypOf(pi), changed);
     });
-    if (state.pertKey && !showHyp) html += `<p class="note">The selected perturbation does not change this element's input.</p>`;
-    byId("measured-body").innerHTML = html;
-    byId("measured-body").querySelectorAll("[data-sel]").forEach((x) => (x.onclick = () => select(x.dataset.sel)));
+    if (ends.length) {
+      const nHyp = tel.changedCells.filter((x) => x.part === "interface_end").length;
+      html += `<details class="iface" id="iface-details"${state.details ? " open" : ""}><summary>View interface details ` +
+        `<span class="na">(${ends.length} interface ends: ${esc(ends.map((pi) => tel.recorded[pi].end_device).join(", "))})</span>` +
+        (nHyp ? ` <span class="hypn">· ${nHyp} hypothetical value${nHyp > 1 ? "s" : ""} changed here</span>` : "") + `</summary>`;
+      ends.forEach((pi) => { html += `<div class="part-head">interface end on ${esc(tel.recorded[pi].end_device)}</div>` + partTable(tel.recorded[pi], hypOf(pi), changed); });
+      html += `</details>`;
+    }
+    if (state.pertKey && !tel.hypothetical) html += `<p class="note">The selected perturbation does not change this element's input.</p>`;
+    const body = byId("measured-body");
+    body.innerHTML = html;
+    body.querySelectorAll("[data-sel]").forEach((x) => (x.onclick = () => select(x.dataset.sel)));
+    const d = byId("iface-details");
+    if (d) d.addEventListener("toggle", () => { state.details = d.open; writeHash(); });
   }
 
   // ---------------------------------------------------------------------------------------- layer 2
@@ -236,8 +268,12 @@
     sel.value = view.pertKey || "";
     sel.onchange = () => { state.pertKey = sel.value || null; render(); };
     const tabs = byId("method-tabs");
-    tabs.innerHTML = B.methods.map((m) => `<button role="tab" data-m="${m}" aria-selected="${m === view.method}">${esc(METHOD_TEXT[m])}</button>`).join("");
+    tabs.innerHTML = ORDER.map((m) => `<button role="tab" data-m="${m}" aria-selected="${m === view.method}">${esc(METHOD_TEXT[m])}</button>`).join("");
     tabs.querySelectorAll("button").forEach((b) => (b.onclick = () => { state.method = b.dataset.m; render(); }));
+    const S = B.default_method.summary, dm = DEFAULT_METHOD;
+    const best3 = B.methods.reduce((x, m) => (S[m].top3 > S[x].top3 ? m : x));
+    byId("method-lead").textContent = `Opens on ${METHOD_TEXT[dm]}: best SMALL → LARGE Top-1 (${S[dm].top1.toFixed(3)}) and MRR (${S[dm].mrr.toFixed(3)}) ` +
+      `over ${B.default_method.n_windows} active windows` + (best3 !== dm ? `; ${METHOD_TEXT[best3]} leads Top-3 (${S[best3].top3.toFixed(3)}).` : ".");
 
     const p = view.pertKey ? L.pertOf(c, view.pertKey) : null;
     const rz = byId("realism");
@@ -251,7 +287,7 @@
     const rv = L.rankingView(B, view);
     // all methods at a glance
     let html = `<table class="allm"><tr><th></th><th>recorded top 3</th>${p ? '<th style="color:var(--hyp)">hypothetical top 3</th>' : ""}</tr>`;
-    for (const m of B.methods) {
+    for (const m of ORDER) {
       const rec = rv.methods[m].recorded.rows.map((r) => r.id).join(", ") + (rv.methods[m].recorded.cutoff.more > 0 ? ` <span class="tie">+${rv.methods[m].recorded.cutoff.more} tied</span>` : "");
       const hy = p ? rv.methods[m].hypothetical.rows.map((r) => r.id).join(", ") + (rv.methods[m].hypothetical.cutoff.possible ? ' <span class="tie">tie possible</span>' : "") : null;
       html += `<tr><td>${esc(METHOD_TEXT[m])}</td><td>${rec}</td>${p ? `<td style="color:var(--hyp)">${hy}</td>` : ""}</tr>`;
@@ -281,7 +317,7 @@
   function renderTruth() {
     const body = byId("truth-body");
     if (!state.reveal) {
-      body.innerHTML = `<p class="hidden-truth">Hidden. The injected fault is the replay's ground truth, not a model output. Revealing it does not change any measurement or score.</p>` +
+      body.innerHTML = `<p class="hidden-truth">Hidden. The ground truth is not a model output; revealing it changes no measurement or score.</p>` +
         `<button class="reveal" id="reveal-btn">Reveal ground truth</button>`;
       byId("reveal-btn").onclick = () => { state.reveal = true; render(); };
       return null;
@@ -309,6 +345,7 @@
   }
 
   window.addEventListener("hashchange", () => { readHash(); render(); });
+  window.addEventListener("keydown", (e) => { if (e.key === "Escape" && state.zoom) setZoom(false); });
   readHash();
   render();
 })();

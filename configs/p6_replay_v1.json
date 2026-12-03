@@ -11,6 +11,7 @@
   },
   "output": "viewer/p6_replay/data",
   "default_case": "B_L40_packet_rate",
+  "default_method": "B3_GB",
   "neutral_forbidden_regex": "\\b(fail\\w*|fault\\w*|inject\\w*|target\\w*|miss|missed|hit|hits|cause\\w*|culprit|broken|down|ground truth)\\b",
   "cases": [
     {

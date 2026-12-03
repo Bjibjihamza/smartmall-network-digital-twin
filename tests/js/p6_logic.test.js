@@ -94,3 +94,11 @@ test("the ranking view does not depend on the ground truth", () => {
     assert.equal(JSON.stringify(L.rankingView(stripped, view)), before);
   }
 });
+
+test("default method is the v5 Top-1 and MRR leader", () => {
+  const dm = B.default_method;
+  assert.equal(dm.method, "B3_GB");
+  for (const k of ["top1", "mrr"]) {
+    for (const m of B.methods) assert.ok(dm.summary[dm.method][k] >= dm.summary[m][k], k + " " + m);
+  }
+});
