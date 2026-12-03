@@ -1,0 +1,222 @@
+{
+  "contract": "p4-baselines-v1",
+  "contract_sha256": "fefe86a8b575a2cd6dd08c664cd80bbed358fc0a434cac1c9786f31d71dc12e6",
+  "contract_doc_sha256": "2d094cd87b23bb6655b8b131aed497f4ed3a4f57053c477bf551b66e0594a013",
+  "split": "S1_repetition",
+  "profiles": [
+    "G1+G2",
+    "G1",
+    "pair_G1"
+  ],
+  "inputs": {
+    "G1+G2 export manifest": "a7798c019c651fb18cd0cd5c288dad5f5027c9c851d4887d917eda76eaba26ce",
+    "G1 export manifest": "e8ff970c9adf93634167b813b699da7bf49a52b598a8ad15c22f26b64bd229a1",
+    "G1+G2 labels manifest": "da67da42b459d844c90389aa7bd869f6f60bdce910074b6b03cd1d243e61a8c2",
+    "G1 labels manifest": "da67da42b459d844c90389aa7bd869f6f60bdce910074b6b03cd1d243e61a8c2",
+    "splits.csv": "0c57f1aff85073a8b5298bcc734f790789e408179cc14bd1224a1ab208254845",
+    "inner_validation.csv": "af08cc78ba4c10ded39d2fd4348665dcfe841decc38c9ec27d71596677a98170",
+    "experiment_eval.csv": "53315a8a69f686fecc72e0df8bbd9eda38fa7901e434ab4f47548fee83d51bd4",
+    "sample_eval_G1.csv": "dfc1daa1167a7fa13de40206416651c308495770e2d1c1bf7d5f41298af6befe",
+    "sample_eval_G1G2.csv": "68cace75fdc79959877d0c16753c56a57a94ff8a7196f4ec162b1502186d02cb",
+    "eval_manifest.json": "b74df9686728b3594be08de8919f537b2ff91883f9392e573db93ec8656f0e91",
+    "pair_window.csv": "dbd8c94b8578097ad33c47959e9010c1bd839ad88a0778a79b2887a49effc10c",
+    "graph_schema.json": "970c3d7d53e2eef73e1d79139facb7137f04407d5eea23cf6c28db604540ed4b",
+    "experiments.csv": "f5c032d187cf247a462cba23928003f10cb8ae1fdbc1a1e8d85dc0511640e952"
+  },
+  "code": {
+    "src/smartmall/benchmark.py": "d8c27bebdbfc9e2ec1d1c21668e0e2f9a2a4bbf2dc4b83bac8f280f218bf0ef2",
+    "src/smartmall/tomography.py": "4f59262b9cfb5c3617b305b3345d4dee406214f16b5754493146cab15761c097",
+    "src/smartmall/feature_profiles.py": "54ee4eeebabce8bac1050fe6e85ef1b590b67c819af035cb68ec58a902fdc59c",
+    "src/smartmall/graph_export.py": "3d0f906848941d1355e561ba84b849dd87478c4aad05b70414d5031ea366e75f",
+    "scripts/run_p4_baselines.py": "41c1a0316b77744e09035b52f7e7e98847e7d9f6f1332385ad15f357ca847cdc"
+  },
+  "environment": {
+    "python": "3.12.15",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1"
+  },
+  "fold_counts": {
+    "G1+G2/1": {
+      "train_experiments": 110,
+      "test_experiments": 55,
+      "train_samples": 636,
+      "test_samples": 318,
+      "test_groups": {
+        "NONE": 18,
+        "active": 150,
+        "recovered": 150
+      },
+      "inner_folds": [
+        {
+          "inner_fold": "2",
+          "train_experiments": 55,
+          "val_experiments": 55
+        },
+        {
+          "inner_fold": "3",
+          "train_experiments": 55,
+          "val_experiments": 55
+        }
+      ]
+    },
+    "G1+G2/2": {
+      "train_experiments": 110,
+      "test_experiments": 55,
+      "train_samples": 636,
+      "test_samples": 318,
+      "test_groups": {
+        "NONE": 18,
+        "active": 150,
+        "recovered": 150
+      },
+      "inner_folds": [
+        {
+          "inner_fold": "1",
+          "train_experiments": 55,
+          "val_experiments": 55
+        },
+        {
+          "inner_fold": "3",
+          "train_experiments": 55,
+          "val_experiments": 55
+        }
+      ]
+    },
+    "G1+G2/3": {
+      "train_experiments": 110,
+      "test_experiments": 55,
+      "train_samples": 636,
+      "test_samples": 318,
+      "test_groups": {
+        "NONE": 18,
+        "active": 150,
+        "recovered": 150
+      },
+      "inner_folds": [
+        {
+          "inner_fold": "1",
+          "train_experiments": 55,
+          "val_experiments": 55
+        },
+        {
+          "inner_fold": "2",
+          "train_experiments": 55,
+          "val_experiments": 55
+        }
+      ]
+    },
+    "G1/1": {
+      "train_experiments": 110,
+      "test_experiments": 55,
+      "train_samples": 636,
+      "test_samples": 318,
+      "test_groups": {
+        "NONE": 18,
+        "active": 150,
+        "recovered": 150
+      },
+      "inner_folds": [
+        {
+          "inner_fold": "2",
+          "train_experiments": 55,
+          "val_experiments": 55
+        },
+        {
+          "inner_fold": "3",
+          "train_experiments": 55,
+          "val_experiments": 55
+        }
+      ]
+    },
+    "G1/2": {
+      "train_experiments": 110,
+      "test_experiments": 55,
+      "train_samples": 636,
+      "test_samples": 318,
+      "test_groups": {
+        "NONE": 18,
+        "active": 150,
+        "recovered": 150
+      },
+      "inner_folds": [
+        {
+          "inner_fold": "1",
+          "train_experiments": 55,
+          "val_experiments": 55
+        },
+        {
+          "inner_fold": "3",
+          "train_experiments": 55,
+          "val_experiments": 55
+        }
+      ]
+    },
+    "G1/3": {
+      "train_experiments": 110,
+      "test_experiments": 55,
+      "train_samples": 636,
+      "test_samples": 318,
+      "test_groups": {
+        "NONE": 18,
+        "active": 150,
+        "recovered": 150
+      },
+      "inner_folds": [
+        {
+          "inner_fold": "1",
+          "train_experiments": 55,
+          "val_experiments": 55
+        },
+        {
+          "inner_fold": "2",
+          "train_experiments": 55,
+          "val_experiments": 55
+        }
+      ]
+    }
+  },
+  "leak_checks": [
+    {
+      "profile": "G1+G2",
+      "outer_fold": "1",
+      "train_test_overlap": 0,
+      "inner_outside_outer_train": 0
+    },
+    {
+      "profile": "G1+G2",
+      "outer_fold": "2",
+      "train_test_overlap": 0,
+      "inner_outside_outer_train": 0
+    },
+    {
+      "profile": "G1+G2",
+      "outer_fold": "3",
+      "train_test_overlap": 0,
+      "inner_outside_outer_train": 0
+    },
+    {
+      "profile": "G1",
+      "outer_fold": "1",
+      "train_test_overlap": 0,
+      "inner_outside_outer_train": 0
+    },
+    {
+      "profile": "G1",
+      "outer_fold": "2",
+      "train_test_overlap": 0,
+      "inner_outside_outer_train": 0
+    },
+    {
+      "profile": "G1",
+      "outer_fold": "3",
+      "train_test_overlap": 0,
+      "inner_outside_outer_train": 0
+    }
+  ],
+  "files": {
+    "fold_metrics.csv": "d86e9305f0183eb4f2b6c000e5b700e2e439f3426368137000d9c562acad1714",
+    "per_sample_scores.csv": "39e195e9c77e9636edde45f21e419606c20cc2644246ce4ce4ee1c815e22b777",
+    "RESULTS.md": "81762fe5519ce592760ca8da06be784b7ac39def762877b34ff11c0d99bbba8d",
+    "selection.csv": "207cfab527a2dc2b5e644c434ac1324eb446f7b7119053d65aba9f1746c96f3a"
+  }
+}

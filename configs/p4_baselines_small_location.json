@@ -1,0 +1,57 @@
+{
+  "contract": "p4-baselines-v2",
+  "frozen": "2026-12-02, before any S3_location or S3_grouped_G1G2 outer-test score was computed",
+  "document": "docs/graph_ai/P4_LOCATION_SPLITS_PROTOCOL.md",
+  "extends": {
+    "contract": "p4-baselines-v1",
+    "config": "configs/p4_baselines_small_S1.json",
+    "config_sha256": "fefe86a8b575a2cd6dd08c664cd80bbed358fc0a434cac1c9786f31d71dc12e6",
+    "frozen_code_sha256": {
+      "scripts/run_p4_baselines.py": "41c1a0316b77744e09035b52f7e7e98847e7d9f6f1332385ad15f357ca847cdc",
+      "src/smartmall/benchmark.py": "d8c27bebdbfc9e2ec1d1c21668e0e2f9a2a4bbf2dc4b83bac8f280f218bf0ef2",
+      "src/smartmall/tomography.py": "4f59262b9cfb5c3617b305b3345d4dee406214f16b5754493146cab15761c097"
+    },
+    "inherited": "data, profiles, candidates, selection, metrics, tie policy, seed and every method B0-B3 unchanged; the v1 runner's classes and functions are imported, not copied"
+  },
+  "completed_v1_run": {
+    "path": "data/results/p4_baselines/small_dataset_v2/S1_repetition",
+    "run_manifest_sha256": "691a12b61c2c2e42b5acf66782239f7496fe1c7a16763f54e099281f55798f62",
+    "rule": "never written by this contract; the v2 S1 rerun must reproduce its per-sample rows for every v1 method exactly, else the run stops"
+  },
+  "outer_splits": {
+    "S1_repetition": {"manifest": "data/splits/small_dataset_v2/splits.csv", "folds": 3},
+    "S3_location": {"manifest": "data/splits/small_dataset_v2/splits.csv", "folds": 3},
+    "S3_grouped_G1G2": {"manifest": "data/splits/small_dataset_v2/S3_grouped_G1G2/splits.csv", "folds": 3}
+  },
+  "inner_split": {
+    "manifest": "data/eval_meta/small_dataset_v2/inner_validation.csv",
+    "rule": "rows of the same split and outer fold; each inner fold must be a split of the outer-training experiments and the inner_val sets must cover them exactly once (else the run stops). S3 modes: holdout_group (structural target groups held out), fallback_repetition (family with < 2 groups in training), repetition_for_none (NONE experiments)"
+  },
+  "added_method": {
+    "F0_freq": {
+      "fit": "count of active outer-training samples per candidate target (inner fit: inner_train active samples)",
+      "localization": "candidate score = that count, identical for every sample; same 13 candidates and the same pessimistic tie policy",
+      "detection": "none (a prior has no alarm); detection metrics are left empty",
+      "selection": "nothing to select; the inner MRR is recorded for reference"
+    }
+  },
+  "scorability": {
+    "closed_set": "a candidate is unscorable for a method in a fold when the method can only output it as a training class: B1 (13-way classifier) and F0_freq score 0 for every candidate that is not an active target in the outer-training samples",
+    "constant": "empirical check for every method: candidates whose score is identical over all test samples of the fold",
+    "report": "per method, profile and fold: unscorable candidates and the number of active test samples whose true target is unscorable; for S3 splits the B1 and F0_freq rows carry the closed-set flag"
+  },
+  "breakouts": {
+    "all_active": "every active sample (headline numbers, as in v1)",
+    "ambiguous": "active samples whose experiment's official structural set (set_device_G1G2 / set_device_G1 / set_pair_G1) holds more than one candidate",
+    "unambiguous": "set of size 1",
+    "family_absent": "active samples whose fault family has no experiment in that fold's outer training",
+    "unscorable_target": "active samples whose target is unscorable for that method in that fold"
+  },
+  "reporting": {
+    "results": "data/results/p4_baselines_v2/small_dataset_v2/<split>/",
+    "comparison": "data/results/p4_baselines_v2/small_dataset_v2/COMPARISON.md: F0_freq, B1_RF and B3_GB on every split and profile, plus the B2_tomography reference",
+    "tomography": "separate pair_G1 reference table, never ranked against same-input methods",
+    "per_fold": "every metric per outer fold with counts, and mean +- std over folds"
+  },
+  "out_of_scope": ["GNN training", "LARGE", "S2", "T2 family classification metrics", "G1+G2+G3"]
+}

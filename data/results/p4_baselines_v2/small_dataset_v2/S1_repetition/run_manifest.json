@@ -1,0 +1,362 @@
+{
+  "contract": "p4-baselines-v2",
+  "contract_sha256": "7bc2c1d1e79c4ddfdb3c94bc9bb3af389370855a8eaa64db81531354eebe33d0",
+  "contract_doc_sha256": "96c42def1145493f3ccb25f03fe73f13f46046a0e8433a9eb5b661e69f8ddd78",
+  "extends": {
+    "contract": "p4-baselines-v1",
+    "config": "configs/p4_baselines_small_S1.json",
+    "config_sha256": "fefe86a8b575a2cd6dd08c664cd80bbed358fc0a434cac1c9786f31d71dc12e6",
+    "frozen_code_sha256": {
+      "scripts/run_p4_baselines.py": "41c1a0316b77744e09035b52f7e7e98847e7d9f6f1332385ad15f357ca847cdc",
+      "src/smartmall/benchmark.py": "d8c27bebdbfc9e2ec1d1c21668e0e2f9a2a4bbf2dc4b83bac8f280f218bf0ef2",
+      "src/smartmall/tomography.py": "4f59262b9cfb5c3617b305b3345d4dee406214f16b5754493146cab15761c097"
+    },
+    "inherited": "data, profiles, candidates, selection, metrics, tie policy, seed and every method B0-B3 unchanged; the v1 runner's classes and functions are imported, not copied"
+  },
+  "split": "S1_repetition",
+  "profiles": [
+    "G1+G2",
+    "G1",
+    "pair_G1"
+  ],
+  "inputs": {
+    "G1+G2 export manifest": "a7798c019c651fb18cd0cd5c288dad5f5027c9c851d4887d917eda76eaba26ce",
+    "G1 export manifest": "e8ff970c9adf93634167b813b699da7bf49a52b598a8ad15c22f26b64bd229a1",
+    "G1+G2 labels manifest": "da67da42b459d844c90389aa7bd869f6f60bdce910074b6b03cd1d243e61a8c2",
+    "G1 labels manifest": "da67da42b459d844c90389aa7bd869f6f60bdce910074b6b03cd1d243e61a8c2",
+    "split manifest": "0c57f1aff85073a8b5298bcc734f790789e408179cc14bd1224a1ab208254845",
+    "inner_validation.csv": "af08cc78ba4c10ded39d2fd4348665dcfe841decc38c9ec27d71596677a98170",
+    "experiment_eval.csv": "53315a8a69f686fecc72e0df8bbd9eda38fa7901e434ab4f47548fee83d51bd4",
+    "sample_eval_G1.csv": "dfc1daa1167a7fa13de40206416651c308495770e2d1c1bf7d5f41298af6befe",
+    "sample_eval_G1G2.csv": "68cace75fdc79959877d0c16753c56a57a94ff8a7196f4ec162b1502186d02cb",
+    "eval_manifest.json": "b74df9686728b3594be08de8919f537b2ff91883f9392e573db93ec8656f0e91",
+    "pair_window.csv": "dbd8c94b8578097ad33c47959e9010c1bd839ad88a0778a79b2887a49effc10c",
+    "graph_schema.json": "970c3d7d53e2eef73e1d79139facb7137f04407d5eea23cf6c28db604540ed4b",
+    "experiments.csv": "f5c032d187cf247a462cba23928003f10cb8ae1fdbc1a1e8d85dc0511640e952"
+  },
+  "code": {
+    "scripts/run_p4_location.py": "a501c8e594c5177ac5e050491bc6c9e277df12b750a386252dbe9d8708dffabb",
+    "src/smartmall/benchmark.py": "d8c27bebdbfc9e2ec1d1c21668e0e2f9a2a4bbf2dc4b83bac8f280f218bf0ef2",
+    "src/smartmall/tomography.py": "4f59262b9cfb5c3617b305b3345d4dee406214f16b5754493146cab15761c097",
+    "src/smartmall/feature_profiles.py": "54ee4eeebabce8bac1050fe6e85ef1b590b67c819af035cb68ec58a902fdc59c",
+    "src/smartmall/graph_export.py": "3d0f906848941d1355e561ba84b849dd87478c4aad05b70414d5031ea366e75f",
+    "scripts/run_p4_baselines.py": "41c1a0316b77744e09035b52f7e7e98847e7d9f6f1332385ad15f357ca847cdc"
+  },
+  "environment": {
+    "python": "3.12.15",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1"
+  },
+  "fold_counts": {
+    "G1+G2/1": {
+      "train_experiments": 110,
+      "test_experiments": 55,
+      "train_samples": 636,
+      "test_samples": 318,
+      "test_groups": {
+        "NONE": 18,
+        "active": 150,
+        "recovered": 150
+      },
+      "test_targets": [
+        "DSW-1",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "PC-ADM",
+        "PC-SHOP",
+        "POS",
+        "SRV-LOCAL",
+        "SW-ADM",
+        "SW-COM"
+      ],
+      "families_absent_from_train": [],
+      "inner_folds": [
+        {
+          "inner_fold": "2",
+          "train_experiments": 55,
+          "val_experiments": 55
+        },
+        {
+          "inner_fold": "3",
+          "train_experiments": 55,
+          "val_experiments": 55
+        }
+      ],
+      "inner_val_modes": {
+        "holdout_repetition": 110
+      }
+    },
+    "G1+G2/2": {
+      "train_experiments": 110,
+      "test_experiments": 55,
+      "train_samples": 636,
+      "test_samples": 318,
+      "test_groups": {
+        "NONE": 18,
+        "active": 150,
+        "recovered": 150
+      },
+      "test_targets": [
+        "DSW-1",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "PC-ADM",
+        "PC-SHOP",
+        "POS",
+        "SRV-LOCAL",
+        "SW-ADM",
+        "SW-COM"
+      ],
+      "families_absent_from_train": [],
+      "inner_folds": [
+        {
+          "inner_fold": "1",
+          "train_experiments": 55,
+          "val_experiments": 55
+        },
+        {
+          "inner_fold": "3",
+          "train_experiments": 55,
+          "val_experiments": 55
+        }
+      ],
+      "inner_val_modes": {
+        "holdout_repetition": 110
+      }
+    },
+    "G1+G2/3": {
+      "train_experiments": 110,
+      "test_experiments": 55,
+      "train_samples": 636,
+      "test_samples": 318,
+      "test_groups": {
+        "NONE": 18,
+        "active": 150,
+        "recovered": 150
+      },
+      "test_targets": [
+        "DSW-1",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "PC-ADM",
+        "PC-SHOP",
+        "POS",
+        "SRV-LOCAL",
+        "SW-ADM",
+        "SW-COM"
+      ],
+      "families_absent_from_train": [],
+      "inner_folds": [
+        {
+          "inner_fold": "1",
+          "train_experiments": 55,
+          "val_experiments": 55
+        },
+        {
+          "inner_fold": "2",
+          "train_experiments": 55,
+          "val_experiments": 55
+        }
+      ],
+      "inner_val_modes": {
+        "holdout_repetition": 110
+      }
+    },
+    "G1/1": {
+      "train_experiments": 110,
+      "test_experiments": 55,
+      "train_samples": 636,
+      "test_samples": 318,
+      "test_groups": {
+        "NONE": 18,
+        "active": 150,
+        "recovered": 150
+      },
+      "test_targets": [
+        "DSW-1",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "PC-ADM",
+        "PC-SHOP",
+        "POS",
+        "SRV-LOCAL",
+        "SW-ADM",
+        "SW-COM"
+      ],
+      "families_absent_from_train": [],
+      "inner_folds": [
+        {
+          "inner_fold": "2",
+          "train_experiments": 55,
+          "val_experiments": 55
+        },
+        {
+          "inner_fold": "3",
+          "train_experiments": 55,
+          "val_experiments": 55
+        }
+      ],
+      "inner_val_modes": {
+        "holdout_repetition": 110
+      }
+    },
+    "G1/2": {
+      "train_experiments": 110,
+      "test_experiments": 55,
+      "train_samples": 636,
+      "test_samples": 318,
+      "test_groups": {
+        "NONE": 18,
+        "active": 150,
+        "recovered": 150
+      },
+      "test_targets": [
+        "DSW-1",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "PC-ADM",
+        "PC-SHOP",
+        "POS",
+        "SRV-LOCAL",
+        "SW-ADM",
+        "SW-COM"
+      ],
+      "families_absent_from_train": [],
+      "inner_folds": [
+        {
+          "inner_fold": "1",
+          "train_experiments": 55,
+          "val_experiments": 55
+        },
+        {
+          "inner_fold": "3",
+          "train_experiments": 55,
+          "val_experiments": 55
+        }
+      ],
+      "inner_val_modes": {
+        "holdout_repetition": 110
+      }
+    },
+    "G1/3": {
+      "train_experiments": 110,
+      "test_experiments": 55,
+      "train_samples": 636,
+      "test_samples": 318,
+      "test_groups": {
+        "NONE": 18,
+        "active": 150,
+        "recovered": 150
+      },
+      "test_targets": [
+        "DSW-1",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "PC-ADM",
+        "PC-SHOP",
+        "POS",
+        "SRV-LOCAL",
+        "SW-ADM",
+        "SW-COM"
+      ],
+      "families_absent_from_train": [],
+      "inner_folds": [
+        {
+          "inner_fold": "1",
+          "train_experiments": 55,
+          "val_experiments": 55
+        },
+        {
+          "inner_fold": "2",
+          "train_experiments": 55,
+          "val_experiments": 55
+        }
+      ],
+      "inner_val_modes": {
+        "holdout_repetition": 110
+      }
+    }
+  },
+  "leak_checks": [
+    {
+      "profile": "G1+G2",
+      "outer_fold": "1",
+      "train_test_overlap": 0,
+      "inner_outside_outer_train": 0,
+      "test_targets_faulted_in_train": 13
+    },
+    {
+      "profile": "G1+G2",
+      "outer_fold": "2",
+      "train_test_overlap": 0,
+      "inner_outside_outer_train": 0,
+      "test_targets_faulted_in_train": 13
+    },
+    {
+      "profile": "G1+G2",
+      "outer_fold": "3",
+      "train_test_overlap": 0,
+      "inner_outside_outer_train": 0,
+      "test_targets_faulted_in_train": 13
+    },
+    {
+      "profile": "G1",
+      "outer_fold": "1",
+      "train_test_overlap": 0,
+      "inner_outside_outer_train": 0,
+      "test_targets_faulted_in_train": 13
+    },
+    {
+      "profile": "G1",
+      "outer_fold": "2",
+      "train_test_overlap": 0,
+      "inner_outside_outer_train": 0,
+      "test_targets_faulted_in_train": 13
+    },
+    {
+      "profile": "G1",
+      "outer_fold": "3",
+      "train_test_overlap": 0,
+      "inner_outside_outer_train": 0,
+      "test_targets_faulted_in_train": 13
+    }
+  ],
+  "v1_reproduction": {
+    "rows_compared": 14310,
+    "methods": 15,
+    "identical": true,
+    "v1_run_manifest_sha256": "691a12b61c2c2e42b5acf66782239f7496fe1c7a16763f54e099281f55798f62"
+  },
+  "files": {
+    "breakouts.csv": "ca76344158b3c4e5a1708e6fcda682453daadbd0ea995b1e0ce26475a84fe11f",
+    "fold_metrics.csv": "22cd6370ccba8ed32fa5aabf4edf6dea9ba9ba810b6e716609e2848dbe737da1",
+    "per_sample_scores.csv": "f8585a4dce91961572eed72730cca008ce77a39b59c8034289ab96d578d1cc6a",
+    "RESULTS.md": "2caaed450b4be6bab673a34909b27a487da3d73c20f65d28ebc7ed7c752252fa",
+    "scorability.csv": "d6c9891c9271299dc937fc021593485a21d1be9a54386069f664ef56ea198940",
+    "selection.csv": "80000f6339225e892d10aaae64ed8a9dab31b19247e64a6278a56bee79d7e63a"
+  }
+}
