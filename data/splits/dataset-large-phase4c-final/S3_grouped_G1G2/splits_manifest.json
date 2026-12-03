@@ -1,0 +1,486 @@
+{
+  "dataset": "dataset-large-phase4c-final",
+  "split": "S3_grouped_G1G2",
+  "rule": "recorded fault targets joined (union-find) whenever one appears in another's official G1+G2 structural set (ambiguity.device_G1G2, tolerance resolution), using the sets of structurally detectable experiments only; groups assigned to folds by experiment count; NONE experiments follow S1",
+  "groups_with_several_targets": {
+    "DSW-2": [
+      "DSW-2",
+      "L1",
+      "L14",
+      "L39"
+    ],
+    "L43": [
+      "L43",
+      "SRV-MONITOR"
+    ],
+    "L8": [
+      "L8",
+      "PRINTER-ADM"
+    ]
+  },
+  "group_fold": {
+    "DSW-2": "1",
+    "DSW-3": "4",
+    "L10": "2",
+    "L11": "4",
+    "L24": "5",
+    "L28": "2",
+    "L29": "5",
+    "L4": "2",
+    "L40": "3",
+    "L42": "3",
+    "L43": "4",
+    "L6": "4",
+    "L8": "5",
+    "L9": "5",
+    "PC-SHOP-02": "2",
+    "SW-RETAIL-A": "3",
+    "SW-SECURITY": "3"
+  },
+  "not_used_full_closure": {
+    "note": "joining through undetectable experiments too (their set is every candidate that also shows nothing) merges unrelated targets",
+    "largest_group": [
+      "DSW-2",
+      "DSW-3",
+      "L1",
+      "L10",
+      "L11",
+      "L14",
+      "L24",
+      "L28",
+      "L29",
+      "L39",
+      "L4",
+      "L40",
+      "L42",
+      "L43",
+      "L6",
+      "L8",
+      "L9",
+      "PRINTER-ADM",
+      "SRV-MONITOR"
+    ],
+    "experiments_in_largest_group": 160,
+    "experiments_with_target": 180
+  },
+  "crossings_after_grouping": {
+    "LINK_BANDWIDTH": {
+      "crossing": 5,
+      "of": 20,
+      "crossing_undetectable": 5
+    },
+    "LINK_DELAY": {
+      "crossing": 0,
+      "of": 25,
+      "crossing_undetectable": 0
+    },
+    "LINK_FAILURE": {
+      "crossing": 10,
+      "of": 60,
+      "crossing_undetectable": 10
+    },
+    "LINK_LOSS": {
+      "crossing": 0,
+      "of": 25,
+      "crossing_undetectable": 0
+    },
+    "NODE_FAILURE": {
+      "crossing": 5,
+      "of": 35,
+      "crossing_undetectable": 5
+    },
+    "SWITCH_BLACKHOLE": {
+      "crossing": 5,
+      "of": 15,
+      "crossing_undetectable": 5
+    }
+  },
+  "crossings_after_grouping_note": "a crossing = a test experiment whose device_G1G2 set holds another target faulted in that fold's training; undetectable experiments (empty prediction) match every other undetectable candidate and are excluded from grouping",
+  "crossings_detectable": [],
+  "crossings_undetectable_by_target": {
+    "LINK_BANDWIDTH:L42": 5,
+    "LINK_FAILURE:L10": 5,
+    "LINK_FAILURE:L40": 5,
+    "NODE_FAILURE:DSW-3": 5,
+    "SWITCH_BLACKHOLE:DSW-3": 5
+  },
+  "coverage": {
+    "1": {
+      "test": 59,
+      "train": 166,
+      "test_families": {
+        "LINK_DELAY": 15,
+        "LINK_FAILURE": 15,
+        "LINK_LOSS": 10,
+        "NODE_FAILURE": 5,
+        "NONE": 9,
+        "SWITCH_BLACKHOLE": 5
+      },
+      "test_targets": [
+        "DSW-2",
+        "L1",
+        "L14",
+        "L39"
+      ],
+      "test_targets_unseen_in_train": [
+        "DSW-2",
+        "L1",
+        "L14",
+        "L39"
+      ],
+      "test_family_targets_unseen_in_train": [
+        "LINK_DELAY:L1",
+        "LINK_DELAY:L1",
+        "LINK_DELAY:L1",
+        "LINK_DELAY:L1",
+        "LINK_DELAY:L1",
+        "LINK_DELAY:L39",
+        "LINK_DELAY:L39",
+        "LINK_DELAY:L39",
+        "LINK_DELAY:L39",
+        "LINK_DELAY:L39",
+        "LINK_DELAY:L39",
+        "LINK_DELAY:L39",
+        "LINK_DELAY:L39",
+        "LINK_DELAY:L39",
+        "LINK_DELAY:L39",
+        "LINK_FAILURE:L1",
+        "LINK_FAILURE:L1",
+        "LINK_FAILURE:L1",
+        "LINK_FAILURE:L1",
+        "LINK_FAILURE:L1",
+        "LINK_FAILURE:L14",
+        "LINK_FAILURE:L14",
+        "LINK_FAILURE:L14",
+        "LINK_FAILURE:L14",
+        "LINK_FAILURE:L14",
+        "LINK_FAILURE:L39",
+        "LINK_FAILURE:L39",
+        "LINK_FAILURE:L39",
+        "LINK_FAILURE:L39",
+        "LINK_FAILURE:L39",
+        "LINK_LOSS:L14",
+        "LINK_LOSS:L14",
+        "LINK_LOSS:L14",
+        "LINK_LOSS:L14",
+        "LINK_LOSS:L14",
+        "LINK_LOSS:L39",
+        "LINK_LOSS:L39",
+        "LINK_LOSS:L39",
+        "LINK_LOSS:L39",
+        "LINK_LOSS:L39",
+        "NODE_FAILURE:DSW-2",
+        "NODE_FAILURE:DSW-2",
+        "NODE_FAILURE:DSW-2",
+        "NODE_FAILURE:DSW-2",
+        "NODE_FAILURE:DSW-2",
+        "SWITCH_BLACKHOLE:DSW-2",
+        "SWITCH_BLACKHOLE:DSW-2",
+        "SWITCH_BLACKHOLE:DSW-2",
+        "SWITCH_BLACKHOLE:DSW-2",
+        "SWITCH_BLACKHOLE:DSW-2"
+      ],
+      "families_absent_from_train": [],
+      "test_repetitions": {
+        "1": 19,
+        "2": 10,
+        "3": 10,
+        "4": 10,
+        "5": 10
+      },
+      "test_protocols": {
+        "scenario_v3": 59
+      }
+    },
+    "2": {
+      "test": 44,
+      "train": 181,
+      "test_families": {
+        "LINK_BANDWIDTH": 5,
+        "LINK_DELAY": 5,
+        "LINK_FAILURE": 15,
+        "LINK_LOSS": 5,
+        "NODE_FAILURE": 5,
+        "NONE": 9
+      },
+      "test_targets": [
+        "L10",
+        "L28",
+        "L4",
+        "PC-SHOP-02"
+      ],
+      "test_targets_unseen_in_train": [
+        "L10",
+        "L28",
+        "L4",
+        "PC-SHOP-02"
+      ],
+      "test_family_targets_unseen_in_train": [
+        "LINK_BANDWIDTH:L28",
+        "LINK_BANDWIDTH:L28",
+        "LINK_BANDWIDTH:L28",
+        "LINK_BANDWIDTH:L28",
+        "LINK_BANDWIDTH:L28",
+        "LINK_DELAY:L28",
+        "LINK_DELAY:L28",
+        "LINK_DELAY:L28",
+        "LINK_DELAY:L28",
+        "LINK_DELAY:L28",
+        "LINK_FAILURE:L10",
+        "LINK_FAILURE:L10",
+        "LINK_FAILURE:L10",
+        "LINK_FAILURE:L10",
+        "LINK_FAILURE:L10",
+        "LINK_FAILURE:L28",
+        "LINK_FAILURE:L28",
+        "LINK_FAILURE:L28",
+        "LINK_FAILURE:L28",
+        "LINK_FAILURE:L28",
+        "LINK_FAILURE:L4",
+        "LINK_FAILURE:L4",
+        "LINK_FAILURE:L4",
+        "LINK_FAILURE:L4",
+        "LINK_FAILURE:L4",
+        "LINK_LOSS:L28",
+        "LINK_LOSS:L28",
+        "LINK_LOSS:L28",
+        "LINK_LOSS:L28",
+        "LINK_LOSS:L28",
+        "NODE_FAILURE:PC-SHOP-02",
+        "NODE_FAILURE:PC-SHOP-02",
+        "NODE_FAILURE:PC-SHOP-02",
+        "NODE_FAILURE:PC-SHOP-02",
+        "NODE_FAILURE:PC-SHOP-02"
+      ],
+      "families_absent_from_train": [],
+      "test_repetitions": {
+        "1": 7,
+        "2": 16,
+        "3": 7,
+        "4": 7,
+        "5": 7
+      },
+      "test_protocols": {
+        "scenario_v3": 44
+      }
+    },
+    "3": {
+      "test": 44,
+      "train": 181,
+      "test_families": {
+        "LINK_BANDWIDTH": 10,
+        "LINK_FAILURE": 5,
+        "LINK_LOSS": 5,
+        "NODE_FAILURE": 10,
+        "NONE": 9,
+        "SWITCH_BLACKHOLE": 5
+      },
+      "test_targets": [
+        "L40",
+        "L42",
+        "SW-RETAIL-A",
+        "SW-SECURITY"
+      ],
+      "test_targets_unseen_in_train": [
+        "L40",
+        "L42",
+        "SW-RETAIL-A",
+        "SW-SECURITY"
+      ],
+      "test_family_targets_unseen_in_train": [
+        "LINK_BANDWIDTH:L42",
+        "LINK_BANDWIDTH:L42",
+        "LINK_BANDWIDTH:L42",
+        "LINK_BANDWIDTH:L42",
+        "LINK_BANDWIDTH:L42",
+        "LINK_BANDWIDTH:L42",
+        "LINK_BANDWIDTH:L42",
+        "LINK_BANDWIDTH:L42",
+        "LINK_BANDWIDTH:L42",
+        "LINK_BANDWIDTH:L42",
+        "LINK_FAILURE:L40",
+        "LINK_FAILURE:L40",
+        "LINK_FAILURE:L40",
+        "LINK_FAILURE:L40",
+        "LINK_FAILURE:L40",
+        "LINK_LOSS:L42",
+        "LINK_LOSS:L42",
+        "LINK_LOSS:L42",
+        "LINK_LOSS:L42",
+        "LINK_LOSS:L42",
+        "NODE_FAILURE:SW-RETAIL-A",
+        "NODE_FAILURE:SW-RETAIL-A",
+        "NODE_FAILURE:SW-RETAIL-A",
+        "NODE_FAILURE:SW-RETAIL-A",
+        "NODE_FAILURE:SW-RETAIL-A",
+        "NODE_FAILURE:SW-SECURITY",
+        "NODE_FAILURE:SW-SECURITY",
+        "NODE_FAILURE:SW-SECURITY",
+        "NODE_FAILURE:SW-SECURITY",
+        "NODE_FAILURE:SW-SECURITY",
+        "SWITCH_BLACKHOLE:SW-SECURITY",
+        "SWITCH_BLACKHOLE:SW-SECURITY",
+        "SWITCH_BLACKHOLE:SW-SECURITY",
+        "SWITCH_BLACKHOLE:SW-SECURITY",
+        "SWITCH_BLACKHOLE:SW-SECURITY"
+      ],
+      "families_absent_from_train": [],
+      "test_repetitions": {
+        "1": 7,
+        "2": 7,
+        "3": 16,
+        "4": 7,
+        "5": 7
+      },
+      "test_protocols": {
+        "scenario_v3": 44
+      }
+    },
+    "4": {
+      "test": 39,
+      "train": 186,
+      "test_families": {
+        "LINK_BANDWIDTH": 5,
+        "LINK_FAILURE": 10,
+        "NODE_FAILURE": 10,
+        "NONE": 9,
+        "SWITCH_BLACKHOLE": 5
+      },
+      "test_targets": [
+        "DSW-3",
+        "L11",
+        "L43",
+        "L6",
+        "SRV-MONITOR"
+      ],
+      "test_targets_unseen_in_train": [
+        "DSW-3",
+        "L11",
+        "L43",
+        "L6",
+        "SRV-MONITOR"
+      ],
+      "test_family_targets_unseen_in_train": [
+        "LINK_BANDWIDTH:L6",
+        "LINK_BANDWIDTH:L6",
+        "LINK_BANDWIDTH:L6",
+        "LINK_BANDWIDTH:L6",
+        "LINK_BANDWIDTH:L6",
+        "LINK_FAILURE:L11",
+        "LINK_FAILURE:L11",
+        "LINK_FAILURE:L11",
+        "LINK_FAILURE:L11",
+        "LINK_FAILURE:L11",
+        "LINK_FAILURE:L43",
+        "LINK_FAILURE:L43",
+        "LINK_FAILURE:L43",
+        "LINK_FAILURE:L43",
+        "LINK_FAILURE:L43",
+        "NODE_FAILURE:DSW-3",
+        "NODE_FAILURE:DSW-3",
+        "NODE_FAILURE:DSW-3",
+        "NODE_FAILURE:DSW-3",
+        "NODE_FAILURE:DSW-3",
+        "NODE_FAILURE:SRV-MONITOR",
+        "NODE_FAILURE:SRV-MONITOR",
+        "NODE_FAILURE:SRV-MONITOR",
+        "NODE_FAILURE:SRV-MONITOR",
+        "NODE_FAILURE:SRV-MONITOR",
+        "SWITCH_BLACKHOLE:DSW-3",
+        "SWITCH_BLACKHOLE:DSW-3",
+        "SWITCH_BLACKHOLE:DSW-3",
+        "SWITCH_BLACKHOLE:DSW-3",
+        "SWITCH_BLACKHOLE:DSW-3"
+      ],
+      "families_absent_from_train": [],
+      "test_repetitions": {
+        "1": 6,
+        "2": 6,
+        "3": 6,
+        "4": 15,
+        "5": 6
+      },
+      "test_protocols": {
+        "scenario_v3": 39
+      }
+    },
+    "5": {
+      "test": 39,
+      "train": 186,
+      "test_families": {
+        "LINK_DELAY": 5,
+        "LINK_FAILURE": 15,
+        "LINK_LOSS": 5,
+        "NODE_FAILURE": 5,
+        "NONE": 9
+      },
+      "test_targets": [
+        "L24",
+        "L29",
+        "L8",
+        "L9",
+        "PRINTER-ADM"
+      ],
+      "test_targets_unseen_in_train": [
+        "L24",
+        "L29",
+        "L8",
+        "L9",
+        "PRINTER-ADM"
+      ],
+      "test_family_targets_unseen_in_train": [
+        "LINK_DELAY:L29",
+        "LINK_DELAY:L29",
+        "LINK_DELAY:L29",
+        "LINK_DELAY:L29",
+        "LINK_DELAY:L29",
+        "LINK_FAILURE:L24",
+        "LINK_FAILURE:L24",
+        "LINK_FAILURE:L24",
+        "LINK_FAILURE:L24",
+        "LINK_FAILURE:L24",
+        "LINK_FAILURE:L8",
+        "LINK_FAILURE:L8",
+        "LINK_FAILURE:L8",
+        "LINK_FAILURE:L8",
+        "LINK_FAILURE:L8",
+        "LINK_FAILURE:L9",
+        "LINK_FAILURE:L9",
+        "LINK_FAILURE:L9",
+        "LINK_FAILURE:L9",
+        "LINK_FAILURE:L9",
+        "LINK_LOSS:L29",
+        "LINK_LOSS:L29",
+        "LINK_LOSS:L29",
+        "LINK_LOSS:L29",
+        "LINK_LOSS:L29",
+        "NODE_FAILURE:PRINTER-ADM",
+        "NODE_FAILURE:PRINTER-ADM",
+        "NODE_FAILURE:PRINTER-ADM",
+        "NODE_FAILURE:PRINTER-ADM",
+        "NODE_FAILURE:PRINTER-ADM"
+      ],
+      "families_absent_from_train": [],
+      "test_repetitions": {
+        "1": 6,
+        "2": 6,
+        "3": 6,
+        "4": 6,
+        "5": 15
+      },
+      "test_protocols": {
+        "scenario_v3": 39
+      }
+    }
+  },
+  "inputs": {
+    "experiment_eval.csv": "a4304959c2fab1fb7653aede4d66244ee30fc0892b96f906c7dce59f084fec9e",
+    "S1 splits.csv": "e6926425c39bae6768b49051b24da1b391bb6f23b3d4f289dfbe678162115333"
+  },
+  "code": {
+    "src/smartmall/ambiguity.py": "a191082d07643069638250e6d77a35c46dee8eb1fd347549f5618a70e2f05fa6",
+    "src/smartmall/splits.py": "ec664cdb431124f4f98be6f3f360f8d3124b3eebfd1385a0750b09e3e81fce4c",
+    "scripts/build_eval_meta.py": "bd68b0ff42c5737afe0a5cd30938759bda5dfabce3efeedc38b39430c5a87e96"
+  },
+  "splits_csv_sha256": "dbb722418d954072d6cebd7cfc2ca4bd81684d90e674bf30d5f6190366246583"
+}

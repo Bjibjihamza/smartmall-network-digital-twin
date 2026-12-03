@@ -1,0 +1,565 @@
+{
+  "dataset": "small_dataset_v2",
+  "s1_source": "split_fold",
+  "rules": "* S1 repetition  partition. SMALL: the dataset's existing split_fold (3 folds; the v1 campaigns'\n                 repetitions are spread over them). LARGE: fold = repetition (5 folds of 45), as in\n                 the Phase 4 design; the builder's split_fold column is not used for LARGE.\n* S2 severity    one fold per held-out condition level (not a partition):\n                 - for each degradation family with >= 2 parameter levels, each level;\n                 - each offered load other than the most common one.\n                 Test = experiments at that level; train = all others.\n* S3 location    partition of fault targets into as many folds as S1. A target is held out under\n                 every family (a link held out for LINK_LOSS is also held out for LINK_DELAY), so a\n                 test target never appears as a fault target in training. NONE experiments follow\n                 their S1 fold.\n\nRows: (split, fold, experiment_id, role) with role in {train, test}.",
+  "experiments": 165,
+  "s3_target_folds": {
+    "DSW-1": "3",
+    "L1": "3",
+    "L2": "2",
+    "L3": "2",
+    "L4": "3",
+    "L5": "1",
+    "L6": "1",
+    "PC-ADM": "1",
+    "PC-SHOP": "2",
+    "POS": "3",
+    "SRV-LOCAL": "1",
+    "SW-ADM": "2",
+    "SW-COM": "3"
+  },
+  "inputs": {
+    "experiments.csv": "f5c032d187cf247a462cba23928003f10cb8ae1fdbc1a1e8d85dc0511640e952",
+    "labels_window.csv": "0930150f7c86a46f32043b04dae73c4b67202889229a034f32ca38f00b1c4e1e"
+  },
+  "code": {
+    "src/smartmall/splits.py": "ec664cdb431124f4f98be6f3f360f8d3124b3eebfd1385a0750b09e3e81fce4c",
+    "scripts/build_split_manifests.py": "1e766005daff9ff66679efeb970469ccab0e3de8f3ef4ec932f4cd178ccde1e8"
+  },
+  "splits_csv_sha256": "0c57f1aff85073a8b5298bcc734f790789e408179cc14bd1224a1ab208254845",
+  "coverage": {
+    "S1_repetition": {
+      "1": {
+        "test": 55,
+        "train": 110,
+        "test_families": {
+          "LINK_BANDWIDTH": 3,
+          "LINK_DELAY": 5,
+          "LINK_FAILURE": 24,
+          "LINK_LOSS": 4,
+          "NODE_FAILURE": 10,
+          "NONE": 3,
+          "SWITCH_BLACKHOLE": 6
+        },
+        "test_targets": [
+          "DSW-1",
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L5",
+          "L6",
+          "PC-ADM",
+          "PC-SHOP",
+          "POS",
+          "SRV-LOCAL",
+          "SW-ADM",
+          "SW-COM"
+        ],
+        "test_targets_unseen_in_train": [],
+        "test_family_targets_unseen_in_train": [],
+        "families_absent_from_train": [],
+        "test_repetitions": {
+          "1": 49,
+          "249a1c#1": 6
+        },
+        "test_protocols": {
+          "small_link_v1": 6,
+          "small_scenario_v2": 49
+        }
+      },
+      "2": {
+        "test": 55,
+        "train": 110,
+        "test_families": {
+          "LINK_BANDWIDTH": 3,
+          "LINK_DELAY": 5,
+          "LINK_FAILURE": 24,
+          "LINK_LOSS": 4,
+          "NODE_FAILURE": 10,
+          "NONE": 3,
+          "SWITCH_BLACKHOLE": 6
+        },
+        "test_targets": [
+          "DSW-1",
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L5",
+          "L6",
+          "PC-ADM",
+          "PC-SHOP",
+          "POS",
+          "SRV-LOCAL",
+          "SW-ADM",
+          "SW-COM"
+        ],
+        "test_targets_unseen_in_train": [],
+        "test_family_targets_unseen_in_train": [],
+        "families_absent_from_train": [],
+        "test_repetitions": {
+          "2": 49,
+          "f24de3#1": 6
+        },
+        "test_protocols": {
+          "small_link_v1": 6,
+          "small_scenario_v2": 49
+        }
+      },
+      "3": {
+        "test": 55,
+        "train": 110,
+        "test_families": {
+          "LINK_BANDWIDTH": 3,
+          "LINK_DELAY": 5,
+          "LINK_FAILURE": 24,
+          "LINK_LOSS": 4,
+          "NODE_FAILURE": 10,
+          "NONE": 3,
+          "SWITCH_BLACKHOLE": 6
+        },
+        "test_targets": [
+          "DSW-1",
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L5",
+          "L6",
+          "PC-ADM",
+          "PC-SHOP",
+          "POS",
+          "SRV-LOCAL",
+          "SW-ADM",
+          "SW-COM"
+        ],
+        "test_targets_unseen_in_train": [],
+        "test_family_targets_unseen_in_train": [],
+        "families_absent_from_train": [],
+        "test_repetitions": {
+          "3": 49,
+          "f24de3#2": 6
+        },
+        "test_protocols": {
+          "small_link_v1": 6,
+          "small_scenario_v2": 49
+        }
+      }
+    },
+    "S2_severity": {
+      "LINK_DELAY:added_delay_ms=20.0": {
+        "test": 12,
+        "train": 153,
+        "test_families": {
+          "LINK_DELAY": 12
+        },
+        "test_targets": [
+          "L2",
+          "L5"
+        ],
+        "test_targets_unseen_in_train": [],
+        "test_family_targets_unseen_in_train": [
+          "LINK_DELAY:L2",
+          "LINK_DELAY:L2",
+          "LINK_DELAY:L2",
+          "LINK_DELAY:L2",
+          "LINK_DELAY:L2",
+          "LINK_DELAY:L2"
+        ],
+        "families_absent_from_train": [],
+        "test_repetitions": {
+          "1": 4,
+          "2": 4,
+          "3": 4
+        },
+        "test_protocols": {
+          "small_scenario_v2": 12
+        }
+      },
+      "LINK_DELAY:added_delay_ms=5.0": {
+        "test": 3,
+        "train": 162,
+        "test_families": {
+          "LINK_DELAY": 3
+        },
+        "test_targets": [
+          "L5"
+        ],
+        "test_targets_unseen_in_train": [],
+        "test_family_targets_unseen_in_train": [],
+        "families_absent_from_train": [],
+        "test_repetitions": {
+          "1": 1,
+          "2": 1,
+          "3": 1
+        },
+        "test_protocols": {
+          "small_scenario_v2": 3
+        }
+      },
+      "load:40": {
+        "test": 24,
+        "train": 141,
+        "test_families": {
+          "LINK_BANDWIDTH": 3,
+          "LINK_FAILURE": 18,
+          "NONE": 3
+        },
+        "test_targets": [
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L5",
+          "L6"
+        ],
+        "test_targets_unseen_in_train": [],
+        "test_family_targets_unseen_in_train": [],
+        "families_absent_from_train": [],
+        "test_repetitions": {
+          "1": 8,
+          "2": 8,
+          "3": 8
+        },
+        "test_protocols": {
+          "small_scenario_v2": 24
+        }
+      },
+      "load:5": {
+        "test": 66,
+        "train": 99,
+        "test_families": {
+          "LINK_BANDWIDTH": 3,
+          "LINK_DELAY": 6,
+          "LINK_FAILURE": 18,
+          "LINK_LOSS": 6,
+          "NODE_FAILURE": 21,
+          "NONE": 3,
+          "SWITCH_BLACKHOLE": 9
+        },
+        "test_targets": [
+          "DSW-1",
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L5",
+          "L6",
+          "PC-ADM",
+          "PC-SHOP",
+          "POS",
+          "SRV-LOCAL",
+          "SW-ADM",
+          "SW-COM"
+        ],
+        "test_targets_unseen_in_train": [
+          "PC-ADM",
+          "PC-SHOP",
+          "POS",
+          "SRV-LOCAL"
+        ],
+        "test_family_targets_unseen_in_train": [
+          "NODE_FAILURE:PC-ADM",
+          "NODE_FAILURE:PC-ADM",
+          "NODE_FAILURE:PC-ADM",
+          "NODE_FAILURE:PC-SHOP",
+          "NODE_FAILURE:PC-SHOP",
+          "NODE_FAILURE:PC-SHOP",
+          "NODE_FAILURE:POS",
+          "NODE_FAILURE:POS",
+          "NODE_FAILURE:POS",
+          "NODE_FAILURE:SRV-LOCAL",
+          "NODE_FAILURE:SRV-LOCAL",
+          "NODE_FAILURE:SRV-LOCAL"
+        ],
+        "families_absent_from_train": [],
+        "test_repetitions": {
+          "1": 22,
+          "2": 22,
+          "3": 22
+        },
+        "test_protocols": {
+          "small_scenario_v2": 66
+        }
+      }
+    },
+    "S3_location": {
+      "1": {
+        "test": 57,
+        "train": 108,
+        "test_families": {
+          "LINK_BANDWIDTH": 9,
+          "LINK_DELAY": 9,
+          "LINK_FAILURE": 24,
+          "LINK_LOSS": 6,
+          "NODE_FAILURE": 6,
+          "NONE": 3
+        },
+        "test_targets": [
+          "L5",
+          "L6",
+          "PC-ADM",
+          "SRV-LOCAL"
+        ],
+        "test_targets_unseen_in_train": [
+          "L5",
+          "L6",
+          "PC-ADM",
+          "SRV-LOCAL"
+        ],
+        "test_family_targets_unseen_in_train": [
+          "LINK_BANDWIDTH:L5",
+          "LINK_BANDWIDTH:L5",
+          "LINK_BANDWIDTH:L5",
+          "LINK_BANDWIDTH:L5",
+          "LINK_BANDWIDTH:L5",
+          "LINK_BANDWIDTH:L5",
+          "LINK_BANDWIDTH:L5",
+          "LINK_BANDWIDTH:L5",
+          "LINK_BANDWIDTH:L5",
+          "LINK_DELAY:L5",
+          "LINK_DELAY:L5",
+          "LINK_DELAY:L5",
+          "LINK_DELAY:L5",
+          "LINK_DELAY:L5",
+          "LINK_DELAY:L5",
+          "LINK_DELAY:L5",
+          "LINK_DELAY:L5",
+          "LINK_DELAY:L5",
+          "LINK_FAILURE:L5",
+          "LINK_FAILURE:L5",
+          "LINK_FAILURE:L5",
+          "LINK_FAILURE:L5",
+          "LINK_FAILURE:L5",
+          "LINK_FAILURE:L5",
+          "LINK_FAILURE:L5",
+          "LINK_FAILURE:L5",
+          "LINK_FAILURE:L5",
+          "LINK_FAILURE:L5",
+          "LINK_FAILURE:L5",
+          "LINK_FAILURE:L5",
+          "LINK_FAILURE:L6",
+          "LINK_FAILURE:L6",
+          "LINK_FAILURE:L6",
+          "LINK_FAILURE:L6",
+          "LINK_FAILURE:L6",
+          "LINK_FAILURE:L6",
+          "LINK_FAILURE:L6",
+          "LINK_FAILURE:L6",
+          "LINK_FAILURE:L6",
+          "LINK_FAILURE:L6",
+          "LINK_FAILURE:L6",
+          "LINK_FAILURE:L6",
+          "LINK_LOSS:L5",
+          "LINK_LOSS:L5",
+          "LINK_LOSS:L5",
+          "LINK_LOSS:L5",
+          "LINK_LOSS:L5",
+          "LINK_LOSS:L5",
+          "NODE_FAILURE:PC-ADM",
+          "NODE_FAILURE:PC-ADM",
+          "NODE_FAILURE:PC-ADM",
+          "NODE_FAILURE:SRV-LOCAL",
+          "NODE_FAILURE:SRV-LOCAL",
+          "NODE_FAILURE:SRV-LOCAL"
+        ],
+        "families_absent_from_train": [
+          "LINK_BANDWIDTH"
+        ],
+        "test_repetitions": {
+          "1": 19,
+          "2": 16,
+          "249a1c#1": 2,
+          "3": 16,
+          "f24de3#1": 2,
+          "f24de3#2": 2
+        },
+        "test_protocols": {
+          "small_link_v1": 6,
+          "small_scenario_v2": 51
+        }
+      },
+      "2": {
+        "test": 54,
+        "train": 111,
+        "test_families": {
+          "LINK_DELAY": 6,
+          "LINK_FAILURE": 24,
+          "LINK_LOSS": 6,
+          "NODE_FAILURE": 9,
+          "NONE": 3,
+          "SWITCH_BLACKHOLE": 6
+        },
+        "test_targets": [
+          "L2",
+          "L3",
+          "PC-SHOP",
+          "SW-ADM"
+        ],
+        "test_targets_unseen_in_train": [
+          "L2",
+          "L3",
+          "PC-SHOP",
+          "SW-ADM"
+        ],
+        "test_family_targets_unseen_in_train": [
+          "LINK_DELAY:L2",
+          "LINK_DELAY:L2",
+          "LINK_DELAY:L2",
+          "LINK_DELAY:L2",
+          "LINK_DELAY:L2",
+          "LINK_DELAY:L2",
+          "LINK_FAILURE:L2",
+          "LINK_FAILURE:L2",
+          "LINK_FAILURE:L2",
+          "LINK_FAILURE:L2",
+          "LINK_FAILURE:L2",
+          "LINK_FAILURE:L2",
+          "LINK_FAILURE:L2",
+          "LINK_FAILURE:L2",
+          "LINK_FAILURE:L2",
+          "LINK_FAILURE:L2",
+          "LINK_FAILURE:L2",
+          "LINK_FAILURE:L2",
+          "LINK_FAILURE:L3",
+          "LINK_FAILURE:L3",
+          "LINK_FAILURE:L3",
+          "LINK_FAILURE:L3",
+          "LINK_FAILURE:L3",
+          "LINK_FAILURE:L3",
+          "LINK_FAILURE:L3",
+          "LINK_FAILURE:L3",
+          "LINK_FAILURE:L3",
+          "LINK_FAILURE:L3",
+          "LINK_FAILURE:L3",
+          "LINK_FAILURE:L3",
+          "LINK_LOSS:L2",
+          "LINK_LOSS:L2",
+          "LINK_LOSS:L2",
+          "LINK_LOSS:L2",
+          "LINK_LOSS:L2",
+          "LINK_LOSS:L2",
+          "NODE_FAILURE:PC-SHOP",
+          "NODE_FAILURE:PC-SHOP",
+          "NODE_FAILURE:PC-SHOP",
+          "NODE_FAILURE:SW-ADM",
+          "NODE_FAILURE:SW-ADM",
+          "NODE_FAILURE:SW-ADM",
+          "NODE_FAILURE:SW-ADM",
+          "NODE_FAILURE:SW-ADM",
+          "NODE_FAILURE:SW-ADM",
+          "SWITCH_BLACKHOLE:SW-ADM",
+          "SWITCH_BLACKHOLE:SW-ADM",
+          "SWITCH_BLACKHOLE:SW-ADM",
+          "SWITCH_BLACKHOLE:SW-ADM",
+          "SWITCH_BLACKHOLE:SW-ADM",
+          "SWITCH_BLACKHOLE:SW-ADM"
+        ],
+        "families_absent_from_train": [],
+        "test_repetitions": {
+          "1": 15,
+          "2": 18,
+          "249a1c#1": 2,
+          "3": 15,
+          "f24de3#1": 2,
+          "f24de3#2": 2
+        },
+        "test_protocols": {
+          "small_link_v1": 6,
+          "small_scenario_v2": 48
+        }
+      },
+      "3": {
+        "test": 54,
+        "train": 111,
+        "test_families": {
+          "LINK_FAILURE": 24,
+          "NODE_FAILURE": 15,
+          "NONE": 3,
+          "SWITCH_BLACKHOLE": 12
+        },
+        "test_targets": [
+          "DSW-1",
+          "L1",
+          "L4",
+          "POS",
+          "SW-COM"
+        ],
+        "test_targets_unseen_in_train": [
+          "DSW-1",
+          "L1",
+          "L4",
+          "POS",
+          "SW-COM"
+        ],
+        "test_family_targets_unseen_in_train": [
+          "LINK_FAILURE:L1",
+          "LINK_FAILURE:L1",
+          "LINK_FAILURE:L1",
+          "LINK_FAILURE:L1",
+          "LINK_FAILURE:L1",
+          "LINK_FAILURE:L1",
+          "LINK_FAILURE:L1",
+          "LINK_FAILURE:L1",
+          "LINK_FAILURE:L1",
+          "LINK_FAILURE:L1",
+          "LINK_FAILURE:L1",
+          "LINK_FAILURE:L1",
+          "LINK_FAILURE:L4",
+          "LINK_FAILURE:L4",
+          "LINK_FAILURE:L4",
+          "LINK_FAILURE:L4",
+          "LINK_FAILURE:L4",
+          "LINK_FAILURE:L4",
+          "LINK_FAILURE:L4",
+          "LINK_FAILURE:L4",
+          "LINK_FAILURE:L4",
+          "LINK_FAILURE:L4",
+          "LINK_FAILURE:L4",
+          "LINK_FAILURE:L4",
+          "NODE_FAILURE:DSW-1",
+          "NODE_FAILURE:DSW-1",
+          "NODE_FAILURE:DSW-1",
+          "NODE_FAILURE:DSW-1",
+          "NODE_FAILURE:DSW-1",
+          "NODE_FAILURE:DSW-1",
+          "NODE_FAILURE:POS",
+          "NODE_FAILURE:POS",
+          "NODE_FAILURE:POS",
+          "NODE_FAILURE:SW-COM",
+          "NODE_FAILURE:SW-COM",
+          "NODE_FAILURE:SW-COM",
+          "NODE_FAILURE:SW-COM",
+          "NODE_FAILURE:SW-COM",
+          "NODE_FAILURE:SW-COM",
+          "SWITCH_BLACKHOLE:DSW-1",
+          "SWITCH_BLACKHOLE:DSW-1",
+          "SWITCH_BLACKHOLE:DSW-1",
+          "SWITCH_BLACKHOLE:DSW-1",
+          "SWITCH_BLACKHOLE:DSW-1",
+          "SWITCH_BLACKHOLE:DSW-1",
+          "SWITCH_BLACKHOLE:SW-COM",
+          "SWITCH_BLACKHOLE:SW-COM",
+          "SWITCH_BLACKHOLE:SW-COM",
+          "SWITCH_BLACKHOLE:SW-COM",
+          "SWITCH_BLACKHOLE:SW-COM",
+          "SWITCH_BLACKHOLE:SW-COM"
+        ],
+        "families_absent_from_train": [],
+        "test_repetitions": {
+          "1": 15,
+          "2": 15,
+          "249a1c#1": 2,
+          "3": 18,
+          "f24de3#1": 2,
+          "f24de3#2": 2
+        },
+        "test_protocols": {
+          "small_link_v1": 6,
+          "small_scenario_v2": 48
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,672 @@
+{
+  "dataset": "small_dataset_v2",
+  "tolerance_version": "p3s3-v1",
+  "rules": {
+    "g1_reach": "any host reachable-fraction decrease",
+    "g1_loss": "any host effective-loss increase",
+    "g1_rtt_marginal": "host mean-RTT increase >= 2.0 ms",
+    "g1_rtt_visible": "host mean-RTT increase >= 4.0 ms",
+    "g2_rate": "|delta rx or tx Mb/s| >= max(0.5, 0.2 x baseline)",
+    "pps_silenced_interfaces": "documented signal, not a rule: interfaces whose packet rate fell from >0 to 0"
+  },
+  "structural_sets": {
+    "pair_G1": "per-pair probe signature (reference; not what the model sees)",
+    "device_G1": "OFFICIAL G1: per-device aggregates, tolerance resolution",
+    "device_G1G2": "OFFICIAL G1+G2: device aggregates + predicted flow-rate changes, tolerance",
+    "perfect_G1": "per-device exact values (upper bound)",
+    "perfect_G1G2": "exact values + dead links (pps) + black-hole marker (upper bound)",
+    "candidate_space": "LINK_FAILURE, NODE_FAILURE, SWITCH_BLACKHOLE share targets; each degradation family within itself at the recorded parameters"
+  },
+  "set_sizes_by_family": {
+    "pair_G1": {
+      "LINK_BANDWIDTH": {
+        "1": 3,
+        "6": 6
+      },
+      "LINK_DELAY": {
+        "1": 9,
+        "2": 6
+      },
+      "LINK_FAILURE": {
+        "2": 48,
+        "3": 24
+      },
+      "LINK_LOSS": {
+        "1": 6,
+        "2": 6
+      },
+      "NODE_FAILURE": {
+        "1": 12,
+        "2": 12,
+        "3": 6
+      },
+      "SWITCH_BLACKHOLE": {
+        "1": 12,
+        "3": 6
+      }
+    },
+    "device_G1": {
+      "LINK_BANDWIDTH": {
+        "1": 3,
+        "6": 6
+      },
+      "LINK_DELAY": {
+        "1": 9,
+        "2": 6
+      },
+      "LINK_FAILURE": {
+        "2": 48,
+        "3": 24
+      },
+      "LINK_LOSS": {
+        "1": 6,
+        "2": 6
+      },
+      "NODE_FAILURE": {
+        "1": 12,
+        "2": 12,
+        "3": 6
+      },
+      "SWITCH_BLACKHOLE": {
+        "1": 12,
+        "3": 6
+      }
+    },
+    "device_G1G2": {
+      "LINK_BANDWIDTH": {
+        "1": 3,
+        "6": 6
+      },
+      "LINK_DELAY": {
+        "1": 9,
+        "2": 6
+      },
+      "LINK_FAILURE": {
+        "2": 48,
+        "3": 24
+      },
+      "LINK_LOSS": {
+        "1": 6,
+        "2": 6
+      },
+      "NODE_FAILURE": {
+        "1": 12,
+        "2": 12,
+        "3": 6
+      },
+      "SWITCH_BLACKHOLE": {
+        "1": 12,
+        "3": 6
+      }
+    },
+    "perfect_G1": {
+      "LINK_BANDWIDTH": {
+        "1": 3,
+        "6": 6
+      },
+      "LINK_DELAY": {
+        "1": 9,
+        "2": 6
+      },
+      "LINK_FAILURE": {
+        "2": 48,
+        "3": 24
+      },
+      "LINK_LOSS": {
+        "1": 6,
+        "2": 6
+      },
+      "NODE_FAILURE": {
+        "1": 12,
+        "2": 12,
+        "3": 6
+      },
+      "SWITCH_BLACKHOLE": {
+        "1": 12,
+        "3": 6
+      }
+    },
+    "perfect_G1G2": {
+      "LINK_BANDWIDTH": {
+        "1": 3,
+        "6": 6
+      },
+      "LINK_DELAY": {
+        "1": 9,
+        "2": 6
+      },
+      "LINK_FAILURE": {
+        "1": 24,
+        "2": 48
+      },
+      "LINK_LOSS": {
+        "1": 9,
+        "2": 3
+      },
+      "NODE_FAILURE": {
+        "1": 18,
+        "2": 12
+      },
+      "SWITCH_BLACKHOLE": {
+        "1": 18
+      }
+    }
+  },
+  "aggregation_vs_pair": {
+    "experiments_where_device_exact_set_larger_than_pair_set": 0,
+    "experiments_where_tolerance_set_larger_than_exact_set": 0
+  },
+  "coverage": {
+    "G1": {
+      "LINK_FAILURE": {
+        "active_samples": 198,
+        "observable_marginal": 198,
+        "observable_visible": 198
+      },
+      "LINK_DELAY": {
+        "active_samples": 45,
+        "observable_marginal": 45,
+        "observable_visible": 45
+      },
+      "LINK_LOSS": {
+        "active_samples": 36,
+        "observable_marginal": 36,
+        "observable_visible": 36
+      },
+      "LINK_BANDWIDTH": {
+        "active_samples": 27,
+        "observable_marginal": 10,
+        "observable_visible": 10
+      },
+      "NODE_FAILURE": {
+        "active_samples": 90,
+        "observable_marginal": 90,
+        "observable_visible": 90
+      },
+      "SWITCH_BLACKHOLE": {
+        "active_samples": 54,
+        "observable_marginal": 54,
+        "observable_visible": 54
+      },
+      "no_fault_false_alarms": {
+        "samples": 504,
+        "marginal": 18,
+        "visible": 7
+      },
+      "test_folds": {
+        "S1_repetition": {
+          "1": {
+            "active": 150,
+            "observable_marginal": 144,
+            "observable_visible": 144
+          },
+          "2": {
+            "active": 150,
+            "observable_marginal": 145,
+            "observable_visible": 145
+          },
+          "3": {
+            "active": 150,
+            "observable_marginal": 144,
+            "observable_visible": 144
+          }
+        },
+        "S3_location": {
+          "1": {
+            "active": 156,
+            "observable_marginal": 139,
+            "observable_visible": 139
+          },
+          "2": {
+            "active": 147,
+            "observable_marginal": 147,
+            "observable_visible": 147
+          },
+          "3": {
+            "active": 147,
+            "observable_marginal": 147,
+            "observable_visible": 147
+          }
+        }
+      },
+      "undetected_active_samples_by_target": {
+        "LINK_BANDWIDTH:L5": 17
+      }
+    },
+    "G1G2": {
+      "LINK_FAILURE": {
+        "active_samples": 198,
+        "observable_marginal": 198,
+        "observable_visible": 198
+      },
+      "LINK_DELAY": {
+        "active_samples": 45,
+        "observable_marginal": 45,
+        "observable_visible": 45
+      },
+      "LINK_LOSS": {
+        "active_samples": 36,
+        "observable_marginal": 36,
+        "observable_visible": 36
+      },
+      "LINK_BANDWIDTH": {
+        "active_samples": 27,
+        "observable_marginal": 10,
+        "observable_visible": 10
+      },
+      "NODE_FAILURE": {
+        "active_samples": 90,
+        "observable_marginal": 90,
+        "observable_visible": 90
+      },
+      "SWITCH_BLACKHOLE": {
+        "active_samples": 54,
+        "observable_marginal": 54,
+        "observable_visible": 54
+      },
+      "no_fault_false_alarms": {
+        "samples": 504,
+        "marginal": 18,
+        "visible": 7
+      },
+      "test_folds": {
+        "S1_repetition": {
+          "1": {
+            "active": 150,
+            "observable_marginal": 144,
+            "observable_visible": 144
+          },
+          "2": {
+            "active": 150,
+            "observable_marginal": 145,
+            "observable_visible": 145
+          },
+          "3": {
+            "active": 150,
+            "observable_marginal": 144,
+            "observable_visible": 144
+          }
+        },
+        "S3_location": {
+          "1": {
+            "active": 156,
+            "observable_marginal": 139,
+            "observable_visible": 139
+          },
+          "2": {
+            "active": 147,
+            "observable_marginal": 147,
+            "observable_visible": 147
+          },
+          "3": {
+            "active": 147,
+            "observable_marginal": 147,
+            "observable_visible": 147
+          }
+        }
+      },
+      "undetected_active_samples_by_target": {
+        "LINK_BANDWIDTH:L5": 17
+      },
+      "undetected_but_pps_silenced": {
+        "LINK_BANDWIDTH:L5": 0
+      },
+      "flow_model_agreement": {
+        "LINK_BANDWIDTH": {
+          "exact": 9,
+          "predicted_subset_of_observed": 9,
+          "of": 9
+        },
+        "LINK_DELAY": {
+          "exact": 15,
+          "predicted_subset_of_observed": 15,
+          "of": 15
+        },
+        "LINK_FAILURE": {
+          "exact": 55,
+          "predicted_subset_of_observed": 55,
+          "of": 72
+        },
+        "LINK_LOSS": {
+          "exact": 12,
+          "predicted_subset_of_observed": 12,
+          "of": 12
+        },
+        "NODE_FAILURE": {
+          "exact": 22,
+          "predicted_subset_of_observed": 22,
+          "of": 30
+        },
+        "SWITCH_BLACKHOLE": {
+          "exact": 11,
+          "predicted_subset_of_observed": 11,
+          "of": 18
+        }
+      }
+    }
+  },
+  "s3_crossings_target_level": {
+    "unit": "experiment (each experiment is in exactly one S3 test fold)",
+    "rule": "test experiment whose structural set contains another target faulted (any family) in that fold's training",
+    "by_set_kind": {
+      "pair_G1": {
+        "LINK_BANDWIDTH": {
+          "crossing": 6,
+          "of": 9,
+          "crossing_undetectable": 6
+        },
+        "LINK_DELAY": {
+          "crossing": 6,
+          "of": 15,
+          "crossing_undetectable": 0
+        },
+        "LINK_FAILURE": {
+          "crossing": 72,
+          "of": 72,
+          "crossing_undetectable": 0
+        },
+        "LINK_LOSS": {
+          "crossing": 6,
+          "of": 12,
+          "crossing_undetectable": 0
+        },
+        "NODE_FAILURE": {
+          "crossing": 18,
+          "of": 30,
+          "crossing_undetectable": 0
+        },
+        "SWITCH_BLACKHOLE": {
+          "crossing": 6,
+          "of": 18,
+          "crossing_undetectable": 0
+        }
+      },
+      "G1": {
+        "LINK_BANDWIDTH": {
+          "crossing": 6,
+          "of": 9,
+          "crossing_undetectable": 6
+        },
+        "LINK_DELAY": {
+          "crossing": 6,
+          "of": 15,
+          "crossing_undetectable": 0
+        },
+        "LINK_FAILURE": {
+          "crossing": 72,
+          "of": 72,
+          "crossing_undetectable": 0
+        },
+        "LINK_LOSS": {
+          "crossing": 6,
+          "of": 12,
+          "crossing_undetectable": 0
+        },
+        "NODE_FAILURE": {
+          "crossing": 18,
+          "of": 30,
+          "crossing_undetectable": 0
+        },
+        "SWITCH_BLACKHOLE": {
+          "crossing": 6,
+          "of": 18,
+          "crossing_undetectable": 0
+        }
+      },
+      "G1G2": {
+        "LINK_BANDWIDTH": {
+          "crossing": 6,
+          "of": 9,
+          "crossing_undetectable": 6
+        },
+        "LINK_DELAY": {
+          "crossing": 6,
+          "of": 15,
+          "crossing_undetectable": 0
+        },
+        "LINK_FAILURE": {
+          "crossing": 72,
+          "of": 72,
+          "crossing_undetectable": 0
+        },
+        "LINK_LOSS": {
+          "crossing": 6,
+          "of": 12,
+          "crossing_undetectable": 0
+        },
+        "NODE_FAILURE": {
+          "crossing": 18,
+          "of": 30,
+          "crossing_undetectable": 0
+        },
+        "SWITCH_BLACKHOLE": {
+          "crossing": 6,
+          "of": 18,
+          "crossing_undetectable": 0
+        }
+      },
+      "perfect_G1G2": {
+        "LINK_BANDWIDTH": {
+          "crossing": 6,
+          "of": 9,
+          "crossing_undetectable": 6
+        },
+        "LINK_DELAY": {
+          "crossing": 6,
+          "of": 15,
+          "crossing_undetectable": 0
+        },
+        "LINK_FAILURE": {
+          "crossing": 48,
+          "of": 72,
+          "crossing_undetectable": 0
+        },
+        "LINK_LOSS": {
+          "crossing": 3,
+          "of": 12,
+          "crossing_undetectable": 0
+        },
+        "NODE_FAILURE": {
+          "crossing": 12,
+          "of": 30,
+          "crossing_undetectable": 0
+        },
+        "SWITCH_BLACKHOLE": {
+          "crossing": 0,
+          "of": 18,
+          "crossing_undetectable": 0
+        }
+      }
+    }
+  },
+  "s3_grouped": {
+    "groups_with_several_targets": {
+      "DSW-1": [
+        "DSW-1",
+        "L1",
+        "L2"
+      ],
+      "L3": [
+        "L3",
+        "PC-ADM"
+      ],
+      "L4": [
+        "L4",
+        "SRV-LOCAL"
+      ],
+      "L5": [
+        "L5",
+        "PC-SHOP"
+      ],
+      "L6": [
+        "L6",
+        "POS"
+      ]
+    },
+    "crossings_after_grouping": {
+      "LINK_BANDWIDTH": {
+        "crossing": 6,
+        "of": 9,
+        "crossing_undetectable": 6
+      },
+      "LINK_DELAY": {
+        "crossing": 0,
+        "of": 15,
+        "crossing_undetectable": 0
+      },
+      "LINK_FAILURE": {
+        "crossing": 0,
+        "of": 72,
+        "crossing_undetectable": 0
+      },
+      "LINK_LOSS": {
+        "crossing": 0,
+        "of": 12,
+        "crossing_undetectable": 0
+      },
+      "NODE_FAILURE": {
+        "crossing": 0,
+        "of": 30,
+        "crossing_undetectable": 0
+      },
+      "SWITCH_BLACKHOLE": {
+        "crossing": 0,
+        "of": 18,
+        "crossing_undetectable": 0
+      }
+    },
+    "crossings_detectable": 0,
+    "crossings_undetectable_by_target": {
+      "LINK_BANDWIDTH:L5": 6
+    }
+  },
+  "inner_validation_flags": [
+    {
+      "split": "S2_severity",
+      "outer_fold": "LINK_DELAY:added_delay_ms=20.0",
+      "scope": "LINK_DELAY",
+      "flag": "fallback_repetition",
+      "detail": "1 other LINK_DELAY level(s) in train: holding it out removes the family"
+    },
+    {
+      "split": "S2_severity",
+      "outer_fold": "LINK_DELAY:added_delay_ms=5.0",
+      "scope": "LINK_DELAY",
+      "flag": "fallback_repetition",
+      "detail": "1 other LINK_DELAY level(s) in train: holding it out removes the family"
+    },
+    {
+      "split": "S3_grouped_G1G2",
+      "outer_fold": "1",
+      "scope": "LINK_BANDWIDTH",
+      "flag": "fallback_repetition",
+      "detail": "1 structural group(s) of LINK_BANDWIDTH in train"
+    },
+    {
+      "split": "S3_grouped_G1G2",
+      "outer_fold": "1",
+      "scope": "LINK_DELAY",
+      "flag": "fallback_repetition",
+      "detail": "1 structural group(s) of LINK_DELAY in train"
+    },
+    {
+      "split": "S3_grouped_G1G2",
+      "outer_fold": "1",
+      "scope": "LINK_LOSS",
+      "flag": "fallback_repetition",
+      "detail": "1 structural group(s) of LINK_LOSS in train"
+    },
+    {
+      "split": "S3_grouped_G1G2",
+      "outer_fold": "2",
+      "scope": "LINK_DELAY",
+      "flag": "fallback_repetition",
+      "detail": "1 structural group(s) of LINK_DELAY in train"
+    },
+    {
+      "split": "S3_grouped_G1G2",
+      "outer_fold": "2",
+      "scope": "LINK_LOSS",
+      "flag": "fallback_repetition",
+      "detail": "1 structural group(s) of LINK_LOSS in train"
+    },
+    {
+      "split": "S3_grouped_G1G2",
+      "outer_fold": "3",
+      "scope": "LINK_BANDWIDTH",
+      "flag": "fallback_repetition",
+      "detail": "1 structural group(s) of LINK_BANDWIDTH in train"
+    },
+    {
+      "split": "S3_location",
+      "outer_fold": "1",
+      "scope": "LINK_DELAY",
+      "flag": "fallback_repetition",
+      "detail": "1 structural group(s) of LINK_DELAY in train"
+    },
+    {
+      "split": "S3_location",
+      "outer_fold": "1",
+      "scope": "LINK_LOSS",
+      "flag": "fallback_repetition",
+      "detail": "1 structural group(s) of LINK_LOSS in train"
+    },
+    {
+      "split": "S3_location",
+      "outer_fold": "2",
+      "scope": "LINK_BANDWIDTH",
+      "flag": "fallback_repetition",
+      "detail": "1 structural group(s) of LINK_BANDWIDTH in train"
+    },
+    {
+      "split": "S3_location",
+      "outer_fold": "2",
+      "scope": "LINK_DELAY",
+      "flag": "fallback_repetition",
+      "detail": "1 structural group(s) of LINK_DELAY in train"
+    },
+    {
+      "split": "S3_location",
+      "outer_fold": "2",
+      "scope": "LINK_LOSS",
+      "flag": "fallback_repetition",
+      "detail": "1 structural group(s) of LINK_LOSS in train"
+    },
+    {
+      "split": "S3_location",
+      "outer_fold": "3",
+      "scope": "LINK_BANDWIDTH",
+      "flag": "fallback_repetition",
+      "detail": "1 structural group(s) of LINK_BANDWIDTH in train"
+    },
+    {
+      "split": "S3_location",
+      "outer_fold": "3",
+      "scope": "SWITCH_BLACKHOLE",
+      "flag": "fallback_repetition",
+      "detail": "1 structural group(s) of SWITCH_BLACKHOLE in train"
+    }
+  ],
+  "inputs": {
+    "G1 export manifest": "e8ff970c9adf93634167b813b699da7bf49a52b598a8ad15c22f26b64bd229a1",
+    "G1G2 export manifest": "a7798c019c651fb18cd0cd5c288dad5f5027c9c851d4887d917eda76eaba26ce",
+    "G1 labels manifest": "da67da42b459d844c90389aa7bd869f6f60bdce910074b6b03cd1d243e61a8c2",
+    "G1G2 labels manifest": "da67da42b459d844c90389aa7bd869f6f60bdce910074b6b03cd1d243e61a8c2",
+    "splits.csv": "0c57f1aff85073a8b5298bcc734f790789e408179cc14bd1224a1ab208254845",
+    "experiments.csv": "f5c032d187cf247a462cba23928003f10cb8ae1fdbc1a1e8d85dc0511640e952",
+    "labels_window.csv": "0930150f7c86a46f32043b04dae73c4b67202889229a034f32ca38f00b1c4e1e"
+  },
+  "code": {
+    "src/smartmall/ambiguity.py": "a191082d07643069638250e6d77a35c46dee8eb1fd347549f5618a70e2f05fa6",
+    "src/smartmall/splits.py": "ec664cdb431124f4f98be6f3f360f8d3124b3eebfd1385a0750b09e3e81fce4c",
+    "scripts/build_eval_meta.py": "bd68b0ff42c5737afe0a5cd30938759bda5dfabce3efeedc38b39430c5a87e96"
+  },
+  "files": {
+    "empirical_similarity_G1.json": "22f4a288401bf89dd008adce798e01d1dd48880d183aeff8c75f337d6b9ff657",
+    "empirical_similarity_G1G2.json": "3f278408d275b75aaa7276466ea8cfd4f07e058bb0c9958cafdc90a0b9be8fc4",
+    "experiment_eval.csv": "53315a8a69f686fecc72e0df8bbd9eda38fa7901e434ab4f47548fee83d51bd4",
+    "inner_validation.csv": "af08cc78ba4c10ded39d2fd4348665dcfe841decc38c9ec27d71596677a98170",
+    "sample_eval_G1.csv": "dfc1daa1167a7fa13de40206416651c308495770e2d1c1bf7d5f41298af6befe",
+    "sample_eval_G1G2.csv": "68cace75fdc79959877d0c16753c56a57a94ff8a7196f4ec162b1502186d02cb"
+  }
+}

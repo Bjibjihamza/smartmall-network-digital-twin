@@ -1,0 +1,631 @@
+{
+  "dataset": "dataset-large-phase4c-final",
+  "tolerance_version": "p3s3-v1",
+  "rules": {
+    "g1_reach": "any host reachable-fraction decrease",
+    "g1_loss": "any host effective-loss increase",
+    "g1_rtt_marginal": "host mean-RTT increase >= 2.0 ms",
+    "g1_rtt_visible": "host mean-RTT increase >= 4.0 ms",
+    "g2_rate": "|delta rx or tx Mb/s| >= max(0.5, 0.2 x baseline)",
+    "pps_silenced_interfaces": "documented signal, not a rule: interfaces whose packet rate fell from >0 to 0"
+  },
+  "structural_sets": {
+    "pair_G1": "per-pair probe signature (reference; not what the model sees)",
+    "device_G1": "OFFICIAL G1: per-device aggregates, tolerance resolution",
+    "device_G1G2": "OFFICIAL G1+G2: device aggregates + predicted flow-rate changes, tolerance",
+    "perfect_G1": "per-device exact values (upper bound)",
+    "perfect_G1G2": "exact values + dead links (pps) + black-hole marker (upper bound)",
+    "candidate_space": "LINK_FAILURE, NODE_FAILURE, SWITCH_BLACKHOLE share targets; each degradation family within itself at the recorded parameters"
+  },
+  "set_sizes_by_family": {
+    "pair_G1": {
+      "LINK_BANDWIDTH": {
+        "1": 15,
+        "43": 5
+      },
+      "LINK_DELAY": {
+        "1": 25
+      },
+      "LINK_FAILURE": {
+        "1": 25,
+        "2": 20,
+        "13": 15
+      },
+      "LINK_LOSS": {
+        "1": 25
+      },
+      "NODE_FAILURE": {
+        "1": 10,
+        "2": 15,
+        "13": 10
+      },
+      "SWITCH_BLACKHOLE": {
+        "1": 10,
+        "13": 5
+      }
+    },
+    "device_G1": {
+      "LINK_BANDWIDTH": {
+        "1": 15,
+        "43": 5
+      },
+      "LINK_DELAY": {
+        "1": 25
+      },
+      "LINK_FAILURE": {
+        "1": 5,
+        "2": 20,
+        "20": 35
+      },
+      "LINK_LOSS": {
+        "1": 25
+      },
+      "NODE_FAILURE": {
+        "1": 10,
+        "2": 15,
+        "20": 10
+      },
+      "SWITCH_BLACKHOLE": {
+        "1": 10,
+        "20": 5
+      }
+    },
+    "device_G1G2": {
+      "LINK_BANDWIDTH": {
+        "1": 15,
+        "43": 5
+      },
+      "LINK_DELAY": {
+        "1": 25
+      },
+      "LINK_FAILURE": {
+        "1": 10,
+        "2": 25,
+        "3": 15,
+        "16": 10
+      },
+      "LINK_LOSS": {
+        "1": 25
+      },
+      "NODE_FAILURE": {
+        "1": 10,
+        "2": 15,
+        "3": 5,
+        "16": 5
+      },
+      "SWITCH_BLACKHOLE": {
+        "1": 10,
+        "16": 5
+      }
+    },
+    "perfect_G1": {
+      "LINK_BANDWIDTH": {
+        "1": 15,
+        "43": 5
+      },
+      "LINK_DELAY": {
+        "1": 25
+      },
+      "LINK_FAILURE": {
+        "1": 20,
+        "2": 25,
+        "13": 15
+      },
+      "LINK_LOSS": {
+        "1": 25
+      },
+      "NODE_FAILURE": {
+        "1": 10,
+        "2": 15,
+        "13": 10
+      },
+      "SWITCH_BLACKHOLE": {
+        "1": 10,
+        "13": 5
+      }
+    },
+    "perfect_G1G2": {
+      "LINK_BANDWIDTH": {
+        "1": 15,
+        "43": 5
+      },
+      "LINK_DELAY": {
+        "1": 25
+      },
+      "LINK_FAILURE": {
+        "1": 40,
+        "2": 20
+      },
+      "LINK_LOSS": {
+        "1": 25
+      },
+      "NODE_FAILURE": {
+        "1": 20,
+        "2": 15
+      },
+      "SWITCH_BLACKHOLE": {
+        "1": 15
+      }
+    }
+  },
+  "aggregation_vs_pair": {
+    "experiments_where_device_exact_set_larger_than_pair_set": 5,
+    "experiments_where_tolerance_set_larger_than_exact_set": 50
+  },
+  "coverage": {
+    "G1": {
+      "LINK_FAILURE": {
+        "active_samples": 180,
+        "observable_marginal": 82,
+        "observable_visible": 63
+      },
+      "LINK_DELAY": {
+        "active_samples": 75,
+        "observable_marginal": 75,
+        "observable_visible": 75
+      },
+      "LINK_LOSS": {
+        "active_samples": 75,
+        "observable_marginal": 61,
+        "observable_visible": 61
+      },
+      "LINK_BANDWIDTH": {
+        "active_samples": 60,
+        "observable_marginal": 44,
+        "observable_visible": 44
+      },
+      "NODE_FAILURE": {
+        "active_samples": 105,
+        "observable_marginal": 76,
+        "observable_visible": 76
+      },
+      "SWITCH_BLACKHOLE": {
+        "active_samples": 45,
+        "observable_marginal": 31,
+        "observable_visible": 31
+      },
+      "no_fault_false_alarms": {
+        "samples": 810,
+        "marginal": 34,
+        "visible": 26
+      },
+      "test_folds": {
+        "S1_repetition": {
+          "1": {
+            "active": 108,
+            "observable_marginal": 71,
+            "observable_visible": 67
+          },
+          "2": {
+            "active": 108,
+            "observable_marginal": 70,
+            "observable_visible": 68
+          },
+          "3": {
+            "active": 108,
+            "observable_marginal": 73,
+            "observable_visible": 70
+          },
+          "4": {
+            "active": 108,
+            "observable_marginal": 75,
+            "observable_visible": 69
+          },
+          "5": {
+            "active": 108,
+            "observable_marginal": 80,
+            "observable_visible": 76
+          }
+        },
+        "S3_location": {
+          "1": {
+            "active": 120,
+            "observable_marginal": 114,
+            "observable_visible": 114
+          },
+          "2": {
+            "active": 105,
+            "observable_marginal": 58,
+            "observable_visible": 43
+          },
+          "3": {
+            "active": 105,
+            "observable_marginal": 72,
+            "observable_visible": 72
+          },
+          "4": {
+            "active": 105,
+            "observable_marginal": 76,
+            "observable_visible": 76
+          },
+          "5": {
+            "active": 105,
+            "observable_marginal": 49,
+            "observable_visible": 45
+          }
+        }
+      },
+      "undetected_active_samples_by_target": {
+        "LINK_BANDWIDTH:L28": 1,
+        "LINK_BANDWIDTH:L42": 15,
+        "LINK_FAILURE:L1": 15,
+        "LINK_FAILURE:L10": 15,
+        "LINK_FAILURE:L14": 13,
+        "LINK_FAILURE:L24": 13,
+        "LINK_FAILURE:L39": 11,
+        "LINK_FAILURE:L4": 15,
+        "LINK_FAILURE:L40": 15,
+        "LINK_FAILURE:L9": 1,
+        "LINK_LOSS:L14": 1,
+        "LINK_LOSS:L28": 5,
+        "LINK_LOSS:L29": 3,
+        "LINK_LOSS:L39": 5,
+        "NODE_FAILURE:DSW-2": 14,
+        "NODE_FAILURE:DSW-3": 15,
+        "SWITCH_BLACKHOLE:DSW-3": 14
+      }
+    },
+    "G1G2": {
+      "LINK_FAILURE": {
+        "active_samples": 180,
+        "observable_marginal": 150,
+        "observable_visible": 150
+      },
+      "LINK_DELAY": {
+        "active_samples": 75,
+        "observable_marginal": 75,
+        "observable_visible": 75
+      },
+      "LINK_LOSS": {
+        "active_samples": 75,
+        "observable_marginal": 61,
+        "observable_visible": 61
+      },
+      "LINK_BANDWIDTH": {
+        "active_samples": 60,
+        "observable_marginal": 45,
+        "observable_visible": 45
+      },
+      "NODE_FAILURE": {
+        "active_samples": 105,
+        "observable_marginal": 90,
+        "observable_visible": 90
+      },
+      "SWITCH_BLACKHOLE": {
+        "active_samples": 45,
+        "observable_marginal": 31,
+        "observable_visible": 31
+      },
+      "no_fault_false_alarms": {
+        "samples": 810,
+        "marginal": 34,
+        "visible": 26
+      },
+      "test_folds": {
+        "S1_repetition": {
+          "1": {
+            "active": 108,
+            "observable_marginal": 88,
+            "observable_visible": 88
+          },
+          "2": {
+            "active": 108,
+            "observable_marginal": 90,
+            "observable_visible": 90
+          },
+          "3": {
+            "active": 108,
+            "observable_marginal": 90,
+            "observable_visible": 90
+          },
+          "4": {
+            "active": 108,
+            "observable_marginal": 90,
+            "observable_visible": 90
+          },
+          "5": {
+            "active": 108,
+            "observable_marginal": 94,
+            "observable_visible": 94
+          }
+        },
+        "S3_location": {
+          "1": {
+            "active": 120,
+            "observable_marginal": 115,
+            "observable_visible": 115
+          },
+          "2": {
+            "active": 105,
+            "observable_marginal": 85,
+            "observable_visible": 85
+          },
+          "3": {
+            "active": 105,
+            "observable_marginal": 72,
+            "observable_visible": 72
+          },
+          "4": {
+            "active": 105,
+            "observable_marginal": 105,
+            "observable_visible": 105
+          },
+          "5": {
+            "active": 105,
+            "observable_marginal": 75,
+            "observable_visible": 75
+          }
+        }
+      },
+      "undetected_active_samples_by_target": {
+        "LINK_BANDWIDTH:L42": 15,
+        "LINK_FAILURE:L10": 15,
+        "LINK_FAILURE:L40": 15,
+        "LINK_LOSS:L14": 1,
+        "LINK_LOSS:L28": 5,
+        "LINK_LOSS:L29": 3,
+        "LINK_LOSS:L39": 5,
+        "NODE_FAILURE:DSW-3": 15,
+        "SWITCH_BLACKHOLE:DSW-3": 14
+      },
+      "undetected_but_pps_silenced": {
+        "LINK_BANDWIDTH:L42": 15,
+        "LINK_FAILURE:L10": 15,
+        "LINK_FAILURE:L40": 15,
+        "LINK_LOSS:L14": 1,
+        "LINK_LOSS:L28": 5,
+        "LINK_LOSS:L29": 3,
+        "LINK_LOSS:L39": 5,
+        "NODE_FAILURE:DSW-3": 15,
+        "SWITCH_BLACKHOLE:DSW-3": 14
+      },
+      "flow_model_agreement": {
+        "LINK_BANDWIDTH": {
+          "exact": 19,
+          "predicted_subset_of_observed": 20,
+          "of": 20
+        },
+        "LINK_DELAY": {
+          "exact": 25,
+          "predicted_subset_of_observed": 25,
+          "of": 25
+        },
+        "LINK_FAILURE": {
+          "exact": 39,
+          "predicted_subset_of_observed": 51,
+          "of": 60
+        },
+        "LINK_LOSS": {
+          "exact": 24,
+          "predicted_subset_of_observed": 24,
+          "of": 25
+        },
+        "NODE_FAILURE": {
+          "exact": 29,
+          "predicted_subset_of_observed": 32,
+          "of": 35
+        },
+        "SWITCH_BLACKHOLE": {
+          "exact": 7,
+          "predicted_subset_of_observed": 7,
+          "of": 15
+        }
+      }
+    }
+  },
+  "s3_crossings_target_level": {
+    "unit": "experiment (each experiment is in exactly one S3 test fold)",
+    "rule": "test experiment whose structural set contains another target faulted (any family) in that fold's training",
+    "by_set_kind": {
+      "pair_G1": {
+        "LINK_BANDWIDTH": {
+          "crossing": 5,
+          "of": 20,
+          "crossing_undetectable": 5
+        },
+        "LINK_DELAY": {
+          "crossing": 0,
+          "of": 25,
+          "crossing_undetectable": 0
+        },
+        "LINK_FAILURE": {
+          "crossing": 25,
+          "of": 60,
+          "crossing_undetectable": 15
+        },
+        "LINK_LOSS": {
+          "crossing": 0,
+          "of": 25,
+          "crossing_undetectable": 0
+        },
+        "NODE_FAILURE": {
+          "crossing": 20,
+          "of": 35,
+          "crossing_undetectable": 10
+        },
+        "SWITCH_BLACKHOLE": {
+          "crossing": 5,
+          "of": 15,
+          "crossing_undetectable": 5
+        }
+      },
+      "G1": {
+        "LINK_BANDWIDTH": {
+          "crossing": 5,
+          "of": 20,
+          "crossing_undetectable": 5
+        },
+        "LINK_DELAY": {
+          "crossing": 0,
+          "of": 25,
+          "crossing_undetectable": 0
+        },
+        "LINK_FAILURE": {
+          "crossing": 45,
+          "of": 60,
+          "crossing_undetectable": 35
+        },
+        "LINK_LOSS": {
+          "crossing": 0,
+          "of": 25,
+          "crossing_undetectable": 0
+        },
+        "NODE_FAILURE": {
+          "crossing": 20,
+          "of": 35,
+          "crossing_undetectable": 10
+        },
+        "SWITCH_BLACKHOLE": {
+          "crossing": 5,
+          "of": 15,
+          "crossing_undetectable": 5
+        }
+      },
+      "G1G2": {
+        "LINK_BANDWIDTH": {
+          "crossing": 5,
+          "of": 20,
+          "crossing_undetectable": 5
+        },
+        "LINK_DELAY": {
+          "crossing": 0,
+          "of": 25,
+          "crossing_undetectable": 0
+        },
+        "LINK_FAILURE": {
+          "crossing": 35,
+          "of": 60,
+          "crossing_undetectable": 10
+        },
+        "LINK_LOSS": {
+          "crossing": 0,
+          "of": 25,
+          "crossing_undetectable": 0
+        },
+        "NODE_FAILURE": {
+          "crossing": 20,
+          "of": 35,
+          "crossing_undetectable": 5
+        },
+        "SWITCH_BLACKHOLE": {
+          "crossing": 5,
+          "of": 15,
+          "crossing_undetectable": 5
+        }
+      },
+      "perfect_G1G2": {
+        "LINK_BANDWIDTH": {
+          "crossing": 5,
+          "of": 20,
+          "crossing_undetectable": 5
+        },
+        "LINK_DELAY": {
+          "crossing": 0,
+          "of": 25,
+          "crossing_undetectable": 0
+        },
+        "LINK_FAILURE": {
+          "crossing": 10,
+          "of": 60,
+          "crossing_undetectable": 0
+        },
+        "LINK_LOSS": {
+          "crossing": 0,
+          "of": 25,
+          "crossing_undetectable": 0
+        },
+        "NODE_FAILURE": {
+          "crossing": 10,
+          "of": 35,
+          "crossing_undetectable": 0
+        },
+        "SWITCH_BLACKHOLE": {
+          "crossing": 0,
+          "of": 15,
+          "crossing_undetectable": 0
+        }
+      }
+    }
+  },
+  "s3_grouped": {
+    "groups_with_several_targets": {
+      "DSW-2": [
+        "DSW-2",
+        "L1",
+        "L14",
+        "L39"
+      ],
+      "L43": [
+        "L43",
+        "SRV-MONITOR"
+      ],
+      "L8": [
+        "L8",
+        "PRINTER-ADM"
+      ]
+    },
+    "crossings_after_grouping": {
+      "LINK_BANDWIDTH": {
+        "crossing": 5,
+        "of": 20,
+        "crossing_undetectable": 5
+      },
+      "LINK_DELAY": {
+        "crossing": 0,
+        "of": 25,
+        "crossing_undetectable": 0
+      },
+      "LINK_FAILURE": {
+        "crossing": 10,
+        "of": 60,
+        "crossing_undetectable": 10
+      },
+      "LINK_LOSS": {
+        "crossing": 0,
+        "of": 25,
+        "crossing_undetectable": 0
+      },
+      "NODE_FAILURE": {
+        "crossing": 5,
+        "of": 35,
+        "crossing_undetectable": 5
+      },
+      "SWITCH_BLACKHOLE": {
+        "crossing": 5,
+        "of": 15,
+        "crossing_undetectable": 5
+      }
+    },
+    "crossings_detectable": 0,
+    "crossings_undetectable_by_target": {
+      "LINK_BANDWIDTH:L42": 5,
+      "LINK_FAILURE:L10": 5,
+      "LINK_FAILURE:L40": 5,
+      "NODE_FAILURE:DSW-3": 5,
+      "SWITCH_BLACKHOLE:DSW-3": 5
+    }
+  },
+  "inner_validation_flags": [],
+  "inputs": {
+    "G1 export manifest": "df27eb6124283ae69de3d9056ab5e14d8d95844b7e913505e8d79819d23e7df1",
+    "G1G2 export manifest": "1c93226ad3020e5e3318cd49a6ed4b1f0b127640fb32f7cd375454b4aabc4920",
+    "G1 labels manifest": "8d737ec5c1cb2b7e4b1079baf76e7628258c3aba26d69e207905ca788d59483f",
+    "G1G2 labels manifest": "8d737ec5c1cb2b7e4b1079baf76e7628258c3aba26d69e207905ca788d59483f",
+    "splits.csv": "e6926425c39bae6768b49051b24da1b391bb6f23b3d4f289dfbe678162115333",
+    "experiments.csv": "447bd2078297e34168f2b23566b5bbdbf40bf6ad2320d90e611a024fbf991d3a",
+    "labels_window.csv": "e7ee4a6485e3f1d96925d0211af979f8de9d64c71de27c37f720827a589055c9"
+  },
+  "code": {
+    "src/smartmall/ambiguity.py": "a191082d07643069638250e6d77a35c46dee8eb1fd347549f5618a70e2f05fa6",
+    "src/smartmall/splits.py": "ec664cdb431124f4f98be6f3f360f8d3124b3eebfd1385a0750b09e3e81fce4c",
+    "scripts/build_eval_meta.py": "bd68b0ff42c5737afe0a5cd30938759bda5dfabce3efeedc38b39430c5a87e96"
+  },
+  "files": {
+    "empirical_similarity_G1.json": "f95f6e235d061fd03ef6e81fefc86e0b3fd591e1e699d3c13703d747532a9177",
+    "empirical_similarity_G1G2.json": "1b6f0606eb5a798fe2754c78493b85d800f30213606213b8e0ed4fb7c3fd3b29",
+    "experiment_eval.csv": "a4304959c2fab1fb7653aede4d66244ee30fc0892b96f906c7dce59f084fec9e",
+    "inner_validation.csv": "2bbfe6739a3288382e2f2fb9a92c98f5da4b1fdc33afb7e96620bdbbac3c1f3e",
+    "sample_eval_G1.csv": "769022b9489e2f1fba906a5d26a80878b6b29f70e54b611cd1dea019895c9e27",
+    "sample_eval_G1G2.csv": "44ffe13ddc21361844b53e335856dbd8c6e22278f4f5d68a869c51614e6e3d2e"
+  }
+}

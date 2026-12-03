@@ -1,0 +1,78 @@
+table,column,unit,leakage_class,model_input,feature_group,description
+pair_window,experiment_id,,identifier,no,none,Experiment identifier; grouping/split key only
+pair_window,window_id,,identifier,no,none,Window ID; ordinal encodes phase order in a run
+pair_window,source_node_id,,graph_key,key,none,Probe source host
+pair_window,target_node_id,,graph_key,key,none,Probe target host
+pair_window,packets_sent,packets,mechanism_revealing,restricted,G3,"ICMP echo requests transmitted. 0 exactly when route_unreachable, so it reveals the failure mechanism (v3: was observation/yes in v2)"
+pair_window,packets_received,packets,observation,derived,G1,ICMP echo replies received; used only through reachable
+pair_window,loss_pct,%,observation,derived,G1,"Raw ICMP loss; EMPTY when no packet was sent. Not a direct model input: it feeds the derived probe_effective_loss_pct, where a route_unreachable probe counts as 100 % (observed no reply)"
+pair_window,rtt_avg_ms,ms,observation,derived,G1,Mean RTT of received replies; empty if none. Feeds probe_mean_rtt_ms
+pair_window,rtt_mdev_ms,ms,observation,no,G1,RTT mean deviation (v2 only); not used by the P3 step 1 profiles
+pair_window,reachable,0/1,observation,derived,G1,At least one reply received. Feeds probe_reachable_fraction
+pair_window,route_unreachable,0/1,mechanism_revealing,restricted,G3,Source kernel refused to send (local route/interface down): exposes the injected interface state (v3: was observation/yes in v2)
+pair_window,probe_status,,mechanism_revealing,restricted,G3,icmp_stats | route_unreachable | parse_error; same signal as route_unreachable (v3: was observation/yes)
+interface_window,experiment_id,,identifier,no,none,Experiment identifier
+interface_window,window_id,,identifier,no,none,Window ID
+interface_window,link_id,,graph_key,key,none,Topology link (edge key)
+interface_window,node_id,,graph_key,key,none,Node owning the interface
+interface_window,peer_node_id,,graph_key,key,none,Node at the other end of the link
+interface_window,duration_s,s,timing_artefact,no,none,"Counter-delta interval for this interface; a timing artefact, not a feature"
+interface_window,rx_mbps,Mb/s,observation,yes,G2,Ingress byte rate incl. headers
+interface_window,tx_mbps,Mb/s,observation,yes,G2,Egress byte rate incl. headers
+interface_window,rx_pps,pkt/s,observation,yes,G2,Ingress packet rate
+interface_window,tx_pps,pkt/s,observation,yes,G2,Egress packet rate
+interface_window,rx_errors_delta,packets,observation,yes,G2,Kernel rx error counter delta
+interface_window,tx_errors_delta,packets,observation,yes,G2,Kernel tx error counter delta
+interface_window,rx_dropped_delta,packets,observation,no,excluded,"Kernel rx drop counter delta. Excluded from the P3 step 1 profiles: steady background drops on LARGE host interfaces, the same in healthy and failed windows"
+interface_window,tx_dropped_delta,packets,mechanism_revealing,restricted,G3,Kernel tx drop counter delta. Non-zero on LARGE only in failed windows on interfaces whose link is down (NODE_FAILURE/LINK_FAILURE targets): reveals the fault location (v3: was observation/yes)
+interface_window,counter_reset,0/1,quality_flag,no,none,Counter decreased within window (deltas blanked)
+interface_window,admin_up,0/1,mechanism_revealing,restricted,G3,Administrative state AFTER window. Directly set by LINK_FAILURE/NODE_FAILURE injection: reveals the fault location
+interface_window,carrier,0/1,mechanism_revealing,restricted,G3,Carrier (no NO-CARRIER flag). Peer-side carrier loss reveals NODE_FAILURE neighbours; v1 rows derive it from operstate
+interface_window,oper_up,0/1,mechanism_revealing,restricted,G3,operstate == UP after window
+interface_window,qdisc_drops_delta,packets,mechanism_revealing,restricted,G3,Queue (netem leaf) drops in window; includes netem's injected loss for LINK_LOSS (v3: was observation/yes)
+interface_window,qdisc_backlog_pkts,packets,mechanism_revealing,restricted,G3,Queue backlog at window end on the shaped interface (v3: was observation/yes)
+interface_window,qdisc_overlimits_delta,events,mechanism_revealing,restricted,G3,HTB overlimit events on the shaped interface (v3: was observation/yes)
+flow_window,experiment_id,,identifier,no,none,Experiment identifier
+flow_window,window_id,,identifier,no,none,Window ID
+flow_window,offered_mbps,Mb/s,condition,conditional,none,"Configured UDP offered load (experimental condition, not a fault label; constant per run)"
+flow_window,flow_active_fraction,0..1,observation,no,excluded,Fraction of window with a live sender process. Excluded from the P3 step 1 profiles (flow features deferred)
+flow_window,receiver_mbps,Mb/s,observation,no,excluded,iperf3 receiver goodput allocated to window. Excluded from the P3 step 1 profiles (flow features deferred)
+flow_window,receiver_lost_packets,packets,observation,no,excluded,"iperf3 sequence-gap losses; after a disconnection they are attributed when traffic RESUMES, not when lost. Excluded from the P3 step 1 profiles (flow features deferred)"
+flow_window,receiver_alignment_reliable,0/1,quality_flag,no,none,0 if a transition lies within one receiver interval (0.5 s) of the window boundary
+flow_window,sender_alive_at_window_end,0/1,observation,no,excluded,iperf3 client process alive; it aborts when its own interface is down. Excluded from the P3 step 1 profiles (flow features deferred)
+labels_window,experiment_id,,identifier,no,none,Join key
+labels_window,window_id,,identifier,no,none,Join key
+labels_window,phase,,ground_truth,no,none,Ground truth / label (never a feature)
+labels_window,fault_active,,ground_truth,no,none,Ground truth / label (never a feature)
+labels_window,fault_family,,ground_truth,no,none,Ground truth / label (never a feature)
+labels_window,fault_category,,ground_truth,no,none,Ground truth / label (never a feature)
+labels_window,fault_target,,ground_truth,no,none,Ground truth / label (never a feature)
+labels_window,target_kind,,ground_truth,no,none,Ground truth / label (never a feature)
+labels_window,param_added_delay_ms,,ground_truth,no,none,Ground truth / label (never a feature)
+labels_window,param_loss_pct,,ground_truth,no,none,Ground truth / label (never a feature)
+labels_window,param_bw_mbps,,ground_truth,no,none,Ground truth / label (never a feature)
+labels_window,param_queue_pkts,,ground_truth,no,none,Ground truth / label (never a feature)
+labels_window,window_start_unix,,ground_truth,no,none,Ground truth / label (never a feature)
+labels_window,window_end_unix,,ground_truth,no,none,Ground truth / label (never a feature)
+labels_window,expected_unreachable_pairs,,ground_truth,no,none,Ground truth / label (never a feature)
+experiments,experiment_id,,identifier,no,none,Experiment-level metadata
+experiments,protocol_version,,condition,no,none,Experiment-level metadata
+experiments,campaign_id,,identifier,no,none,Experiment-level metadata
+experiments,scenario_key,,ground_truth,no,none,Experiment-level metadata
+experiments,fault_family,,ground_truth,no,none,Experiment-level metadata
+experiments,fault_target,,ground_truth,no,none,Experiment-level metadata
+experiments,offered_mbps,,condition,no,none,Experiment-level metadata
+experiments,repetition,,condition,no,none,Experiment-level metadata
+experiments,run_seed,,identifier,no,none,Experiment-level metadata
+experiments,audit,,condition,no,none,Experiment-level metadata
+experiments,n_windows,,condition,no,none,Experiment-level metadata
+experiments,window_s_nominal,,condition,no,none,Experiment-level metadata
+experiments,probe_mode,,condition,no,none,Experiment-level metadata
+experiments,split_fold,,split,no,none,Experiment-level metadata
+experiments,raw_relative_path,,identifier,no,none,Experiment-level metadata
+derived_node,probe_reachable_fraction,0..1,observation,yes,G1,Share of the node's observed probes (as source or target) with a reply; route_unreachable counts as no reply; missing/unparseable probes are left out
+derived_node,probe_effective_loss_pct,%,observation,yes,G1,"Mean effective loss over the node's observed probes: loss_pct, or 100 % for route_unreachable"
+derived_node,probe_mean_rtt_ms,ms,observation,yes,G1,Mean rtt_avg_ms over the node's probes with a reply
+derived_node,total_rx_mbps,Mb/s,observation,yes,G2,Sum of rx_mbps over the node's interfaces
+derived_node,total_tx_mbps,Mb/s,observation,yes,G2,Sum of tx_mbps over the node's interfaces
+derived_node,probe_route_unreachable_fraction,0..1,mechanism_revealing,restricted,G3,Share of the node's probe rows with route_unreachable = 1 (legacy_v2 node feature)

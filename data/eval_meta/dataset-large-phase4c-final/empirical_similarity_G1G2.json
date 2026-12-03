@@ -1,0 +1,1265 @@
+{
+  "profile": "G1G2",
+  "unit": "tolerance units: reach 1/3, loss 33.3 %, RTT 2 ms, rate 0.5 Mb/s",
+  "signature": "mean over the experiment's active samples of the delta, masked values 0",
+  "threshold": "95th percentile of distances between experiments of the same scenario_key, training experiments only",
+  "outer_split": "S1_repetition",
+  "folds": {
+    "1": {
+      "train_experiments": 144,
+      "replicate_p95_distance": 19.5013,
+      "similar_condition_pairs": [
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "LINK_FAILURE|L40||load=5",
+          "median_distance": 0.6376,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "LINK_FAILURE|L8||load=5",
+          "median_distance": 5.0446,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "NODE_FAILURE|DSW-3||load=5",
+          "median_distance": 0.551,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "median_distance": 5.021,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 5.0277,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 0.7004,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 16.9635,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L11||load=5",
+          "b": "NODE_FAILURE|SW-RETAIL-A||load=5",
+          "median_distance": 6.6749,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L1||load=5",
+          "b": "LINK_FAILURE|L39||load=5",
+          "median_distance": 6.5823,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L1||load=5",
+          "b": "NODE_FAILURE|DSW-2||load=5",
+          "median_distance": 9.4243,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L39||load=5",
+          "b": "NODE_FAILURE|DSW-2||load=5",
+          "median_distance": 2.3092,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "LINK_FAILURE|L8||load=5",
+          "median_distance": 5.0283,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "NODE_FAILURE|DSW-3||load=5",
+          "median_distance": 0.5552,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "median_distance": 5.0208,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 5.0393,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 0.7628,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 16.9611,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L43||load=5",
+          "b": "NODE_FAILURE|SRV-MONITOR||load=5",
+          "median_distance": 5.2207,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L8||load=5",
+          "b": "NODE_FAILURE|DSW-3||load=5",
+          "median_distance": 5.0301,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L8||load=5",
+          "b": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "median_distance": 7.0826,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L8||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 1.1789,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L8||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 5.106,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L8||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 17.645,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L14|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L28|loss_pct=5|load=5",
+          "median_distance": 1.8876,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L14|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L29|loss_pct=5|load=5",
+          "median_distance": 1.9349,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L14|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L39|loss_pct=2|load=5",
+          "median_distance": 1.7431,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L14|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L42|loss_pct=20|load=5",
+          "median_distance": 3.49,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L28|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L29|loss_pct=5|load=5",
+          "median_distance": 1.8336,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L28|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L39|loss_pct=2|load=5",
+          "median_distance": 1.2102,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L28|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L42|loss_pct=20|load=5",
+          "median_distance": 3.3033,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L29|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L39|loss_pct=2|load=5",
+          "median_distance": 1.7418,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L29|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L42|loss_pct=20|load=5",
+          "median_distance": 3.4801,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L39|loss_pct=2|load=5",
+          "b": "LINK_LOSS|L42|loss_pct=20|load=5",
+          "median_distance": 3.1993,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|DSW-3||load=5",
+          "b": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "median_distance": 5.0154,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|DSW-3||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 5.0362,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|DSW-3||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 16.9629,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 7.0573,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 4.9993,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 16.9045,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 4.9886,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 17.5264,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 16.8841,
+          "relation": "structurally_distinct"
+        }
+      ],
+      "counts": {
+        "structurally_distinct": 32,
+        "structurally_equivalent": 10
+      }
+    },
+    "2": {
+      "train_experiments": 144,
+      "replicate_p95_distance": 17.8794,
+      "similar_condition_pairs": [
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "LINK_FAILURE|L40||load=5",
+          "median_distance": 0.7231,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "LINK_FAILURE|L8||load=5",
+          "median_distance": 5.0643,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "NODE_FAILURE|DSW-3||load=5",
+          "median_distance": 0.7566,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "median_distance": 5.061,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 5.1036,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 1.1114,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 17.0429,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L11||load=5",
+          "b": "NODE_FAILURE|SW-RETAIL-A||load=5",
+          "median_distance": 6.6809,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L1||load=5",
+          "b": "LINK_FAILURE|L39||load=5",
+          "median_distance": 2.6043,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L1||load=5",
+          "b": "NODE_FAILURE|DSW-2||load=5",
+          "median_distance": 1.8428,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L39||load=5",
+          "b": "NODE_FAILURE|DSW-2||load=5",
+          "median_distance": 2.2929,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "LINK_FAILURE|L8||load=5",
+          "median_distance": 5.0363,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "NODE_FAILURE|DSW-3||load=5",
+          "median_distance": 0.5549,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "median_distance": 5.032,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 5.0505,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 0.8285,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 16.9977,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L43||load=5",
+          "b": "NODE_FAILURE|SRV-MONITOR||load=5",
+          "median_distance": 5.4335,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L8||load=5",
+          "b": "NODE_FAILURE|DSW-3||load=5",
+          "median_distance": 5.0309,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L8||load=5",
+          "b": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "median_distance": 7.0781,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L8||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 1.185,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L8||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 5.103,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L8||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 17.6446,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L14|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L28|loss_pct=5|load=5",
+          "median_distance": 1.8941,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L14|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L29|loss_pct=5|load=5",
+          "median_distance": 1.9454,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L14|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L39|loss_pct=2|load=5",
+          "median_distance": 1.7888,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L14|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L42|loss_pct=20|load=5",
+          "median_distance": 3.5448,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L28|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L29|loss_pct=5|load=5",
+          "median_distance": 1.8371,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L28|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L39|loss_pct=2|load=5",
+          "median_distance": 1.1967,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L28|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L42|loss_pct=20|load=5",
+          "median_distance": 3.3372,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L29|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L39|loss_pct=2|load=5",
+          "median_distance": 1.7392,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L29|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L42|loss_pct=20|load=5",
+          "median_distance": 3.4921,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L39|loss_pct=2|load=5",
+          "b": "LINK_LOSS|L42|loss_pct=20|load=5",
+          "median_distance": 3.2724,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|DSW-3||load=5",
+          "b": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "median_distance": 5.0154,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|DSW-3||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 5.0338,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|DSW-3||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 16.9623,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 7.0509,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 4.9964,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 16.9044,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 4.989,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 17.5264,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 16.8869,
+          "relation": "structurally_distinct"
+        }
+      ],
+      "counts": {
+        "structurally_distinct": 32,
+        "structurally_equivalent": 10
+      }
+    },
+    "3": {
+      "train_experiments": 144,
+      "replicate_p95_distance": 17.8794,
+      "similar_condition_pairs": [
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "LINK_FAILURE|L40||load=5",
+          "median_distance": 0.7696,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "LINK_FAILURE|L8||load=5",
+          "median_distance": 5.0643,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "NODE_FAILURE|DSW-3||load=5",
+          "median_distance": 0.7597,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "median_distance": 5.0499,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 5.097,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 1.1114,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 17.041,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L11||load=5",
+          "b": "NODE_FAILURE|SW-RETAIL-A||load=5",
+          "median_distance": 6.6809,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L1||load=5",
+          "b": "LINK_FAILURE|L39||load=5",
+          "median_distance": 6.6174,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L1||load=5",
+          "b": "NODE_FAILURE|DSW-2||load=5",
+          "median_distance": 9.3832,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L39||load=5",
+          "b": "NODE_FAILURE|DSW-2||load=5",
+          "median_distance": 2.1661,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "LINK_FAILURE|L8||load=5",
+          "median_distance": 5.0363,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "NODE_FAILURE|DSW-3||load=5",
+          "median_distance": 0.5757,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "median_distance": 5.0374,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 5.052,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 0.8073,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 16.9977,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L43||load=5",
+          "b": "NODE_FAILURE|SRV-MONITOR||load=5",
+          "median_distance": 4.1493,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L8||load=5",
+          "b": "NODE_FAILURE|DSW-3||load=5",
+          "median_distance": 5.0143,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L8||load=5",
+          "b": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "median_distance": 7.0646,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L8||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 1.0473,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L8||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 5.045,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L8||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 17.5767,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L14|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L28|loss_pct=5|load=5",
+          "median_distance": 1.887,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L14|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L29|loss_pct=5|load=5",
+          "median_distance": 1.928,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L14|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L39|loss_pct=2|load=5",
+          "median_distance": 1.7946,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L14|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L42|loss_pct=20|load=5",
+          "median_distance": 3.5856,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L28|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L29|loss_pct=5|load=5",
+          "median_distance": 1.6602,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L28|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L39|loss_pct=2|load=5",
+          "median_distance": 1.0331,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L28|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L42|loss_pct=20|load=5",
+          "median_distance": 3.3194,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L29|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L39|loss_pct=2|load=5",
+          "median_distance": 1.5478,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L29|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L42|loss_pct=20|load=5",
+          "median_distance": 3.517,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L39|loss_pct=2|load=5",
+          "b": "LINK_LOSS|L42|loss_pct=20|load=5",
+          "median_distance": 3.2544,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|DSW-3||load=5",
+          "b": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "median_distance": 5.0067,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|DSW-3||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 5.0338,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|DSW-3||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 16.9623,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 7.0418,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 4.9807,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 16.9049,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 4.9841,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 17.5271,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 16.883,
+          "relation": "structurally_distinct"
+        }
+      ],
+      "counts": {
+        "structurally_distinct": 32,
+        "structurally_equivalent": 10
+      }
+    },
+    "4": {
+      "train_experiments": 144,
+      "replicate_p95_distance": 17.2827,
+      "similar_condition_pairs": [
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "LINK_FAILURE|L40||load=5",
+          "median_distance": 0.7706,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "LINK_FAILURE|L8||load=5",
+          "median_distance": 5.0726,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "NODE_FAILURE|DSW-3||load=5",
+          "median_distance": 0.7236,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "median_distance": 5.0687,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 5.1036,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 1.1061,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 16.9999,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L11||load=5",
+          "b": "NODE_FAILURE|SW-RETAIL-A||load=5",
+          "median_distance": 6.6747,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L1||load=5",
+          "b": "LINK_FAILURE|L39||load=5",
+          "median_distance": 6.2804,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L1||load=5",
+          "b": "NODE_FAILURE|DSW-2||load=5",
+          "median_distance": 9.3832,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L39||load=5",
+          "b": "NODE_FAILURE|DSW-2||load=5",
+          "median_distance": 2.2571,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "LINK_FAILURE|L8||load=5",
+          "median_distance": 5.0415,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "NODE_FAILURE|DSW-3||load=5",
+          "median_distance": 0.5525,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "median_distance": 5.0384,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 5.0502,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 0.8451,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 16.9765,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L43||load=5",
+          "b": "NODE_FAILURE|SRV-MONITOR||load=5",
+          "median_distance": 4.1493,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L8||load=5",
+          "b": "NODE_FAILURE|DSW-3||load=5",
+          "median_distance": 5.0301,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L8||load=5",
+          "b": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "median_distance": 7.0914,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L8||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 1.1789,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L8||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 5.106,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L14|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L28|loss_pct=5|load=5",
+          "median_distance": 1.8805,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L14|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L29|loss_pct=5|load=5",
+          "median_distance": 1.9278,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L14|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L39|loss_pct=2|load=5",
+          "median_distance": 1.7443,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L14|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L42|loss_pct=20|load=5",
+          "median_distance": 3.5703,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L28|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L29|loss_pct=5|load=5",
+          "median_distance": 1.8371,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L28|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L39|loss_pct=2|load=5",
+          "median_distance": 1.2175,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L28|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L42|loss_pct=20|load=5",
+          "median_distance": 3.3224,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L29|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L39|loss_pct=2|load=5",
+          "median_distance": 1.7507,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L29|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L42|loss_pct=20|load=5",
+          "median_distance": 3.539,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L39|loss_pct=2|load=5",
+          "b": "LINK_LOSS|L42|loss_pct=20|load=5",
+          "median_distance": 3.2724,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|DSW-3||load=5",
+          "b": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "median_distance": 5.0089,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|DSW-3||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 4.9959,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|DSW-3||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 16.9379,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 7.0641,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 4.9985,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 16.9022,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 4.9849,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "b": "SWITCH_BLACKHOLE|SW-SECURITY||load=5",
+          "median_distance": 16.8821,
+          "relation": "structurally_distinct"
+        }
+      ],
+      "counts": {
+        "structurally_distinct": 30,
+        "structurally_equivalent": 10
+      }
+    },
+    "5": {
+      "train_experiments": 144,
+      "replicate_p95_distance": 16.0677,
+      "similar_condition_pairs": [
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "LINK_FAILURE|L40||load=5",
+          "median_distance": 0.7257,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "LINK_FAILURE|L8||load=5",
+          "median_distance": 5.0244,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "NODE_FAILURE|DSW-3||load=5",
+          "median_distance": 0.5476,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "median_distance": 5.029,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 5.0142,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L10||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 0.6542,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L11||load=5",
+          "b": "NODE_FAILURE|SW-RETAIL-A||load=5",
+          "median_distance": 6.6663,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L1||load=5",
+          "b": "LINK_FAILURE|L39||load=5",
+          "median_distance": 2.3596,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L1||load=5",
+          "b": "NODE_FAILURE|DSW-2||load=5",
+          "median_distance": 1.484,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L39||load=5",
+          "b": "NODE_FAILURE|DSW-2||load=5",
+          "median_distance": 2.0926,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "LINK_FAILURE|L8||load=5",
+          "median_distance": 5.0338,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "NODE_FAILURE|DSW-3||load=5",
+          "median_distance": 0.5598,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "median_distance": 5.032,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 5.027,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L40||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 0.6691,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L43||load=5",
+          "b": "NODE_FAILURE|SRV-MONITOR||load=5",
+          "median_distance": 3.7549,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L8||load=5",
+          "b": "NODE_FAILURE|DSW-3||load=5",
+          "median_distance": 5.0171,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L8||load=5",
+          "b": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "median_distance": 7.0747,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_FAILURE|L8||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 0.6272,
+          "relation": "structurally_equivalent"
+        },
+        {
+          "a": "LINK_FAILURE|L8||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 5.0129,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L14|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L28|loss_pct=5|load=5",
+          "median_distance": 1.8785,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L14|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L29|loss_pct=5|load=5",
+          "median_distance": 1.85,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L14|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L39|loss_pct=2|load=5",
+          "median_distance": 1.7011,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L14|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L42|loss_pct=20|load=5",
+          "median_distance": 3.49,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L28|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L29|loss_pct=5|load=5",
+          "median_distance": 1.6582,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L28|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L39|loss_pct=2|load=5",
+          "median_distance": 0.9808,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L28|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L42|loss_pct=20|load=5",
+          "median_distance": 3.1794,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L29|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L39|loss_pct=2|load=5",
+          "median_distance": 1.5145,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L29|loss_pct=5|load=5",
+          "b": "LINK_LOSS|L42|loss_pct=20|load=5",
+          "median_distance": 3.4345,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "LINK_LOSS|L39|loss_pct=2|load=5",
+          "b": "LINK_LOSS|L42|loss_pct=20|load=5",
+          "median_distance": 3.1221,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|DSW-3||load=5",
+          "b": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "median_distance": 5.0052,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|DSW-3||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 4.9924,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "b": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "median_distance": 7.0378,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|PC-SHOP-02||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 4.9795,
+          "relation": "structurally_distinct"
+        },
+        {
+          "a": "NODE_FAILURE|PRINTER-ADM||load=5",
+          "b": "SWITCH_BLACKHOLE|DSW-3||load=5",
+          "median_distance": 4.9811,
+          "relation": "structurally_distinct"
+        }
+      ],
+      "counts": {
+        "structurally_distinct": 25,
+        "structurally_equivalent": 10
+      }
+    }
+  }
+}
