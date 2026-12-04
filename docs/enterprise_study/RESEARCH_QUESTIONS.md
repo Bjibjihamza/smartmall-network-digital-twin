@@ -15,7 +15,7 @@ les hypothèses qui doivent être vérifiées.
 
 | ID | Question | Origine | État |
 |---|---|---|---|
-| Q-01 | SmartMall Enterprise doit-il reproduire exactement la maquette Cisco v3, la reprendre en l'agrandissant, ou rester une topologie propre au projet ? | comparaison LARGE / Cisco | ouverte |
+| Q-01 | SmartMall Enterprise doit-il reproduire exactement la maquette Cisco v3, la reprendre en l'agrandissant, ou rester une topologie propre au projet ? | comparaison LARGE / Cisco | en étude : recommandation B dans [`TOPOLOGY_REFERENCE.md`](TOPOLOGY_REFERENCE.md) §6, décision D-004 à prendre |
 | Q-02 | Quelles classes de position faut-il mettre en panne, et combien de cibles par classe et par zone ? | axe 1 | ouverte |
 | Q-03 | Quel équilibre entre nombre de cibles distinctes et répétitions par condition ? | axe 2 | ouverte |
 | Q-04 | Quels canaux d'observation sont réalistes et non révélateurs ? (sondes vers la gestion des switches, compteurs, autres) | axe 3 | ouverte |
@@ -24,19 +24,22 @@ les hypothèses qui doivent être vérifiées.
 | Q-07 | Quel modèle de trafic est crédible pour un centre commercial ? (flux simultanés, charges, trafic de fond, services) | axe 5 | ouverte |
 | Q-08 | Comment obtenir plusieurs arbres couvrants, et la panne de la racine est-elle validable ? | axe 6 | ouverte |
 | Q-09 | Quels types de pannes sont plausibles et observables ? (intensités, pannes graduelles, intermittentes, simultanées) | axe 7 | ouverte |
-| Q-10 | Le moteur d'émulation peut-il supporter VLAN, routage inter-VLAN, VRRP (équivalent HSRP) et NAT, et à quel coût ? | axe 7, Cisco | ouverte |
+| Q-10 | Le moteur d'émulation peut-il supporter VLAN, routage inter-VLAN, VRRP (équivalent HSRP) et NAT, et à quel coût ? | axe 7, Cisco | en étude : rien de cela n'existe dans le code ([`TOPOLOGY_REFERENCE.md`](TOPOLOGY_REFERENCE.md) §4) ; faisabilité à vérifier sur l'environnement (T-01b) |
 | Q-11 | Quelles pannes de couche 3 et de services inclure ? (bascule de passerelle, NAT, DHCP, DNS, ACL bloquante) | axe 7, Cisco | ouverte |
 | Q-12 | Comment équilibrer le plan par famille de pannes et par type de cible ? | axe 8 | ouverte |
 | Q-13 | Quel volume de données faut-il pour que les résultats soient stables ? (fenêtres par cible, par classe) | axes 1, 2, 8 | ouverte |
 | Q-14 | Quel protocole d'évaluation adopter dès le départ ? (classes d'observabilité, groupe trouvé, moyenne par classe, cibles et topologies inédites) | axe 9 | ouverte |
 | Q-15 | Quels critères d'acceptation retenir pour la conception ? Les 8 seuils de la revue sont des propositions | revue, section « Acceptance checks » | ouverte |
 | Q-16 | Comment montrer que les données sont « crédibles » ? (comparaison à des mesures ou statistiques réelles, revue par un tiers) | objectif du centre | ouverte |
+| Q-17 | Quel dispositif de mesure est réaliste dans un réseau segmenté par ACL ? (station de supervision qui sonde hôtes, switches et passerelles, plutôt que toutes les paires d'hôtes) | [`TOPOLOGY_REFERENCE.md`](TOPOLOGY_REFERENCE.md) §5.3 | ouverte |
+| Q-18 | Comment représenter le Wi-Fi et les objets IoT sans émulation radio ? (AP comme switch ou hôte filaire, clients filaires) | idem §4.3 | ouverte |
+| Q-19 | Faut-il des arbres différents par groupe de VLAN (DSW-2 racine pour une partie des VLAN), et peut-on les émuler alors qu'OVS RSTP n'a qu'une instance ? | idem §4.1 et §5.4 | ouverte |
 
 ## Hypothèses à vérifier
 
 | ID | Hypothèse | Comment la vérifier | Lien |
 |---|---|---|---|
-| H-01 | Une sonde vers chaque switch rend les pannes de switch localisables (aujourd'hui Top-1 de 0,01 à 0,14 sur cible inédite) | prédiction hors ligne de l'observabilité avec le prédicteur existant, puis petite campagne pilote | Q-04 |
+| H-01 | Des sondes émises depuis une station de supervision vers l'adresse de gestion de chaque switch réduisent la taille des groupes structurels des pannes de switch. C'est le cas notamment pour un switch sans trafic d'hôte : DSW-3 dans LARGE, DSW-2 dans la maquette Cisco telle quelle. Ces sondes restent un symptôme mesuré, pas un indicateur administratif. Elles ne rendent pas visibles les liens bloqués. | 1) Prédire hors ligne les groupes structurels avec et sans ces sondes. 2) Si la réduction est nette, la mesurer dans un pilote : Top-1 et set hit sur cible inédite, par type de cible. 3) Vérifier que ce canal ne rend pas la panne de switch triviale au point de masquer les autres difficultés. | Q-04, Q-17 |
 | H-02 | À budget égal, plus de cibles et moins de répétitions améliorent la généralisation à une cible inédite | comparaison par sous-échantillonnage de LARGE, puis pilote | Q-03 |
 | H-03 | Une partie importante de l'écart Top-1 vient d'ambiguïtés structurelles et non des modèles | calcul du plafond atteignable par fenêtre (taille du groupe structurel) | Q-06 |
 | H-04 | Plusieurs flux simultanés rendent visibles des liens aujourd'hui silencieux | prédiction des chemins de flux sur l'arbre, puis pilote | Q-07 |

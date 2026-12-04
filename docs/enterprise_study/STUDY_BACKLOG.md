@@ -13,11 +13,12 @@ d'exécution de la campagne, qui viendra après l'étude.
 
 | ID | Tâche | Questions | Priorité | État |
 |---|---|---|---|---|
-| T-01 | Inventorier les capacités actuelles du moteur d'émulation : VLAN, routage, VRRP, NAT, services, et estimer le coût de chaque ajout | Q-10, Q-11 | P1 | à faire |
-| T-02 | Décider de la relation entre SmartMall Enterprise et la maquette Cisco v3 : copie, extension ou topologie propre. Comparer les options | Q-01 | P1 | à faire |
+| T-01 | Inventorier les capacités actuelles du moteur d'émulation : VLAN, routage, VRRP, NAT, services, et estimer le coût de chaque ajout | Q-10, Q-11 | P1 | fait en lecture seule : [`TOPOLOGY_REFERENCE.md`](TOPOLOGY_REFERENCE.md) §4 |
+| T-01b | Vérifier sur l'environnement de production les points restants : VLAN OVS avec RSTP, nœud routeur, keepalived, `iptables`/`nft`, DHCP/DNS, adresse de gestion des switches, PVST+/MSTP dans OVS 3.7.1, plusieurs flux iperf3 | Q-10, Q-19 | P1 | à faire |
+| T-02 | Décider de la relation entre SmartMall Enterprise et la maquette Cisco v3 : copie, extension ou topologie propre. Comparer les options | Q-01 | P1 | en cours : recommandation B rédigée ([`TOPOLOGY_REFERENCE.md`](TOPOLOGY_REFERENCE.md) §6), décision D-004 à prendre |
 | T-03 | Établir le catalogue des classes de position par zone, et le nombre de cibles possibles par classe | Q-02 | P1 | à faire |
 | T-04 | Étudier les canaux d'observation réalistes : sondes vers la gestion des switches, compteurs. Prédire hors ligne leur effet avec le prédicteur existant | Q-04, H-01 | P1 | à faire |
-| T-05 | Calculer pour LARGE le plafond de Top-1 atteignable par fenêtre (taille du groupe structurel) | Q-06, H-03 | P1 | à faire |
+| T-05 | Pour LARGE, à partir des groupes structurels G1+G2 déjà calculés (`scripts/build_eval_meta.py`, `data/eval_meta/dataset-large-phase4c-final/`), calculer par fenêtre active : la part de cibles identifiables seules, et le Top-1 maximal attendu si l'on choisit au hasard dans le groupe (moyenne de 1/taille). Ventiler par type de cible, par classe d'observabilité et par split. Ce plafond sert de référence à H-03 et aux critères d'observabilité de SmartMall Enterprise | Q-06, H-03 | P1 | à faire |
 | T-06 | Revue externe : tomographie, localisation par GNN, datasets publics, pannes réelles en entreprise. Remplir [`STATE_OF_THE_ART.md`](STATE_OF_THE_ART.md) avec des sources citées | Q-09, Q-16 | P1 | à faire |
 | T-07 | Établir le catalogue des pannes plausibles (L2, L3, services), avec réalisme, observabilité prévue et risque pour l'arbre couvrant | Q-05, Q-09, Q-11 | P2 | à faire |
 | T-08 | Proposer un modèle de trafic de centre commercial : flux, charges, trafic de fond, services | Q-07, H-04 | P2 | à faire |
