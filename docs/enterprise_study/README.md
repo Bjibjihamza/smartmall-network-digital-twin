@@ -1,0 +1,71 @@
+# Centre d'étude SmartMall Enterprise
+
+**Statut :** ouvert le 4 décembre 2026, phase d'étude. Aucune campagne n'est lancée depuis ce
+dossier. Le plan d'exécution viendra après l'étude, dans un document séparé.
+
+## Objectif
+
+Étudier puis concevoir **SmartMall Enterprise**, le prochain réseau émulé et son dataset. L'étude
+doit aboutir à des données crédibles, proches d'un réseau réel, sans biais connu et aussi complètes
+que possible. On ne lance une campagne qu'une fois que la conception couvre tous les axes identifiés.
+
+## Point de départ : LARGE
+
+LARGE est notre point de départ :
+- topologie de 35 nœuds et 43 liens ;
+- 225 expériences acceptées ;
+- modèles P4 à P8 évalués.
+
+Il reste **gelé** : ses données et ses résultats ne changent pas, et il sert de référence de
+comparaison.
+
+Sa revue, [`../large/LARGE_DATASET_REVIEW.md`](../large/LARGE_DATASET_REVIEW.md), liste 9 axes à
+corriger. Chaque chiffre y est recalculé par `scripts/build_large_dataset_review.py`. Les trois axes
+principaux :
+- seulement 22 composants sur 78 sont mis en panne ;
+- aucune sonde ne vise un switch ;
+- 255 fenêtres actives sur 540 sont ambiguës.
+
+Autres sources internes :
+- conception de la campagne LARGE :
+  [`../large/LARGE_PHASE4_DATASET_DESIGN.md`](../large/LARGE_PHASE4_DATASET_DESIGN.md) ;
+- évaluation finale : [`../graph_ai/P8_FINAL_REPORT.md`](../graph_ai/P8_FINAL_REPORT.md).
+
+## Réseau de référence : maquette Cisco v3
+
+La maquette Cisco Packet Tracer « Centre commercial v3 » et son cahier des charges sont réalisés par
+un membre de l'équipe.
+- **Contenu :** 2 switches de distribution de niveau 3, 5 switches d'accès, 13 VLAN, routage
+  inter-VLAN, HSRP, NAT et sortie WAN simulée.
+- **Hors dépôt :** les fichiers `.pkt` et le cahier des charges ne sont pas versionnés ici. Le `.pkt`
+  contient des identifiants d'équipement, et ce dépôt est public.
+- **Ce qu'on cite :** seulement des éléments de conception (topologie, plan VLAN), jamais de mot de
+  passe ni de configuration complète.
+
+## Périmètre
+
+| Inclus | Exclu pour l'instant |
+|---|---|
+| Choix de la topologie, alignée ou non sur la maquette Cisco | Lancement de campagnes |
+| Catalogue des pannes plausibles et de leur réalisme | Modification de LARGE ou de ses résultats |
+| Observabilité : sondes, compteurs, adresses de gestion | Entraînement de nouveaux modèles |
+| Trafic, équilibre du plan, volume de données | Plan d'exécution (document séparé, plus tard) |
+| Capacités du moteur d'émulation (VLAN, routage L3, VRRP, NAT) | |
+| Protocole d'évaluation et critères d'acceptation | |
+
+## Index
+
+| Page | Rôle |
+|---|---|
+| [`STATE_OF_THE_ART.md`](STATE_OF_THE_ART.md) | Sources, méthodes et enseignements utiles |
+| [`RESEARCH_QUESTIONS.md`](RESEARCH_QUESTIONS.md) | Questions ouvertes et hypothèses à vérifier |
+| [`DECISIONS.md`](DECISIONS.md) | Décisions prises, avec leur justification |
+| [`STUDY_BACKLOG.md`](STUDY_BACKLOG.md) | Tâches d'étude, priorités et état d'avancement |
+
+## Règles de tenue
+
+- **Questions :** une question ouverte va dans `RESEARCH_QUESTIONS.md`. Quand elle est tranchée, on
+  ajoute une entrée datée dans `DECISIONS.md`, qui cite la question et la preuve.
+- **Décisions :** une décision n'est jamais réécrite. Si elle change, une nouvelle entrée la remplace
+  et pointe vers l'ancienne.
+- **Chiffres :** tout chiffre cité vient d'un fichier du dépôt ou d'une source externe nommée.

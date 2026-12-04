@@ -1,0 +1,30 @@
+# Backlog d'étude
+
+**Objectif :** suivre les tâches d'étude nécessaires pour répondre aux questions de
+[`RESEARCH_QUESTIONS.md`](RESEARCH_QUESTIONS.md). Ce backlog ne contient **pas** le plan
+d'exécution de la campagne, qui viendra après l'étude.
+
+**Priorités :**
+- P1 : bloque la conception ;
+- P2 : nécessaire avant de valider la conception ;
+- P3 : utile, peut attendre.
+
+**États :** à faire · en cours · fait · abandonné (avec la raison).
+
+| ID | Tâche | Questions | Priorité | État |
+|---|---|---|---|---|
+| T-01 | Inventorier les capacités actuelles du moteur d'émulation : VLAN, routage, VRRP, NAT, services, et estimer le coût de chaque ajout | Q-10, Q-11 | P1 | à faire |
+| T-02 | Décider de la relation entre SmartMall Enterprise et la maquette Cisco v3 : copie, extension ou topologie propre. Comparer les options | Q-01 | P1 | à faire |
+| T-03 | Établir le catalogue des classes de position par zone, et le nombre de cibles possibles par classe | Q-02 | P1 | à faire |
+| T-04 | Étudier les canaux d'observation réalistes : sondes vers la gestion des switches, compteurs. Prédire hors ligne leur effet avec le prédicteur existant | Q-04, H-01 | P1 | à faire |
+| T-05 | Calculer pour LARGE le plafond de Top-1 atteignable par fenêtre (taille du groupe structurel) | Q-06, H-03 | P1 | à faire |
+| T-06 | Revue externe : tomographie, localisation par GNN, datasets publics, pannes réelles en entreprise. Remplir [`STATE_OF_THE_ART.md`](STATE_OF_THE_ART.md) avec des sources citées | Q-09, Q-16 | P1 | à faire |
+| T-07 | Établir le catalogue des pannes plausibles (L2, L3, services), avec réalisme, observabilité prévue et risque pour l'arbre couvrant | Q-05, Q-09, Q-11 | P2 | à faire |
+| T-08 | Proposer un modèle de trafic de centre commercial : flux, charges, trafic de fond, services | Q-07, H-04 | P2 | à faire |
+| T-09 | Étudier la variation des arbres couvrants et la validation de la panne de la racine | Q-08 | P2 | à faire |
+| T-10 | Tester par sous-échantillonnage de LARGE l'effet « plus de cibles, moins de répétitions » | Q-03, H-02 | P2 | à faire |
+| T-11 | Estimer le volume de données nécessaire et la durée de génération | Q-13 | P2 | à faire |
+| T-12 | Fixer le protocole d'évaluation (classes d'observabilité, groupe trouvé, cibles et topologies inédites) avant toute campagne | Q-14 | P2 | à faire |
+| T-13 | Confirmer ou réviser les 8 critères d'acceptation proposés dans la revue de LARGE | Q-15 | P2 | à faire |
+| T-14 | Définir comment démontrer la crédibilité des données (références réelles, relecture externe) | Q-16 | P3 | à faire |
+| T-15 | Préparer le test de transfert de LARGE vers une topologie de type Cisco | H-05 | P3 | à faire |
