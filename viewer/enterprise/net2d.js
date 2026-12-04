@@ -1,0 +1,179 @@
+/* SmartMall Enterprise: 2D network view (what a device connects to). Layered layout:
+ * Internet simulé -> bordure -> cœur (DSW-1, DSW-2) -> 8 switches d'accès -> hôtes, and the devices local to IOT-GW.
+ * Same identifiers as the 3D view (SMInventory). Exposes window.SMNet.
+ */
+(function () {
+  "use strict";
+  const I = window.SMInventory;
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const W = 1700, H = 1000;
+  const CW = 176, CH = 50, HW = 160, HH = 46, LW = 168, LH = 40;
+  const COLX = (i) => 172 + i * 198;
+  const Y = { ext: 58, isp: 140, edge: 222, core: 332, acc: 492, host: 600, hostStep: 64, local: 720, localStep: 50 };
+  const ICON = { router: "⇄", l3switch: "◆", switch: "▤", pc: "▭", pos: "€", server: "▥", ap: "((·))", camera: "◉",
+                 printer: "⎙", gateway: "⌂", cloudsrv: "☁", badge: "▣", barrier: "━", sensor: "◎", smoke: "◌", siren: "♪" };
+
+  const pos = {};                                    // id -> {x, y, w, h}
+  function layout() {
+    pos["SRV-EXTERNAL"] = { x: W / 2 + 330, y: Y.ext, w: CW + 70, h: CH + 6 };
+    pos["R-ISP"] = { x: W / 2 + 330, y: Y.isp + 10, w: CW, h: CH };
+    pos["R-EDGE"] = { x: W / 2, y: Y.edge, w: CW, h: CH };
+    pos["DSW-1"] = { x: W / 2 - 190, y: Y.core, w: CW + 30, h: CH + 6 };
+    pos["DSW-2"] = { x: W / 2 + 190, y: Y.core, w: CW + 30, h: CH + 6 };
+    I.ACCESS_SWITCHES.forEach((sw, i) => {
+      pos[sw] = { x: COLX(i), y: Y.acc, w: CW, h: CH };
+      I.ACCESS_OF[sw].forEach((h, k) => { pos[h] = { x: COLX(i) + 14, y: Y.host + k * Y.hostStep, w: HW, h: HH }; });
+    });
+    const gw = pos["IOT-GW"];
+    I.LOCALS.forEach((d, k) => { pos[d.id] = { x: gw.x + 4, y: Y.local + k * Y.localStep, w: LW, h: LH }; });
+  }
+
+  function card(e, local) {
+    const p = pos[e.id], z = I.ZONES[e.zone || "IOT"];
+    const x = p.x - p.w / 2, y = p.y - p.h / 2;
+    const sub = e.label;
+    return `<g class="node${local ? " local" : ""}${e.candidate === false ? " outside" : ""}" data-id="${e.id}">` +
+      `<rect class="card" x="${x}" y="${y}" width="${p.w}" height="${p.h}" rx="7"/>` +
+      `<rect x="${x}" y="${y}" width="7" height="${p.h}" rx="3" fill="${z.color}"/>` +
+      `<text class="ic" x="${x + 22}" y="${p.y + 6}">${ICON[e.kind] || "•"}</text>` +
+      `<text class="nid" x="${x + 40}" y="${p.y - 3}">${esc(e.id)}</text>` +
+      `<text class="nsub" x="${x + 40}" y="${p.y + 14}">${esc(sub.length > 26 ? sub.slice(0, 25) + "…" : sub)}</text>` +
+      `</g>`;
+  }
+
+  // Link geometry as a list of points.
+  function geom(l) {
+    const a = pos[l.a], b = pos[l.b];
+    if (l.kind === "access") {
+      const sw = pos[l.b], h = pos[l.a], x = sw.x - sw.w / 2 + 14;
+      return [[x, sw.y + sw.h / 2], [x, h.y], [h.x - h.w / 2, h.y]];
+    }
+    if (l.kind === "local") {
+      const gw = pos[l.b], d = pos[l.a], x = gw.x + gw.w / 2 + 12;
+      return [[gw.x + gw.w / 2, gw.y], [x, gw.y], [x, d.y], [d.x + d.w / 2, d.y]];
+    }
+    if (l.kind === "uplink" || l.kind === "uplink-backup") {
+      const i = I.ACCESS_SWITCHES.indexOf(l.a), core = pos[l.b];
+      const off = (i - 3.5) * 16 + (l.kind === "uplink" ? -4 : 4);
+      return [[a.x + (l.kind === "uplink" ? -18 : 18), a.y - a.h / 2], [core.x + off, core.y + core.h / 2]];
+    }
+    if (l.kind === "trunk") return [[a.x + a.w / 2, a.y], [b.x - b.w / 2, b.y]];
+    if (l.kind === "edge" || l.kind === "edge-backup") return [[a.x + (l.kind === "edge" ? -30 : 30), a.y + a.h / 2], [b.x, b.y - b.h / 2]];
+    if (l.kind === "wan") return [[a.x + a.w / 2, a.y], [b.x, a.y], [b.x, b.y + b.h / 2]];
+    return [[a.x, a.y - a.h / 2], [b.x, b.y + b.h / 2]];
+  }
+  const ptsOf = (g) => g.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+
+  const N = {
+    svg: null, vb: null,
+    init(svg, handlers) {
+      this.svg = svg; this.onSelect = handlers.onSelect;
+      layout();
+      let s = `<rect class="bg" x="-200" y="-200" width="${W + 400}" height="${H + 400}"/>`;
+      // Tier captions.
+      const tier = (t, y) => `<text class="tier" x="8" y="${y}">${t}</text>`;
+      s += tier("Internet simulé", Y.ext + 5) + tier("Bordure", Y.edge + 5) + tier("Cœur", Y.core + 5) +
+           tier("Accès", Y.acc + 5) + tier("Équipements", Y.host - 40);
+      // Zone captions above each access switch.
+      I.ACCESS_SWITCHES.forEach((sw, i) => {
+        const z = I.ZONES[I.get(sw).zone];
+        s += `<text class="zcap" x="${COLX(i)}" y="${Y.acc - 34}" fill="${z.color}" text-anchor="middle">${esc(z.name)}</text>`;
+      });
+      // Local devices box under IOT-GW.
+      const gw = pos["IOT-GW"], last = pos[I.LOCALS[I.LOCALS.length - 1].id];
+      s += `<rect class="localbox" x="${gw.x - LW / 2 - 14}" y="${Y.local - 46}" width="${LW + 50}" height="${last.y - Y.local + 76}" rx="10"/>` +
+           `<text class="localcap" x="${gw.x - LW / 2 - 4}" y="${Y.local - 28}">Local à IOT-GW (hors réseau)</text>`;
+      s += `<g class="links">` + I.allLinks().map((l) =>
+        `<g class="link k-${l.kind}${l.candidate === false ? " outside" : ""}" data-link="${l.id}">` +
+        `<polyline class="hitl" points="${ptsOf(geom(l))}"/><polyline class="ln" points="${ptsOf(geom(l))}"/></g>`).join("") + `</g>`;
+      s += `<g class="nodes">` + I.NODES.map((n) => card(n, false)).join("") + I.LOCALS.map((d) => card(d, true)).join("") + `</g>`;
+      // Two usage badges on the simulated external server.
+      const ex = pos["SRV-EXTERNAL"];
+      s += `<g class="usages"><g transform="translate(${ex.x + ex.w / 2 + 16},${ex.y - 22})"><rect class="ubadge pay" width="210" height="22" rx="11"/>` +
+           `<text x="12" y="16">Usage 1 : ${esc(I.USAGES.PAY.name)}</text></g>` +
+           `<g transform="translate(${ex.x + ex.w / 2 + 16},${ex.y + 4})"><rect class="ubadge web" width="210" height="22" rx="11"/>` +
+           `<text x="12" y="16">Usage 2 : ${esc(I.USAGES.WEB.name)}</text></g></g>`;
+      s += `<g class="flows2d"></g>`;
+      svg.innerHTML = s;
+      this.flowLayer = svg.querySelector(".flows2d");
+      this.full = [-10, 0, W + 20, H];
+      this.setVB(this.full);
+      this.bind();
+    },
+    bind() {
+      const svg = this.svg;
+      svg.addEventListener("click", (ev) => {
+        if (this.dragged) return;
+        const n = ev.target.closest(".node");
+        if (n) { this.onSelect(n.dataset.id); return; }
+        const l = ev.target.closest(".link");
+        if (l) this.onSelect(l.dataset.link);
+      });
+      svg.addEventListener("wheel", (ev) => {
+        ev.preventDefault();
+        const f = ev.deltaY > 0 ? 1.15 : 1 / 1.15;
+        const r = svg.getBoundingClientRect(), [x, y, w, h] = this.vb;
+        const px = x + (ev.clientX - r.left) / r.width * w, py = y + (ev.clientY - r.top) / r.height * h;
+        const nw = Math.min(this.full[2] * 1.3, Math.max(300, w * f)), nh = nw * h / w;
+        this.setVB([px - (px - x) * nw / w, py - (py - y) * nh / h, nw, nh]);
+      }, { passive: false });
+      let start = null;
+      svg.addEventListener("pointerdown", (ev) => { start = [ev.clientX, ev.clientY, ...this.vb]; this.dragged = false; });
+      window.addEventListener("pointermove", (ev) => {
+        if (!start) return;
+        const dx = ev.clientX - start[0], dy = ev.clientY - start[1];
+        if (Math.abs(dx) + Math.abs(dy) > 4) this.dragged = true;
+        if (!this.dragged) return;
+        const r = svg.getBoundingClientRect(), s = start[4] / r.width;
+        this.setVB([start[2] - dx * s, start[3] - dy * s, start[4], start[5]]);
+      });
+      window.addEventListener("pointerup", () => { start = null; setTimeout(() => { this.dragged = false; }, 0); });
+    },
+    fit(rect) {
+      const r = this.svg.getBoundingClientRect();
+      const asp = (r.width || 1600) / (r.height || 900);
+      let [x, y, w, h] = rect;
+      if (w / h > asp) { const nh = w / asp; y -= (nh - h) / 2; h = nh; } else { const nw = h * asp; x -= (nw - w) / 2; w = nw; }
+      return [x, y, w, h];
+    },
+    reset() { this.setVB(this.fit(this.full)); },
+    // Neighbourhood of a device, from the core down: used when the 2D pane is narrow (side-by-side mode).
+    focus(id) {
+      const p = pos[id];
+      if (!p) { this.reset(); return; }
+      const w = 900, x = Math.max(-10, Math.min(W + 10 - w, p.x - w / 2));
+      const y0 = p.y < Y.core ? 0 : 290, y1 = Math.max(p.y + 70, y0 + 520);
+      this.setVB(this.fit([x, y0, w, Math.min(H, y1) - y0]));
+    },
+    setVB(vb) { this.vb = vb; this.svg.setAttribute("viewBox", vb.map((v) => v.toFixed(1)).join(" ")); },
+    render(h) {
+      for (const g of this.svg.querySelectorAll(".node")) {
+        g.classList.toggle("sel", g.dataset.id === h.sel);
+        g.classList.toggle("rel", h.related.has(g.dataset.id));
+        g.classList.toggle("dim", h.focus && g.dataset.id !== h.sel && !h.related.has(g.dataset.id));
+      }
+      for (const g of this.svg.querySelectorAll(".link")) {
+        g.classList.toggle("hi", h.links.has(g.dataset.link));
+        g.classList.toggle("sel", g.dataset.link === h.sel);
+        g.classList.toggle("dim", h.focus && !h.links.has(g.dataset.link));
+      }
+      let s = "";
+      (h.flows || []).forEach((f, fi) => {
+        const ptsList = f.path.map((id) => { const p = pos[id]; return [p.x + (fi ? 9 : -9), p.y + (fi ? 9 : -9)]; });
+        s += `<polyline class="flow f${fi}" points="${ptsOf(ptsList)}"/>`;
+        const e = ptsList[ptsList.length - 1];
+        s += `<circle class="flowend f${fi}" cx="${e[0]}" cy="${e[1]}" r="7"/>`;
+      });
+      this.flowLayer.innerHTML = s;
+    },
+    center(id) {
+      const p = pos[id];
+      if (!p || !this.vb) return;
+      const [, , w, h] = this.vb;
+      if (w >= this.full[2] * 0.95) return;              // whole network visible: nothing to do
+      this.setVB([p.x - w / 2, p.y - h / 2, w, h]);
+    },
+    positions: pos,
+  };
+  window.SMNet = N;
+})();

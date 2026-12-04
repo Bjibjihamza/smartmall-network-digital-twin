@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartMall Enterprise · maquette interactive</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="3d">
+<header>
+  <div class="brand"><b>SmartMall Enterprise</b><span>topologie de conception v1 · sans pannes ni télémétrie</span></div>
+  <div class="modes">
+    <button data-mode="3d" title="Touche 1">Bâtiment 3D</button>
+    <button data-mode="2d" title="Touche 2">Réseau 2D</button>
+    <button data-mode="duo" title="Touche 3">Côte à côte</button>
+  </div>
+  <div class="tools">
+    <input id="search" list="ids" placeholder="Rechercher un identifiant (ex. POS-A)" autocomplete="off">
+    <datalist id="ids"></datalist>
+    <button id="tg-cables" title="Touche C">Tous les câbles</button>
+    <button id="home" title="Échap">⌂ Vue générale</button>
+  </div>
+</header>
+<nav class="bar">
+  <span class="lbl">Parcours guidés</span><span id="parcours"></span>
+  <span class="lbl sep">Aller à</span><span id="zones"></span>
+</nav>
+<main>
+  <section class="views">
+    <div class="pane p3d"><div class="cap">Où est-il ? <small>bâtiment, toit ouvert</small></div><svg id="mall" role="img" aria-label="Maquette 3D du centre commercial"></svg></div>
+    <div class="pane p2d"><div class="cap">À quoi est-il relié ? <small>réseau</small></div><svg id="net" role="img" aria-label="Schéma réseau"></svg></div>
+    <div class="legend">
+      <span><i class="lg acc"></i>Câble d'accès</span><span><i class="lg up"></i>Uplink principal</span>
+      <span><i class="lg bk"></i>Uplink de secours (bloqué)</span><span><i class="lg tr"></i>Trunk</span>
+      <span><i class="lg lo"></i>Liaison locale IoT</span>
+      <span class="keys">Molette : zoom · glisser : déplacer · Échap : vue générale</span>
+    </div>
+  </section>
+  <aside><div id="route" hidden></div><div id="info"></div></aside>
+</main>
+<script src="inventory.js"></script>
+<script src="mall3d.js"></script>
+<script src="net2d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
