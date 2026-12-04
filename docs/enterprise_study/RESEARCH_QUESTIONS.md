@@ -34,6 +34,8 @@ les hypothèses qui doivent être vérifiées.
 | Q-17 | Quel dispositif de mesure est réaliste dans un réseau segmenté par ACL ? (station de supervision qui sonde hôtes, switches et passerelles, plutôt que toutes les paires d'hôtes) | [`TOPOLOGY_REFERENCE.md`](TOPOLOGY_REFERENCE.md) §5.3 | ouverte |
 | Q-18 | Comment représenter le Wi-Fi et les objets IoT sans émulation radio ? (AP comme switch ou hôte filaire, clients filaires) | idem §4.3 | ouverte |
 | Q-19 | Faut-il des arbres différents par groupe de VLAN (DSW-2 racine pour une partie des VLAN), et peut-on les émuler alors qu'OVS RSTP n'a qu'une instance ? | idem §4.1 et §5.4 | ouverte |
+| Q-20 | Le dédoublement des galeries commerçantes (E-01) est-il acceptable au regard du CDC §1.1 (« sans duplication artificielle de chaque boutique ») ? | [`TOPOLOGY_PROPOSAL.md`](TOPOLOGY_PROPOSAL.md) §6 | ouverte |
+| Q-21 | L'enregistreur vidéo doit-il être central (salle serveurs) ou local (switch de sécurité), et avec quel débit par caméra ? | idem E-04 | ouverte |
 
 ## Hypothèses à vérifier
 
