@@ -1,6 +1,7 @@
-# Proposition de topologie SmartMall Enterprise (v0)
+# Proposition de topologie SmartMall Enterprise (v1)
 
-**Statut :** première proposition, 4 décembre 2026. Document de conception à relire.
+**Statut :** v1 du 4 décembre 2026. Elle intègre les choix fonctionnels retenus pour l'étude
+(§0, [D-005](DECISIONS.md)). La v0 est dans l'historique git. Document de conception à relire.
 - **Principe :** la relation avec la maquette Cisco est fixée par [D-004](DECISIONS.md). La maquette
   est une référence, pas une contrainte ; chaque écart doit être justifié et tracé.
 - **Contenu :** cette proposition suit l'option B de
@@ -20,44 +21,141 @@ Chaque élément porte une étiquette :
 | **[D]** déduit | Conséquence directe de faits [F] (par exemple un chemin calculé depuis la configuration). Pas encore observé ; à vérifier |
 | **[HC-xx]** hypothèse de conception | Choix proposé ici, à valider. Les écarts avec la maquette Cisco sont numérotés **E-xx** en §6. Le préfixe HC évite la confusion avec les hypothèses de recherche H-xx de [`RESEARCH_QUESTIONS.md`](RESEARCH_QUESTIONS.md), qui se vérifient par des mesures |
 
+## 0. Choix retenus pour l'étude
+
+Ces choix fonctionnels sont retenus par le porteur du projet ([D-005](DECISIONS.md)). Ils fixent ce
+que le réseau doit permettre. Pour chaque élément, la dernière colonne indique s'il est raccordé au
+réseau, et donc candidat au diagnostic, ou local à un contrôleur.
+
+| Usage | Choix retenu | Équipements | Raccordé au réseau ou local |
+|---|---|---|---|
+| Commerce | 4 boutiques réparties sur 2 galeries (A et C au nord, B et D au sud) | PC-SHOP-A à D | réseau : SW-COM-N, SW-COM-S |
+| Encaissement | 1 caisse par boutique ; un **service de paiement externe simulé, partagé** par les 4 caisses | POS-A à POS-D ; SRV-EXTERNAL joue le service de paiement | caisses : réseau ; service : externe, derrière R-EDGE (NAT) et R-ISP |
+| Vidéo | 3 caméras, **enregistrement central**, consultation depuis le poste de sécurité | CAM-ENTREE, CAM-PARKING, CAM-GALERIE ; NVR en salle serveurs ; PC-SEC | réseau : SW-SEC, SW-SRV |
+| Parking | Barrière à **commande locale par badge** ; **commande distante** et **retour de position** via la passerelle IoT | lecteur de badge, barrière avec capteur de position (DOOR-PARKING), passerelle IOT-GW, poste de commande PC-SEC | réseau : IOT-GW (SW-IOT) et PC-SEC. **Local à IOT-GW**, hors réseau : lecteur de badge, barrière, capteur de position (voir ci-dessous) |
+| Wi-Fi | **2 bornes visiteurs** et un **accès personnel distinct** | AP-GUEST-A, AP-GUEST-B (VLAN 50) ; AP-STAFF (VLAN 55) | bornes : réseau (SW-WIFI, SW-ADM) ; clients sans fil : hors périmètre (Q-18) |
+
+**Parking : ce qui passe par le réseau et ce qui reste local [HC-12]**
+- **Local, sans réseau :**
+  - le lecteur de badge commande la barrière directement par le contrôleur, IOT-GW ;
+  - un badge autorisé ouvre la barrière même si le réseau est coupé ;
+  - un badge refusé ne l'ouvre pas (CDC F-15 [C]).
+  - Les objets de fumée et de sirène sont aussi locaux à IOT-GW : la règle fumée → sirène tourne
+    dans le contrôleur (CDC IOT-01 [C]).
+- **Par le réseau :**
+  - la **commande distante** va de PC-SEC (VLAN 81) à IOT-GW (VLAN 70), en passant par DSW-1 ;
+  - le **retour de position** (ouverte ou fermée) revient de IOT-GW vers PC-SEC.
+  - Base [F] : CDC IOT-02 [C], « opérateur autorisé → commande DOOR-PARKING → confirmation
+    d'état », et CDC §7.1, qui autorise PC-SEC vers l'interface de contrôle.
+  - Le choix de PC-SEC comme poste de commande et un retour de position périodique, en plus de la
+    confirmation, sont des hypothèses de conception [HC-12].
+- **Fait [F] :** dans la maquette Packet Tracer, les objets IoT (fumée, sirène, porte de parking)
+  sont des composants raccordés sans fil à la passerelle, sans liaison filaire avec un switch.
+
 ## 1. Zones, utilisateurs et services
 
 | Zone | Utilisateurs et équipements | Services utilisés | Accès | Source |
 |---|---|---|---|---|
 | Administration | direction, personnel ; 2 PC | intranet, messagerie, DNS interne | interne contrôlé | [F] CDC §2.1, §3.3 |
 | Wi-Fi personnel | employés ; 1 AP, portables | intranet, DNS, Web autorisé | interne restreint | [F] CDC §2.1, §6.1 |
-| Commerces | vendeurs ; 1 PC par boutique | Web métier, FTP, messagerie (SRV-APP) | interne limité, boutiques isolées entre elles | [F] CDC §2.1, §7.1 |
-| Caisses (POS) | terminaux de paiement simulés ; 1 par boutique | service externe de test seulement (DNS, HTTP vers SRV-EXTERNAL) | strictement restreint | [F] CDC §2.1, §7.1 |
+| Commerces | vendeurs ; 4 boutiques sur 2 galeries, 1 PC par boutique | Web métier, FTP, messagerie (SRV-APP) | interne limité, boutiques isolées entre elles | [F] CDC §2.1, §7.1 ; 4 boutiques et 2 galeries : [HC-01], D-005 |
+| Caisses (POS) | terminaux de paiement simulés ; 1 par boutique, 4 au total | service de paiement externe simulé, partagé (DNS, HTTP vers SRV-EXTERNAL) | strictement restreint | [F] CDC §2.1, §7.1 ; service partagé : D-005 |
 | Exploitation | technicien IT (PC-IT), imprimante | SSH vers les équipements, supervision | privilégié | [F] CDC §2.1 ; supervision : [HC-05] |
 | Salle serveurs | SRV-APP (Web, FTP, mail), SRV-INFRA (DHCP, DNS) | fournit les services internes | — | [F] CDC §3.3, §5.1 ; salle séparée : [HC-02] |
-| Wi-Fi visiteurs | clients ; 2 AP (galerie, restauration) | DNS et Web externes | externe uniquement | [F] CDC §2.1, §6.1 |
-| Sécurité / vidéo | agent de sécurité (PC-SEC), caméras | consultation des caméras ; enregistrement vidéo | réservé à l'opérateur | [F] CDC §2.1, §6.2 ; enregistreur : [HC-04] |
-| Bâtiment / IoT | passerelle IoT, fumée, sirène, porte de parking | automatismes locaux | cloisonné | [F] CDC §2.1, §6.2 |
+| Wi-Fi visiteurs | clients ; 2 bornes (galerie, restauration), distinctes de la borne du personnel | DNS et Web externes | externe uniquement | [F] CDC §2.1, §6.1 |
+| Sécurité / vidéo | agent de sécurité (PC-SEC), 3 caméras | enregistrement central sur le NVR ; consultation depuis PC-SEC ; commande distante de la barrière | réservé à l'opérateur | [F] CDC §2.1, §6.2 ; NVR central et 3e caméra : [HC-04], D-005 |
+| Bâtiment / IoT | passerelle IOT-GW (contrôleur) ; en local : lecteur de badge, barrière de parking, fumée, sirène | badge → barrière en local ; commande distante et retour de position via IOT-GW ; fumée → sirène en local | cloisonné | [F] CDC §2.1, §6.2, §6.3 ; répartition local / réseau : [HC-12] |
 | Bordure / Internet simulé | R-EDGE (NAT), R-ISP, SRV-EXTERNAL | sortie Internet, site et services externes de test | — | [F] CDC §3.1, §4.3 |
 
 ## 2. Flux principaux
 
 | # | Flux | Nature | Source |
 |---|---|---|---|
-| F-POS | Caisse → service externe de paiement (SRV-EXTERNAL) via NAT | courts échanges DNS + HTTP, critiques pour l'activité | [F] CDC §5.2, §7.1 ; ACL 10 du `.pkt` |
+| F-POS | Chacune des 4 caisses → service de paiement externe partagé (SRV-EXTERNAL) via NAT | courts échanges DNS + HTTP, critiques pour l'activité | [F] CDC §5.2, §7.1 ; ACL 10 du `.pkt` (VLAN 31, 32 ; à étendre à 33, 34) |
 | F-VID | Caméra → enregistreur vidéo, en continu ; consultation depuis PC-SEC | flux soutenu, le plus lourd du réseau | caméras et PC-SEC : [F] CDC §6.2 ; enregistreur et débit : [HC-04] |
 | F-SUP | PC-IT → adresses de gestion des switches, passerelles et hôtes | sondes ICMP périodiques | SSH de PC-IT : [F] CDC §5.2 ; sondes de supervision : [HC-05] |
 | F-ADM | PC-ADM1 → SRV-INFRA (DNS) puis SRV-APP (HTTP) | interactif | [F] CDC §5.2 |
 | F-COM | PC-SHOP-A → SRV-APP (FTP) ; mail boutique → administration | transferts ponctuels | [F] CDC §5.2 |
 | F-WIFI | Invités → SRV-EXTERNAL via NAT ; DHCP via relais | Web, baux DHCP | [F] CDC §4.5, §5.2 |
-| F-IOT | Fumée → passerelle → sirène ; commande de porte | local à la passerelle | [F] CDC §6.3 |
+| F-IOT | Fumée → IOT-GW → sirène | local au contrôleur, aucun paquet sur le réseau | [F] CDC §6.3 IOT-01 |
+| F-BADGE | Lecteur de badge → IOT-GW → barrière | local au contrôleur ; fonctionne réseau coupé | [HC-12] ; refus d'un badge non autorisé : [F] CDC F-15 [C] |
+| F-PARK | PC-SEC → IOT-GW : commande distante de la barrière ; IOT-GW → PC-SEC : retour de position | courts échanges, routés 81 ↔ 70 par DSW-1 | [F] CDC IOT-02 [C], §7.1 ; poste PC-SEC et retour périodique : [HC-12] |
 
 Ordres de grandeur à confirmer par l'état de l'art (T-06) **[HC-04]** :
 - vidéo de quelques Mb/s par caméra ;
 - échanges de caisse de quelques kilo-octets ;
 - sondes de supervision de quelques paquets par cible et par fenêtre.
 
+### Schéma fonctionnel des usages
+
+Ce schéma relie qui fait quoi à quel service, sans les switches.
+- **Flèche pleine :** échange qui passe par le réseau.
+- **Flèche à cercle (`o--o`) :** liaison locale au contrôleur IOT-GW, hors réseau.
+
+```mermaid
+flowchart LR
+  subgraph ACT["Acteurs"]
+    VEND["Vendeurs<br/>4 boutiques"]
+    CLI["Clients en caisse<br/>4 caisses"]
+    AGT["Agent de sécurité"]
+    TECH["Technicien IT"]
+    DIR["Direction, personnel"]
+    VIS["Visiteurs"]
+    AUTO["Automobilistes<br/>badge"]
+  end
+  subgraph EQ["Postes et équipements raccordés"]
+    PCSHOP["PC-SHOP-A à D"]
+    POS["POS-A à D"]
+    PCSEC["PC-SEC"]
+    PCIT["PC-IT"]
+    PCADM["PC-ADM1, PC-ADM2<br/>AP-STAFF"]
+    APG["AP-GUEST-A, AP-GUEST-B"]
+    CAMS["CAM-ENTREE, CAM-PARKING,<br/>CAM-GALERIE"]
+    IOTGW["IOT-GW<br/>contrôleur"]
+  end
+  subgraph SVC["Services"]
+    APP["SRV-APP<br/>Web, FTP, mail"]
+    INFRA["SRV-INFRA<br/>DHCP, DNS"]
+    NVR["NVR<br/>enregistrement central"]
+    PAY["Service de paiement externe<br/>simulé, partagé (SRV-EXTERNAL)"]
+    WEB["Web et DNS externes<br/>(SRV-EXTERNAL)"]
+    NET["Gestion du réseau<br/>switches, passerelles"]
+  end
+  subgraph LOC["Local au contrôleur, hors réseau"]
+    BADGE["Lecteur de badge"]
+    BAR["Barrière + capteur de position"]
+    SMK["Fumée → sirène"]
+  end
+
+  VEND --> PCSHOP --> APP
+  CLI --> POS --> PAY
+  DIR --> PCADM --> APP
+  PCADM --> INFRA
+  VIS --> APG --> WEB
+  CAMS -->|vidéo continue| NVR
+  AGT --> PCSEC -->|consultation| NVR
+  PCSEC -->|"commande distante"| IOTGW
+  IOTGW -->|"retour de position"| PCSEC
+  TECH --> PCIT -->|"sondes, SSH"| NET
+  AUTO --> BADGE
+  BADGE o--o IOTGW
+  IOTGW o--o BAR
+  IOTGW o--o SMK
+```
+
+Le paiement et le Web externe sont deux usages du même serveur simulé, SRV-EXTERNAL. Les deux
+passent par le NAT de R-EDGE ([F] CDC §5.2).
+
 ## 3. Schéma physique proposé
 
+Les **huit switches d'accès** sont chacun reliés aux **deux** switches de distribution.
+
 Légende :
-- trait plein : lien qui transmet en régime normal ;
-- pointillé : lien de secours, bloqué par le spanning tree ou route de secours ;
-- double trait : trunk entre distributions.
+- trait plein : lien qui transmet en régime normal (uplink principal vers DSW-1) ;
+- pointillé : lien de secours, bloqué par le spanning tree (uplink vers DSW-2), ou route de secours ;
+- double trait : trunk entre distributions ;
+- cercles (`o--o`) : liaison locale au contrôleur IOT-GW, **hors réseau**, ni switch ni câble du
+  réseau.
 
 Les éléments ajoutés par rapport à Cisco sont marqués ★.
 
@@ -106,11 +204,30 @@ flowchart TB
   end
   subgraph IOT["Bâtiment / IoT ★ (séparé de la sécurité)"]
     SWIOT["SW-IOT ★"]
-    IOTGW["IOT-GW<br/>(SMOKE-1, SIREN-1, DOOR-PARKING)"]
+    IOTGW["IOT-GW<br/>contrôleur"]
+  end
+  subgraph LOCAL["Local à IOT-GW, hors réseau"]
+    BADGE["Lecteur de badge"]
+    BAR["DOOR-PARKING<br/>barrière + capteur de position"]
+    SMK["SMOKE-1, SIREN-1"]
   end
 
-  DSW1 --- SWADM & SWCOMN & SWCOMS & SWOPS & SWSRV & SWWIFI & SWSEC & SWIOT
-  DSW2 -.- SWADM & SWCOMN & SWCOMS & SWOPS & SWSRV & SWWIFI & SWSEC & SWIOT
+  DSW1 --- SWADM
+  DSW1 --- SWCOMN
+  DSW1 --- SWCOMS
+  DSW1 --- SWOPS
+  DSW1 --- SWSRV
+  DSW1 --- SWWIFI
+  DSW1 --- SWSEC
+  DSW1 --- SWIOT
+  DSW2 -.- SWADM
+  DSW2 -.- SWCOMN
+  DSW2 -.- SWCOMS
+  DSW2 -.- SWOPS
+  DSW2 -.- SWSRV
+  DSW2 -.- SWWIFI
+  DSW2 -.- SWSEC
+  DSW2 -.- SWIOT
   SWADM --- PCADM & APSTAFF
   SWCOMN --- SHOPN
   SWCOMS --- SHOPS
@@ -119,6 +236,9 @@ flowchart TB
   SWWIFI --- APG
   SWSEC --- CAMS
   SWIOT --- IOTGW
+  IOTGW o--o BADGE
+  IOTGW o--o BAR
+  IOTGW o--o SMK
 ```
 
 **Inventaire de la proposition**
@@ -132,8 +252,14 @@ flowchart TB
 | Liens filaires | 44 | 1 WAN + 1 externe + 2 bordure + 1 trunk + 16 uplinks + 23 accès |
 | Éléments filaires de la topologie | 80 (36 nœuds + 44 liens) | dont 77 candidats au diagnostic côté centre, hors R-ISP, SRV-EXTERNAL et leur lien ; voir [`TARGET_CATALOG.md`](TARGET_CATALOG.md) §1. À comparer : Cisco 59 éléments, LARGE 78 |
 
-Les clients sans fil et les objets IoT derrière la passerelle ne sont pas comptés. Leur
-représentation reste ouverte (Q-18).
+**Ce qui n'est pas compté :**
+- **les équipements locaux à IOT-GW** : lecteur de badge, barrière et son capteur de position,
+  fumée, sirène. Ils ne sont reliés à aucun switch. Leur panne se voit seulement à travers IOT-GW,
+  par exemple une commande distante sans retour de position (§0) ;
+- **les clients sans fil**, dont la représentation reste ouverte (Q-18).
+
+Les choix de D-005 ne changent pas le périmètre de la v0 : **80 éléments, dont 77 candidats**
+(voir [`TARGET_CATALOG.md`](TARGET_CATALOG.md) §1).
 
 ## 4. Schéma logique proposé
 
@@ -258,6 +384,18 @@ flowchart LR
 C'est le seul flux qui rend DSW-2 et le trunk observables dans la conception de base. Il
 répond à l'angle mort identifié dans [`TOPOLOGY_REFERENCE.md`](TOPOLOGY_REFERENCE.md) §5.
 
+### 5.4 Barrière de parking (badge local, commande distante, retour de position)
+
+| Situation | Chemin | Statut |
+|---|---|---|
+| Badge présenté | Lecteur de badge → IOT-GW → barrière, en local. Aucun paquet sur le réseau | [HC-12] |
+| Commande distante | PC-SEC → SW-SEC → DSW-1 (routage 81 → 70) → SW-IOT → IOT-GW → barrière (local) | [D] ; autorisation : [F] CDC §7.1, IOT-02 [C] |
+| Retour de position | Barrière (local) → IOT-GW → SW-IOT → DSW-1 (routage 70 → 81) → SW-SEC → PC-SEC | [D] ; [HC-12] |
+| Coupure de l'uplink SW-IOT–DSW-1 ou SW-SEC–DSW-1 | Passage par DSW-2 puis le trunk ; commande et retour continuent | [D] |
+| Panne de DSW-1 | HSRP bascule sur DSW-2, qui route 81 ↔ 70 | [D] |
+| Panne de SW-IOT, de son uplink et du secours, ou de IOT-GW | Plus de commande distante ni de retour de position. **Le badge continue de fonctionner en local** | [D] ; [HC-12] |
+| Panne locale de la barrière ou du lecteur | Le réseau reste normal. Seuls des symptômes applicatifs restent : commande sans retour de position, ou badge sans effet | hors périmètre des 77 candidats [HC-12] |
+
 ## 6. Écarts avec la maquette Cisco
 
 | ID | Écart | Justification | Prix et risque | Hypothèse |
@@ -270,6 +408,7 @@ répond à l'angle mort identifié dans [`TOPOLOGY_REFERENCE.md`](TOPOLOGY_REFER
 | E-06 | **Conditionnel :** répartir les groupes de VLAN entre DSW-1 et DSW-2 (racine et HSRP actif alignés par groupe) | Supprimerait le switch de secours pur : chaque distribution porterait du trafic, comme dans une conception d'entreprise équilibrée | **Non émulable aujourd'hui :** OVS RSTP n'a qu'une instance (Q-19, T-01b). Sans solution, on garde le comportement Cisco et on compte sur E-05 | [HC-06] |
 | E-07 | Wi-Fi représenté en filaire (AP et clients) | L'émulateur n'a pas de radio (pas de Mininet-WiFi) | Les phénomènes radio sont hors périmètre ; à expliciter dans le rapport (Q-18) | [HC-07] |
 | E-08 | Secours de la sortie de DSW-1 : suivi de l'interface vers R-EDGE dans HSRP, ou route par défaut de secours via DSW-2 | Dans la maquette, la coupure DSW-1–R-EDGE coupe l'accès externe alors que DSW-2 et son lien sont disponibles (§5.1) | Un réglage de configuration ; à proposer à l'équipe Cisco plutôt qu'à imposer | [HC-08] |
+| E-09 | Lecteur de badge local au contrôleur, et retour de position de la barrière vers PC-SEC | Le CDC prévoit une barrière commandée par un utilisateur autorisé (F-15 [C], IOT-02 [C]) sans préciser le lecteur. Un badge local garde le parking fonctionnel réseau coupé, comme dans une installation réelle ; le retour de position rend la commande distante vérifiable | Aucun élément réseau en plus ; un flux court en plus (F-PARK) | [HC-12] |
 
 **Ce qui ne change pas [F] :**
 - distribution L3 à deux switches, trunk entre eux, double uplink par switch d'accès ;
@@ -284,9 +423,12 @@ dédoublés, et on retrouve la maquette.
 
 ## 7. Questions ouvertes par cette proposition
 
-- **Q-20 :** le dédoublement des galeries (E-01) est-il acceptable au regard du CDC §1.1 ?
-- **Q-21 :** l'enregistreur doit-il être central (E-04) ou local ? Avec quel débit par caméra ?
+- **Q-20 :** tranchée sur le principe par D-004. Les 2 galeries et 4 boutiques sont retenues par
+  D-005.
+- **Q-21 :** l'enregistrement central est retenu par D-005. Le débit par caméra reste ouvert (T-08).
 - **E-06** dépend de Q-19 et de T-01b.
 - **E-05** dépend de Q-17.
-- Les nombres de boutiques et de caméras sont des valeurs de départ. Ils seront revus avec Q-02 et
-  Q-13 (couverture et volume).
+- **Parking :** le poste de commande (PC-SEC) et un retour de position périodique sont des
+  hypothèses (HC-12). Le CDC ne prévoit que la confirmation après commande.
+- **Volume :** les nombres de boutiques et de caméras sont retenus pour l'étude (D-005). Ils
+  pourront être revus avec Q-13 si le volume de données l'exige.

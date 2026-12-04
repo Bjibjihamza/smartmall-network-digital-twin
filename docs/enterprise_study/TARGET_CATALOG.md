@@ -1,23 +1,28 @@
-# Catalogue des cibles de diagnostic (T-03, sur la topologie v0)
+# Catalogue des cibles de diagnostic (T-03, topologie v1)
 
-**Statut :** 4 décembre 2026, établi sur [`TOPOLOGY_PROPOSAL.md`](TOPOLOGY_PROPOSAL.md) v0. Le
-catalogue est à refaire si la topologie change. Il ne fixe pas encore le nombre de pannes à injecter
+**Statut :** 4 décembre 2026.
+- **Base :** établi sur la v0 de [`TOPOLOGY_PROPOSAL.md`](TOPOLOGY_PROPOSAL.md), puis aligné sur la
+  v1, qui intègre les choix de [D-005](DECISIONS.md).
+- **Périmètre :** la v1 ne change pas les éléments filaires. Les 80 éléments et les 77 candidats
+  sont donc inchangés.
+- **Mise à jour :** le catalogue est à refaire si la topologie change. Il ne fixe pas encore le nombre de pannes à injecter
 (Q-13) ni le catalogue complet des familles de pannes (T-07).
 
 **Étiquettes** (mêmes conventions que la proposition) :
 - **[F]** fait documenté ;
 - **[D]** déduit des configurations, pas encore observé : à confirmer avec le prédicteur (T-17) ;
-- **[HC-xx]** hypothèse de conception. HC-01 à HC-08 sont dans la proposition ; HC-09 à HC-11 sont
-  introduites ici.
+- **[HC-xx]** hypothèse de conception. HC-01 à HC-08 et HC-12 (parking) sont dans la proposition ;
+  HC-09 à HC-11 sont introduites ici.
 - **H-xx** désigne une hypothèse de recherche de [`RESEARCH_QUESTIONS.md`](RESEARCH_QUESTIONS.md).
 
 ## 1. Périmètre des 80 éléments
 
-La topologie v0 compte **80 éléments filaires** : 36 nœuds et 44 liens.
+La topologie compte **80 éléments filaires** : 36 nœuds et 44 liens.
 
 | Inclus dans les 80 | Exclus des 80 |
 |---|---|
-| Routeurs, switches, hôtes filaires et câbles de la proposition | Clients sans fil (STAFF-1, GUEST-1, GUEST-2) et objets IoT derrière la passerelle (SMOKE-1, SIREN-1, DOOR-PARKING), dont la représentation reste ouverte (Q-18) |
+| Routeurs, switches, hôtes filaires et câbles de la proposition | Clients sans fil (STAFF-1, GUEST-1, GUEST-2), dont la représentation reste ouverte (Q-18) |
+| | **Équipements locaux au contrôleur IOT-GW [HC-12]** : lecteur de badge, barrière DOOR-PARKING et son capteur de position, SMOKE-1, SIREN-1. Ils ne sont reliés à aucun switch ; ce ne sont ni des nœuds ni des liens du réseau |
 | R-ISP, SRV-EXTERNAL et leur lien, qui donnent une destination aux flux sortants | Éléments logiques : VLAN, SVI, passerelles virtuelles, règles NAT et ACL. Leurs pannes seront des familles de pannes de couche 3 (T-07), pas des éléments |
 
 **Candidats au diagnostic : 77 [HC-09].** On retire R-ISP, SRV-EXTERNAL et leur lien :
@@ -85,14 +90,14 @@ Les 77 candidats comptent 34 nœuds (R-EDGE, 2 distributions, 8 switches d'accè
 | Distribution active | DSW-1 | 1 | extinction, trou noir, passerelle (T-07) | aucun | gestion .2, passerelles | tous les flux inter-VLAN et sortants | tous ses ports |
 | Distribution de secours | DSW-2 | 1 | extinction, trou noir à définir pour un switch L3 | aucun ; E-06 lui donnerait DSW-1 comme comparable | gestion 10.20.90.3 : **seul canal** | aucun en régime normal [D] | trunk et uplinks bloqués : contrôle seulement |
 | Accès galerie | SW-COM-N, SW-COM-S | 2 | extinction, trou noir | **fort** (l'autre galerie) | gestion .12 / .16, et ses hôtes | caisses, boutiques vers SRV-APP | oui |
-| Accès autres zones | SW-ADM, SW-OPS, SW-SRV, SW-WIFI, SW-SEC, SW-IOT | 6 | extinction, trou noir | moyen | gestion et hôtes ; **SW-OPS porte PC-IT** (voir §7) | selon la zone ; SW-IOT presque rien | oui ; faible pour SW-IOT |
+| Accès autres zones | SW-ADM, SW-OPS, SW-SRV, SW-WIFI, SW-SEC, SW-IOT | 6 | extinction, trou noir | moyen | gestion et hôtes ; **SW-OPS porte PC-IT** (voir §7) | selon la zone ; pour SW-IOT, seulement la commande distante de la barrière et son retour de position (F-PARK) | oui ; faible pour SW-IOT (échanges courts) |
 | Caisses | POS-A à POS-D | 4 | extinction | **fort** | oui (HC-05) | sa propre transaction | port d'accès |
-| PC | PC-ADM1, PC-ADM2, PC-SHOP-A à D, PC-SEC | 7 | extinction | fort (ADM entre eux, boutiques entre elles) ; moyen sinon | oui | ADM et boutiques vers les serveurs ; PC-SEC vers le NVR | port d'accès |
+| PC | PC-ADM1, PC-ADM2, PC-SHOP-A à D, PC-SEC | 7 | extinction | fort (ADM entre eux, boutiques entre elles) ; moyen sinon | oui | ADM et boutiques vers les serveurs ; PC-SEC vers le NVR, et commande de la barrière vers IOT-GW | port d'accès |
 | Serveurs | SRV-APP, SRV-INFRA, NVR | 3 | extinction ; service arrêté (T-07) | moyen | oui | destination de la plupart des flux internes | ports d'accès chargés |
 | Points d'accès | AP-STAFF, AP-GUEST-A, AP-GUEST-B | 3 | extinction | fort (AP invités) ; moyen (AP personnel) | à définir : un AP Packet Tracer n'a pas d'adresse [F], représentation ouverte (HC-07) | invités, personnel | port d'accès |
 | Caméras | CAM-ENTREE, CAM-PARKING, CAM-GALERIE | 3 | extinction | **fort** | oui | vidéo continue vers le NVR | port d'accès chargé |
 | Imprimante | PRN-OPS | 1 | extinction | moyen (hôte générique) | oui | aucun flux défini (T-08) | faible |
-| Passerelle IoT | IOT-GW | 1 | extinction | moyen (hôte générique) ; aucun du même type | oui (10.20.70.10 [F]) | automatismes locaux, peu de trafic sortant | faible |
+| Passerelle IoT | IOT-GW | 1 | extinction | moyen (hôte générique) ; aucun du même type | oui (10.20.70.10 [F]) | commande distante de la barrière et retour de position avec PC-SEC (F-PARK). Le badge et la règle fumée → sirène restent locaux, sans trafic réseau | faible |
 | Station de supervision | PC-IT | 1 | extinction | aucun : sa panne fait taire toutes les sondes, signature unique | c'est la source des sondes | SSH | port d'accès |
 
 ### 4.2 Liens (43 candidats)
@@ -205,8 +210,8 @@ ajouterait :
 | Élément | Pourquoi ouvert | Dépend de |
 |---|---|---|
 | E-06 : répartir les VLAN entre DSW-1 et DSW-2 | Apport majeur (DSW-2 actif et comparable à DSW-1), mais non émulable aujourd'hui | Q-19, T-01b |
-| SW-IOT | Un seul hôte filaire et peu de trafic sortant : faiblement observable. Deux options : le refusionner avec SW-SEC (retour à Cisco) ou ajouter un contrôleur filaire (par exemple un automate de chauffage et ventilation, comme HVAC-CONTROLLER dans LARGE) | Q-18, T-08 |
-| Nombre de boutiques par galerie et de caméras | 2 et 3 sont des valeurs de départ | Q-13 (volume) |
+| SW-IOT | Le flux F-PARK (D-005) le fait traverser par des échanges réels, mais il ne garde qu'un hôte filaire et un trafic faible. Deux options restent ouvertes : le refusionner avec SW-SEC (retour à Cisco) ou ajouter un contrôleur filaire (par exemple un automate de chauffage et ventilation, comme HVAC-CONTROLLER dans LARGE) | Q-18, T-08 |
+| Nombre de boutiques par galerie et de caméras | 2 et 3 sont retenus pour l'étude (D-005) ; à revoir seulement si le volume de données l'exige | Q-13 (volume) |
 | Représentation du Wi-Fi et adressage des AP | Pas de radio dans l'émulateur | Q-18 |
 | Pannes de couche 3 et de services | Le moteur n'a pas encore de nœud routeur | T-07, T-01b |
-| Emplacement et débit du NVR | Central recommandé, débit à fixer | Q-21, T-08 |
+| Débit du NVR | Enregistrement central retenu (D-005) ; débit par caméra à fixer | Q-21, T-08 |

@@ -68,3 +68,26 @@ statut (en vigueur · remplacée par D-xxx).
   référence et tu peux t'en écarter ».
 - **Questions liées :** Q-01, Q-20.
 - **Statut :** en vigueur.
+
+## D-005 : périmètre fonctionnel retenu pour l'étude
+
+- **Date :** 4 décembre 2026.
+- **Décision :** SmartMall Enterprise couvre les usages suivants :
+  - **commerce :** 4 boutiques réparties sur 2 galeries ;
+  - **encaissement :** 1 caisse par boutique, et un service de paiement externe simulé, partagé par
+    les 4 caisses ;
+  - **vidéo :** 3 caméras, avec enregistrement central et consultation depuis le poste de sécurité ;
+  - **parking :** une barrière à commande locale par badge, avec commande distante et retour de
+    position via la passerelle IoT ;
+  - **Wi-Fi :** 2 bornes pour les visiteurs, et un accès distinct pour le personnel.
+- **Justification :** ces choix fixent ce que le réseau doit permettre avant de fixer les pannes et
+  le trafic. Ils reprennent les zones du CDC Cisco et les écarts E-01 et E-04, désormais retenus.
+- **Conséquences :**
+  - [`TOPOLOGY_PROPOSAL.md`](TOPOLOGY_PROPOSAL.md) passe en v1 ;
+  - le périmètre filaire est inchangé : 80 éléments, 77 candidats. Les équipements du parking autres
+    que IOT-GW restent locaux au contrôleur ;
+  - Q-21 est tranchée pour l'emplacement de l'enregistreur (central) ; son débit reste ouvert.
+- **Ce qui reste une hypothèse :** le poste de commande de la barrière (PC-SEC) et le retour de
+  position périodique (HC-12).
+- **Source :** consigne du porteur du projet, 4 décembre 2026.
+- **Statut :** en vigueur.

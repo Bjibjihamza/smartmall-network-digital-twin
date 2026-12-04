@@ -29,5 +29,5 @@ d'exécution de la campagne, qui viendra après l'étude.
 | T-13 | Confirmer ou réviser les 8 critères d'acceptation proposés dans la revue de LARGE | Q-15 | P2 | à faire |
 | T-14 | Définir comment démontrer la crédibilité des données (références réelles, relecture externe) | Q-16 | P3 | à faire |
 | T-15 | Préparer le test de transfert de LARGE vers une topologie de type Cisco | H-05 | P3 | à faire |
-| T-16 | Rédiger une première proposition de topologie : zones, flux, schémas, trajets, écarts avec Cisco | Q-01, Q-02, Q-17 | P1 | fait (v0, à relire) : [`TOPOLOGY_PROPOSAL.md`](TOPOLOGY_PROPOSAL.md) |
+| T-16 | Rédiger une première proposition de topologie : zones, flux, schémas, trajets, écarts avec Cisco | Q-01, Q-02, Q-17 | P1 | fait : v0 puis v1 avec les choix de D-005, à relire : [`TOPOLOGY_PROPOSAL.md`](TOPOLOGY_PROPOSAL.md) |
 | T-17 | Confirmer les trajets déduits de la proposition (§5) avec le prédicteur d'arbre, une fois la topologie écrite au format du dépôt | Q-01, H-01 | P2 | à faire |
