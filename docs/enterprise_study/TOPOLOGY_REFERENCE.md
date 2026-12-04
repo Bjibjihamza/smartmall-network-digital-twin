@@ -203,4 +203,6 @@ Ces points ne peuvent pas être tranchés en lecture seule depuis le dépôt :
 - Le nombre exact de switches et d'hôtes de l'extension (Q-02, Q-13).
 - Le catalogue de pannes de couche 3 et de services (Q-11, T-07).
 - Le modèle de trafic (Q-07).
-- Le choix final A ou B, qui sera la décision D-004.
+- Le choix final A ou B. Mise à jour du 4 décembre : [D-004](DECISIONS.md) a fixé le principe (la
+  maquette est une référence, pas une contrainte), ce qui écarte A comme contrainte. Chaque écart de
+  B reste à valider.

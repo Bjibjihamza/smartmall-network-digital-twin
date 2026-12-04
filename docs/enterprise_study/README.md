@@ -61,6 +61,7 @@ un membre de l'équipe.
 | [`RESEARCH_QUESTIONS.md`](RESEARCH_QUESTIONS.md) | Questions ouvertes et hypothèses à vérifier |
 | [`TOPOLOGY_REFERENCE.md`](TOPOLOGY_REFERENCE.md) | Dossier de référence topologique : CDC, maquette et émulateur confrontés ; options et recommandation (T-01, T-02) |
 | [`TOPOLOGY_PROPOSAL.md`](TOPOLOGY_PROPOSAL.md) | Proposition de topologie v0 : zones, flux, schémas physique et logique, trajets caisse, vidéo et supervision avec secours, écarts avec Cisco |
+| [`TARGET_CATALOG.md`](TARGET_CATALOG.md) | Catalogue des cibles (T-03) : périmètre des 80 éléments et 77 candidats, comptage par zone, rôles, comparables, canaux d'observation ; exemples galeries et DSW-2/trunk ; conserver, ajuster, laisser ouvert |
 | [`DECISIONS.md`](DECISIONS.md) | Décisions prises, avec leur justification |
 | [`STUDY_BACKLOG.md`](STUDY_BACKLOG.md) | Tâches d'étude, priorités et état d'avancement |
 

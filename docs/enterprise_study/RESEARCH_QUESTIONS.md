@@ -15,8 +15,8 @@ les hypothèses qui doivent être vérifiées.
 
 | ID | Question | Origine | État |
 |---|---|---|---|
-| Q-01 | SmartMall Enterprise doit-il reproduire exactement la maquette Cisco v3, la reprendre en l'agrandissant, ou rester une topologie propre au projet ? | comparaison LARGE / Cisco | en étude : recommandation B dans [`TOPOLOGY_REFERENCE.md`](TOPOLOGY_REFERENCE.md) §6, décision D-004 à prendre |
-| Q-02 | Quelles classes de position faut-il mettre en panne, et combien de cibles par classe et par zone ? | axe 1 | ouverte |
+| Q-01 | SmartMall Enterprise doit-il reproduire exactement la maquette Cisco v3, la reprendre en l'agrandissant, ou rester une topologie propre au projet ? | comparaison LARGE / Cisco | tranchée sur le principe par [D-004](DECISIONS.md) : la maquette est une référence, on peut s'en écarter. Le contenu de chaque écart reste ouvert ([`TARGET_CATALOG.md`](TARGET_CATALOG.md) §8) |
+| Q-02 | Quelles classes de position faut-il mettre en panne, et combien de cibles par classe et par zone ? | axe 1 | en étude : catalogue v0 dans [`TARGET_CATALOG.md`](TARGET_CATALOG.md) ; les nombres de cibles à mettre en panne dépendent de Q-13 |
 | Q-03 | Quel équilibre entre nombre de cibles distinctes et répétitions par condition ? | axe 2 | ouverte |
 | Q-04 | Quels canaux d'observation sont réalistes et non révélateurs ? (sondes vers la gestion des switches, compteurs, autres) | axe 3 | ouverte |
 | Q-05 | Quelle part de pannes invisibles par conception garder, et comment les étiqueter ? | axes 3 et 9 | ouverte |
@@ -34,7 +34,7 @@ les hypothèses qui doivent être vérifiées.
 | Q-17 | Quel dispositif de mesure est réaliste dans un réseau segmenté par ACL ? (station de supervision qui sonde hôtes, switches et passerelles, plutôt que toutes les paires d'hôtes) | [`TOPOLOGY_REFERENCE.md`](TOPOLOGY_REFERENCE.md) §5.3 | ouverte |
 | Q-18 | Comment représenter le Wi-Fi et les objets IoT sans émulation radio ? (AP comme switch ou hôte filaire, clients filaires) | idem §4.3 | ouverte |
 | Q-19 | Faut-il des arbres différents par groupe de VLAN (DSW-2 racine pour une partie des VLAN), et peut-on les émuler alors qu'OVS RSTP n'a qu'une instance ? | idem §4.1 et §5.4 | ouverte |
-| Q-20 | Le dédoublement des galeries commerçantes (E-01) est-il acceptable au regard du CDC §1.1 (« sans duplication artificielle de chaque boutique ») ? | [`TOPOLOGY_PROPOSAL.md`](TOPOLOGY_PROPOSAL.md) §6 | ouverte |
+| Q-20 | Le dédoublement des galeries commerçantes (E-01) est-il acceptable au regard du CDC §1.1 (« sans duplication artificielle de chaque boutique ») ? | [`TOPOLOGY_PROPOSAL.md`](TOPOLOGY_PROPOSAL.md) §6 | tranchée sur le principe par [D-004](DECISIONS.md) : l'écart est permis s'il est justifié ; E-01 est justifié dans [`TARGET_CATALOG.md`](TARGET_CATALOG.md) §5 |
 | Q-21 | L'enregistreur vidéo doit-il être central (salle serveurs) ou local (switch de sécurité), et avec quel débit par caméra ? | idem E-04 | ouverte |
 
 ## Hypothèses à vérifier

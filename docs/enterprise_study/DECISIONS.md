@@ -44,3 +44,27 @@ statut (en vigueur · remplacée par D-xxx).
 - **Justification :** séparer ce qui est étudié, ce qui est décidé et ce qui sera exécuté. Chaque
   choix reste traçable.
 - **Statut :** en vigueur.
+
+## D-004 : la maquette Cisco est une référence, pas une contrainte
+
+- **Date :** 4 décembre 2026.
+- **Décision :** la maquette Cisco v3 et son cahier des charges sont la **référence** de conception
+  de SmartMall Enterprise. La topologie peut s'en écarter, à trois conditions :
+  1. chaque écart important est numéroté (E-xx) et justifié ;
+  2. les faits documentés sont séparés des déductions et des hypothèses de conception ;
+  3. chaque écart est validé individuellement ; ce principe n'en valide aucun d'avance.
+- **Justification :**
+  - l'objectif du centre est un dataset crédible et sans biais connu ;
+  - reproduire la maquette strictement à l'identique recopierait deux défauts de LARGE : peu de
+    cibles par rôle, et un switch de secours sans trafic
+    ([`TOPOLOGY_REFERENCE.md`](TOPOLOGY_REFERENCE.md) §5 et §6,
+    [`TARGET_CATALOG.md`](TARGET_CATALOG.md) §6).
+- **Conséquences :**
+  - l'option A (reproduction stricte) est écartée comme contrainte ;
+  - Q-01 et Q-20 sont tranchées sur le principe ;
+  - garder un noyau Cisco extractible reste une **recommandation**
+    ([`TOPOLOGY_PROPOSAL.md`](TOPOLOGY_PROPOSAL.md) §6), pas une partie de cette décision.
+- **Source :** consigne du porteur du projet du 4 décembre 2026 : « La maquette Cisco sert de
+  référence et tu peux t'en écarter ».
+- **Questions liées :** Q-01, Q-20.
+- **Statut :** en vigueur.
