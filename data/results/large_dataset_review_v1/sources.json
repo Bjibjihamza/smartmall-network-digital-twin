@@ -1,0 +1,9 @@
+{
+  "contract": "large-dataset-review-v1",
+  "sources": {
+    "data/processed/dataset-large-phase4c-final/experiments.csv": "447bd2078297e34168f2b23566b5bbdbf40bf6ad2320d90e611a024fbf991d3a",
+    "data/results/p4_gnn_v4_large/dataset-large-phase4c-final/window_metrics.csv": "14311663ac62400ee3b91bc10458e97721893cae2275e881020b0cd6d73386bf",
+    "data/validation/large_phase4/design_check.json": "c352163f65ec73f037f95d2603b24076c321ee0bcaeb0f707b926da7ffacad76",
+    "topologies/large.json": "a000646ed532711da95d81ac50bf40cec2e6b0bfd68d9abf77c7569eb5684d6a"
+  }
+}

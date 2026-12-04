@@ -1,0 +1,486 @@
+{
+  "balance": {
+    "fault_family_runs": {
+      "access_link_failure": 20,
+      "capacity_not_binding": 5,
+      "congestion": 15,
+      "host_failure": 15,
+      "latency": 25,
+      "link_failure_reroute": 30,
+      "link_failure_standby": 10,
+      "packet_loss": 25,
+      "silent_switch": 15,
+      "switch_failure": 20
+    },
+    "min_max": [
+      5,
+      30
+    ]
+  },
+  "contract": "large-dataset-review-v1",
+  "coverage": {
+    "candidates": 78,
+    "candidates_by_kind": {
+      "host": 24,
+      "link": 43,
+      "switch": 11
+    },
+    "conditions": 45,
+    "fault_conditions": 36,
+    "fault_runs": 180,
+    "fault_runs_per_target_min_max": [
+      5,
+      20
+    ],
+    "faulted_target_ids": {
+      "host": [
+        "PC-SHOP-02",
+        "PRINTER-ADM",
+        "SRV-MONITOR"
+      ],
+      "link": [
+        "L1",
+        "L10",
+        "L11",
+        "L14",
+        "L24",
+        "L28",
+        "L29",
+        "L39",
+        "L4",
+        "L40",
+        "L42",
+        "L43",
+        "L6",
+        "L8",
+        "L9"
+      ],
+      "switch": [
+        "DSW-2",
+        "DSW-3",
+        "SW-RETAIL-A",
+        "SW-SECURITY"
+      ]
+    },
+    "faulted_targets": 22,
+    "faulted_targets_by_kind": {
+      "host": 3,
+      "link": 15,
+      "switch": 4
+    },
+    "never_faulted": 56,
+    "repetitions_per_condition": [
+      5
+    ]
+  },
+  "observability": {
+    "active_windows": 540,
+    "ambiguous_windows": 255,
+    "probe_ambiguity_groups": [
+      [
+        "LINK_BANDWIDTH L42 {\"bw_mbps\": 50.0, \"queue_pkts\": 100}",
+        "LINK_FAILURE L1",
+        "LINK_FAILURE L10",
+        "LINK_FAILURE L40",
+        "NODE_FAILURE DSW-2",
+        "NODE_FAILURE DSW-3",
+        "SWITCH_BLACKHOLE DSW-3"
+      ],
+      [
+        "NODE_FAILURE SW-SECURITY",
+        "SWITCH_BLACKHOLE SW-SECURITY"
+      ],
+      [
+        "LINK_FAILURE L43",
+        "NODE_FAILURE SRV-MONITOR"
+      ],
+      [
+        "LINK_FAILURE L8",
+        "NODE_FAILURE PRINTER-ADM"
+      ]
+    ],
+    "probe_invisible_condition_ids": [
+      "LINK_BANDWIDTH L42 {\"bw_mbps\": 50.0, \"queue_pkts\": 100}",
+      "LINK_FAILURE L1",
+      "LINK_FAILURE L10",
+      "LINK_FAILURE L40",
+      "NODE_FAILURE DSW-2",
+      "NODE_FAILURE DSW-3",
+      "SWITCH_BLACKHOLE DSW-3"
+    ],
+    "probe_invisible_conditions": 7,
+    "probe_invisible_fault_runs": 35,
+    "startup_blocked_links": [
+      "L2",
+      "L5",
+      "L10",
+      "L15",
+      "L20",
+      "L25",
+      "L30",
+      "L35",
+      "L40"
+    ]
+  },
+  "scores_pooled": {
+    "S1_repetition": {
+      "B3_GB": {
+        "all_active": {
+          "n_windows": 540,
+          "set_hit": 0.869,
+          "top1": 0.752,
+          "top3": 0.87
+        },
+        "ambiguous": {
+          "n_windows": 255,
+          "set_hit": 0.945,
+          "top1": 0.698,
+          "top3": 0.824
+        },
+        "kind_host": {
+          "n_windows": 45,
+          "set_hit": 1.0,
+          "top1": 0.378,
+          "top3": 0.867
+        },
+        "kind_link": {
+          "n_windows": 390,
+          "set_hit": 0.851,
+          "top1": 0.797,
+          "top3": 0.879
+        },
+        "kind_switch": {
+          "n_windows": 105,
+          "set_hit": 0.876,
+          "top1": 0.743,
+          "top3": 0.838
+        },
+        "unambiguous": {
+          "n_windows": 285,
+          "set_hit": 0.8,
+          "top1": 0.8,
+          "top3": 0.912
+        }
+      },
+      "GCN": {
+        "all_active": {
+          "n_windows": 540,
+          "set_hit": 0.928,
+          "top1": 0.846,
+          "top3": 0.917
+        },
+        "ambiguous": {
+          "n_windows": 255,
+          "set_hit": 0.931,
+          "top1": 0.757,
+          "top3": 0.888
+        },
+        "kind_host": {
+          "n_windows": 45,
+          "set_hit": 1.0,
+          "top1": 0.751,
+          "top3": 1.0
+        },
+        "kind_link": {
+          "n_windows": 390,
+          "set_hit": 0.913,
+          "top1": 0.834,
+          "top3": 0.894
+        },
+        "kind_switch": {
+          "n_windows": 105,
+          "set_hit": 0.954,
+          "top1": 0.931,
+          "top3": 0.966
+        },
+        "unambiguous": {
+          "n_windows": 285,
+          "set_hit": 0.926,
+          "top1": 0.926,
+          "top3": 0.943
+        }
+      },
+      "MLP_local": {
+        "all_active": {
+          "n_windows": 540,
+          "set_hit": 0.801,
+          "top1": 0.666,
+          "top3": 0.838
+        },
+        "ambiguous": {
+          "n_windows": 255,
+          "set_hit": 0.869,
+          "top1": 0.583,
+          "top3": 0.824
+        },
+        "kind_host": {
+          "n_windows": 45,
+          "set_hit": 1.0,
+          "top1": 0.627,
+          "top3": 1.0
+        },
+        "kind_link": {
+          "n_windows": 390,
+          "set_hit": 0.751,
+          "top1": 0.668,
+          "top3": 0.813
+        },
+        "kind_switch": {
+          "n_windows": 105,
+          "set_hit": 0.901,
+          "top1": 0.674,
+          "top3": 0.863
+        },
+        "unambiguous": {
+          "n_windows": 285,
+          "set_hit": 0.74,
+          "top1": 0.74,
+          "top3": 0.851
+        }
+      }
+    },
+    "S3_grouped_G1G2": {
+      "B3_GB": {
+        "all_active": {
+          "n_windows": 540,
+          "set_hit": 0.696,
+          "top1": 0.441,
+          "top3": 0.713
+        },
+        "ambiguous": {
+          "n_windows": 255,
+          "set_hit": 0.851,
+          "top1": 0.31,
+          "top3": 0.694
+        },
+        "kind_host": {
+          "n_windows": 45,
+          "set_hit": 0.956,
+          "top1": 0.422,
+          "top3": 0.844
+        },
+        "kind_link": {
+          "n_windows": 390,
+          "set_hit": 0.759,
+          "top1": 0.554,
+          "top3": 0.754
+        },
+        "kind_switch": {
+          "n_windows": 105,
+          "set_hit": 0.352,
+          "top1": 0.029,
+          "top3": 0.505
+        },
+        "unambiguous": {
+          "n_windows": 285,
+          "set_hit": 0.558,
+          "top1": 0.558,
+          "top3": 0.73
+        }
+      },
+      "GCN": {
+        "all_active": {
+          "n_windows": 540,
+          "set_hit": 0.736,
+          "top1": 0.524,
+          "top3": 0.765
+        },
+        "ambiguous": {
+          "n_windows": 255,
+          "set_hit": 0.849,
+          "top1": 0.4,
+          "top3": 0.718
+        },
+        "kind_host": {
+          "n_windows": 45,
+          "set_hit": 0.973,
+          "top1": 0.427,
+          "top3": 0.76
+        },
+        "kind_link": {
+          "n_windows": 390,
+          "set_hit": 0.753,
+          "top1": 0.585,
+          "top3": 0.787
+        },
+        "kind_switch": {
+          "n_windows": 105,
+          "set_hit": 0.571,
+          "top1": 0.339,
+          "top3": 0.684
+        },
+        "unambiguous": {
+          "n_windows": 285,
+          "set_hit": 0.635,
+          "top1": 0.635,
+          "top3": 0.806
+        }
+      },
+      "MLP_local": {
+        "all_active": {
+          "n_windows": 540,
+          "set_hit": 0.674,
+          "top1": 0.51,
+          "top3": 0.723
+        },
+        "ambiguous": {
+          "n_windows": 255,
+          "set_hit": 0.822,
+          "top1": 0.474,
+          "top3": 0.737
+        },
+        "kind_host": {
+          "n_windows": 45,
+          "set_hit": 0.956,
+          "top1": 0.467,
+          "top3": 0.96
+        },
+        "kind_link": {
+          "n_windows": 390,
+          "set_hit": 0.69,
+          "top1": 0.598,
+          "top3": 0.792
+        },
+        "kind_switch": {
+          "n_windows": 105,
+          "set_hit": 0.495,
+          "top1": 0.2,
+          "top3": 0.366
+        },
+        "unambiguous": {
+          "n_windows": 285,
+          "set_hit": 0.542,
+          "top1": 0.542,
+          "top3": 0.71
+        }
+      }
+    },
+    "S3_location": {
+      "B3_GB": {
+        "all_active": {
+          "n_windows": 540,
+          "set_hit": 0.693,
+          "top1": 0.507,
+          "top3": 0.687
+        },
+        "ambiguous": {
+          "n_windows": 255,
+          "set_hit": 0.835,
+          "top1": 0.443,
+          "top3": 0.643
+        },
+        "kind_host": {
+          "n_windows": 45,
+          "set_hit": 1.0,
+          "top1": 0.267,
+          "top3": 0.756
+        },
+        "kind_link": {
+          "n_windows": 390,
+          "set_hit": 0.764,
+          "top1": 0.669,
+          "top3": 0.774
+        },
+        "kind_switch": {
+          "n_windows": 105,
+          "set_hit": 0.295,
+          "top1": 0.01,
+          "top3": 0.333
+        },
+        "unambiguous": {
+          "n_windows": 285,
+          "set_hit": 0.565,
+          "top1": 0.565,
+          "top3": 0.726
+        }
+      },
+      "GCN": {
+        "all_active": {
+          "n_windows": 540,
+          "set_hit": 0.66,
+          "top1": 0.432,
+          "top3": 0.735
+        },
+        "ambiguous": {
+          "n_windows": 255,
+          "set_hit": 0.773,
+          "top1": 0.289,
+          "top3": 0.696
+        },
+        "kind_host": {
+          "n_windows": 45,
+          "set_hit": 1.0,
+          "top1": 0.48,
+          "top3": 0.902
+        },
+        "kind_link": {
+          "n_windows": 390,
+          "set_hit": 0.691,
+          "top1": 0.515,
+          "top3": 0.754
+        },
+        "kind_switch": {
+          "n_windows": 105,
+          "set_hit": 0.402,
+          "top1": 0.103,
+          "top3": 0.592
+        },
+        "unambiguous": {
+          "n_windows": 285,
+          "set_hit": 0.559,
+          "top1": 0.559,
+          "top3": 0.77
+        }
+      },
+      "MLP_local": {
+        "all_active": {
+          "n_windows": 540,
+          "set_hit": 0.668,
+          "top1": 0.476,
+          "top3": 0.735
+        },
+        "ambiguous": {
+          "n_windows": 255,
+          "set_hit": 0.837,
+          "top1": 0.431,
+          "top3": 0.77
+        },
+        "kind_host": {
+          "n_windows": 45,
+          "set_hit": 1.0,
+          "top1": 0.373,
+          "top3": 0.92
+        },
+        "kind_link": {
+          "n_windows": 390,
+          "set_hit": 0.692,
+          "top1": 0.579,
+          "top3": 0.817
+        },
+        "kind_switch": {
+          "n_windows": 105,
+          "set_hit": 0.434,
+          "top1": 0.139,
+          "top3": 0.352
+        },
+        "unambiguous": {
+          "n_windows": 285,
+          "set_hit": 0.516,
+          "top1": 0.516,
+          "top3": 0.704
+        }
+      }
+    }
+  },
+  "traffic": {
+    "flow_runs": {
+      "F1": 90,
+      "F2": 40,
+      "F3": 35,
+      "F4": 30,
+      "F5": 25,
+      "None": 5
+    },
+    "flow_share_max": 0.4
+  }
+}
