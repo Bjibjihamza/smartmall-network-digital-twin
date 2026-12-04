@@ -3,7 +3,7 @@
  */
 (function () {
   "use strict";
-  const I = window.SMInventory, M = window.SMMall, NET = window.SMNet;
+  const I = window.SMInventory, M = window.SMMall, NET = window.SMNet, PAY = window.SMPayment;
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const AREA = Object.fromEntries(I.AREAS.map((a) => [a.id, a]));
@@ -15,7 +15,10 @@
     const related = new Set(), links = new Set();
     let flows = [];
     const p = route(), s = p && p.steps[st.step];
-    if (s) {
+    if (op.sim) {                                 // test payment: the planned path, its cables and devices
+      PAY.PATH.forEach((n) => related.add(n));
+      I.pathLinks(PAY.PATH).forEach((id) => links.add(id));
+    } else if (s) {
       s.focus.forEach((n) => related.add(n));
       if (st.physical) for (const id of s.links) { const l = I.get(id); links.add(id); related.add(l.a); related.add(l.b); }
       if (st.functional) {
@@ -28,7 +31,7 @@
       else if (e) for (const l of I.linksOf(e.id)) { links.add(l.id); related.add(I.other(l, e.id)); }
     }
     related.delete(st.sel);
-    return { sel: st.sel, related, links, flows, showAll: st.cables, focus: !!(st.sel || p), route: !!p };
+    return { sel: st.sel, related, links, flows, showAll: st.cables, focus: !!(st.sel || p || op.sim), route: !!(p || op.sim) };
   }
   function route() { return st.parcours ? I.PARCOURS.find((q) => q.id === st.parcours) : null; }
   function curStep() { const p = route(); return p ? p.steps[st.step] : null; }
@@ -41,7 +44,7 @@
     for (const b of document.querySelectorAll("[data-parcours]")) b.classList.toggle("on", b.dataset.parcours === st.parcours);
     $("#tg-cables").classList.toggle("on", st.cables);
     $("#goto").value = st.parcours ? "" : (st.zoom || "all");
-    renderInfo(); renderRoute(); writeHash();
+    renderInfo(); renderRoute(); renderOpPanel(); renderOpViews(); writeHash();
   }
 
   // ---------------------------------------------------------------- info panel
@@ -78,7 +81,7 @@
       return;
     }
     const where = e.area ? AREA[e.area].name : "";
-    if (st.parcours) {                       // during a route: the object only, so the step and buttons stay on screen
+    if (st.parcours || op.sim) {             // during a route or an operation: the object only, so the step and buttons stay on screen
       box.classList.add("compact");
       box.innerHTML = `<div class="kind">Objet présenté · ${esc(I.KIND_LABEL[e.kind])}</div><h2>${esc(e.label)}</h2>
         <div class="eid">${esc(e.id)}</div><p class="func">${esc(e.func)}</p>
@@ -98,6 +101,8 @@
     const conn = I.connection(e.id).map((c) =>
       `<li class="c-${c.kind}"><span class="lk" data-goto="${c.link}">${esc(I.LINK_LABEL[c.kind])}</span> vers ${idLink(c.peer)}</li>`).join("");
     box.innerHTML = `<div class="kind">${esc(I.KIND_LABEL[e.kind])}</div><h2>${esc(e.label)}</h2><div class="eid">${esc(e.id)}</div>
+      ${e.id === PAY.POS ? `<div class="opact"><button class="opbtn" data-op="start">▶ Lancer un paiement test</button>
+        <small>Simulation illustrative du trajet prévu vers le service de paiement</small></div>` : ""}
       <table>${rows}</table><h3>Raccordement</h3><ul class="conn">${conn}</ul>${navButtons()}`;
   }
   function navButtons() {
@@ -128,9 +133,84 @@
         <button class="tg ${st.functional ? "on" : ""}" data-tg="functional"><i class="sw-func"></i>Chemin principal prévu</button></div>`;
   }
 
+  // ---------------------------------------------------------------- operation: test payment from POS-A
+  // One shared state (event k, progress t) drives both views, so switching view keeps the same
+  // transaction at the same point. Events are simulated: no latency, no telemetry, no fault.
+  const op = { sim: null, k: 0, t: 0, playing: false, timer: null, last: 0, shownK: -1, shownPlay: null };
+  const OP_VIEW = [13, -10, 86, 14];                // building framing: POS-A to the simulated Internet
+  const HOP_MS = 1400, DWELL_MS = 2600;
+  const MILESTONES = [["start", "Demande créée"], ["aller", "Aller"], ["accept", "Acceptée par le service"], ["retour", "Retour"], ["confirm", "Confirmée à la caisse"]];
+
+  function opState() { return op.sim ? PAY.stateAt(op.sim, op.k, op.t) : null; }
+  function startPayment() {
+    st.parcours = null; st.sel = PAY.POS;
+    op.sim = PAY.build(PAY.newRef()); op.k = 0; op.t = 0;
+    if (st.mode !== "2d") M.zoomRect(OP_VIEW, true);
+    render(); frame2d(); play();
+  }
+  function stopPayment() { pause(); op.sim = null; render(); }
+  function play() {
+    if (!op.sim) return;
+    if (op.k === op.sim.events.length - 1 && op.t >= 1) { op.k = 0; op.t = 0; }
+    op.playing = true; op.last = performance.now();
+    clearInterval(op.timer); op.timer = setInterval(tick, 40);
+    renderOpPanel(); renderOpViews();
+  }
+  function pause() { op.playing = false; clearInterval(op.timer); op.timer = null; if (op.sim) { renderOpPanel(); renderOpViews(); } }
+  function tick() {
+    const now = performance.now(), dt = now - op.last; op.last = now;
+    const e = op.sim.events[op.k];
+    op.t += dt / (e.kind === "hop" ? HOP_MS : DWELL_MS);
+    if (op.t >= 1) {
+      if (op.k < op.sim.events.length - 1) { op.k++; op.t = 0; } else { op.t = 1; pause(); }
+    }
+    renderOpPanel(); renderOpViews();
+  }
+  // "Étape suivante": finish the current event, or if it is finished, show the next one finished.
+  function opNext() {
+    pause();
+    if (op.t < 1) op.t = 1;
+    else if (op.k < op.sim.events.length - 1) { op.k++; op.t = 1; }
+    renderOpPanel(); renderOpViews();
+  }
+  function opReplay() { op.k = 0; op.t = 0; play(); }
+
+  function renderOpViews() {
+    const v = opState();
+    M.renderOp(v); NET.renderOp(v);
+    document.body.classList.toggle("operating", !!v);
+  }
+  function renderOpPanel() {
+    const box = $("#op");
+    const v = opState();
+    if (!v) { box.hidden = true; op.shownK = -1; return; }
+    if (op.shownK === op.k && op.shownPlay === op.playing && !box.hidden) return;   // rebuild only on change
+    op.shownK = op.k; op.shownPlay = op.playing; box.hidden = false;
+    const ev = op.sim.events, e = v.event, n = ev.length;
+    const phase = e.kind === "hop" ? e.dir : e.kind;
+    const ms = MILESTONES.map(([id, name]) => {
+      const idx = ev.findIndex((x) => (x.kind === "hop" ? x.dir : x.kind) === id);
+      const cls = id === phase ? "cur" : op.k > idx ? "done" : "";
+      return `<li class="${cls}">${esc(name)}</li>`;
+    }).join("");
+    box.innerHTML = `<div class="ohead"><b>Paiement test · POS-A</b>
+        <button class="close" data-op="close" title="Terminer (Échap)">✕</button></div>
+      <div class="omention">Simulation illustrative · trajet prévu</div>
+      <div class="oref">Référence <code>${esc(op.sim.ref)}</code></div>
+      <ol class="oms">${ms}</ol>
+      <div class="ostep">Étape ${op.k + 1} / ${n} · ${esc(e.title)}</div>
+      <p class="otext">${esc(e.text)}</p>
+      <div class="ostat"><div class="pos ${v.pos}"><small>Caisse POS-A</small><b>${esc(v.posText)}</b></div>
+        <div class="srv ${v.srv}"><small>Service de paiement</small><b>${esc(v.srvText)}</b></div></div>
+      <div class="onav"><button data-op="toggle" ${v.done && op.t >= 1 ? "disabled" : ""}>${op.playing ? "⏸ Pause" : (v.done && op.t >= 1 ? "Terminé ✓" : "▶ Reprendre")}</button>
+        <button data-op="next" ${v.done && op.t >= 1 ? "disabled" : ""}>Étape suivante ⏭</button>
+        <button data-op="replay">↺ Rejouer</button></div>`;
+  }
+
   // ---------------------------------------------------------------- actions
   function select(id, opts) {
     opts = opts || {};
+    if (op.sim && id !== PAY.POS) { pause(); op.sim = null; }
     st.sel = id;
     if (!opts.keepRoute) st.parcours = null;
     if (id && st.mode !== "2d" && opts.zoom !== false) {
@@ -142,6 +222,7 @@
     render();
   }
   function frame2d() {
+    if (op.sim) { NET.frameIds(PAY.PATH, st.mode === "duo", 90); return; }   // room for the callouts and the banner
     const s = curStep();
     if (s) { const h = highlight(); NET.frameIds([...s.focus, ...h.related], st.mode === "duo"); return; }
     if (st.mode === "duo" && st.sel) NET.focus(e2node(st.sel));
@@ -150,6 +231,7 @@
   function e2node(id) { const e = I.get(id); return e && e.type === "link" ? e.a : id; }
 
   function startRoute(pid) {
+    if (op.sim) { pause(); op.sim = null; }
     st.parcours = pid; st.physical = true; st.functional = true;
     goStep(0, true);
   }
@@ -164,6 +246,7 @@
     frame2d();
   }
   function goGeneral() {
+    if (op.sim) { pause(); op.sim = null; }
     st.parcours = null; st.sel = null; st.zoom = "all";
     M.zoomTo("all", true); NET.reset(); render();
   }
@@ -175,7 +258,7 @@
 
   function reframe() {
     const s = curStep();
-    if (s) M.zoomRect(s.view, false); else M.zoomTo(st.zoom, false);
+    if (op.sim) M.zoomRect(OP_VIEW, false); else if (s) M.zoomRect(s.view, false); else M.zoomTo(st.zoom, false);
     frame2d();
   }
 
@@ -232,6 +315,15 @@
   function onClick(ev) {
     const t = ev.target.closest("button, [data-goto], [data-step]");
     if (!t) return;
+    if (t.dataset.op) {
+      const a = t.dataset.op;
+      if (a === "start") startPayment();
+      else if (a === "close") stopPayment();
+      else if (a === "toggle") op.playing ? pause() : play();
+      else if (a === "next") opNext();
+      else if (a === "replay") opReplay();
+      return;
+    }
     if (t.dataset.goto) { ev.preventDefault(); select(t.dataset.goto); return; }
     if (t.dataset.mode) { setMode(t.dataset.mode); return; }
     if (t.dataset.zoom) { goZone(t.dataset.zoom); return; }
@@ -263,7 +355,9 @@
     });
     document.addEventListener("keydown", (ev) => {
       if (ev.target.tagName === "INPUT") return;
-      if (ev.key === "Escape") goGeneral();
+      if (op.sim && ev.key === " ") { ev.preventDefault(); op.playing ? pause() : play(); }
+      else if (op.sim && ev.key === "ArrowRight") opNext();
+      else if (ev.key === "Escape") goGeneral();
       else if (ev.key === "1") setMode("3d");
       else if (ev.key === "2") setMode("2d");
       else if (ev.key === "3") setMode("duo");
@@ -277,5 +371,5 @@
     render();
   }
   window.addEventListener("DOMContentLoaded", start);
-  window.SMApp = { st, select, startRoute, goStep, goGeneral, setMode };
+  window.SMApp = { st, op, select, startRoute, goStep, goGeneral, setMode, startPayment, stopPayment, play, pause, opNext, opReplay, opState };
 })();

@@ -30,6 +30,7 @@
   <section class="views">
     <div class="pane p3d"><div class="cap">Où est-il ? <small>bâtiment, toit ouvert</small></div><svg id="mall" role="img" aria-label="Maquette 3D du centre commercial"></svg></div>
     <div class="pane p2d"><div class="cap">À quoi est-il relié ? <small>réseau</small></div><svg id="net" role="img" aria-label="Schéma réseau"></svg></div>
+    <div class="opbanner">Simulation illustrative · trajet prévu</div>
     <div class="legend">
       <span><i class="lg acc"></i>Accès</span><span><i class="lg up"></i>Uplink, chemin principal prévu</span>
       <span><i class="lg bk"></i>Uplink, liaison de secours prévue</span><span><i class="lg tr"></i>Trunk</span>
@@ -38,9 +39,10 @@
       <span class="keys">Molette : zoom · glisser : déplacer · Échap : vue générale</span>
     </div>
   </section>
-  <aside><div id="route" hidden></div><div id="info"></div></aside>
+  <aside><div id="op" hidden></div><div id="route" hidden></div><div id="info"></div></aside>
 </main>
 <script src="inventory.js"></script>
+<script src="payment.js"></script>
 <script src="mall3d.js"></script>
 <script src="net2d.js"></script>
 <script src="app.js"></script>

@@ -216,3 +216,62 @@ body.routing .legend .lgf { display: inline; }
   #route .dot { width: 27px; height: 27px; font-size: 13px; }
   #goto { font-size: 13.5px; padding: 4px 6px; }
 }
+
+/* ---------------------------------------------------------------- operation: test payment */
+.opact { margin: 10px 0 12px; }
+.opbtn { width: 100%; font-size: 17px; font-weight: 700; padding: 10px 12px; background: #e8590c; border-color: #e8590c; color: #fff; }
+.opbtn:hover { background: #d9480f; }
+.opact small { display: block; margin-top: 4px; color: var(--muted); font-size: 13.5px; }
+.opbanner { display: none; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 3; pointer-events: none;
+            background: #fff4e6; border: 2px solid #e8590c; color: #b3410a; font-weight: 800; font-size: 17px; letter-spacing: .3px;
+            padding: 4px 16px; border-radius: 20px; white-space: nowrap; }
+body.operating .opbanner { display: block; }
+body.operating .legend .lgf { display: none; }
+#op { background: #fff8f2; border-bottom: 2px solid #f3c7a8; padding: 12px 18px 14px; }
+#op .ohead { display: flex; align-items: center; } #op .ohead b { font-size: 19px; margin-right: auto; }
+#op .close { padding: 2px 10px; }
+#op .omention { display: inline-block; margin-top: 6px; font-size: 13.5px; font-weight: 800; color: #b3410a; background: #ffe8d6;
+                border-radius: 12px; padding: 1px 10px; }
+#op .oref { margin-top: 6px; font-size: 15px; } #op .oref code { font: 700 16px Consolas, "Cascadia Mono", monospace; color: var(--ink); }
+#op .oms { display: flex; gap: 4px; list-style: none; padding: 0; margin: 8px 0 6px; font-size: 12px; font-weight: 600; }
+#op .oms li { flex: 1; text-align: center; padding: 4px 2px; border-radius: 6px; background: #f1f3f5; color: var(--muted); line-height: 1.2; }
+#op .oms li.done { background: #ffe8d6; color: #b3410a; }
+#op .oms li.cur { background: #e8590c; color: #fff; }
+#op .ostep { font-size: 13.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #b3410a; }
+#op .otext { margin: 3px 0 8px; font-size: 16.5px; font-weight: 500; line-height: 1.35; min-height: 2.7em; }
+#op .ostat { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#op .ostat div { border: 2px solid #ced4da; border-radius: 10px; padding: 5px 9px; background: #f8f9fa; }
+#op .ostat small { display: block; font-size: 12.5px; color: var(--muted); }
+#op .ostat b { font-size: 15px; line-height: 1.2; display: block; }
+#op .ostat .waiting { border-color: #f59f00; background: #fff9db; } #op .ostat .waiting b { color: #a35f00; }
+#op .ostat .confirmed, #op .ostat .accepted { border-color: #2f9e44; background: #ebfbee; }
+#op .ostat .confirmed b, #op .ostat .accepted b { color: #2b8a3e; }
+#op .onav { display: flex; gap: 6px; margin-top: 10px; }
+#op .onav button { flex: 1; font-weight: 600; font-size: 15px; padding: 7px 6px; }
+#op .onav button:first-child { background: #e8590c; border-color: #e8590c; color: #fff; }
+
+.optrail { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; opacity: .75; pointer-events: none; }
+.optrail.aller, .ophop.aller { stroke: #e8590c; } .optrail.retour, .ophop.retour { stroke: #7048e8; }
+.ophop { fill: none; stroke-width: 3; stroke-dasharray: 2 7; stroke-linecap: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+.opchev { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.opchev.aller { stroke: #e8590c; } .opchev.retour { stroke: #7048e8; }
+.opmark { pointer-events: none; }
+.opmark circle { stroke: #fff; stroke-width: 3; } .opmark path { fill: #fff; }
+.opmark.aller circle { fill: #e8590c; } .opmark.retour circle { fill: #7048e8; }
+.oppill { pointer-events: none; }
+.oppill rect { fill: #fff; stroke: #adb5bd; stroke-width: 2; filter: drop-shadow(0 2px 3px rgba(0,0,0,.18)); }
+.oppill text { font: 600 13px "Segoe UI", system-ui, sans-serif; fill: #343a40; }
+.oppill text.k { font-size: 12px; fill: #6c757d; font-weight: 600; }
+.oppill text.big { font-size: 15.5px; font-weight: 800; }
+.oppill text.mono { font: 700 13.5px Consolas, "Cascadia Mono", monospace; }
+.oppill.msg rect { stroke-width: 2.5; } .oppill.msg.aller rect { stroke: #e8590c; fill: #fff4e6; } .oppill.msg.retour rect { stroke: #7048e8; fill: #f3f0ff; }
+.oppill.msg.aller text { fill: #b3410a; } .oppill.msg.retour text { fill: #5f3dc4; }
+.oppill.waiting rect { stroke: #f59f00; fill: #fff9db; } .oppill.waiting text.big { fill: #a35f00; }
+.oppill.confirmed rect, .oppill.accepted rect { stroke: #2f9e44; fill: #ebfbee; stroke-width: 3; }
+.oppill.confirmed text.big, .oppill.accepted text.big { fill: #2b8a3e; }
+.oppill.idle text.big { fill: #868e96; }
+@media (max-width: 1500px) {
+  #op { padding: 9px 14px 11px; }
+  #op .otext { font-size: 15px; min-height: 2.7em; }
+  #op .ohead b { font-size: 17px; }
+}

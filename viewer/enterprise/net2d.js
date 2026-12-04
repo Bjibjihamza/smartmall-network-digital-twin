@@ -62,6 +62,16 @@
     if (l.kind === "wan") return [[a.x + a.w / 2, a.y], [b.x, a.y], [b.x, b.y + b.h / 2]];
     return [[a.x, a.y - a.h / 2], [b.x, b.y + b.h / 2]];
   }
+  // Shift a polyline sideways by d (positive: to the right of the direction of travel).
+  function offset(g, d) {
+    const n = (a, b) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / L, (b[0] - a[0]) / L]; };
+    return g.map((p, i) => {
+      const a = i > 0 ? n(g[i - 1], p) : null, b = i + 1 < g.length ? n(p, g[i + 1]) : null;
+      const v = a && b ? [a[0] + b[0], a[1] + b[1]] : (a || b);
+      const L = Math.hypot(v[0], v[1]) || 1, k = a && b ? d / Math.max(0.5, (v[0] * (a[0]) + v[1] * (a[1])) / L) : d;
+      return [p[0] + v[0] / L * k, p[1] + v[1] / L * k];
+    });
+  }
   const ptsOf = (g) => g.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
 
   const N = {
@@ -93,9 +103,10 @@
            `<text x="12" y="16">Usage 1 : ${esc(I.USAGES.PAY.name)}</text></g>` +
            `<g transform="translate(${ex.x + ex.w / 2 + 16},${ex.y + 4})"><rect class="ubadge web" width="210" height="22" rx="11"/>` +
            `<text x="12" y="16">Usage 2 : ${esc(I.USAGES.WEB.name)}</text></g></g>`;
-      s += `<g class="flows2d"></g>`;
+      s += `<g class="flows2d"></g><g class="oplayer"></g>`;
       svg.innerHTML = s;
       this.flowLayer = svg.querySelector(".flows2d");
+      this.opLayer = svg.querySelector(".oplayer");
       this.full = [-10, 0, W + 20, H];
       this.setVB(this.full);
       this.bind();
@@ -146,17 +157,41 @@
       this.setVB(this.fit([x, y0, w, Math.min(H, y1) - y0]));
     },
     // Frame a set of devices (a route step): their bounding box with room for the cards, never tighter than 640 wide.
-    frameIds(ids, narrow) {
+    frameIds(ids, narrow, pad) {
       const ps = ids.map((id) => pos[id]).filter(Boolean);
       if (!ps.length) { this.reset(); return; }
       let x0 = Math.min(...ps.map((p) => p.x)) - 120, x1 = Math.max(...ps.map((p) => p.x)) + 120;
-      let y0 = Math.min(...ps.map((p) => p.y)) - 80, y1 = Math.max(...ps.map((p) => p.y)) + 80;
+      let y0 = Math.min(...ps.map((p) => p.y)) - 80 - (pad || 0), y1 = Math.max(...ps.map((p) => p.y)) + 80 + (pad || 0);
       const mw = narrow ? 560 : 640;
       if (x1 - x0 < mw) { const c = (x0 + x1) / 2; x0 = c - mw / 2; x1 = c + mw / 2; }
       if (y1 - y0 < 360) { const c = (y0 + y1) / 2; y0 = c - 180; y1 = c + 180; }
       this.setVB(this.fit([x0, y0, x1 - x0, y1 - y0]));
     },
-    setVB(vb) { this.vb = vb; this.svg.setAttribute("viewBox", vb.map((v) => v.toFixed(1)).join(" ")); },
+    setVB(vb) {
+      this.vb = vb; this.svg.setAttribute("viewBox", vb.map((v) => v.toFixed(1)).join(" "));
+      const r = this.svg.getBoundingClientRect();
+      this.svg.style.setProperty("--s", (vb[2] / (r.width || 1600)).toFixed(4));   // svg units per screen px
+    },
+    // Test payment overlay (SMPayment.draw) on the drawn cables: outbound on one side, return on the other.
+    renderOp(v) {
+      if (!this.opLayer) return;
+      if (!v || !window.SMPayment) { this.opLayer.innerHTML = ""; return; }
+      const G = {
+        hop: (a, b, dir) => {
+          const l = I.linkBetween(a, b);
+          let g = geom(l).map((q) => q.slice());
+          if (l.a !== a) g.reverse();
+          return offset(g, dir === "aller" ? -9 : 9);
+        },
+        anchor: (id) => [pos[id].x, pos[id].y],
+        callout: {},
+      };
+      // Callouts sit beside the cards; their offset is in screen px, so convert the card half-width.
+      const r = this.svg.getBoundingClientRect(), s = this.vb[2] / (r.width || 1600);
+      G.callout["POS-A"] = [pos["POS-A"].w / 2 / s + 10, 0, "start"];
+      G.callout["SRV-EXTERNAL"] = [-pos["SRV-EXTERNAL"].w / 2 / s - 10, 0, "end"];
+      this.opLayer.innerHTML = window.SMPayment.draw(v, G, s);
+    },
     render(h) {
       for (const g of this.svg.querySelectorAll(".node")) {
         g.classList.toggle("sel", g.dataset.id === h.sel);

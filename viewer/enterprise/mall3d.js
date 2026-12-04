@@ -405,7 +405,7 @@
   const LABEL_POS = { "R-EDGE": [-0.4, 0, "end"], "DSW-1": [0, -1.3, "middle"], "DSW-2": [0.4, 0, "start"],
                       "SW-SRV": [0.4, -1.3, "start"], "SRV-APP": [-0.3, 0, "end"], "SRV-INFRA": [0, -1.3, "middle"],
                       "NVR": [0.3, 0, "start"], "PC-SHOP-A": [0, -1.2, "middle"], "SW-IOT": [0, -1.3, "middle"],
-                      "SW-SEC": [-0.3, 0, "end"] };
+                      "SW-SEC": [-0.3, 0, "end"], "R-ISP": [-0.4, 0, "end"], "SRV-EXTERNAL": [0.4, 0, "start"] };
   const LABELS = {};                                 // id -> label markup, reused in the top label layer
   function topOf(e) { const d = DIMS[e.kind]; return [e.pos[0], e.pos[1], e.pos[2] + d[2]]; }
 
@@ -530,10 +530,11 @@
         `<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
         `<g class="ground">${ground.join("")}${internet}</g>` +
         `<g class="solids">${solids.map((s) => s.s).join("")}</g>` +
-        `<g class="cables"></g><g class="flows"></g><g class="alabels">${areaLabels}</g><g class="toplabels"></g>`;
+        `<g class="cables"></g><g class="flows"></g><g class="alabels">${areaLabels}</g><g class="toplabels"></g><g class="oplayer"></g>`;
       this.cableLayer = svg.querySelector(".cables");
       this.flowLayer = svg.querySelector(".flows");
       this.labelLayer = svg.querySelector(".toplabels");
+      this.opLayer = svg.querySelector(".oplayer");
       const all = [...svg.querySelectorAll(".ground, .solids")].map((g) => g.getBBox());
       const x0 = Math.min(...all.map((b) => b.x)), y0 = Math.min(...all.map((b) => b.y));
       const x1 = Math.max(...all.map((b) => b.x + b.width)), y1 = Math.max(...all.map((b) => b.y + b.height));
@@ -672,6 +673,18 @@
         s += `<circle class="flowend f${fi}" cx="${X}" cy="${Y}" r="3"/>`;
       });
       this.flowLayer.innerHTML = s;
+    },
+    // Test payment overlay (SMPayment.draw): outbound and return messages ride two lanes above the cable tray.
+    renderOp(v) {
+      if (!this.opLayer) return;
+      if (!v || !window.SMPayment) { this.opLayer.innerHTML = ""; return; }
+      const G = {
+        hop: (a, b, dir) => route(I.get(a), I.get(b), dir === "aller" ? 1.3 : 1.9),
+        anchor: (id) => { const t = topOf(I.get(id)); return P(t[0], t[1], t[2]); },
+        callout: { "POS-A": [0, -34, "middle"], "SRV-EXTERNAL": [40, 30, "end"] },
+      };
+      const r = this.svg.getBoundingClientRect();
+      this.opLayer.innerHTML = window.SMPayment.draw(v, G, this.vb[2] / (r.width || 1600));
     },
     viewForArea(areaId) {
       const map = { admin: "admin", shopA: "nord", closetN: "nord", atriumN: "nord", shopC: "nord", ops: "serveurs", srvroom: "serveurs",

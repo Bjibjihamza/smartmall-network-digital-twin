@@ -79,6 +79,41 @@ prévu** et de **liaison de secours prévue**. Le câblage (traits pleins, secou
 
 Une adresse comme `index.html#parcours=parking&etape=3` rouvre directement une étape.
 
+## Opération : lancer un paiement test
+
+Première opération interactive, tirée de
+[`HEALTHY_OPERATION.md`](../../docs/enterprise_study/HEALTHY_OPERATION.md) §1 : la fiche de **POS-A** porte
+le bouton « Lancer un paiement test ».
+
+**Déroulement :**
+1. **Demande créée :** une référence fictive est créée (par exemple `TX-POSA-4056-A6`) et la caisse affiche
+   « En attente de confirmation ».
+2. **Aller :** la demande suit le chemin principal prévu POS-A → SW-COM-N → DSW-1 → R-EDGE → R-ISP →
+   SRV-EXTERNAL, en orange, avec un repère mobile et des chevrons dans le sens de circulation.
+3. **Acceptée par le service :** SRV-EXTERNAL affiche « Transaction acceptée par le service ». La caisse
+   attend toujours.
+4. **Retour :** la réponse revient par le même chemin, en violet. Elle porte la référence que le service a
+   reçue.
+5. **Confirmée à la caisse :** POS-A affiche « Paiement confirmé » seulement à la réception de la réponse,
+   avec la même référence.
+
+**Présentation :**
+- la mention « Simulation illustrative · trajet prévu » reste affichée pendant toute l'opération ;
+- boutons Pause / Reprendre, Étape suivante et Rejouer ; au clavier, `Espace` et `→` ;
+- l'état de l'opération est partagé par les deux vues : changer de vue en cours de route, même en pause,
+  retrouve la même transaction à la même étape.
+
+**Périmètre :**
+- un paiement réussi de POS-A ;
+- l'adresse du service est supposée connue, car le serveur DNS des caisses reste ouvert (Q-22) ;
+- les événements sont simulés : pas de latence mesurée, pas de télémétrie, pas de panne.
+
+Le modèle, [`payment.js`](payment.js), est sans DOM et testé dans node :
+[`tests/js/enterprise_payment.test.js`](../../tests/js/enterprise_payment.test.js) vérifie l'ordre des 13
+événements, la même référence entre demande et réponse, et la confirmation seulement après le retour.
+
+![Paiement test : clic, aller, acceptation, confirmation](screens/10_paiement_test.webp)
+
 ## Fidélité au périmètre (vérifiée par les tests)
 
 [`tests/js/enterprise_inventory.test.js`](../../tests/js/enterprise_inventory.test.js) vérifie :
@@ -117,7 +152,8 @@ sont nommés par rôle : `ACC-<hôte>`, `UP1-<switch>` et `UP2-<switch>`, `TRUNK
 | [`inventory.js`](inventory.js) | Inventaire partagé : zones, pièces, équipements, liens, usages, parcours. Fonctionne aussi dans node pour les tests. |
 | [`mall3d.js`](mall3d.js) | Vue 3D isométrique en SVG : bâtiment, mobilier, équipements, câbles, zoom |
 | [`net2d.js`](net2d.js) | Vue réseau 2D en couches |
-| [`app.js`](app.js) | État partagé, fiche, parcours, URL, clavier |
+| [`app.js`](app.js) | État partagé, fiche, parcours, opération de paiement, URL, clavier |
+| [`payment.js`](payment.js) | Paiement test : événements, états de la caisse et du service, dessin commun aux deux vues |
 | [`index.html`](index.html), [`style.css`](style.css) | Page et styles, lisibles au projecteur |
 | [`screens/`](screens/) | Captures en 1920×1080 et 1280×720, et comparaisons avant / après dans [`screens/avant_apres/`](screens/avant_apres/) |
 
