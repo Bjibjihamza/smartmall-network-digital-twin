@@ -87,6 +87,16 @@
     ground.push(polyFlat(sq(Math.PI / 4, r * 0.45), 0.04, TERRA, 'fill-opacity="0.9"'));
   }
 
+  function parasol(x, y, c) {
+    box(x - 0.04, y - 0.04, x + 0.04, y + 0.04, 0.75, 1.5, "#777");
+    const ring = [...Array(8)].map((_, k) => { const a = (k * Math.PI) / 4 + Math.PI / 8; return P(x + 1.25 * Math.cos(a), y + 1.25 * Math.sin(a), 2.15); });
+    const [X, Y] = P(x, y, 2.6);
+    let s = "";
+    ring.forEach((q, k) => { const n = ring[(k + 1) % 8];
+      s += `<polygon points="${pts([q, n, [X, Y]])}" fill="${k % 2 ? c : "#fffaf0"}" stroke="${shade(c, 0.75)}" stroke-width="0.3"/>`; });
+    solid(x + y + 1.4, s);
+  }
+
   function palm(x, y, h, z0) {
     z0 = z0 || 0;
     box(x - 0.15, y - 0.15, x + 0.15, y + 0.15, z0, h, "#8d6e4f");
@@ -100,13 +110,31 @@
     solid(x + y + 0.3, s);
   }
 
-  function car(x, y, color, facing) {
-    // facing "ns": car long along y.
-    const L = 2.2, W = 1.1;
-    const [x0, y0, x1, y1] = facing === "ns" ? [x - W / 2, y - L / 2, x + W / 2, y + L / 2] : [x - L / 2, y - W / 2, x + L / 2, y + W / 2];
-    box(x0, y0, x1, y1, 0, 0.55, color);
-    const ix = facing === "ns" ? [x0 + 0.1, y0 + 0.5, x1 - 0.1, y1 - 0.7] : [x0 + 0.5, y0 + 0.1, x1 - 0.7, y1 - 0.1];
-    box(ix[0], ix[1], ix[2], ix[3], 0.55, 0.4, shade(color, 1.15), { top: "#cfe2ef", bias: 0.01 });
+  // A car: wheels, a low body with a hood and a boot, and a glazed cabin with sloped windscreen and rear window.
+  // `axis` "y": long along y; "x": long along x. Only the +x, +y and top faces are visible from the camera.
+  function car(x, y, color, axis) {
+    const L = 2.3, W = 1.05, ax = axis === "x";
+    const r = (a0, b0, a1, b1) => ax ? [x + a0, y + b0, x + a1, y + b1] : [x + b0, y + a0, x + b1, y + a1];
+    for (const [a0, a1] of [[-0.95, -0.5], [0.5, 0.95]]) for (const [b0, b1] of [[-0.56, -0.4], [0.4, 0.56]]) {
+      const q = r(a0, b0, a1, b1); box(q[0], q[1], q[2], q[3], 0, 0.42, "#1b1d21", { bias: -0.05 });
+    }
+    const q = r(-L / 2, -W / 2, L / 2, W / 2);
+    box(q[0], q[1], q[2], q[3], 0.16, 0.42, color);
+    // Cabin: a prism whose ends slope (windscreen and rear window), set back towards the rear.
+    const zb = 0.58, zt = 1.02, a0 = -0.72, a1 = 0.42, t0 = -0.5, t1 = 0.18, h = W / 2 - 0.06;
+    const G = (a, b, z) => ax ? P(x + a, y + b, z) : P(x + b, y + a, z);
+    const glass = "#a9c7da", roof = shade(color, 1.12);
+    let c = "";
+    // side face (towards +y when long along x, +x when long along y)
+    c += `<polygon points="${pts([G(a0, h, zb), G(a1, h, zb), G(t1, h, zt), G(t0, h, zt)])}" fill="${glass}" stroke="${shade(color, 0.7)}" stroke-width="0.5"/>`;
+    c += `<polyline points="${pts([G((a0 + a1) / 2 - 0.05, h, zb), G((t0 + t1) / 2, h, zt)])}" stroke="${shade(color, 0.7)}" stroke-width="0.7"/>`;
+    // windscreen (front, towards +x or +y)
+    c += `<polygon points="${pts([G(a1, -h, zb), G(a1, h, zb), G(t1, h, zt), G(t1, -h, zt)])}" fill="#cfe3ee" stroke="${shade(color, 0.7)}" stroke-width="0.5"/>`;
+    c += `<polygon points="${pts([G(t0, -h, zt), G(t1, -h, zt), G(t1, h, zt), G(t0, h, zt)])}" fill="${roof}" stroke="${shade(color, 0.7)}" stroke-width="0.4"/>`;
+    // headlights on the bonnet front
+    const f = L / 2 + 0.005;
+    for (const b of [-0.34, 0.34]) c += `<polygon points="${pts([G(f, b - 0.12, 0.42), G(f, b + 0.12, 0.42), G(f, b + 0.12, 0.5), G(f, b - 0.12, 0.5)])}" fill="#fff6c8"/>`;
+    solid(x + y + 0.02, c);
   }
 
   function building() {
@@ -131,6 +159,9 @@
       const [x0, y0, x1, y1] = a.rect;
       ground.push(`<g class="area" data-area="${a.id}">${flat(x0, y0, x1, y1, 0.01, a.kind === "shop" ? mix(a.brand, 0.18) : tint[a.kind], 'fill-opacity="1"')}</g>`);
     }
+    // Field of view of the three cameras, faint on the floor.
+    for (const [cx, cy, a, b] of [[38.6, 29.6, [35.2, 34], [41, 34]], [46, 14, [38, 13.4], [38, 22.4]], [40, 45, [33, 52.5], [47, 52.5]]])
+      ground.push(polyFlat([[cx, cy], a, b], 0.035, "rgba(255,193,7,.22)", 'stroke="rgba(230,150,0,.55)" stroke-width="0.5" stroke-dasharray="3 3"'));
     // Server room raised-floor grid.
     for (let x = 57.5; x < 68; x += 1.2) ground.push(`<polyline points="${pts([P(x, 2, 0.02), P(x, 13, 0.02)])}" stroke="#b5c2cc" stroke-width="0.4" fill="none"/>`);
     for (let y = 2.6; y < 13; y += 1.2) ground.push(`<polyline points="${pts([P(57, y, 0.02), P(68, y, 0.02)])}" stroke="#b5c2cc" stroke-width="0.4" fill="none"/>`);
@@ -168,9 +199,10 @@
       solid(x1 + y1 + 0.5, planeText(A[id].sign, (x0 + x1) / 2, y1 + 0.11, 2.55, "y", 6.2, "#fff"));
     }
     for (const id of ["shopB", "shopD"]) {
-      const [x0, y0, x1] = A[id].rect;
-      wall(x0 + 0.1, y0 - 0.05, x0 + 2.6, y0 + 0.1, 0.5, "#bcd8e6", { opacity: 0.5, stroke: "#8fb3c6" });
-      wall(x0 + 5.0, y0 - 0.05, x1 - 0.1, y0 + 0.1, 0.5, "#bcd8e6", { opacity: 0.5, stroke: "#8fb3c6" });
+      const [x0r, y0, x1] = A[id].rect;
+      const x0 = id === "shopD" ? x1 - 1.6 : x0r;          // shop D's blade sign stays clear of the fountain
+      wall(x0r + 0.1, y0 - 0.05, x0r + 2.6, y0 + 0.1, 0.5, "#bcd8e6", { opacity: 0.5, stroke: "#8fb3c6" });
+      wall(x0r + 5.0, y0 - 0.05, x1 - 0.1, y0 + 0.1, 0.5, "#bcd8e6", { opacity: 0.5, stroke: "#8fb3c6" });
       // Blade sign sticking out into the promenade, readable from the camera.
       box(x0 + 0.6, y0 - 1.9, x0 + 0.75, y0 - 0.1, 2.2, 1.0, A[id].brand, { bias: 0.3 });
       solid(x0 + 0.75 + y0 + 0.2, planeText(A[id].sign.split(" · ")[0], x0 + 0.76, y0 - 1.0, 2.5, "x", 4.6, "#fff"));
@@ -214,6 +246,71 @@
     palm(31.5, 35.6, 3.2); palm(42.5, 35.6, 3.2);
   }
 
+  // ------------------------------------------------------------------ shop windows: what each shop sells, readable from afar
+  function rack(x0, x1, y, garments) {                 // clothes rail along x with hanging garments
+    box(x0, y - 0.05, x0 + 0.08, y + 0.05, 0, 1.6, "#9aa0a6");
+    box(x1 - 0.08, y - 0.05, x1, y + 0.05, 0, 1.6, "#9aa0a6");
+    box(x0, y - 0.04, x1, y + 0.04, 1.55, 0.06, "#9aa0a6", { bias: 0.02 });
+    const n = Math.floor((x1 - x0 - 0.2) / 0.26);
+    for (let k = 0; k < n; k++) {
+      const gx = x0 + 0.14 + k * 0.26, len = k % 3 === 1 ? 1.05 : 0.8;
+      box(gx, y - 0.32, gx + 0.12, y + 0.32, 1.5 - len, len, garments[k % garments.length], { bias: 0.01 });
+    }
+  }
+  function mannequin(x, y, color) {
+    box(x - 0.25, y - 0.25, x + 0.25, y + 0.25, 0, 0.08, "#cfd4d8");
+    box(x - 0.03, y - 0.03, x + 0.03, y + 0.03, 0.08, 0.5, "#9aa0a6");
+    box(x - 0.24, y - 0.15, x + 0.24, y + 0.15, 0.58, 0.85, color);                 // dress / jacket
+    box(x - 0.08, y - 0.08, x + 0.08, y + 0.08, 1.43, 0.12, "#e7d4c0");
+    const [X, Y] = P(x, y, 1.72);
+    solid(x + y + 0.05, `<circle cx="${X}" cy="${Y}" r="1.7" fill="#ead9c6" stroke="#b9a48e" stroke-width="0.3"/>`);
+  }
+  function screenPanel(x0, x1, y, z0, z1, glow) {       // flat screen hung on a south-facing (+y) plane
+    let s = `<polygon points="${pts([P(x0, y, z1), P(x1, y, z1), P(x1, y, z0), P(x0, y, z0)])}" fill="#14181f" stroke="#000" stroke-width="0.3"/>`;
+    s += `<polygon points="${pts([P(x0 + 0.06, y + 0.01, z1 - 0.06), P(x1 - 0.06, y + 0.01, z1 - 0.06), P(x1 - 0.06, y + 0.01, z0 + 0.06), P(x0 + 0.06, y + 0.01, z0 + 0.06)])}" fill="${glow}"/>`;
+    return s;
+  }
+  const SHOP_DISPLAY = {
+    shopA(x0) {                                         // fashion: clothes rails and two mannequins in the window
+      rack(x0 + 0.5, x0 + 3.0, 2.8, ["#c2185b", "#f8bbd0", "#263238", "#ffffff", "#7b1fa2"]);
+      rack(x0 + 3.4, x0 + 6.0, 2.8, ["#1565c0", "#90caf9", "#f5f5f5", "#ad1457"]);
+      rack(x0 + 4.4, x0 + 7.2, 7.4, ["#ef6c00", "#fff3e0", "#5d4037", "#c2185b"]);
+      mannequin(x0 + 1.2, 12.0, "#c2185b"); mannequin(x0 + 6.8, 12.0, "#263238");
+    },
+    shopC(x0) {                                         // electronics: wall of TVs, display tables with phones and laptops
+      let w = "";
+      for (let k = 0; k < 3; k++) w += screenPanel(x0 + 0.5 + k * 2.4, x0 + 2.6 + k * 2.4, 2.06, 1.2, 2.5, ["#3aa0ff", "#00c2a8", "#7c4dff"][k]);
+      solid(x0 + 4 + 2.1, w);
+      for (const tx of [x0 + 1.8, x0 + 5.3]) {
+        box(tx - 0.9, 6.4, tx + 0.9, 7.4, 0, 0.85, "#f5f5f5", { yface: "#cfd8dc" });
+        for (let k = 0; k < 3; k++) box(tx - 0.7 + k * 0.55, 6.75, tx - 0.4 + k * 0.55, 7.05, 0.85, 0.05, "#1b1f27", { top: "#4fc3f7", bias: 0.02 });
+      }
+      w = screenPanel(x0 + 5.6, x0 + 7.6, 12.2, 0.6, 1.8, "#00b0ff");          // big screen in the window
+      box(x0 + 6.5, 12.1, x0 + 6.7, 12.3, 0, 0.6, "#333");
+      solid(x0 + 6.6 + 12.3, w);
+    },
+    shopB(x0) {                                         // craft: shelves of tagines and pottery, a rug on the wall
+      for (const sx of [x0 + 0.4, x0 + 2.8]) {
+        box(sx, 33.2, sx + 2.0, 33.9, 0, 1.6, "#a1887f");
+        for (let k = 0; k < 3; k++) {
+          const cx = sx + 0.35 + k * 0.65, c = ["#c46a3c", "#1f7a6d", "#2b5d8a"][k];
+          box(cx - 0.22, 33.35, cx + 0.22, 33.75, 1.6, 0.14, c, { bias: 0.02 });
+          const [X, Y] = P(cx, 33.55, 1.74), [Xt, Yt] = P(cx, 33.55, 2.2);
+          solid(cx + 33.55 + 0.05, `<polygon points="${X - 3.6},${Y} ${X + 3.6},${Y} ${Xt},${Yt}" fill="${shade(c, 1.1)}" stroke="${shade(c, 0.7)}" stroke-width="0.4"/>`);
+        }
+      }
+      box(x0 + 5.4, 28.8, x0 + 6.2, 29.6, 0, 0.6, "#8d6e63");
+    },
+    shopD(x0) {                                         // café & books: bookcases and a café table
+      for (const sx of [x0 + 0.4, x0 + 2.8]) {
+        box(sx, 33.2, sx + 2.0, 33.9, 0, 2.0, "#6d4c41");
+        for (let r = 0; r < 3; r++) for (let k = 0; k < 7; k++)
+          box(sx + 0.1 + k * 0.26, 33.05, sx + 0.3 + k * 0.26, 33.2, 0.2 + r * 0.6, 0.42, ["#e53935", "#fdd835", "#43a047", "#1e88e5", "#f5f5f5", "#8e24aa", "#fb8c00"][(k + r * 2) % 7], { bias: 0.03 });
+      }
+      box(x0 + 5.6, 28.6, x0 + 6.4, 29.4, 0, 0.75, "#f5f5f5"); box(x0 + 6.6, 28.8, x0 + 7.0, 29.2, 0, 0.45, "#6d4c41");
+    },
+  };
+
   function furniture() {
     // Administration: desks, chairs, plant.
     for (const x of [17.2, 20.6]) { box(x - 0.8, 5.6, x + 0.8, 6.4, 0, 0.75, WOOD); box(x - 0.3, 6.8, x + 0.3, 7.3, 0, 0.5, "#555"); }
@@ -226,13 +323,7 @@
       box(px - 1.7, py - 0.45, px + 1.7, py + 0.45, 0, 1.05, "#f1e9dc", { yface: c, xface: shade(c, 0.75) });
       box(dx - 0.9, dy - 0.4, dx + 0.9, dy + 0.4, 0, 0.75, WOOD);
       const x0 = I.AREAS.find((a) => a.id === id).rect[0];
-      const sy = side === "n" ? [2.1, 2.7] : [33.3, 33.9];
-      for (const sx of [x0 + 0.4, x0 + 2.6]) {
-        box(sx, sy[0], sx + 1.8, sy[1], 0, 1.8, "#d8cbb5");
-        for (let k = 0; k < 3; k++) box(sx + 0.1 + k * 0.58, sy[0] + 0.05, sx + 0.5 + k * 0.58, sy[1] - 0.05, 1.8, 0.25,
-          ["#e57373", "#64b5f6", "#ffd54f", "#81c784", "#ba68c8"][(k + x0) % 5], { bias: 0.05 });
-      }
-      if (id === "shopA" || id === "shopB") { box(x0 + 5.6, side === "n" ? 5.2 : 29.2, x0 + 6.0, side === "n" ? 5.6 : 29.6, 0, 1.7, "#c9b8a6"); }
+      SHOP_DISPLAY[id](x0);
     }
     // Exploitation: desk with two screens, chair.
     box(51.6, 7.0, 53.6, 7.8, 0, 0.75, WOOD); box(52.3, 8.2, 52.9, 8.7, 0, 0.5, "#555");
@@ -251,40 +342,71 @@
     // Promenade: fountain, benches, planters, pillars carrying the smoke detector and siren.
     box(35.0, 16.0, 39.0, 20.0, 0, 0.5, "#e7d8bb", { top: "#5fa8c7" });
     box(36.6, 17.6, 37.4, 18.4, 0.5, 1.1, "#d4c09a");
+    box(36.2, 17.2, 37.8, 18.8, 1.6, 0.18, "#e7d8bb", { top: "#7cc0db", bias: 0.05 });
+    {
+      const [X, Y] = P(37, 18, 1.78);
+      let j = "";
+      for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2, ex = X + Math.cos(a) * 17, ey = Y + Math.sin(a) * 8.5 + 14;
+        j += `<path d="M${X},${Y} Q${(X + ex) / 2},${Y - 15} ${ex},${ey}" stroke="#7fd0ee" stroke-width="1.3" fill="none" opacity=".9"/>`; }
+      j += `<path d="M${X},${Y} L${X},${Y - 12}" stroke="#bfe9f7" stroke-width="2" stroke-linecap="round"/>`;
+      solid(37 + 18 + 0.2, j);
+    }
     for (const [x, y] of [[25, 15.2], [49, 15.2], [25, 20.8], [49, 20.8], [60, 15.2], [60, 20.8]]) box(x - 1, y - 0.3, x + 1, y + 0.3, 0, 0.45, WOOD);
     for (const [x, y] of [[31.5, 14.3], [42.5, 14.3], [31.5, 21.7], [42.5, 21.7]]) { box(x - 0.5, y - 0.5, x + 0.5, y + 0.5, 0, 0.7, "#a7865e"); palm(x, y, 1.6, 0.7); }
     for (const [x, y] of [[21.5, 15.5], [21.5, 20.8], [46, 14.0]]) box(x - 0.2, y - 0.2, x + 0.2, y + 0.2, 0, 3.0, "#d9ccb4");
     // Food court: kiosks with awnings and tables.
-    for (const [x, c] of [[51, "#d84315"], [55.5, "#6d4c41"], [60, "#00897b"], [64.5, "#f9a825"]]) {
-      box(x, 32.2, x + 3.4, 33.8, 0, 1.1, "#f0e3cc", { yface: shade(c, 1.1) });
-      box(x - 0.1, 31.8, x + 3.5, 32.3, 2.2, 0.25, c);
+    // Food court: four counters, each with its menu board and its dishes, and tables under parasols.
+    const KIOSKS = [[50.6, "#d84315", "TAJINE", ["Tajine poulet", "Couscous", "Harira"]], [55.2, "#6d4c41", "CAFÉ", ["Nous-nous", "Thé menthe", "Msemen"]],
+                    [59.8, "#00897b", "PIZZA", ["Margherita", "4 fromages", "Calzone"]], [64.4, "#f9a825", "JUS", ["Orange", "Avocat", "Panaché"]]];
+    for (const [x, c, name, items] of KIOSKS) {
+      box(x, 32.4, x + 3.4, 33.9, 0, 2.4, "#efe4cf", { yface: shade(c, 0.95) });      // kitchen block
+      box(x - 0.1, 31.2, x + 3.5, 32.2, 0, 1.05, "#fafafa", { xface: shade(c, 0.8), yface: c, top: "#e0e0e0" });  // service counter
+      for (let k = 0; k < 4; k++) box(x + 0.3 + k * 0.8, 31.45, x + 0.8 + k * 0.8, 31.95, 1.05, 0.12, ["#ffcc80", "#a5d6a7", "#ef9a9a", "#fff59d"][k], { bias: 0.02 });
+      box(x - 0.15, 31.0, x + 3.55, 31.5, 2.5, 0.22, c, { bias: 0.4 });                // awning
+      // Menu board above the awning, facing the visitors' side of the camera.
+      const mz0 = 2.85, mz1 = 4.15, my = 32.3;
+      let m = `<polygon points="${pts([P(x + 0.1, my, mz1), P(x + 3.3, my, mz1), P(x + 3.3, my, mz0), P(x + 0.1, my, mz0)])}" fill="#1f2421" stroke="${c}" stroke-width="1"/>`;
+      m += planeText(name, x + 1.7, my + 0.01, mz1 - 0.38, "y", 5.6, "#fff7e0", { ls: 1 });
+      items.forEach((t, k) => { m += planeText(t, x + 0.3, my + 0.01, mz1 - 0.68 - k * 0.22, "y", 1.9, "#d7e8c8", { anchor: "start", weight: 500 }); });
+      solid(x + 3.4 + my + 0.9, m);
     }
     for (let i = 0; i < 6; i++) {
-      const x = 51.5 + (i % 3) * 5.2, y = 25.5 + Math.floor(i / 3) * 3.4;
+      const x = 51.5 + (i % 3) * 5.2, y = 25.4 + Math.floor(i / 3) * 3.2;
       box(x - 0.6, y - 0.6, x + 0.6, y + 0.6, 0, 0.75, "#f5f5f5");
-      for (const [dx, dy] of [[-1, 0], [1, 0], [0, 1]]) box(x + dx - 0.2, y + dy - 0.2, x + dx + 0.2, y + dy + 0.2, 0, 0.45, "#c46a3c");
+      for (const [dx, dy] of [[-1, 0], [1, 0], [0, 1], [0, -1]]) box(x + dx - 0.2, y + dy - 0.2, x + dx + 0.2, y + dy + 0.2, 0, 0.45, "#c46a3c");
+      parasol(x, y, ["#d84315", "#00897b", "#f9a825"][i % 3]);
     }
     // Parking: cars, lamp posts, trees, barrier island.
     const colors = ["#b71c1c", "#eeeeee", "#263238", "#1565c0", "#9e9e9e", "#f9a825", "#2e7d32", "#4e342e"];
     let k = 0;
     for (let x = 17.3; x < 66; x += 2.6) {
-      if ((k * 7) % 5 !== 1) car(x, 39.5, colors[k % colors.length], "ns");
-      if ((k * 3) % 4 !== 2) car(x, 47.8, colors[(k + 3) % colors.length], "ns");
+      if ((k * 7) % 5 !== 1) car(x, 39.5, colors[k % colors.length], "y");
+      if ((k * 3) % 4 !== 2) car(x, 47.8, colors[(k + 3) % colors.length], "y");
       k++;
     }
     for (const x of [20, 44, 62]) box(x - 0.12, 43.4, x + 0.12, 43.6, 0, 4.0, "#7a7f86");
+    // Entry lane: a car waiting at the barrier, its window next to the badge kiosk.
+    ground.push(`<polyline points="${pts([P(11.2, 40.2, 0.03), P(11.2, 44.6, 0.03)])}" stroke="#f4f4f4" stroke-width="1.4" fill="none"/>`);
+    ground.push(polyFlat([[3.0, 42.1], [5.0, 42.1], [5.0, 41.6], [6.2, 42.5], [5.0, 43.4], [5.0, 42.9], [3.0, 42.9]], 0.03, "#f4f4f4"));
+    car(8.0, 41.0, "#d32f2f", "x");
     for (const x of [18, 30, 52, 64]) palm(x, 52.2, 3.0);
   }
 
   // ------------------------------------------------------------------ devices
   const DIMS = { switch: [0.9, 0.6, 1.3], l3switch: [1.6, 1.0, 2.1], router: [1.4, 1.0, 1.7], server: [1.3, 1.0, 2.0],
                  pc: [0.75, 0.14, 0.5], pos: [0.5, 0.42, 0.32], printer: [0.75, 0.55, 0.45], ap: [0.6, 0.6, 0.12],
-                 camera: [0.55, 0.3, 0.28], gateway: [0.6, 0.32, 0.3], cloudsrv: [1.4, 1.0, 2.2],
-                 badge: [0.35, 0.3, 1.3], barrier: [0.3, 4.2, 0.25], sensor: [0.45, 0.45, 0.4], smoke: [0.5, 0.5, 0.12], siren: [0.45, 0.45, 0.35] };
+                 camera: [0.75, 0.42, 0.38], gateway: [0.6, 0.32, 0.3], cloudsrv: [1.4, 1.0, 2.2],
+                 badge: [0.5, 0.4, 1.55], barrier: [0.3, 4.2, 1.3], sensor: [0.36, 0.36, 0.95], smoke: [0.5, 0.5, 0.12], siren: [0.45, 0.45, 0.35] };
   const DCOL = { switch: "#3c4a5c", l3switch: "#1f3a5a", router: "#6b4a2b", server: "#2f3640", pc: "#2b2f36", pos: "#263238",
                  printer: "#eceff1", ap: "#f5f7fa", camera: "#90a4ae", gateway: "#558b2f", cloudsrv: "#546e7a",
                  badge: "#37474f", barrier: "#e53935", sensor: "#fbc02d", smoke: "#fafafa", siren: "#e53935" };
 
+  // Label placement for devices standing side by side (server room row, shop desks): [dx em, dy em, anchor].
+  const LABEL_POS = { "R-EDGE": [-0.4, 0, "end"], "DSW-1": [0, -1.3, "middle"], "DSW-2": [0.4, 0, "start"],
+                      "SW-SRV": [0.4, -1.3, "start"], "SRV-APP": [-0.3, 0, "end"], "SRV-INFRA": [0, -1.3, "middle"],
+                      "NVR": [0.3, 0, "start"], "PC-SHOP-A": [0, -1.2, "middle"], "SW-IOT": [0, -1.3, "middle"],
+                      "SW-SEC": [-0.3, 0, "end"] };
+  const LABELS = {};                                 // id -> label markup, reused in the top label layer
   function topOf(e) { const d = DIMS[e.kind]; return [e.pos[0], e.pos[1], e.pos[2] + d[2]]; }
 
   function deviceSvg(e) {
@@ -296,8 +418,33 @@
       if (z > 0.5 && e.id !== "CAM-PARKING" && e.area !== "promenade") s += boxSvg(x - 0.06, y - 0.06, x + 0.06, y + 0.06, 0, z, "#c9bfae");
     }
     if (e.kind === "barrier") {
-      s += boxSvg(x - 0.4, y + 2.0, x + 0.4, y + 2.8, 0, 1.1, "#eceff1");             // barrier housing
-      for (let i = 0; i < 8; i++) s += boxSvg(x - 0.14, y - 2.2 + i * 0.52, x + 0.14, y - 1.68 + i * 0.52, 0.9, 0.22, i % 2 ? "#ffffff" : "#e53935");
+      // End fork the arm rests on, the striped arm, then the housing with its lamp (drawn last: nearest).
+      s += boxSvg(x - 0.07, y - 2.55, x + 0.07, y - 2.41, 0, 0.92, "#eceff1");
+      s += boxSvg(x - 0.16, y - 2.6, x + 0.16, y - 2.36, 0.86, 0.12, "#37474f");
+      for (let i = 0; i < 9; i++) s += boxSvg(x - 0.12, y - 2.5 + i * 0.5, x + 0.12, y - 2.0 + i * 0.5, 0.92, 0.26, i % 2 ? "#ffffff" : "#e53935");
+      s += boxSvg(x - 0.42, y + 2.0, x + 0.42, y + 2.85, 0, 1.25, "#f2f4f5", { yface: "#dfe3e6" });
+      s += boxSvg(x - 0.42, y + 2.0, x + 0.42, y + 2.85, 0.15, 0.14, "#fbc02d");
+      const [X, Y] = P(x, y + 2.42, 1.4);
+      s += `<ellipse cx="${X}" cy="${Y}" rx="2.6" ry="1.6" fill="#ff7043" stroke="#bf360c" stroke-width="0.4"/>`;
+      return s;
+    }
+    if (e.kind === "badge") {
+      // Kiosk at the driver's window: post, head with a screen and a contactless reader facing the lane (+y).
+      s += boxSvg(x - 0.09, y - 0.09, x + 0.09, y + 0.09, 0, 0.95, "#78909c");
+      s += boxSvg(x0, y0, x1, y1, 0.95, 0.55, "#263238");
+      s += boxSvg(x0 - 0.05, y0 - 0.05, x1 + 0.05, y1 + 0.12, 1.5, 0.06, "#455a64");
+      const yf = y1 + 0.005;
+      s += `<polygon points="${pts([P(x0 + 0.07, yf, 1.42), P(x1 - 0.07, yf, 1.42), P(x1 - 0.07, yf, 1.24), P(x0 + 0.07, yf, 1.24)])}" fill="#4fc3f7"/>`;
+      const [X, Y] = P(x, yf, 1.08);
+      s += `<circle cx="${X}" cy="${Y}" r="1.1" fill="#69f0ae"/>`;
+      for (const r of [2.0, 3.0]) s += `<path d="M${X + r * 0.6},${Y - r * 0.8} Q${X + r * 1.25},${Y} ${X + r * 0.6},${Y + r * 0.8}" stroke="#69f0ae" stroke-width="0.6" fill="none"/>`;
+      return s;
+    }
+    if (e.kind === "sensor") {
+      s += boxSvg(x - 0.05, y - 0.05, x + 0.05, y + 0.05, 0, 0.6, "#78909c");
+      s += boxSvg(x0, y0, x1, y1, 0.6, 0.35, c, { xface: "#f9a825" });
+      const [X, Y] = P(x, y1, 0.78);
+      s += `<circle cx="${X}" cy="${Y}" r="1.1" fill="#e53935"/>`;
       return s;
     }
     if (e.kind === "pc") {
@@ -338,7 +485,11 @@
   function deviceGroup(e, local) {
     const t = topOf(e), [X, Y] = P(t[0], t[1], t[2]);
     const [FX, FY] = P(e.pos[0], e.pos[1], 0);
-    const lbl = `<g class="dlabel" transform="translate(${X.toFixed(1)},${(Y - 4).toFixed(1)})"><text class="dl" y="0">${esc(e.id)}</text></g>`;
+    const [dx, dy, anchor] = LABEL_POS[e.id] || [0, 0, "middle"];
+    LABELS[e.id] = `<g class="dlabel" transform`;
+    const lbl = `<g class="dlabel" transform="translate(${X.toFixed(1)},${(Y - 4).toFixed(1)})">` +
+                `<text class="dl" dx="${dx}em" dy="${dy}em" style="text-anchor:${anchor}">${esc(e.id)}</text></g>`;
+    LABELS[e.id] = lbl;
     return `<g class="dev${local ? " local" : ""}" data-id="${e.id}">` +
            `<ellipse class="halo" cx="${FX.toFixed(1)}" cy="${FY.toFixed(1)}" rx="13" ry="7.5"/>` +
            deviceSvg(e) +
@@ -379,9 +530,10 @@
         `<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
         `<g class="ground">${ground.join("")}${internet}</g>` +
         `<g class="solids">${solids.map((s) => s.s).join("")}</g>` +
-        `<g class="cables"></g><g class="flows"></g><g class="alabels">${areaLabels}</g>`;
+        `<g class="cables"></g><g class="flows"></g><g class="alabels">${areaLabels}</g><g class="toplabels"></g>`;
       this.cableLayer = svg.querySelector(".cables");
       this.flowLayer = svg.querySelector(".flows");
+      this.labelLayer = svg.querySelector(".toplabels");
       const all = [...svg.querySelectorAll(".ground, .solids")].map((g) => g.getBBox());
       const x0 = Math.min(...all.map((b) => b.x)), y0 = Math.min(...all.map((b) => b.y));
       const x1 = Math.max(...all.map((b) => b.x + b.width)), y1 = Math.max(...all.map((b) => b.y + b.height));
@@ -457,7 +609,11 @@
     },
     zoomTo(viewId, animate) {
       const v = I.VIEWS.find((q) => q.id === viewId) || I.VIEWS[0];
-      const target = this.fit(this.worldRect(v.rect));
+      this.zoomRect(v.rect, animate);
+    },
+    // Frame a world rectangle [x0, y0, x1, y1] (metres), e.g. the objects of a route step.
+    zoomRect(rect, animate) {
+      const target = this.fit(this.worldRect(rect));
       if (!animate || !this.vb) { this.setVB(target); return; }
       const from = this.vb.slice(), t0 = performance.now(), D = 650;
       cancelAnimationFrame(this.anim); clearTimeout(this.animEnd);
@@ -482,10 +638,15 @@
     resize() { if (this.vb) this.setVB(this.fit([this.vb[0], this.vb[1], this.vb[2], this.vb[3]])); },
     // highlight: {sel, related:Set, links:Set, showAll:bool, flows:[{name,path,cls}], physical:Set}
     render(h) {
+      this.svg.classList.toggle("routing", !!h.route);
       for (const g of this.svg.querySelectorAll(".dev")) {
         g.classList.toggle("sel", g.dataset.id === h.sel);
         g.classList.toggle("rel", h.related.has(g.dataset.id));
       }
+      // Labels of the selection and its related devices go above walls, cables and paths.
+      const top = [...h.related].filter((id) => LABELS[id]);
+      if (h.sel && LABELS[h.sel]) top.push(h.sel);
+      this.labelLayer.innerHTML = top.map((id) => LABELS[id].replace('class="dlabel"', `class="dlabel${id === h.sel ? " sel" : ""}"`)).join("");
       const ids = new Set(h.links);
       const list = h.showAll ? I.allLinks() : I.allLinks().filter((l) => ids.has(l.id));
       this.renderCables(list, ids, h.showAll);
@@ -497,7 +658,8 @@
     },
     renderFlows(flows) {
       let s = "";
-      flows.forEach((f, fi) => {
+      flows.forEach((f, k) => {
+        const fi = f.ci != null ? f.ci : k;
         const seg = [];
         for (let i = 0; i + 1 < f.path.length; i++) {
           const a = I.get(f.path[i]), b = I.get(f.path[i + 1]);

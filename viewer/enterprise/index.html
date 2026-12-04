@@ -24,15 +24,17 @@
 <nav class="bar">
   <span class="lbl">Parcours guidés</span><span id="parcours"></span>
   <span class="lbl sep">Aller à</span><span id="zones"></span>
+  <select id="goto" aria-label="Aller à une zone"></select>
 </nav>
 <main>
   <section class="views">
     <div class="pane p3d"><div class="cap">Où est-il ? <small>bâtiment, toit ouvert</small></div><svg id="mall" role="img" aria-label="Maquette 3D du centre commercial"></svg></div>
     <div class="pane p2d"><div class="cap">À quoi est-il relié ? <small>réseau</small></div><svg id="net" role="img" aria-label="Schéma réseau"></svg></div>
     <div class="legend">
-      <span><i class="lg acc"></i>Câble d'accès</span><span><i class="lg up"></i>Uplink principal</span>
-      <span><i class="lg bk"></i>Uplink de secours (bloqué)</span><span><i class="lg tr"></i>Trunk</span>
-      <span><i class="lg lo"></i>Liaison locale IoT</span>
+      <span><i class="lg acc"></i>Accès</span><span><i class="lg up"></i>Uplink, chemin principal prévu</span>
+      <span><i class="lg bk"></i>Uplink, liaison de secours prévue</span><span><i class="lg tr"></i>Trunk</span>
+      <span><i class="lg lo"></i>Locale IoT</span>
+      <span class="lgf"><i class="lg fl"></i>Trafic prévu</span>
       <span class="keys">Molette : zoom · glisser : déplacer · Échap : vue générale</span>
     </div>
   </section>

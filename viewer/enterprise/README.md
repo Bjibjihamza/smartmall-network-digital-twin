@@ -35,14 +35,15 @@ identifiants. La sélection reste la même quand on passe d'une vue à l'autre.
 
 | Vue | Question | Contenu |
 |---|---|---|
-| **Bâtiment 3D** | Où est-il ? | Centre isométrique à toit ouvert, de style marocain contemporain : portail en arc outrepassé, zellige, palmiers. On y trouve deux galeries, quatre boutiques (vitrine, comptoir, caisse), une circulation centrale, la restauration, le poste de sécurité, la salle serveurs, le local IoT, le parking avec sa barrière, et l'île « Internet simulé ». |
+| **Bâtiment 3D** | Où est-il ? | Centre isométrique à toit ouvert, de style marocain contemporain. Repères : portail en arc outrepassé, fontaine à jets sur médaillon de zellige, deux galeries. Chaque boutique montre son activité : portants et mannequins pour la mode, mur d'écrans et tables de démonstration pour l'électronique, tajines pour l'artisanat, bibliothèques pour le café-livres. La restauration a quatre comptoirs avec leur menu et des tables sous parasols. Au parking : voitures à silhouette lisible, borne de badge à hauteur du conducteur, une voiture qui attend, barrière avec bras rayé, fourche et feu. On y trouve aussi le poste de sécurité, la salle serveurs, le local IoT et l'île « Internet simulé ». |
 | **Réseau 2D** | À quoi est-il relié ? | Schéma en couches : Internet simulé, bordure, cœur (DSW-1, DSW-2), les 8 switches d'accès, les équipements. Les objets locaux à IOT-GW sont dans un cadre à part. Chaque carte porte l'identifiant et un rôle en français, pour qu'on puisse suivre la démo sans connaître les noms des switches. |
 | **Côte à côte** | Les deux | Le schéma se cadre sur le voisinage de l'équipement sélectionné. |
 
 ### Navigation
 
 - **Vue générale :** l'application s'ouvre sur tout le centre.
-- **Zones :** un clic sur une zone (ou sur un bouton « Aller à ») zoome dessus.
+- **Zones :** un clic sur une zone (ou sur un bouton « Aller à ») zoome dessus. Quand la barre ne tient pas sur
+  une ligne (1280 × 720), les destinations sont regroupées dans un sélecteur « Aller à ».
 - **Équipements :** un clic sur un équipement ou un câble ouvre la fiche : nom, fonction, zone,
   emplacement, raccordement, statut de cible, source dans l'étude.
 - **Câbles :** ils apparaissent pour la sélection, et tous ensemble à la demande (« Tous les câbles »).
@@ -57,15 +58,26 @@ identifiants. La sélection reste la même quand on passe d'une vue à l'autre.
 
 ## Parcours guidés
 
-Chaque parcours sépare deux choses, que l'on peut afficher ou masquer séparément :
-- le **câblage physique**, en traits pleins, l'uplink de secours en tirets ;
-- le **trajet fonctionnel** du trafic, en tirets animés.
+Chaque parcours a 4 étapes. À chaque étape, l'image suit l'explication :
+- les deux vues se cadrent sur les objets de l'étape ;
+- l'objet présenté est sélectionné ;
+- seuls les câbles et trajets utiles à l'étape sont affichés ;
+- seules les étiquettes de l'étape restent visibles, au-dessus des murs et des câbles.
 
-| Parcours | Câblage physique | Trajet fonctionnel |
-|---|---|---|
-| **Caisse** | `ACC-POS-A`, `UP1-SW-COM-N` vers DSW-1, `UP2-SW-COM-N` vers DSW-2 | Paiement : POS-A → SW-COM-N → DSW-1 → R-EDGE → R-ISP → SRV-EXTERNAL |
-| **Caméra** | `ACC-CAM-ENTREE`, uplinks de SW-SEC et de SW-SRV, `ACC-NVR`, `ACC-PC-SEC` | Vidéo : CAM-ENTREE → SW-SEC → DSW-1 → SW-SRV → NVR ; consultation : PC-SEC → … → NVR |
-| **Parking** | Liaisons locales du badge, de la barrière et du capteur vers IOT-GW, puis `ACC-IOT-GW` et les deux uplinks de SW-IOT | Commande distante : PC-SEC → SW-SEC → DSW-1 → SW-IOT → IOT-GW, et retour de position en sens inverse |
+Le panneau du parcours garde ensemble l'étape en cours, son explication, les boutons Précédent / Suivant et
+la fiche courte de l'objet présenté, y compris à 1280 × 720.
+
+Les chemins sont déduits de la conception (DSW-1 actif, DSW-2 en secours) : on parle de **chemin principal
+prévu** et de **liaison de secours prévue**. Le câblage (traits pleins, secours en tirets) et le trafic prévu
+(tirets animés) s'affichent ou se masquent séparément.
+
+| Parcours | Étape 1 | Étape 2 | Étape 3 | Étape 4 |
+|---|---|---|---|---|
+| **Caisse** | POS-A au comptoir de la boutique A | câble `ACC-POS-A` vers SW-COM-N | uplinks `UP1-SW-COM-N` (chemin principal prévu) et `UP2-SW-COM-N` (liaison de secours prévue) | paiement : POS-A → SW-COM-N → DSW-1 → R-EDGE → R-ISP → SRV-EXTERNAL |
+| **Caméra** | CAM-ENTREE dans le hall d'entrée, avec son champ de vue | câble `ACC-CAM-ENTREE` vers SW-SEC | vidéo : SW-SEC → DSW-1 → SW-SRV → NVR | consultation : PC-SEC → SW-SEC → DSW-1 → SW-SRV → NVR |
+| **Parking** | lecteur, barrière et capteur, en gros plan | liaisons locales vers IOT-GW | cadrage élargi : commande distante PC-SEC → SW-SEC → DSW-1 → SW-IOT → IOT-GW | retour de position, en sens inverse |
+
+Une adresse comme `index.html#parcours=parking&etape=3` rouvre directement une étape.
 
 ## Fidélité au périmètre (vérifiée par les tests)
 
@@ -81,14 +93,20 @@ Chaque parcours sépare deux choses, que l'on peut afficher ou masquer séparém
   visiteurs.
 - **Cohérence :** les parcours n'utilisent que des éléments existants et des chemins connexes, et
   chaque équipement est placé dans sa pièce.
+- **Étapes :** chacune sélectionne un objet de son cadrage, ne montre que des câbles de son parcours, et
+  l'ensemble des étapes révèle tous ces câbles ; la première étape montre l'objet seul.
 
 Le test dans le navigateur confirme aussi :
 - les mêmes identifiants dans les deux vues (41 équipements dont 5 locaux, 49 liens dont 5 locaux) ;
 - la sélection conservée dans les deux sens ;
-- les liens surlignés par parcours, exactement ceux du tableau ci-dessus.
+- pour chacune des 12 étapes à 1280 × 720 : l'objet sélectionné dans le cadre, l'explication, la fiche et les
+  boutons Précédent / Suivant visibles ensemble, et les mêmes liens surlignés en 3D et en 2D ;
+- le retour à la vue générale par `Échap` et le sélecteur « Aller à ».
 
 **Identifiants créés pour la maquette :** `BADGE-PARKING` et `CAPTEUR-PARKING` nomment le lecteur de
-badge et le capteur de position, que la proposition v1 décrit sans identifiant ([HC-12]). Les liens
+badge et le capteur de position, que la proposition v1 décrit sans identifiant ([HC-12]). Les positions
+dans le bâtiment sont celles de la maquette : CAM-ENTREE est sur un mât dans le hall pour rester visible
+derrière le portail. Les liens
 sont nommés par rôle : `ACC-<hôte>`, `UP1-<switch>` et `UP2-<switch>`, `TRUNK`, `EDGE-1`, `EDGE-2`,
 `WAN`, `EXT`, `LOC-<objet>`.
 
@@ -101,7 +119,7 @@ sont nommés par rôle : `ACC-<hôte>`, `UP1-<switch>` et `UP2-<switch>`, `TRUNK
 | [`net2d.js`](net2d.js) | Vue réseau 2D en couches |
 | [`app.js`](app.js) | État partagé, fiche, parcours, URL, clavier |
 | [`index.html`](index.html), [`style.css`](style.css) | Page et styles, lisibles au projecteur |
-| [`screens/`](screens/) | Captures en 1920×1080, plus une en 1280×720 |
+| [`screens/`](screens/) | Captures en 1920×1080 et 1280×720, et comparaisons avant / après dans [`screens/avant_apres/`](screens/avant_apres/) |
 
 ## Captures
 
@@ -116,3 +134,17 @@ sont nommés par rôle : `ACC-<hôte>`, `UP1-<switch>` et `UP2-<switch>`, `TRUNK
 | Côte à côte | Projecteur 1280×720 |
 |---|---|
 | ![](screens/07_cote_a_cote.png) | ![](screens/08_projecteur_1280x720.png) |
+
+| Parcours Caisse, étapes 1 à 4 (1280 × 720) |
+|---|
+| ![](screens/09_caisse_etapes_1280x720.png) |
+
+## Deuxième passe : avant / après
+
+Mêmes résolution, adresse, sélection et cadrage avant et après les changements.
+
+| Vue | Conditions |
+|---|---|
+| [Vue générale](screens/avant_apres/a_vue_generale.png) | 1920 × 1080, `#vue=3d`, aucune sélection, cadrage « Vue générale » |
+| [Lecteur de badge et barrière](screens/avant_apres/b_badge_barriere.png) | 1920 × 1080, `#vue=3d&sel=BADGE-PARKING&zone=parking`, cadrage « Parking et IoT » |
+| [Parcours Caisse au projecteur](screens/avant_apres/c_caisse_1280.png) | 1280 × 720, `#vue=3d&parcours=caisse&etape=1`, sélection POS-A |

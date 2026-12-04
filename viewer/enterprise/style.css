@@ -23,10 +23,10 @@ header button { background: #2c3a4b; color: #e8edf3; border-color: #3d4d61; }
 header button.on { background: #fff; color: #1f2a37; }
 #search { font: inherit; font-size: 15px; width: 300px; padding: 6px 10px; border-radius: 8px; border: 1px solid #3d4d61; background: #f7f9fb; }
 
-.bar { display: flex; align-items: center; gap: 6px; padding: 8px 18px; background: #fff; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.bar { display: flex; align-items: center; gap: 6px; padding: 8px 18px; background: #fff; border-bottom: 1px solid var(--line); flex-wrap: nowrap; overflow: hidden; }
 .bar .lbl { font-size: 13px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin-right: 4px; }
 .bar .sep { margin-left: 18px; }
-.bar span[id] { display: flex; gap: 6px; flex-wrap: wrap; }
+.bar span[id] { display: flex; gap: 6px; flex-wrap: nowrap; }
 #parcours button { font-weight: 600; border-color: #e3b5c7; }
 #parcours button.on { background: var(--accent); border-color: var(--accent); }
 
@@ -72,21 +72,40 @@ a.idl:hover { text-decoration: underline; }
 .kpis span { font-size: 14px; color: var(--muted); }
 .note { font-size: 14px; color: var(--muted); }
 
-#route { background: #fff7fa; border-bottom: 2px solid #f0c2d4; padding: 14px 20px; }
-#route .rhead { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-#route .rhead b { font-size: 19px; margin-right: auto; }
-#route .tg { font-size: 14px; padding: 4px 10px; }
-#route .tg i { display: inline-block; width: 22px; height: 0; vertical-align: middle; margin-right: 6px; }
-#route .sw-phys { border-top: 4px solid var(--up); } #route .sw-func { border-top: 4px dashed var(--f0); }
+#route { background: #fff7fa; border-bottom: 2px solid #f0c2d4; padding: 12px 18px 14px; }
+#route .rhead { display: flex; gap: 8px; align-items: center; }
+#route .rhead b { font-size: 19px; margin-right: auto; white-space: nowrap; }
+#route .dots { display: flex; gap: 4px; }
+#route .dot { width: 30px; height: 30px; padding: 0; border-radius: 50%; font-size: 14px; font-weight: 700; color: var(--muted); }
+#route .dot.done { background: #f6d5e2; border-color: #e3a3bd; color: var(--accent); }
+#route .dot.cur { background: var(--accent); border-color: var(--accent); color: #fff; }
 #route .close { padding: 2px 10px; }
-#route ol { margin: 10px 0 6px; padding-left: 24px; font-size: 16px; }
-#route li { color: var(--muted); padding: 2px 0; cursor: pointer; }
-#route li.cur { color: var(--ink); font-weight: 600; }
-#route .flows { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; font-family: Consolas, "Cascadia Mono", monospace; }
+#route .stitle { margin-top: 10px; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--accent); }
+#route .stext { margin: 4px 0 8px; font-size: 18px; line-height: 1.4; font-weight: 500; }
+#route .flows { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 8px; }
 #route .fl i { display: inline-block; width: 18px; height: 5px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
-#route .rnav { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 15px; }
+#route .rnav { display: flex; gap: 8px; }
+#route .rnav button { flex: 1; font-size: 16px; font-weight: 600; padding: 8px 10px; }
+#route .rnav .next:not(:disabled) { background: var(--accent); border-color: var(--accent); color: #fff; }
+#route .rtg { display: flex; gap: 6px; margin-top: 8px; }
+#route .tg { font-size: 13.5px; padding: 3px 9px; }
+#route .tg i { display: inline-block; width: 20px; height: 0; vertical-align: middle; margin-right: 6px; }
+#route .sw-phys { border-top: 4px solid var(--up); } #route .sw-func { border-top: 4px dashed var(--f0); }
+#route .tg.on .sw-phys { border-color: #8cc0f0; }
+#info.compact { padding: 12px 18px; }
+#info.compact h2 { font-size: 21px; }
+#info.compact .eid { margin-bottom: 4px; }
+#info.compact .func { margin: 4px 0; font-size: 16px; }
+#info .where { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
 
-.legend { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 18px; align-items: center; flex-wrap: wrap;
+#goto { display: none; font: inherit; font-size: 15px; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+.bar.compact #zones { display: none; }
+.bar.compact #goto { display: inline-block; }
+.lg.fl { border-top: 4px dashed var(--f0); }
+.legend .lgf { display: none; }
+body.routing .legend .lgf { display: inline; }
+
+.legend { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 18px; align-items: center; flex-wrap: nowrap; white-space: nowrap; overflow: hidden;
           padding: 8px 16px; background: rgba(255,255,255,.92); border-top: 1px solid var(--line); font-size: 14px; z-index: 2; }
 .legend .keys { margin-left: auto; color: var(--muted); }
 .lg { display: inline-block; width: 28px; height: 0; vertical-align: middle; margin-right: 6px; }
@@ -106,8 +125,18 @@ a.idl:hover { text-decoration: underline; }
 #mall .dl { font-size: calc(var(--s) * 14px); font-weight: 700; fill: #1d2430; text-anchor: middle; paint-order: stroke;
             stroke: rgba(255,255,255,.95); stroke-width: calc(var(--s) * 4px); stroke-linejoin: round; font-family: Consolas, "Cascadia Mono", monospace; }
 #mall .dlabel { display: none; pointer-events: none; }
-#mall.near .dlabel, #mall .dev:hover .dlabel, #mall .dev.sel .dlabel, #mall .dev.rel .dlabel { display: inline; }
-#mall .dev.sel .dl { fill: var(--accent); font-size: calc(var(--s) * 17px); }
+#mall.near .dlabel, #mall .dev:hover .dlabel { display: inline; }
+/* The selection and its related devices are labelled in a top layer, above walls and cables. */
+#mall .dev.sel .dlabel, #mall .dev.rel .dlabel { display: none; }
+#mall .toplabels .dlabel { display: inline; }
+#mall .toplabels .dlabel.sel .dl { fill: var(--accent); font-size: calc(var(--s) * 17px); }
+/* During a route only the objects of the current step keep their labels, larger, so they stay readable on a
+   projector, including in the crowded server room. The rest of the building fades back. */
+#mall.routing .solids .dlabel { display: none; }
+#mall.routing .toplabels .dl { font-size: calc(var(--s) * 16px); stroke-width: calc(var(--s) * 5px); }
+#mall.routing .toplabels .dlabel.sel .dl { font-size: calc(var(--s) * 19px); stroke-width: calc(var(--s) * 5.5px); }
+#mall.routing .dev:not(.sel):not(.rel) { opacity: .6; }
+#mall.routing .alabels { display: none; }
 #mall .al { font-size: calc(var(--s) * 17px); font-weight: 800; fill: var(--c); text-anchor: middle; paint-order: stroke;
             stroke: rgba(255,255,255,.92); stroke-width: calc(var(--s) * 5px); stroke-linejoin: round; pointer-events: none; }
 #mall .alabels { pointer-events: none; }
@@ -172,7 +201,7 @@ a.idl:hover { text-decoration: underline; }
   .bar button { font-size: 13.5px; padding: 4px 8px; }
   .bar .lbl { font-size: 11.5px; }
   .bar .sep { margin-left: 8px; }
-  .bar { flex-wrap: nowrap; overflow-x: auto; gap: 4px; padding: 6px 12px; }
+  .bar { gap: 4px; padding: 6px 12px; }
   .bar span[id] { flex-wrap: nowrap; gap: 4px; }
   aside { width: 350px; }
   #search { width: 220px; }
@@ -182,6 +211,8 @@ a.idl:hover { text-decoration: underline; }
 }
 .bar .lbl, #route .rnav span { white-space: nowrap; }
 @media (max-width: 1500px) {
-  #route .rnav button { font-size: 13.5px; padding: 4px 8px; }
-  #route { padding: 10px 14px; }
+  #route { padding: 10px 14px 12px; }
+  #route .stext { font-size: 16.5px; }
+  #route .dot { width: 27px; height: 27px; font-size: 13px; }
+  #goto { font-size: 13.5px; padding: 4px 6px; }
 }

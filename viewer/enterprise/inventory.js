@@ -119,7 +119,7 @@
     N("AP-GUEST-A", "ap", "Borne Wi-Fi visiteurs (galerie)", "Wi-Fi des visiteurs dans la circulation centrale.", "WIFI", "promenade", [28.0, 18.0, 3.0], { vlan: 50, src: "[F]" }),
     N("AP-GUEST-B", "ap", "Borne Wi-Fi visiteurs (restauration)", "Wi-Fi des visiteurs dans l'espace de restauration.", "WIFI", "food", [58.5, 28.5, 3.0], { vlan: 50, src: "[F]" }),
     N("PC-SEC", "pc", "Poste de sécurité", "L'agent consulte les caméras et commande la barrière du parking.", "SEC", "secpost", [18.8, 28.0, 0.75], { vlan: 81, src: "[F]" }),
-    N("CAM-ENTREE", "camera", "Caméra de l'entrée", "Filme l'entrée principale ; flux vers le NVR.", "SEC", "entrance", [37.0, 33.0, 3.0], { vlan: 80, src: "[F]" }),
+    N("CAM-ENTREE", "camera", "Caméra de l'entrée", "Filme l'entrée principale ; flux vers le NVR.", "SEC", "entrance", [38.6, 29.6, 3.0], { vlan: 80, src: "[F]" }),
     N("CAM-PARKING", "camera", "Caméra du parking", "Filme le parking ; flux vers le NVR.", "SEC", "parking", [40.0, 45.0, 4.2], { vlan: 80, src: "[F]" }),
     N("CAM-GALERIE", "camera", "Caméra de la galerie", "Filme la circulation centrale ; flux vers le NVR.", "SEC", "promenade", [46.0, 14.0, 3.0], { vlan: 80, src: "[HC-04]" }),
     N("IOT-GW", "gateway", "Passerelle IoT (contrôleur)", "Pilote en local le badge, la barrière, la fumée et la sirène ; relaie la commande distante.", "IOT", "iotroom", [16.4, 19.6, 0.9], { vlan: 70, src: "[F] ; rôle de contrôleur [HC-12]" }),
@@ -156,8 +156,8 @@
   ];
   for (const sw of ACCESS_SWITCHES) {
     const zone = NODES.find((n) => n.id === sw).zone;
-    LINKS.push({ id: "UP1-" + sw, a: sw, b: "DSW-1", kind: "uplink", zone, state: "Uplink principal : transmet (racine DSW-1)" });
-    LINKS.push({ id: "UP2-" + sw, a: sw, b: "DSW-2", kind: "uplink-backup", zone, state: "Uplink de secours : bloqué par le spanning tree, prend le relais si l'uplink principal tombe" });
+    LINKS.push({ id: "UP1-" + sw, a: sw, b: "DSW-1", kind: "uplink", zone, state: "Chemin principal prévu : transmet (DSW-1 racine dans la conception)" });
+    LINKS.push({ id: "UP2-" + sw, a: sw, b: "DSW-2", kind: "uplink-backup", zone, state: "Liaison de secours prévue : bloquée par le spanning tree, prend le relais si le chemin principal tombe" });
   }
   for (const sw of ACCESS_SWITCHES) {
     for (const h of ACCESS_OF[sw]) {
@@ -187,17 +187,29 @@
     local: "Liaison locale (hors réseau)",
   };
 
-  // Guided routes. `physical`: links of the cabling; `functional`: ordered node paths of the traffic.
+  // Guided routes. `physical`: every cable the route shows; `functional`: ordered node paths of the planned traffic.
+  // Each step frames its own objects (`view`, a world rect [x0, y0, x1, y1] in metres), selects the object it
+  // presents (`sel`) and reveals only the cables (`links`) and traffic paths (`flows`, indexes) it explains.
+  // Paths are deduced from the design (DSW-1 active, DSW-2 standby): "chemin principal prévu" and
+  // "liaison de secours prévue".
   const PARCOURS = [
     {
       id: "caisse", name: "Caisse", select: "POS-A", view: "r-caisse",
       physical: ["ACC-POS-A", "UP1-SW-COM-N", "UP2-SW-COM-N"],
       functional: [{ name: "Paiement", path: ["POS-A", "SW-COM-N", "DSW-1", "R-EDGE", "R-ISP", "SRV-EXTERNAL"] }],
       steps: [
-        "POS-A est la caisse posée sur le comptoir de la boutique A, dans la galerie nord.",
-        "Un câble d'accès la relie au switch de la galerie nord, SW-COM-N, dans le local technique.",
-        "SW-COM-N a deux uplinks : vers DSW-1 (principal, actif) et vers DSW-2 (secours, bloqué).",
-        "Un paiement remonte par DSW-1, sort par R-EDGE (NAT) et atteint le service de paiement simulé.",
+        { title: "La caisse au comptoir", sel: "POS-A", view: [23.6, 5.4, 30.6, 12.6], focus: ["POS-A"], links: [], flows: [],
+          text: "Au comptoir de la boutique A (mode, galerie nord), la caisse POS-A encaisse les clients." },
+        { title: "Le câble vers le switch", sel: "POS-A", view: [23.2, 1.4, 34.2, 12.4], focus: ["POS-A", "SW-COM-N"],
+          links: ["ACC-POS-A"], flows: [],
+          text: "Un câble d'accès relie POS-A au switch de la galerie nord, SW-COM-N, dans le local technique voisin." },
+        { title: "Deux uplinks vers la distribution", sel: "SW-COM-N", view: [30, 0.6, 66, 9], focus: ["SW-COM-N", "DSW-1", "DSW-2"],
+          links: ["ACC-POS-A", "UP1-SW-COM-N", "UP2-SW-COM-N"], flows: [],
+          text: "SW-COM-N remonte au cœur par deux uplinks : vers DSW-1, chemin principal prévu, et vers DSW-2, liaison de secours prévue (bloquée tant que DSW-1 répond)." },
+        { title: "Le paiement vers le service externe", sel: "SRV-EXTERNAL", view: [22, -9, 86, 13],
+          focus: ["POS-A", "SW-COM-N", "DSW-1", "R-EDGE", "R-ISP", "SRV-EXTERNAL"],
+          links: ["ACC-POS-A", "UP1-SW-COM-N", "UP2-SW-COM-N"], flows: [0],
+          text: "Chemin principal prévu d'un paiement : POS-A → SW-COM-N → DSW-1 → R-EDGE (NAT) → R-ISP → service de paiement simulé sur SRV-EXTERNAL." },
       ],
     },
     {
@@ -208,24 +220,43 @@
         { name: "Consultation", path: ["PC-SEC", "SW-SEC", "DSW-1", "SW-SRV", "NVR"] },
       ],
       steps: [
-        "CAM-ENTREE est câblée au switch de sécurité SW-SEC, dans le poste de sécurité.",
-        "Câblage physique : SW-SEC et SW-SRV ont chacun deux uplinks vers DSW-1 et DSW-2.",
-        "Trajet de la vidéo : caméra → SW-SEC → DSW-1 → SW-SRV → enregistreur NVR en salle serveurs.",
-        "Consultation : l'agent, sur PC-SEC, lit les images enregistrées sur le NVR.",
+        { title: "La caméra dans le bâtiment", sel: "CAM-ENTREE", view: [29, 24, 45, 39], focus: ["CAM-ENTREE"], links: [], flows: [],
+          text: "CAM-ENTREE est fixée sur un mât dans le hall d'entrée, juste derrière le portail en arc : elle filme les visiteurs qui entrent." },
+        { title: "Le câble vers le switch de sécurité", sel: "CAM-ENTREE", view: [13, 22, 42, 37], focus: ["CAM-ENTREE", "SW-SEC"],
+          links: ["ACC-CAM-ENTREE"], flows: [],
+          text: "Son câble d'accès rejoint le switch de sécurité SW-SEC, dans le poste de sécurité." },
+        { title: "Les images vers l'enregistreur", sel: "NVR", view: [13, 1, 69, 35], focus: ["CAM-ENTREE", "SW-SEC", "DSW-1", "SW-SRV", "NVR"],
+          links: ["ACC-CAM-ENTREE", "UP1-SW-SEC", "UP2-SW-SEC", "UP1-SW-SRV", "UP2-SW-SRV", "ACC-NVR"], flows: [0],
+          text: "Les images rejoignent l'enregistreur central NVR, en salle serveurs. Chemin principal prévu : SW-SEC → DSW-1 → SW-SRV → NVR ; les uplinks vers DSW-2 sont les liaisons de secours prévues." },
+        { title: "L'agent consulte les images", sel: "PC-SEC", view: [13, 1, 69, 35], focus: ["PC-SEC", "SW-SEC", "DSW-1", "SW-SRV", "NVR"],
+          links: ["ACC-PC-SEC", "UP1-SW-SEC", "UP2-SW-SEC", "UP1-SW-SRV", "UP2-SW-SRV", "ACC-NVR"], flows: [1],
+          text: "Au poste de sécurité, l'agent lit les images sur PC-SEC. Chemin principal prévu : PC-SEC → SW-SEC → DSW-1 → SW-SRV → NVR." },
       ],
     },
     {
       id: "parking", name: "Parking", select: "DOOR-PARKING", view: "parking",
-      physical: ["LOC-BADGE-PARKING", "LOC-DOOR-PARKING", "LOC-CAPTEUR-PARKING", "ACC-IOT-GW", "UP1-SW-IOT", "UP2-SW-IOT"],
+      physical: ["LOC-BADGE-PARKING", "LOC-DOOR-PARKING", "LOC-CAPTEUR-PARKING", "ACC-IOT-GW", "UP1-SW-IOT", "UP2-SW-IOT",
+                 "ACC-PC-SEC", "UP1-SW-SEC", "UP2-SW-SEC"],
       functional: [
         { name: "Commande distante", path: ["PC-SEC", "SW-SEC", "DSW-1", "SW-IOT", "IOT-GW"] },
         { name: "Retour de position", path: ["IOT-GW", "SW-IOT", "DSW-1", "SW-SEC", "PC-SEC"] },
       ],
       steps: [
-        "Le badge, la barrière et son capteur de position dépendent en local du contrôleur IOT-GW : pas de câble réseau.",
-        "Un badge autorisé ouvre la barrière même si le réseau est coupé.",
-        "IOT-GW est le seul élément raccordé : câble vers SW-IOT, puis deux uplinks vers DSW-1 et DSW-2.",
-        "PC-SEC commande la barrière à distance via IOT-GW, qui renvoie la position (ouverte ou fermée).",
+        { title: "Lecteur, barrière et capteur", sel: "BADGE-PARKING", view: [6.5, 37, 16.5, 46.5],
+          focus: ["BADGE-PARKING", "DOOR-PARKING", "CAPTEUR-PARKING"], links: [], flows: [],
+          text: "À l'entrée du parking : la borne de badge à hauteur du conducteur, la barrière et le capteur qui indique sa position." },
+        { title: "Reliés en local à IOT-GW", sel: "IOT-GW", view: [6, 13, 21, 47],
+          focus: ["BADGE-PARKING", "DOOR-PARKING", "CAPTEUR-PARKING", "IOT-GW"],
+          links: ["LOC-BADGE-PARKING", "LOC-DOOR-PARKING", "LOC-CAPTEUR-PARKING"], flows: [],
+          text: "Les trois dépendent en local du contrôleur IOT-GW, sans câble réseau : un badge autorisé ouvre la barrière même si le réseau est coupé." },
+        { title: "Commande distante depuis PC-SEC", sel: "PC-SEC", view: [5, 0, 64, 47],
+          focus: ["PC-SEC", "SW-SEC", "DSW-1", "SW-IOT", "IOT-GW", "DOOR-PARKING"],
+          links: ["ACC-PC-SEC", "UP1-SW-SEC", "UP2-SW-SEC", "UP1-SW-IOT", "UP2-SW-IOT", "ACC-IOT-GW", "LOC-DOOR-PARKING"], flows: [0],
+          text: "L'agent ouvre la barrière depuis PC-SEC. Chemin principal prévu : PC-SEC → SW-SEC → DSW-1 → SW-IOT → IOT-GW ; les uplinks vers DSW-2 sont les liaisons de secours prévues." },
+        { title: "Retour de position", sel: "CAPTEUR-PARKING", view: [5, 0, 64, 47],
+          focus: ["CAPTEUR-PARKING", "IOT-GW", "SW-IOT", "DSW-1", "SW-SEC", "PC-SEC"],
+          links: ["LOC-CAPTEUR-PARKING", "ACC-IOT-GW", "UP1-SW-IOT", "UP2-SW-IOT", "UP1-SW-SEC", "UP2-SW-SEC", "ACC-PC-SEC"], flows: [1],
+          text: "Le capteur dit si la barrière est ouverte ou fermée ; IOT-GW renvoie cette position à PC-SEC par le même chemin principal prévu." },
       ],
     },
   ];

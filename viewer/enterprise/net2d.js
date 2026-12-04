@@ -145,6 +145,17 @@
       const y0 = p.y < Y.core ? 0 : 290, y1 = Math.max(p.y + 70, y0 + 520);
       this.setVB(this.fit([x, y0, w, Math.min(H, y1) - y0]));
     },
+    // Frame a set of devices (a route step): their bounding box with room for the cards, never tighter than 640 wide.
+    frameIds(ids, narrow) {
+      const ps = ids.map((id) => pos[id]).filter(Boolean);
+      if (!ps.length) { this.reset(); return; }
+      let x0 = Math.min(...ps.map((p) => p.x)) - 120, x1 = Math.max(...ps.map((p) => p.x)) + 120;
+      let y0 = Math.min(...ps.map((p) => p.y)) - 80, y1 = Math.max(...ps.map((p) => p.y)) + 80;
+      const mw = narrow ? 560 : 640;
+      if (x1 - x0 < mw) { const c = (x0 + x1) / 2; x0 = c - mw / 2; x1 = c + mw / 2; }
+      if (y1 - y0 < 360) { const c = (y0 + y1) / 2; y0 = c - 180; y1 = c + 180; }
+      this.setVB(this.fit([x0, y0, x1 - x0, y1 - y0]));
+    },
     setVB(vb) { this.vb = vb; this.svg.setAttribute("viewBox", vb.map((v) => v.toFixed(1)).join(" ")); },
     render(h) {
       for (const g of this.svg.querySelectorAll(".node")) {
@@ -158,7 +169,8 @@
         g.classList.toggle("dim", h.focus && !h.links.has(g.dataset.link));
       }
       let s = "";
-      (h.flows || []).forEach((f, fi) => {
+      (h.flows || []).forEach((f, k) => {
+        const fi = f.ci != null ? f.ci : k;
         const ptsList = f.path.map((id) => { const p = pos[id]; return [p.x + (fi ? 9 : -9), p.y + (fi ? 9 : -9)]; });
         s += `<polyline class="flow f${fi}" points="${ptsOf(ptsList)}"/>`;
         const e = ptsList[ptsList.length - 1];

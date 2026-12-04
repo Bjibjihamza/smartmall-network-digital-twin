@@ -93,6 +93,34 @@ test("guided routes only use existing elements and connected paths", () => {
   assert.deepEqual(caisse.physical, ["ACC-POS-A", "UP1-SW-COM-N", "UP2-SW-COM-N"]);
 });
 
+test("each route step frames, selects and reveals only elements of its route", () => {
+  for (const p of I.PARCOURS) {
+    assert.equal(p.steps.length, 4, p.id);
+    const shown = new Set();
+    p.steps.forEach((s, i) => {
+      const where = `${p.id} step ${i + 1}`;
+      assert.ok(s.title && s.text, where);
+      assert.ok(I.get(s.sel), where + " sel " + s.sel);
+      assert.ok(s.focus.includes(s.sel), where + " frames its selection");
+      for (const id of s.focus) assert.ok(I.get(id), where + " focus " + id);
+      for (const l of s.links) { assert.ok(p.physical.includes(l), where + " link " + l); shown.add(l); }
+      for (const f of s.flows) assert.ok(p.functional[f], where + " flow " + f);
+      const [x0, y0, x1, y1] = s.view;
+      assert.ok(x1 > x0 && y1 > y0, where + " view");
+      for (const id of s.focus) {
+        const e = I.get(id), [x, y] = e.pos;
+        assert.ok(x >= x0 && x <= x1 && y >= y0 && y <= y1, `${where}: ${id} (${x},${y}) outside the framing`);
+      }
+    });
+    assert.deepEqual([...shown].sort(), [...p.physical].sort(), p.id + ": every cable of the route is revealed by a step");
+    assert.equal(p.steps[0].links.length, 0, p.id + " starts on the object, without cables");
+  }
+  // Caisse reveals the access cable, then both uplinks, then the payment path.
+  const c = I.PARCOURS[0].steps;
+  assert.deepEqual(c.map((s) => s.links.length), [0, 1, 3, 3]);
+  assert.deepEqual(c.map((s) => s.flows.length), [0, 0, 0, 1]);
+});
+
 test("every device sits inside its architectural area", () => {
   for (const e of [...I.NODES, ...I.LOCALS]) {
     const a = I.AREAS.find((x) => x.id === e.area);

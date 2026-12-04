@@ -14,11 +14,12 @@
   function highlight() {
     const related = new Set(), links = new Set();
     let flows = [];
-    const p = st.parcours && I.PARCOURS.find((q) => q.id === st.parcours);
-    if (p) {
-      if (st.physical) for (const id of p.physical) { const l = I.get(id); links.add(id); related.add(l.a); related.add(l.b); }
+    const p = route(), s = p && p.steps[st.step];
+    if (s) {
+      s.focus.forEach((n) => related.add(n));
+      if (st.physical) for (const id of s.links) { const l = I.get(id); links.add(id); related.add(l.a); related.add(l.b); }
       if (st.functional) {
-        flows = p.functional;
+        flows = s.flows.map((i) => Object.assign({ ci: i }, p.functional[i]));
         for (const f of flows) f.path.forEach((n) => related.add(n));   // traffic is drawn as an overlay, not as cabling
       }
     } else if (st.sel) {
@@ -27,8 +28,10 @@
       else if (e) for (const l of I.linksOf(e.id)) { links.add(l.id); related.add(I.other(l, e.id)); }
     }
     related.delete(st.sel);
-    return { sel: st.sel, related, links, flows, showAll: st.cables, focus: !!(st.sel || p) };
+    return { sel: st.sel, related, links, flows, showAll: st.cables, focus: !!(st.sel || p), route: !!p };
   }
+  function route() { return st.parcours ? I.PARCOURS.find((q) => q.id === st.parcours) : null; }
+  function curStep() { const p = route(); return p ? p.steps[st.step] : null; }
 
   function render() {
     const h = highlight();
@@ -37,6 +40,7 @@
     for (const b of document.querySelectorAll("[data-mode]")) b.classList.toggle("on", b.dataset.mode === st.mode);
     for (const b of document.querySelectorAll("[data-parcours]")) b.classList.toggle("on", b.dataset.parcours === st.parcours);
     $("#tg-cables").classList.toggle("on", st.cables);
+    $("#goto").value = st.parcours ? "" : (st.zoom || "all");
     renderInfo(); renderRoute(); writeHash();
   }
 
@@ -53,6 +57,7 @@
     const e = st.sel && I.get(st.sel);
     if (!e) {
       const c = I.counts();
+      box.classList.remove("compact");
       box.innerHTML = `<h2>Le centre en un coup d'œil</h2>
         <p class="lead">Cliquez une zone pour vous en approcher, puis un équipement pour savoir ce qu'il fait et à quoi il est relié.</p>
         <div class="kpis"><div><b>${c.nodes}</b><span>équipements réseau</span></div><div><b>${c.links}</b><span>liens</span></div>
@@ -64,6 +69,7 @@
     let rows = "";
     const row = (k, v) => { if (v) rows += `<tr><th>${k}</th><td>${v}</td></tr>`; };
     if (e.type === "link") {
+      box.classList.remove("compact");
       box.innerHTML = `<div class="kind">${esc(I.LINK_LABEL[e.kind])}</div><h2>${esc(e.id)}</h2>
         <p class="func">${esc(e.state)}</p>
         <table>${(row("Relie", idLink(e.a) + " ↔ " + idLink(e.b)), row("Zone", zonePill(e.zone)),
@@ -72,6 +78,14 @@
       return;
     }
     const where = e.area ? AREA[e.area].name : "";
+    if (st.parcours) {                       // during a route: the object only, so the step and buttons stay on screen
+      box.classList.add("compact");
+      box.innerHTML = `<div class="kind">Objet présenté · ${esc(I.KIND_LABEL[e.kind])}</div><h2>${esc(e.label)}</h2>
+        <div class="eid">${esc(e.id)}</div><p class="func">${esc(e.func)}</p>
+        <p class="where">${zonePill(e.zone)} ${esc(where)}</p>`;
+      return;
+    }
+    box.classList.remove("compact");
     row("Fonction", esc(e.func));
     row("Zone réseau", zonePill(e.zone));
     row("Emplacement", esc(where));
@@ -83,7 +97,6 @@
     row("Source", `<code>${esc(e.src || "")}</code>`);
     const conn = I.connection(e.id).map((c) =>
       `<li class="c-${c.kind}"><span class="lk" data-goto="${c.link}">${esc(I.LINK_LABEL[c.kind])}</span> vers ${idLink(c.peer)}</li>`).join("");
-    box.classList.toggle("compact", !!st.parcours);
     box.innerHTML = `<div class="kind">${esc(I.KIND_LABEL[e.kind])}</div><h2>${esc(e.label)}</h2><div class="eid">${esc(e.id)}</div>
       <table>${rows}</table><h3>Raccordement</h3><ul class="conn">${conn}</ul>${navButtons()}`;
   }
@@ -96,19 +109,23 @@
   const FLOW_COLORS = ["#e8590c", "#7048e8"];
   function renderRoute() {
     const box = $("#route");
-    const p = st.parcours && I.PARCOURS.find((q) => q.id === st.parcours);
+    const p = route();
+    document.body.classList.toggle("routing", !!p);
     if (!p) { box.hidden = true; return; }
     box.hidden = false;
-    const flows = p.functional.map((f, i) => `<span class="fl"><i style="background:${FLOW_COLORS[i]}"></i>${esc(f.name)} : ${f.path.map(esc).join(" → ")}</span>`).join("");
-    box.innerHTML = `<div class="rhead"><b>Parcours ${esc(p.name)}</b>
-        <button class="tg ${st.physical ? "on" : ""}" data-tg="physical"><i class="sw-phys"></i>Câblage physique</button>
-        <button class="tg ${st.functional ? "on" : ""}" data-tg="functional"><i class="sw-func"></i>Trajet fonctionnel</button>
+    const s = p.steps[st.step], n = p.steps.length;
+    const flows = s.flows.map((i) => { const f = p.functional[i];
+      return `<span class="fl" title="${esc(f.path.join(" → "))}"><i style="background:${FLOW_COLORS[i]}"></i>${esc(f.name)} : chemin principal prévu</span>`; }).join("");
+    const dots = p.steps.map((q, i) => `<button class="dot ${i === st.step ? "cur" : i < st.step ? "done" : ""}" data-step="${i}" title="${esc(q.title)}">${i + 1}</button>`).join("");
+    box.innerHTML = `<div class="rhead"><b>Parcours ${esc(p.name)}</b><span class="dots">${dots}</span>
         <button class="close" data-close-route title="Quitter le parcours (Échap)">✕</button></div>
-      <ol>${p.steps.map((s, i) => `<li class="${i === st.step ? "cur" : ""}" data-step="${i}">${esc(s)}</li>`).join("")}</ol>
-      <div class="flows">${flows}</div>
-      <div class="rnav"><button data-step-move="-1" ${st.step === 0 ? "disabled" : ""}>◀ Étape précédente</button>
-        <span>${st.step + 1} / ${p.steps.length}</span>
-        <button data-step-move="1" ${st.step === p.steps.length - 1 ? "disabled" : ""}>Étape suivante ▶</button></div>`;
+      <div class="stitle">Étape ${st.step + 1} / ${n} · ${esc(s.title)}</div>
+      <p class="stext">${esc(s.text)}</p>
+      ${flows ? `<div class="flows">${flows}</div>` : ""}
+      <div class="rnav"><button data-step-move="-1" ${st.step === 0 ? "disabled" : ""}>◀ Précédent</button>
+        <button class="next" data-step-move="1" ${st.step === n - 1 ? "disabled" : ""}>Suivant ▶</button></div>
+      <div class="rtg"><button class="tg ${st.physical ? "on" : ""}" data-tg="physical"><i class="sw-phys"></i>Câblage</button>
+        <button class="tg ${st.functional ? "on" : ""}" data-tg="functional"><i class="sw-func"></i>Chemin principal prévu</button></div>`;
   }
 
   // ---------------------------------------------------------------- actions
@@ -125,16 +142,26 @@
     render();
   }
   function frame2d() {
+    const s = curStep();
+    if (s) { const h = highlight(); NET.frameIds([...s.focus, ...h.related], st.mode === "duo"); return; }
     if (st.mode === "duo" && st.sel) NET.focus(e2node(st.sel));
     else { NET.reset(); if (st.sel) NET.center(e2node(st.sel)); }
   }
   function e2node(id) { const e = I.get(id); return e && e.type === "link" ? e.a : id; }
 
   function startRoute(pid) {
-    const p = I.PARCOURS.find((q) => q.id === pid);
-    st.parcours = pid; st.sel = p.select; st.step = 0; st.physical = true; st.functional = true;
-    st.zoom = p.view; M.zoomTo(p.view, true); frame2d();
+    st.parcours = pid; st.physical = true; st.functional = true;
+    goStep(0, true);
+  }
+  // Each step selects its object, frames what it explains in both views and reveals its own cables and paths.
+  function goStep(i, animate) {
+    const p = route();
+    st.step = Math.max(0, Math.min(p.steps.length - 1, i));
+    const s = p.steps[st.step];
+    st.sel = s.sel; st.zoom = p.view;
+    if (st.mode !== "2d") M.zoomRect(s.view, animate !== false);
     render();
+    frame2d();
   }
   function goGeneral() {
     st.parcours = null; st.sel = null; st.zoom = "all";
@@ -143,7 +170,13 @@
   function setMode(m) {
     if (m !== "2d" && st.mode === "2d" && st.sel && !st.parcours) st.zoom = M.viewForDevice(e2node(st.sel));
     st.mode = m; document.body.dataset.mode = m;
-    requestAnimationFrame(() => { M.zoomTo(st.zoom, false); frame2d(); render(); });
+    requestAnimationFrame(() => { reframe(); render(); });
+  }
+
+  function reframe() {
+    const s = curStep();
+    if (s) M.zoomRect(s.view, false); else M.zoomTo(st.zoom, false);
+    frame2d();
   }
 
   // ---------------------------------------------------------------- URL hash (shareable, survives reload)
@@ -153,7 +186,7 @@
     q.set("vue", st.mode);
     if (st.sel) q.set("sel", st.sel);
     if (st.parcours) { q.set("parcours", st.parcours); q.set("etape", String(st.step + 1)); }
-    if (st.zoom !== "all") q.set("zone", st.zoom);
+    if (st.zoom !== "all" && !st.parcours) q.set("zone", st.zoom);
     if (st.cables) q.set("cables", "1");
     writing = true; history.replaceState(null, "", "#" + q.toString()); writing = false;
   }
@@ -164,8 +197,9 @@
     const pr = q.get("parcours");
     if (pr && I.PARCOURS.some((p) => p.id === pr)) {
       const p = I.PARCOURS.find((x) => x.id === pr);
-      st.parcours = pr; st.sel = p.select; st.zoom = p.view;
+      st.parcours = pr; st.zoom = p.view;
       st.step = Math.max(0, Math.min(p.steps.length - 1, (Number(q.get("etape")) || 1) - 1));
+      st.sel = p.steps[st.step].sel;
     } else {
       st.sel = q.get("sel") && I.get(q.get("sel")) ? q.get("sel") : null;
       st.zoom = I.VIEWS.some((v) => v.id === q.get("zone")) ? q.get("zone") : (st.sel ? M.viewForDevice(e2node(st.sel)) : "all");
@@ -174,11 +208,25 @@
 
   // ---------------------------------------------------------------- wiring
   function buildChrome() {
-    $("#zones").innerHTML = I.VIEWS.filter((v) => !v.route).map((v) => `<button data-zoom="${v.id}">${esc(v.name)}</button>`).join("");
+    const dest = I.VIEWS.filter((v) => !v.route);
+    $("#zones").innerHTML = dest.map((v) => `<button data-zoom="${v.id}">${esc(v.name)}</button>`).join("");
+    $("#goto").innerHTML = `<option value="" disabled>Aller à…</option>` + dest.map((v) => `<option value="${v.id}">${esc(v.name)}</option>`).join("");
     $("#parcours").innerHTML = I.PARCOURS.map((p) => `<button data-parcours="${p.id}">${esc(p.name)}</button>`).join("");
     const opts = [...I.NODES, ...I.LOCALS].map((n) => `<option value="${n.id}">${esc(n.label)}</option>`).join("") +
                  I.allLinks().map((l) => `<option value="${l.id}">${esc(I.LINK_LABEL[l.kind] + " " + l.a + " – " + l.b)}</option>`).join("");
     $("#ids").innerHTML = opts;
+  }
+
+  function goZone(v) {
+    if (st.parcours) { st.parcours = null; st.sel = null; }
+    st.zoom = v; if (st.mode === "2d") setMode("3d");
+    M.zoomTo(v, true); render();
+  }
+  // The zone bar becomes a single "Aller à" selector when it does not fit (1280 × 720 projectors).
+  function fitBar() {
+    const bar = $(".bar");
+    bar.classList.remove("compact");
+    if (bar.scrollWidth > bar.clientWidth + 1) bar.classList.add("compact");
   }
 
   function onClick(ev) {
@@ -186,12 +234,12 @@
     if (!t) return;
     if (t.dataset.goto) { ev.preventDefault(); select(t.dataset.goto); return; }
     if (t.dataset.mode) { setMode(t.dataset.mode); return; }
-    if (t.dataset.zoom) { st.zoom = t.dataset.zoom; if (st.mode === "2d") setMode("3d"); M.zoomTo(t.dataset.zoom, true); writeHash(); return; }
+    if (t.dataset.zoom) { goZone(t.dataset.zoom); return; }
     if (t.dataset.parcours) { st.parcours === t.dataset.parcours ? goGeneral() : startRoute(t.dataset.parcours); return; }
     if (t.dataset.tg) { st[t.dataset.tg] = !st[t.dataset.tg]; render(); return; }
     if (t.hasAttribute("data-close-route")) { st.parcours = null; render(); return; }
-    if (t.dataset.stepMove) { st.step += Number(t.dataset.stepMove); render(); return; }
-    if (t.dataset.step) { st.step = Number(t.dataset.step); render(); return; }
+    if (t.dataset.stepMove) { goStep(st.step + Number(t.dataset.stepMove)); return; }
+    if (t.dataset.step) { goStep(Number(t.dataset.step)); return; }
     if (t.id === "home") { goGeneral(); return; }
     if (t.id === "tg-cables") { st.cables = !st.cables; render(); return; }
   }
@@ -205,8 +253,10 @@
       onArea: (a) => { const v = M.viewForArea(a); if (v !== st.zoom) { st.zoom = v; M.zoomTo(v, true); writeHash(); } },
     });
     NET.init($("#net"), { onSelect: (id) => select(id) });
-    M.zoomTo(st.zoom, false); frame2d();
+    fitBar();
+    if (st.parcours) goStep(st.step, false); else { M.zoomTo(st.zoom, false); frame2d(); }
     document.addEventListener("click", onClick);
+    $("#goto").addEventListener("change", (ev) => { if (ev.target.value) goZone(ev.target.value); ev.target.blur(); });
     $("#search").addEventListener("change", (ev) => {
       const v = ev.target.value.trim().toUpperCase();
       if (I.get(v)) { select(v); ev.target.value = ""; ev.target.blur(); }
@@ -219,14 +269,13 @@
       else if (ev.key === "3") setMode("duo");
       else if (ev.key === "c") { st.cables = !st.cables; render(); }
       else if (st.parcours && (ev.key === "ArrowRight" || ev.key === "ArrowLeft")) {
-        const p = I.PARCOURS.find((q) => q.id === st.parcours);
-        st.step = Math.max(0, Math.min(p.steps.length - 1, st.step + (ev.key === "ArrowRight" ? 1 : -1))); render();
+        goStep(st.step + (ev.key === "ArrowRight" ? 1 : -1));
       }
     });
-    window.addEventListener("resize", () => { M.zoomTo(st.zoom, false); frame2d(); });
+    window.addEventListener("resize", () => { fitBar(); reframe(); });
     window.addEventListener("hashchange", () => { if (!writing) { readHash(); setMode(st.mode); } });
     render();
   }
   window.addEventListener("DOMContentLoaded", start);
-  window.SMApp = { st, select, startRoute, goGeneral, setMode };
+  window.SMApp = { st, select, startRoute, goStep, goGeneral, setMode };
 })();
