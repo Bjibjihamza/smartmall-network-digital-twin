@@ -47,7 +47,7 @@ tests/                      Python unittest suite and Node tests (tests/js/)
 ```powershell
 # Tests (Windows or Linux, standard library only; Node 18+ for the JS tests)
 python -m unittest discover -s tests
-node --test tests/js/
+node --test tests/js/*.test.js
 # Replay data is up to date with the committed evidence
 python scripts/build_recorded_payment.py --check
 python scripts/build_recorded_camera.py --check

@@ -92,11 +92,15 @@ tant qu'une copie n'a pas été vérifiée sur un support accessible.
 
 ## Vérification de la clôture
 
-Depuis un checkout propre du commit de clôture :
-- tests Python et JS ;
-- `--check` des trois générateurs de rejeu ;
-- ouverture du visualiseur hors ligne ;
-- mode `plan` de l'essai intégré.
+Elle a été faite depuis un clone propre du commit de clôture `d670df6`, sans l'archive externe à côté :
 
-Le résultat est donné dans le message du commit de clôture. Le dépôt n'a pas d'intégration continue
-(aucun dossier `.github/`) : il n'y avait pas de CI à corriger.
+| Vérification | Résultat |
+|---|---|
+| `python -m unittest discover -s tests` | 143 tests, tous passés ; 1 ignoré sous Windows (horloge `CLOCK_MONOTONIC_RAW`, Linux seulement) |
+| `node --test tests/js/*.test.js` (Node 22) | 32 tests, tous passés |
+| `python scripts/build_recorded_{payment,camera,parking}.py --check` | les trois générateurs retrouvent leurs preuves : « up to date » |
+| `python scripts/enterprise_integrated_trial.py plan` | 315 commandes, sans root ni changement réseau ; le mode `plan` des quatre essais individuels fonctionne aussi |
+| Visualiseur en `file://`, réseau coupé, 1280 × 720 (Chrome sans interface) | les rejeux paiement, caméra et barrière s'ouvrent dans les vues 3D et 2D, aucune erreur dans la console |
+| `scripts/validate_topology.py topologies/large.json` (avec `networkx`) | validation structurelle réussie |
+
+Le dépôt n'a pas d'intégration continue (aucun dossier `.github/`) : il n'y avait pas de CI à corriger.
