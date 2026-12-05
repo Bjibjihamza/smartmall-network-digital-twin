@@ -1,0 +1,18 @@
+{
+  "tools": {
+    "ip": "/usr/sbin/ip",
+    "ovs-vsctl": "/usr/bin/ovs-vsctl",
+    "ovs-appctl": "/usr/bin/ovs-appctl",
+    "iptables": "/usr/sbin/iptables",
+    "nft": "/usr/sbin/nft",
+    "tcpdump": "/usr/bin/tcpdump",
+    "conntrack": "/usr/sbin/conntrack",
+    "python3": "/usr/bin/python3"
+  },
+  "euid": 0,
+  "ovs": true,
+  "ovs_pid": "10258",
+  "kernel": "7.0.0-44-generic",
+  "missing": [],
+  "ok": true
+}

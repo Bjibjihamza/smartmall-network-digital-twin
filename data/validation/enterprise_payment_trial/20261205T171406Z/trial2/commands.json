@@ -1,0 +1,1211 @@
+[
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "sme-posa"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-posa",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "sme-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-dsw1",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "sme-redge"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-redge",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "sme-risp"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-risp",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "sme-srv"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-srv",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "posa-eth0",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "swn-p1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "swn-up1",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "d1-dn1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "d1-svi31",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "d1-svi31b"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "d1-gi01",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "re-gi01"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "re-wan",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "isp-cust"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "isp-srv",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "srv-eth0"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "--timeout=10",
+   "add-br",
+   "sme-swcomn",
+   "--",
+   "set",
+   "bridge",
+   "sme-swcomn",
+   "fail-mode=standalone",
+   "stp_enable=false",
+   "rstp_enable=false",
+   "--",
+   "add-port",
+   "sme-swcomn",
+   "swn-p1",
+   "--",
+   "set",
+   "port",
+   "swn-p1",
+   "tag=31",
+   "--",
+   "add-port",
+   "sme-swcomn",
+   "swn-up1",
+   "--",
+   "set",
+   "port",
+   "swn-up1",
+   "vlan_mode=native-untagged",
+   "tag=999",
+   "trunks=999,31"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "--timeout=10",
+   "add-br",
+   "sme-dsw1",
+   "--",
+   "set",
+   "bridge",
+   "sme-dsw1",
+   "fail-mode=standalone",
+   "stp_enable=false",
+   "rstp_enable=false",
+   "--",
+   "add-port",
+   "sme-dsw1",
+   "d1-dn1",
+   "--",
+   "set",
+   "port",
+   "d1-dn1",
+   "vlan_mode=native-untagged",
+   "tag=999",
+   "trunks=999,31",
+   "--",
+   "add-port",
+   "sme-dsw1",
+   "d1-svi31b",
+   "--",
+   "set",
+   "port",
+   "d1-svi31b",
+   "tag=31"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "posa-eth0",
+   "netns",
+   "sme-posa"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-posa",
+   "ip",
+   "link",
+   "set",
+   "posa-eth0",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "swn-p1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "swn-up1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-dn1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi31",
+   "netns",
+   "sme-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-dsw1",
+   "ip",
+   "link",
+   "set",
+   "d1-svi31",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi31b",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-gi01",
+   "netns",
+   "sme-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-dsw1",
+   "ip",
+   "link",
+   "set",
+   "d1-gi01",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "re-gi01",
+   "netns",
+   "sme-redge"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-redge",
+   "ip",
+   "link",
+   "set",
+   "re-gi01",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "re-wan",
+   "netns",
+   "sme-redge"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-redge",
+   "ip",
+   "link",
+   "set",
+   "re-wan",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "isp-cust",
+   "netns",
+   "sme-risp"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-risp",
+   "ip",
+   "link",
+   "set",
+   "isp-cust",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "isp-srv",
+   "netns",
+   "sme-risp"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-risp",
+   "ip",
+   "link",
+   "set",
+   "isp-srv",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "srv-eth0",
+   "netns",
+   "sme-srv"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-srv",
+   "ip",
+   "link",
+   "set",
+   "srv-eth0",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "sme-swcomn",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "sme-dsw1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-posa",
+   "ip",
+   "addr",
+   "add",
+   "10.20.31.10/28",
+   "dev",
+   "posa-eth0"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-posa",
+   "ip",
+   "route",
+   "add",
+   "default",
+   "via",
+   "10.20.31.1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.31.2/28",
+   "dev",
+   "d1-svi31"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.31.1/28",
+   "dev",
+   "d1-svi31"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.255.0.2/30",
+   "dev",
+   "d1-gi01"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-dsw1",
+   "ip",
+   "route",
+   "add",
+   "default",
+   "via",
+   "10.255.0.1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-redge",
+   "ip",
+   "addr",
+   "add",
+   "10.255.0.1/30",
+   "dev",
+   "re-gi01"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-redge",
+   "ip",
+   "addr",
+   "add",
+   "198.51.100.2/30",
+   "dev",
+   "re-wan"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-redge",
+   "ip",
+   "route",
+   "add",
+   "10.20.0.0/16",
+   "via",
+   "10.255.0.2"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-redge",
+   "ip",
+   "route",
+   "add",
+   "default",
+   "via",
+   "198.51.100.1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-risp",
+   "ip",
+   "addr",
+   "add",
+   "198.51.100.1/30",
+   "dev",
+   "isp-cust"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-risp",
+   "ip",
+   "addr",
+   "add",
+   "203.0.113.1/24",
+   "dev",
+   "isp-srv"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-srv",
+   "ip",
+   "addr",
+   "add",
+   "203.0.113.10/24",
+   "dev",
+   "srv-eth0"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-srv",
+   "ip",
+   "route",
+   "add",
+   "default",
+   "via",
+   "203.0.113.1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-dsw1",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv4.ip_forward=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-redge",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv4.ip_forward=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-risp",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv4.ip_forward=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-redge",
+   "iptables",
+   "-t",
+   "nat",
+   "-A",
+   "POSTROUTING",
+   "-o",
+   "re-wan",
+   "-s",
+   "10.20.31.0/28",
+   "-j",
+   "SNAT",
+   "--to-source",
+   "198.51.100.2"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-redge",
+   "iptables",
+   "-t",
+   "nat",
+   "-A",
+   "POSTROUTING",
+   "-o",
+   "re-wan",
+   "-s",
+   "10.20.32.0/28",
+   "-j",
+   "SNAT",
+   "--to-source",
+   "198.51.100.2"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-redge",
+   "iptables",
+   "-t",
+   "nat",
+   "-A",
+   "POSTROUTING",
+   "-o",
+   "re-wan",
+   "-s",
+   "10.20.50.0/24",
+   "-j",
+   "SNAT",
+   "--to-source",
+   "198.51.100.2"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-redge",
+   "iptables",
+   "-t",
+   "nat",
+   "-A",
+   "POSTROUTING",
+   "-o",
+   "re-wan",
+   "-s",
+   "10.20.55.0/27",
+   "-j",
+   "SNAT",
+   "--to-source",
+   "198.51.100.2"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "show"
+  ],
+  "rc": 0,
+  "out": "1a7f3545-f738-4e3d-8764-b771671dfcfe\n    Bridge sme-swcomn\n        fail_mode: standalone\n        Port sme-swcomn\n            Interface sme-swcomn\n                type: internal\n        Port swn-up1\n            tag: 999\n            trunks: [31, 999]\n            Interface swn-up1\n        Port swn-p1\n            tag: 31\n            Interface swn-p1\n    Bridge sme-dsw1\n        fail_mode: standalone\n        Port sme-dsw1\n            Interface sme-dsw1\n                type: internal\n        Port d1-svi31b\n            tag: 31\n            Interface d1-svi31b\n        Port d1-dn1\n            tag: 999\n            trunks: [31, 999]\n            Interface d1-dn1\n    ovs_version: \"3.7.1\"",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-redge",
+   "iptables",
+   "-t",
+   "nat",
+   "-L",
+   "POSTROUTING",
+   "-v",
+   "-n",
+   "-x"
+  ],
+  "rc": 0,
+  "out": "Chain POSTROUTING (policy ACCEPT 0 packets, 0 bytes)\n    pkts      bytes target     prot opt in     out     source               destination         \n       0        0 SNAT       all  --  *      re-wan  10.20.31.0/28        0.0.0.0/0            to:198.51.100.2\n       0        0 SNAT       all  --  *      re-wan  10.20.32.0/28        0.0.0.0/0            to:198.51.100.2\n       0        0 SNAT       all  --  *      re-wan  10.20.50.0/24        0.0.0.0/0            to:198.51.100.2\n       0        0 SNAT       all  --  *      re-wan  10.20.55.0/27        0.0.0.0/0            to:198.51.100.2",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-posa",
+   "/usr/bin/python3",
+   "-B",
+   "/run/sme_payment/sme_payment_till.py",
+   "results/20261205T171406Z/trial2/caisse_POS-A.jsonl",
+   "http://203.0.113.10:80/paiement",
+   "TX-POSA-20261205T171410-2F71C9"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-redge",
+   "conntrack",
+   "-L",
+   "-p",
+   "tcp",
+   "--dport",
+   "80"
+  ],
+  "rc": 0,
+  "out": "tcp      6 119 TIME_WAIT src=10.20.31.10 dst=203.0.113.10 sport=41196 dport=80 src=203.0.113.10 dst=198.51.100.2 sport=80 dport=41196 [ASSURED] mark=0 use=1",
+  "err": "conntrack v1.4.9 (conntrack-tools): 1 flow entries have been shown."
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "sme-redge",
+   "iptables",
+   "-t",
+   "nat",
+   "-L",
+   "POSTROUTING",
+   "-v",
+   "-n",
+   "-x"
+  ],
+  "rc": 0,
+  "out": "Chain POSTROUTING (policy ACCEPT 0 packets, 0 bytes)\n    pkts      bytes target     prot opt in     out     source               destination         \n       1       60 SNAT       all  --  *      re-wan  10.20.31.0/28        0.0.0.0/0            to:198.51.100.2\n       0        0 SNAT       all  --  *      re-wan  10.20.32.0/28        0.0.0.0/0            to:198.51.100.2\n       0        0 SNAT       all  --  *      re-wan  10.20.50.0/24        0.0.0.0/0            to:198.51.100.2\n       0        0 SNAT       all  --  *      re-wan  10.20.55.0/27        0.0.0.0/0            to:198.51.100.2",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "--timeout=10",
+   "--",
+   "--if-exists",
+   "del-br",
+   "sme-swcomn",
+   "--",
+   "--if-exists",
+   "del-br",
+   "sme-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "sme-posa"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "sme-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "sme-redge"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "sme-risp"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "sme-srv"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "posa-eth0"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"posa-eth0\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "swn-up1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "d1-svi31"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"d1-svi31\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "d1-gi01"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"d1-gi01\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "re-wan"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"re-wan\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "isp-srv"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"isp-srv\""
+ }
+]

@@ -1,0 +1,187 @@
+{
+  "reference": "TX-POSA-20261205T171406-F73AF2",
+  "started_utc": "2026-12-05T17:14:06+00:00",
+  "preflight": {
+    "tools": {
+      "ip": "/usr/sbin/ip",
+      "ovs-vsctl": "/usr/bin/ovs-vsctl",
+      "ovs-appctl": "/usr/bin/ovs-appctl",
+      "iptables": "/usr/sbin/iptables",
+      "nft": "/usr/sbin/nft",
+      "tcpdump": "/usr/bin/tcpdump",
+      "conntrack": "/usr/sbin/conntrack",
+      "python3": "/usr/bin/python3"
+    },
+    "euid": 0,
+    "ovs": true,
+    "ovs_pid": "10258",
+    "kernel": "7.0.0-44-generic",
+    "missing": [],
+    "ok": true
+  },
+  "clean_before": {
+    "netns": [],
+    "bridges": [],
+    "links": [],
+    "processes": []
+  },
+  "nat_tool": "iptables",
+  "ovs_show": "1a7f3545-f738-4e3d-8764-b771671dfcfe\n    Bridge sme-swcomn\n        fail_mode: standalone\n        Port swn-up1\n            tag: 999\n            trunks: [31, 999]\n            Interface swn-up1\n        Port sme-swcomn\n            Interface sme-swcomn\n                type: internal\n        Port swn-p1\n            tag: 31\n            Interface swn-p1\n    Bridge sme-dsw1\n        fail_mode: standalone\n        Port d1-dn1\n            tag: 999\n            trunks: [31, 999]\n            Interface d1-dn1\n        Port d1-svi31b\n            tag: 31\n            Interface d1-svi31b\n        Port sme-dsw1\n            Interface sme-dsw1\n                type: internal\n    ovs_version: \"3.7.1\"\n",
+  "till_exit": 0,
+  "clean_after": {
+    "netns": [],
+    "bridges": [],
+    "links": [],
+    "processes": []
+  },
+  "ovs_pid_after": "10258",
+  "finished_utc": "2026-12-05T17:14:10+00:00",
+  "result": {
+    "reference": "TX-POSA-20261205T171406-F73AF2",
+    "ok": true,
+    "checks": {
+      "till_sent_ref": true,
+      "service_logged_ref": true,
+      "service_accepted_same_ref": true,
+      "service_saw_nat_source": true,
+      "till_confirmed_after_check": true,
+      "vlan31_on_trunk": true,
+      "untagged_on_access": true,
+      "nat_translation": true
+    },
+    "passages": [
+      {
+        "passage": "POS-A → SW-COM-N",
+        "point": "P1",
+        "aller": true,
+        "retour": true
+      },
+      {
+        "passage": "SW-COM-N → DSW-1",
+        "point": "P2",
+        "aller": true,
+        "retour": true
+      },
+      {
+        "passage": "DSW-1 → R-EDGE",
+        "point": "P3",
+        "aller": true,
+        "retour": true
+      },
+      {
+        "passage": "R-EDGE → R-ISP",
+        "point": "P4",
+        "aller": true,
+        "retour": true
+      },
+      {
+        "passage": "R-ISP → SRV-EXTERNAL",
+        "point": "P5",
+        "aller": true,
+        "retour": true
+      }
+    ],
+    "last_observed": "POS-A (réponse vérifiée)",
+    "captures": {
+      "P1": {
+        "requests": [
+          [
+            "10.20.31.10",
+            "203.0.113.10"
+          ]
+        ],
+        "responses": [
+          [
+            "203.0.113.10",
+            "10.20.31.10"
+          ]
+        ],
+        "vlans": [],
+        "lines": 14,
+        "payload_ref": false,
+        "request_seen": true,
+        "response_seen": true
+      },
+      "P2": {
+        "requests": [
+          [
+            "10.20.31.10",
+            "203.0.113.10"
+          ]
+        ],
+        "responses": [
+          [
+            "203.0.113.10",
+            "10.20.31.10"
+          ]
+        ],
+        "vlans": [
+          31
+        ],
+        "lines": 14,
+        "payload_ref": false,
+        "request_seen": true,
+        "response_seen": true
+      },
+      "P3": {
+        "requests": [
+          [
+            "10.20.31.10",
+            "203.0.113.10"
+          ]
+        ],
+        "responses": [
+          [
+            "203.0.113.10",
+            "10.20.31.10"
+          ]
+        ],
+        "vlans": [],
+        "lines": 14,
+        "payload_ref": false,
+        "request_seen": true,
+        "response_seen": true
+      },
+      "P4": {
+        "requests": [
+          [
+            "198.51.100.2",
+            "203.0.113.10"
+          ]
+        ],
+        "responses": [
+          [
+            "203.0.113.10",
+            "198.51.100.2"
+          ]
+        ],
+        "vlans": [],
+        "lines": 14,
+        "payload_ref": false,
+        "request_seen": true,
+        "response_seen": true
+      },
+      "P5": {
+        "requests": [
+          [
+            "198.51.100.2",
+            "203.0.113.10"
+          ]
+        ],
+        "responses": [
+          [
+            "203.0.113.10",
+            "198.51.100.2"
+          ]
+        ],
+        "vlans": [],
+        "lines": 14,
+        "payload_ref": false,
+        "request_seen": true,
+        "response_seen": true
+      }
+    },
+    "clean_after": true,
+    "ovs_pid_unchanged": true
+  }
+}

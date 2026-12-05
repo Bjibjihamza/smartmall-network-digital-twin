@@ -32,3 +32,4 @@ d'exécution de la campagne, qui viendra après l'étude.
 | T-16 | Rédiger une première proposition de topologie : zones, flux, schémas, trajets, écarts avec Cisco | Q-01, Q-02, Q-17 | P1 | fait : v0 puis v1 avec les choix de D-005, à relire : [`TOPOLOGY_PROPOSAL.md`](TOPOLOGY_PROPOSAL.md) |
 | T-17 | Confirmer les trajets déduits de la proposition (§5) avec le prédicteur d'arbre, une fois la topologie écrite au format du dépôt | Q-01, H-01 | P2 | à faire |
 | T-18 | Définir comment vérifier le fonctionnement normal de chaque usage (caisses, vidéo, barrière, Wi-Fi) dans le futur émulateur | Q-22 à Q-25, Q-18 | P1 | fait, à relire : [`HEALTHY_OPERATION.md`](HEALTHY_OPERATION.md) |
+| T-19 | Construire le chemin principal POS-A → SRV-EXTERNAL dans la VM et valider un paiement de test, deux fois depuis un environnement propre | Q-22, O-01 | P1 | fait : [`HEALTHY_OPERATION_TRIAL_POS_A.md`](HEALTHY_OPERATION_TRIAL_POS_A.md) |

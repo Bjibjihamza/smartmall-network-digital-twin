@@ -51,6 +51,10 @@ avec l'adresse extérieure de R-EDGE : c'est cet identifiant qui permet au servi
 | Partage du service | les quatre caisses, dans la même fenêtre | les deux galeries, puis le même chemin à partir de DSW-1 | quatre réponses acceptées, aucune transaction perdue ni attribuée à une autre caisse | journal du service : 4 identifiants de caisse, numéros distincts | ❌ |
 | Cloisonnement | script sur PC-SHOP-A | PC-SHOP-A → DSW-1 → SRV-EXTERNAL | refus : seuls les VLAN de caisse et de Wi-Fi sont traduits [F] | PC-SHOP-A : échec ; SRV-EXTERNAL : aucune trace | ❌ pas d'ACL |
 
+**Premier essai :** la transaction de test de POS-A a été réalisée dans la VM sur le chemin principal, avec
+l'adresse du service connue d'avance. Les deux essais ont réussi, et la traduction de R-EDGE a été observée.
+Voir [`HEALTHY_OPERATION_TRIAL_POS_A.md`](HEALTHY_OPERATION_TRIAL_POS_A.md).
+
 ## 2. Caméras : production, réception et consultation
 
 **Équipements :**

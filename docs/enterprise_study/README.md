@@ -63,6 +63,7 @@ un membre de l'équipe.
 | [`TOPOLOGY_PROPOSAL.md`](TOPOLOGY_PROPOSAL.md) | Proposition de topologie v1 (choix retenus D-005) : zones, flux, schéma fonctionnel des usages, schémas physique et logique, trajets caisse, vidéo et supervision avec secours, écarts avec Cisco |
 | [`TARGET_CATALOG.md`](TARGET_CATALOG.md) | Catalogue des cibles (T-03) : périmètre des 80 éléments et 77 candidats, comptage par zone, rôles, comparables, canaux d'observation ; exemples galeries et DSW-2/trunk ; conserver, ajuster, laisser ouvert |
 | [`HEALTHY_OPERATION.md`](HEALTHY_OPERATION.md) | Fonctionnement normal : pour les caisses, la vidéo, la barrière et le Wi-Fi, qui déclenche, par où, résultat attendu et où le vérifier ; observations que l'émulateur doit encore permettre ; décisions ouvertes |
+| [`HEALTHY_OPERATION_TRIAL_POS_A.md`](HEALTHY_OPERATION_TRIAL_POS_A.md) | Premier essai dans la VM : paiement de test POS-A → SRV-EXTERNAL sur le chemin principal, deux essais réussis, passages observés ou déduits, preuves et commandes |
 | [`../../viewer/enterprise/`](../../viewer/enterprise/README.md) | Maquette interactive de la v1 : bâtiment 3D (où) et réseau 2D (à quoi c'est relié), avec parcours caisse, caméra et parking |
 | [`DECISIONS.md`](DECISIONS.md) | Décisions prises, avec leur justification |
 | [`STUDY_BACKLOG.md`](STUDY_BACKLOG.md) | Tâches d'étude, priorités et état d'avancement |
