@@ -1,0 +1,367 @@
+1796511612.275885 72:64:c1:e1:04:26 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Request who-has 10.20.60.11 tell 10.20.50.2, length 28
+........rd...&
+.2.......
+.<.
+1796511612.275915 fa:90:f3:e5:43:8f > 72:64:c1:e1:04:26, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Reply 10.20.60.11 is-at fa:90:f3:e5:43:8f, length 28
+............C.
+.<.rd...&
+.2.
+1796511612.276131 72:64:c1:e1:04:26 > fa:90:f3:e5:43:8f, ethertype IPv4 (0x0800), length 342: (tos 0xc0, ttl 64, id 37450, offset 0, flags [none], proto UDP (17), length 328)
+    10.20.50.2.67 > 10.20.60.11.67: BOOTP/DHCP, Request from 36:3e:a4:8b:3d:90, length 300, hops 1, xid 0xd0a1f25f, Flags [none]
+	  Gateway-IP 10.20.50.2
+	  Client-Ethernet-Address 36:3e:a4:8b:3d:90
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Discover
+	    MSZ (57), length 2: 576
+	    Parameter-Request (55), length 7: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), BR (28), NTP (42)
+	    Hostname (12), length 7: "GUEST-1"
+	    Vendor-Class (60), length 12: "udhcp 1.37.0"
+	    Client-ID (61), length 7: ether 36:3e:a4:8b:3d:90
+E..H.J..@.df
+.2.
+.<..C.C.44+......._................
+.2.6>..=...........................................................................................................................................................................................................c.Sc5..9..@7.......*..GUEST-1<.udhcp 1.37.0=..6>..=.............
+1796511612.276268 fa:90:f3:e5:43:8f > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Request who-has 10.20.60.1 tell 10.20.60.11, length 28
+............C.
+.<.......
+.<.
+1796511612.276439 72:64:c1:e1:04:26 > fa:90:f3:e5:43:8f, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Reply 10.20.60.1 is-at 72:64:c1:e1:04:26, length 28
+........rd...&
+.<.....C.
+.<.
+1796511612.276446 fa:90:f3:e5:43:8f > 72:64:c1:e1:04:26, ethertype IPv4 (0x0800), length 62: (tos 0x0, ttl 64, id 58640, offset 0, flags [DF], proto ICMP (1), length 48)
+    10.20.60.11 > 10.20.50.110: ICMP echo request, id 13192, seq 0, length 28
+E..0..@.@...
+.<.
+.2n...w3.......................
+1796511614.304125 72:64:c1:e1:04:26 > fa:90:f3:e5:43:8f, ethertype IPv4 (0x0800), length 342: (tos 0xc0, ttl 64, id 38410, offset 0, flags [none], proto UDP (17), length 328)
+    10.20.50.2.67 > 10.20.60.11.67: BOOTP/DHCP, Request from 36:3e:a4:8b:3d:90, length 300, hops 1, xid 0xd0a1f25f, secs 2, Flags [none]
+	  Gateway-IP 10.20.50.2
+	  Client-Ethernet-Address 36:3e:a4:8b:3d:90
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Discover
+	    MSZ (57), length 2: 576
+	    Parameter-Request (55), length 7: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), BR (28), NTP (42)
+	    Hostname (12), length 7: "GUEST-1"
+	    Vendor-Class (60), length 12: "udhcp 1.37.0"
+	    Client-ID (61), length 7: ether 36:3e:a4:8b:3d:90
+E..H.
+..@.`.
+.2.
+.<..C.C.4.z......._................
+.2.6>..=...........................................................................................................................................................................................................c.Sc5..9..@7.......*..GUEST-1<.udhcp 1.37.0=..6>..=.............
+1796511615.284164 fa:90:f3:e5:43:8f > 72:64:c1:e1:04:26, ethertype IPv4 (0x0800), length 342: (tos 0xc0, ttl 64, id 14102, offset 0, flags [none], proto UDP (17), length 328)
+    10.20.60.11.67 > 10.20.50.2.67: BOOTP/DHCP, Reply, length 300, hops 1, xid 0xd0a1f25f, Flags [none]
+	  Your-IP 10.20.50.110
+	  Server-IP 10.20.60.11
+	  Gateway-IP 10.20.50.2
+	  Client-Ethernet-Address 36:3e:a4:8b:3d:90
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Server-ID (54), length 4: 10.20.60.11
+	    Lease-Time (51), length 4: 600
+	    RN (58), length 4: 300
+	    RB (59), length 4: 525
+	    Subnet-Mask (1), length 4: 255.255.255.0
+	    BR (28), length 4: 10.20.50.255
+	    Domain-Name-Server (6), length 4: 203.0.113.10
+	    Default-Gateway (3), length 4: 10.20.50.1
+E..H7...@...
+.<.
+.2..C.C.4.z......._........
+.2n
+.<.
+.2.6>..=...........................................................................................................................................................................................................c.Sc5..6.
+.<.3....X:....,;.............
+.2.....q
+..
+.2..........
+1796511615.284433 fa:90:f3:e5:43:8f > 72:64:c1:e1:04:26, ethertype IPv4 (0x0800), length 342: (tos 0xc0, ttl 64, id 14103, offset 0, flags [none], proto UDP (17), length 328)
+    10.20.60.11.67 > 10.20.50.2.67: BOOTP/DHCP, Reply, length 300, hops 1, xid 0xd0a1f25f, secs 2, Flags [none]
+	  Your-IP 10.20.50.110
+	  Server-IP 10.20.60.11
+	  Gateway-IP 10.20.50.2
+	  Client-Ethernet-Address 36:3e:a4:8b:3d:90
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Server-ID (54), length 4: 10.20.60.11
+	    Lease-Time (51), length 4: 600
+	    RN (58), length 4: 300
+	    RB (59), length 4: 525
+	    Subnet-Mask (1), length 4: 255.255.255.0
+	    BR (28), length 4: 10.20.50.255
+	    Domain-Name-Server (6), length 4: 203.0.113.10
+	    Default-Gateway (3), length 4: 10.20.50.1
+E..H7...@...
+.<.
+.2..C.C.4.z......._........
+.2n
+.<.
+.2.6>..=...........................................................................................................................................................................................................c.Sc5..6.
+.<.3....X:....,;.............
+.2.....q
+..
+.2..........
+1796511615.293343 72:64:c1:e1:04:26 > fa:90:f3:e5:43:8f, ethertype IPv4 (0x0800), length 343: (tos 0xc0, ttl 64, id 39005, offset 0, flags [none], proto UDP (17), length 329)
+    10.20.50.2.67 > 10.20.60.11.67: BOOTP/DHCP, Request from 36:3e:a4:8b:3d:90, length 301, hops 1, xid 0xd0a1f25f, secs 3, Flags [none]
+	  Gateway-IP 10.20.50.2
+	  Client-Ethernet-Address 36:3e:a4:8b:3d:90
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Request
+	    Requested-IP (50), length 4: 10.20.50.110
+	    Server-ID (54), length 4: 10.20.60.11
+	    MSZ (57), length 2: 576
+	    Parameter-Request (55), length 7: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), BR (28), NTP (42)
+	    Hostname (12), length 7: "GUEST-1"
+	    Vendor-Class (60), length 12: "udhcp 1.37.0"
+	    Client-ID (61), length 7: ether 36:3e:a4:8b:3d:90
+E..I.]..@.^R
+.2.
+.<..C.C.5.{......._................
+.2.6>..=...........................................................................................................................................................................................................c.Sc5..2.
+.2n6.
+.<.9..@7.......*..GUEST-1<.udhcp 1.37.0=..6>..=..
+1796511615.293666 fa:90:f3:e5:43:8f > 72:64:c1:e1:04:26, ethertype IPv4 (0x0800), length 343: (tos 0xc0, ttl 64, id 14104, offset 0, flags [none], proto UDP (17), length 329)
+    10.20.60.11.67 > 10.20.50.2.67: BOOTP/DHCP, Reply, length 301, hops 1, xid 0xd0a1f25f, secs 3, Flags [none]
+	  Your-IP 10.20.50.110
+	  Server-IP 10.20.60.11
+	  Gateway-IP 10.20.50.2
+	  Client-Ethernet-Address 36:3e:a4:8b:3d:90
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: ACK
+	    Server-ID (54), length 4: 10.20.60.11
+	    Lease-Time (51), length 4: 600
+	    RN (58), length 4: 300
+	    RB (59), length 4: 525
+	    Subnet-Mask (1), length 4: 255.255.255.0
+	    BR (28), length 4: 10.20.50.255
+	    Hostname (12), length 7: "GUEST-1"
+	    Domain-Name-Server (6), length 4: 203.0.113.10
+	    Default-Gateway (3), length 4: 10.20.50.1
+E..I7...@...
+.<.
+.2..C.C.5.{......._........
+.2n
+.<.
+.2.6>..=...........................................................................................................................................................................................................c.Sc5..6.
+.<.3....X:....,;.............
+.2...GUEST-1....q
+..
+.2..
+1796511615.458933 72:64:c1:e1:04:26 > fa:90:f3:e5:43:8f, ethertype IPv4 (0x0800), length 342: (tos 0xc0, ttl 64, id 17830, offset 0, flags [none], proto UDP (17), length 328)
+    10.20.55.2.67 > 10.20.60.11.67: BOOTP/DHCP, Request from ba:78:13:6e:f9:0a, length 300, hops 1, xid 0xb40e8d4f, Flags [none]
+	  Gateway-IP 10.20.55.2
+	  Client-Ethernet-Address ba:78:13:6e:f9:0a
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Discover
+	    MSZ (57), length 2: 576
+	    Parameter-Request (55), length 7: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), BR (28), NTP (42)
+	    Hostname (12), length 7: "STAFF-1"
+	    Vendor-Class (60), length 12: "udhcp 1.37.0"
+	    Client-ID (61), length 7: ether ba:78:13:6e:f9:0a
+E..HE...@..
+
+.7.
+.<..C.C.4.z.......O................
+.7..x.n.
+..........................................................................................................................................................................................................c.Sc5..9..@7.......*..STAFF-1<.udhcp 1.37.0=...x.n.
+............
+1796511615.459107 fa:90:f3:e5:43:8f > 72:64:c1:e1:04:26, ethertype IPv4 (0x0800), length 62: (tos 0x0, ttl 64, id 37506, offset 0, flags [DF], proto ICMP (1), length 48)
+    10.20.60.11 > 10.20.55.12: ICMP echo request, id 25780, seq 0, length 28
+E..0..@.@.!.
+.<.
+.7....Kd.......................
+1796511617.474455 72:64:c1:e1:04:26 > fa:90:f3:e5:43:8f, ethertype IPv4 (0x0800), length 342: (tos 0xc0, ttl 64, id 19276, offset 0, flags [none], proto UDP (17), length 328)
+    10.20.55.2.67 > 10.20.60.11.67: BOOTP/DHCP, Request from ba:78:13:6e:f9:0a, length 300, hops 1, xid 0xb40e8d4f, secs 2, Flags [none]
+	  Gateway-IP 10.20.55.2
+	  Client-Ethernet-Address ba:78:13:6e:f9:0a
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Discover
+	    MSZ (57), length 2: 576
+	    Parameter-Request (55), length 7: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), BR (28), NTP (42)
+	    Hostname (12), length 7: "STAFF-1"
+	    Vendor-Class (60), length 12: "udhcp 1.37.0"
+	    Client-ID (61), length 7: ether ba:78:13:6e:f9:0a
+E..HKL..@..d
+.7.
+.<..C.C.4.z.......O................
+.7..x.n.
+..........................................................................................................................................................................................................c.Sc5..9..@7.......*..STAFF-1<.udhcp 1.37.0=...x.n.
+............
+1796511618.471203 fa:90:f3:e5:43:8f > 72:64:c1:e1:04:26, ethertype IPv4 (0x0800), length 349: (tos 0xc0, ttl 64, id 46800, offset 0, flags [none], proto UDP (17), length 335)
+    10.20.60.11.67 > 10.20.55.2.67: BOOTP/DHCP, Reply, length 307, hops 1, xid 0xb40e8d4f, Flags [none]
+	  Your-IP 10.20.55.12
+	  Server-IP 10.20.60.11
+	  Gateway-IP 10.20.55.2
+	  Client-Ethernet-Address ba:78:13:6e:f9:0a
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Server-ID (54), length 4: 10.20.60.11
+	    Lease-Time (51), length 4: 600
+	    RN (58), length 4: 300
+	    RB (59), length 4: 525
+	    Subnet-Mask (1), length 4: 255.255.255.224
+	    BR (28), length 4: 10.20.55.31
+	    Domain-Name (15), length 13: "smartmall.lan"
+	    Domain-Name-Server (6), length 4: 10.20.60.11
+	    Default-Gateway (3), length 4: 10.20.55.1
+E..O....@.:.
+.<.
+.7..C.C.;.........O........
+.7.
+.<.
+.7..x.n.
+..........................................................................................................................................................................................................c.Sc5..6.
+.<.3....X:....,;.............
+.7...smartmall.lan..
+.<...
+.7..
+1796511618.471482 fa:90:f3:e5:43:8f > 72:64:c1:e1:04:26, ethertype IPv4 (0x0800), length 349: (tos 0xc0, ttl 64, id 46801, offset 0, flags [none], proto UDP (17), length 335)
+    10.20.60.11.67 > 10.20.55.2.67: BOOTP/DHCP, Reply, length 307, hops 1, xid 0xb40e8d4f, secs 2, Flags [none]
+	  Your-IP 10.20.55.12
+	  Server-IP 10.20.60.11
+	  Gateway-IP 10.20.55.2
+	  Client-Ethernet-Address ba:78:13:6e:f9:0a
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Server-ID (54), length 4: 10.20.60.11
+	    Lease-Time (51), length 4: 600
+	    RN (58), length 4: 300
+	    RB (59), length 4: 525
+	    Subnet-Mask (1), length 4: 255.255.255.224
+	    BR (28), length 4: 10.20.55.31
+	    Domain-Name (15), length 13: "smartmall.lan"
+	    Domain-Name-Server (6), length 4: 10.20.60.11
+	    Default-Gateway (3), length 4: 10.20.55.1
+E..O....@.:.
+.<.
+.7..C.C.;.........O........
+.7.
+.<.
+.7..x.n.
+..........................................................................................................................................................................................................c.Sc5..6.
+.<.3....X:....,;.............
+.7...smartmall.lan..
+.<...
+.7..
+1796511618.480537 72:64:c1:e1:04:26 > fa:90:f3:e5:43:8f, ethertype IPv4 (0x0800), length 343: (tos 0xc0, ttl 64, id 19398, offset 0, flags [none], proto UDP (17), length 329)
+    10.20.55.2.67 > 10.20.60.11.67: BOOTP/DHCP, Request from ba:78:13:6e:f9:0a, length 301, hops 1, xid 0xb40e8d4f, secs 3, Flags [none]
+	  Gateway-IP 10.20.55.2
+	  Client-Ethernet-Address ba:78:13:6e:f9:0a
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Request
+	    Requested-IP (50), length 4: 10.20.55.12
+	    Server-ID (54), length 4: 10.20.60.11
+	    MSZ (57), length 2: 576
+	    Parameter-Request (55), length 7: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), BR (28), NTP (42)
+	    Hostname (12), length 7: "STAFF-1"
+	    Vendor-Class (60), length 12: "udhcp 1.37.0"
+	    Client-ID (61), length 7: ether ba:78:13:6e:f9:0a
+E..IK...@...
+.7.
+.<..C.C.5.{.......O................
+.7..x.n.
+..........................................................................................................................................................................................................c.Sc5..2.
+.7.6.
+.<.9..@7.......*..STAFF-1<.udhcp 1.37.0=...x.n.
+.
+1796511618.481025 fa:90:f3:e5:43:8f > 72:64:c1:e1:04:26, ethertype IPv4 (0x0800), length 358: (tos 0xc0, ttl 64, id 46809, offset 0, flags [none], proto UDP (17), length 344)
+    10.20.60.11.67 > 10.20.55.2.67: BOOTP/DHCP, Reply, length 316, hops 1, xid 0xb40e8d4f, secs 3, Flags [none]
+	  Your-IP 10.20.55.12
+	  Server-IP 10.20.60.11
+	  Gateway-IP 10.20.55.2
+	  Client-Ethernet-Address ba:78:13:6e:f9:0a
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: ACK
+	    Server-ID (54), length 4: 10.20.60.11
+	    Lease-Time (51), length 4: 600
+	    RN (58), length 4: 300
+	    RB (59), length 4: 525
+	    Subnet-Mask (1), length 4: 255.255.255.224
+	    BR (28), length 4: 10.20.55.31
+	    Hostname (12), length 7: "STAFF-1"
+	    Domain-Name (15), length 13: "smartmall.lan"
+	    Domain-Name-Server (6), length 4: 10.20.60.11
+	    Default-Gateway (3), length 4: 10.20.55.1
+E..X....@.:.
+.<.
+.7..C.C.D.........O........
+.7.
+.<.
+.7..x.n.
+..........................................................................................................................................................................................................c.Sc5..6.
+.<.3....X:....,;.............
+.7...STAFF-1..smartmall.lan..
+.<...
+.7..
+1796511618.635555 72:64:c1:e1:04:26 > fa:90:f3:e5:43:8f, ethertype IPv4 (0x0800), length 105: (tos 0x0, ttl 63, id 38574, offset 0, flags [none], proto UDP (17), length 91)
+    10.20.55.12.33452 > 10.20.60.11.53: 19648+ [1au] A? intranet.smartmall.lan. (63)
+E..[....?.].
+.7.
+.<....5.GJ L.. .........intranet	smartmall.lan.......).........
+...8..J.fN
+1796511618.635740 fa:90:f3:e5:43:8f > 72:64:c1:e1:04:26, ethertype IPv4 (0x0800), length 109: (tos 0x0, ttl 64, id 56829, offset 0, flags [DF], proto UDP (17), length 95)
+    10.20.60.11.53 > 10.20.55.12.33452: 19648* 1/0/1 intranet.smartmall.lan. A 10.20.60.10 (67)
+E.._..@.@..Q
+.<.
+.7..5...K..L............intranet	smartmall.lan.................
+.<
+..)........
+1796511618.667146 72:64:c1:e1:04:26 > fa:90:f3:e5:43:8f, ethertype IPv4 (0x0800), length 101: (tos 0x0, ttl 63, id 29860, offset 0, flags [none], proto UDP (17), length 87)
+    10.20.55.12.51984 > 10.20.60.11.53: 32242+ [1au] A? www.exterieur.test. (59)
+E..Wt...?...
+.7.
+.<....5.C..}.. .........www	exterieur.test.......).........
+...#Zul.).
+1796511618.667323 fa:90:f3:e5:43:8f > 72:64:c1:e1:04:26, ethertype IPv4 (0x0800), length 101: (tos 0x0, ttl 64, id 10351, offset 0, flags [DF], proto UDP (17), length 87)
+    10.20.60.11.49057 > 203.0.113.10.53: 37729+ [1au] A? www.exterieur.test. (59)
+E..W(o@.@...
+.<...q
+...5.C.~.a. .........www	exterieur.test.......).........
+...#Zul.).
+1796511618.667540 72:64:c1:e1:04:26 > fa:90:f3:e5:43:8f, ethertype IPv4 (0x0800), length 105: (tos 0x0, ttl 61, id 15905, offset 0, flags [DF], proto UDP (17), length 91)
+    203.0.113.10.53 > 10.20.60.11.49057: 37729* 1/0/1 www.exterieur.test. A 203.0.113.10 (63)
+E..[>!@.=.}G..q
+
+.<..5...G...a...........www	exterieur.test...................q
+..)........
+1796511618.667636 fa:90:f3:e5:43:8f > 72:64:c1:e1:04:26, ethertype IPv4 (0x0800), length 105: (tos 0x0, ttl 64, id 56857, offset 0, flags [DF], proto UDP (17), length 91)
+    10.20.60.11.53 > 10.20.55.12.51984: 32242* 1/0/1 www.exterieur.test. A 203.0.113.10 (63)
+E..[..@.@..9
+.<.
+.7..5...G..}............www	exterieur.test...................q
+..)........
+1796511620.099774 72:64:c1:e1:04:26 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Request who-has 10.20.60.10 tell 10.20.60.2, length 28
+........rd...&
+.<.......
+.<
+
+1796511620.100344 3a:81:d2:77:62:7c > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Request who-has 10.20.60.1 tell 10.20.60.10, length 28
+........:..wb|
+.<
+......
+.<.

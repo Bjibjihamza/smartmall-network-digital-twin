@@ -144,6 +144,15 @@ derrière AP-STAFF (SW-ADM, VLAN 55). Ils restent hors des 77 cibles.
 **Séparation des deux réseaux :** le personnel atteint l'intranet, le visiteur non. C'est ce couple
 de résultats qui prouve que les deux accès sont bien distincts.
 
+**Premier essai :** réalisé dans la VM avec GUEST-1 et STAFF-1, bornes et clients en filaire. Les deux
+essais ont réussi. Les deux clients, démarrés sans adresse, ont reçu par le relais de DSW-1 un bail
+SRV-INFRA du bon sous-réseau, avec la passerelle .1 et le DNS prévu. Ils ont résolu leurs noms et reçu
+la page externe via le NAT. Pour la même page intranet de SRV-APP, le personnel l'obtient, et le
+visiteur est refusé par la règle d'accès de DSW-1 (compteur +1, ICMP « interdit par filtre », aucune
+trace chez SRV-APP). Plusieurs choix de configuration restent ouverts, dont l'ajout de SRV-INFRA au NAT
+pour ses requêtes DNS externes. Voir
+[`HEALTHY_OPERATION_TRIAL_WIFI.md`](HEALTHY_OPERATION_TRIAL_WIFI.md).
+
 ## 5. Observations que l'émulateur devra rendre possibles
 
 Aucun des usages ci-dessus n'est vérifiable de bout en bout aujourd'hui. Il manque :

@@ -1,0 +1,11 @@
+{
+  "guest1-eth0": "76:aa:5b:00:bc:e0",
+  "staff1-eth0": "d2:6d:b9:29:58:23",
+  "infra-eth0": "ee:f0:9b:b9:95:b4",
+  "app-eth0": "92:90:80:cc:a4:4d",
+  "d1-svi50": "fe:97:4c:12:00:74",
+  "d1-svi55": "d6:ab:53:67:f6:df",
+  "d1-svi60": "e6:6b:ab:ff:31:e1",
+  "d1-gi01": "86:da:39:b6:e2:f2",
+  "re-wan": "66:4d:88:36:af:b9"
+}

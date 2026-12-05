@@ -1,0 +1,345 @@
+{
+  "clients": {
+    "GUEST-1": {
+      "ns": "smw-guest1",
+      "dev": "guest1-eth0",
+      "vlan": 50,
+      "subnet": "10.20.50.0/24",
+      "gw": "10.20.50.1",
+      "relay": "10.20.50.2",
+      "dns": "203.0.113.10",
+      "ap": "AP-GUEST-A",
+      "switch": "SW-WIFI"
+    },
+    "STAFF-1": {
+      "ns": "smw-staff1",
+      "dev": "staff1-eth0",
+      "vlan": 55,
+      "subnet": "10.20.55.0/27",
+      "gw": "10.20.55.1",
+      "relay": "10.20.55.2",
+      "dns": "10.20.60.11",
+      "ap": "AP-STAFF",
+      "switch": "SW-ADM"
+    }
+  },
+  "pools": {
+    "GUEST-1": [
+      "guest",
+      "10.20.50.100",
+      "10.20.50.199",
+      "255.255.255.0"
+    ],
+    "STAFF-1": [
+      "staff",
+      "10.20.55.10",
+      "10.20.55.29",
+      "255.255.255.224"
+    ]
+  },
+  "bail": "10m",
+  "noms": {
+    "intranet": {
+      "name": "intranet.smartmall.lan",
+      "ip": "10.20.60.10",
+      "path": "/intranet/",
+      "mark": "SMARTMALL-INTRANET-OK"
+    },
+    "externe": {
+      "name": "www.exterieur.test",
+      "ip": "203.0.113.10",
+      "path": "/",
+      "mark": "SITE-EXTERIEUR-OK"
+    }
+  },
+  "nat": {
+    "sources": [
+      "10.20.31.0/28",
+      "10.20.32.0/28",
+      "10.20.50.0/24",
+      "10.20.55.0/27"
+    ],
+    "en_plus": [
+      "10.20.60.11/32"
+    ],
+    "vers": "198.51.100.2"
+  },
+  "acl": {
+    "ACL_GUEST_IN": {
+      "svi": "d1-svi50",
+      "regles": [
+        "GUEST-05-permit-dhcp-srv-infra",
+        "GUEST-10-deny-reseaux-internes",
+        "GUEST-20-permit-exterieur"
+      ]
+    },
+    "ACL_STAFF_IN": {
+      "svi": "d1-svi55",
+      "regles": [
+        "STAFF-05-permit-dhcp-srv-infra",
+        "STAFF-10-permit-dns-srv-infra-udp",
+        "STAFF-11-permit-dns-srv-infra-tcp",
+        "STAFF-20-permit-intranet-srv-app",
+        "STAFF-30-deny-autres-internes",
+        "STAFF-40-permit-web-exterieur"
+      ]
+    }
+  },
+  "started_utc": "2026-12-05T23:00:08+00:00",
+  "preflight": {
+    "tools": {
+      "ip": "/usr/sbin/ip",
+      "ovs-vsctl": "/usr/bin/ovs-vsctl",
+      "tcpdump": "/usr/bin/tcpdump",
+      "python3": "/usr/bin/python3",
+      "ss": "/usr/bin/ss",
+      "iptables": "/usr/sbin/iptables",
+      "dnsmasq": "/usr/sbin/dnsmasq",
+      "busybox": "/usr/bin/busybox",
+      "dig": "/usr/bin/dig"
+    },
+    "euid": 0,
+    "ovs": true,
+    "ovs_pid": "1771",
+    "kernel": "7.0.0-44-generic",
+    "udhcpc": true,
+    "dnsmasq": "Dnsmasq version 2.92  Copyright (c) 2000-2025 Simon Kelley",
+    "missing": [],
+    "ok": true
+  },
+  "clean_before": {
+    "netns": [],
+    "bridges": [],
+    "links": [],
+    "processes": [],
+    "etc_netns": []
+  },
+  "ovs_show": "1a7f3545-f738-4e3d-8764-b771671dfcfe\n    Bridge smw-dsw1\n        fail_mode: standalone\n        Port d1-svi60b\n            tag: 60\n            Interface d1-svi60b\n        Port d1-dsrv\n            tag: 999\n            trunks: [60, 999]\n            Interface d1-dsrv\n        Port smw-dsw1\n            Interface smw-dsw1\n                type: internal\n        Port d1-svi55b\n            tag: 55\n            Interface d1-svi55b\n        Port d1-dwifi\n            tag: 999\n            trunks: [50, 999]\n            Interface d1-dwifi\n        Port d1-dadm\n            tag: 999\n            trunks: [55, 999]\n            Interface d1-dadm\n        Port d1-svi50b\n            tag: 50\n            Interface d1-svi50b\n    Bridge smw-swadm\n        fail_mode: standalone\n        Port smw-swadm\n            Interface smw-swadm\n                type: internal\n        Port sadm-up1\n            tag: 999\n            trunks: [55, 999]\n            Interface sadm-up1\n        Port sadm-p1\n            tag: 55\n            Interface sadm-p1\n    Bridge smw-apst\n        fail_mode: standalone\n        Port smw-apst\n            Interface smw-apst\n                type: internal\n        Port apst-up\n            Interface apst-up\n        Port apst-p1\n            Interface apst-p1\n    Bridge smw-swsrv\n        fail_mode: standalone\n        Port ssrv-up1\n            tag: 999\n            trunks: [60, 999]\n            Interface ssrv-up1\n        Port ssrv-p2\n            tag: 60\n            Interface ssrv-p2\n        Port ssrv-p1\n            tag: 60\n            Interface ssrv-p1\n        Port smw-swsrv\n            Interface smw-swsrv\n                type: internal\n    Bridge smw-apga\n        fail_mode: standalone\n        Port smw-apga\n            Interface smw-apga\n                type: internal\n        Port apga-up\n            Interface apga-up\n        Port apga-p1\n            Interface apga-p1\n    Bridge smw-swwifi\n        fail_mode: standalone\n        Port swwf-p1\n            tag: 50\n            Interface swwf-p1\n        Port smw-swwifi\n            Interface smw-swwifi\n                type: internal\n        Port swwf-up1\n            tag: 999\n            trunks: [50, 999]\n            Interface swwf-up1\n    ovs_version: \"3.7.1\"\n",
+  "acl_dsw1": "-P INPUT ACCEPT\n-P FORWARD ACCEPT\n-P OUTPUT ACCEPT\n-N ACL_GUEST_IN\n-N ACL_STAFF_IN\n-A FORWARD -i d1-svi50 -j ACL_GUEST_IN\n-A FORWARD -i d1-svi55 -j ACL_STAFF_IN\n-A ACL_GUEST_IN -d 10.20.60.11/32 -p udp -m udp --dport 67 -m comment --comment GUEST-05-permit-dhcp-srv-infra -j ACCEPT\n-A ACL_GUEST_IN -d 10.0.0.0/8 -m comment --comment GUEST-10-deny-reseaux-internes -j REJECT --reject-with icmp-admin-prohibited\n-A ACL_GUEST_IN -m comment --comment GUEST-20-permit-exterieur -j ACCEPT\n-A ACL_STAFF_IN -d 10.20.60.11/32 -p udp -m udp --dport 67 -m comment --comment STAFF-05-permit-dhcp-srv-infra -j ACCEPT\n-A ACL_STAFF_IN -d 10.20.60.11/32 -p udp -m udp --dport 53 -m comment --comment STAFF-10-permit-dns-srv-infra-udp -j ACCEPT\n-A ACL_STAFF_IN -d 10.20.60.11/32 -p tcp -m tcp --dport 53 -m comment --comment STAFF-11-permit-dns-srv-infra-tcp -j ACCEPT\n-A ACL_STAFF_IN -d 10.20.60.10/32 -p tcp -m tcp --dport 80 -m comment --comment STAFF-20-permit-intranet-srv-app -j ACCEPT\n-A ACL_STAFF_IN -d 10.0.0.0/8 -m comment --comment STAFF-30-deny-autres-internes -j REJECT --reject-with icmp-admin-prohibited\n-A ACL_STAFF_IN -m comment --comment STAFF-40-permit-web-exterieur -j ACCEPT\n",
+  "nat_r_edge": "-P POSTROUTING ACCEPT\n-A POSTROUTING -s 10.20.31.0/28 -o re-wan -j SNAT --to-source 198.51.100.2\n-A POSTROUTING -s 10.20.32.0/28 -o re-wan -j SNAT --to-source 198.51.100.2\n-A POSTROUTING -s 10.20.50.0/24 -o re-wan -j SNAT --to-source 198.51.100.2\n-A POSTROUTING -s 10.20.55.0/27 -o re-wan -j SNAT --to-source 198.51.100.2\n-A POSTROUTING -s 10.20.60.11/32 -o re-wan -j SNAT --to-source 198.51.100.2\n",
+  "services_prets": {
+    "srv-app:80": true,
+    "srv-external:80": true,
+    "srv-external:53": true,
+    "srv-infra:53": true,
+    "srv-infra:67": true,
+    "dsw-1:67": true
+  },
+  "clean_after": {
+    "netns": [],
+    "bridges": [],
+    "links": [],
+    "processes": [],
+    "etc_netns": []
+  },
+  "ovs_pid_after": "1771",
+  "finished_utc": "2026-12-05T23:00:22+00:00",
+  "result": {
+    "ok": true,
+    "cases": {
+      "bail_GUEST-1": {
+        "demarre_sans_adresse_ipv4": true,
+        "bail_obtenu_par_dhcp": true,
+        "adresse_du_bon_sous_reseau": true,
+        "passerelle_recue": true,
+        "dns_recu": true,
+        "serveur_dhcp_srv_infra": true,
+        "interface_configuree": true,
+        "demande_diffusee_sans_adresse": true,
+        "relais_dsw1_vlan_observe": true,
+        "journal_et_bail_srv_infra": true
+      },
+      "bail_STAFF-1": {
+        "demarre_sans_adresse_ipv4": true,
+        "bail_obtenu_par_dhcp": true,
+        "adresse_du_bon_sous_reseau": true,
+        "passerelle_recue": true,
+        "dns_recu": true,
+        "serveur_dhcp_srv_infra": true,
+        "interface_configuree": true,
+        "demande_diffusee_sans_adresse": true,
+        "relais_dsw1_vlan_observe": true,
+        "journal_et_bail_srv_infra": true
+      },
+      "dns_GUEST-1": {
+        "nom_externe_resolu": true,
+        "par_le_dns_du_bail": true,
+        "requete_vue_par_srv_externe_apres_nat": true
+      },
+      "dns_STAFF-1": {
+        "nom_intranet_resolu": true,
+        "nom_externe_resolu": true,
+        "par_le_dns_du_bail": true,
+        "srv_infra_repond_et_relaie": true
+      },
+      "web_GUEST-1": {
+        "page_externe_recue": true,
+        "via_nat_de_r_edge": true
+      },
+      "web_STAFF-1": {
+        "page_externe_recue": true,
+        "via_nat_de_r_edge": true,
+        "page_intranet_recue": true,
+        "intranet_a_l_adresse_resolue": true,
+        "srv_app_a_servi_le_personnel": true
+      },
+      "intranet_refuse_GUEST-1": {
+        "meme_service_que_le_personnel": true,
+        "client_sans_page": true,
+        "requete_arrivee_a_dsw1": true,
+        "refus_icmp_admin_par_dsw1": true,
+        "compteur_regle_de_refus": true,
+        "aucune_autre_regle_touchee": true,
+        "le_personnel_passe_par_sa_regle": true,
+        "aucune_trace_sur_srv_app": true
+      }
+    },
+    "observations": {
+      "bail_GUEST-1": {
+        "ip": "10.20.50.110",
+        "masque": "24",
+        "passerelle": "10.20.50.1",
+        "dns": "203.0.113.10",
+        "serveur": "10.20.60.11",
+        "duree_s": "600",
+        "domaine": null,
+        "mac": "36:3e:a4:8b:3d:90",
+        "giaddr": "10.20.50.2",
+        "paquets_relayes_P5": 3,
+        "resolv": "nameserver 203.0.113.10\n"
+      },
+      "bail_STAFF-1": {
+        "ip": "10.20.55.12",
+        "masque": "27",
+        "passerelle": "10.20.55.1",
+        "dns": "10.20.60.11",
+        "serveur": "10.20.60.11",
+        "duree_s": "600",
+        "domaine": "smartmall.lan",
+        "mac": "ba:78:13:6e:f9:0a",
+        "giaddr": "10.20.55.2",
+        "paquets_relayes_P5": 3,
+        "resolv": "search smartmall.lan\nnameserver 10.20.60.11\n"
+      },
+      "dns": {
+        "GUEST-1": {
+          "www.exterieur.test": {
+            "statut": "NOERROR",
+            "serveur": "203.0.113.10",
+            "reponses": [
+              "203.0.113.10"
+            ]
+          },
+          "intranet.smartmall.lan": {
+            "statut": "REFUSED",
+            "serveur": "203.0.113.10",
+            "reponses": []
+          }
+        },
+        "STAFF-1": {
+          "intranet.smartmall.lan": {
+            "statut": "NOERROR",
+            "serveur": "10.20.60.11",
+            "reponses": [
+              "10.20.60.10"
+            ]
+          },
+          "www.exterieur.test": {
+            "statut": "NOERROR",
+            "serveur": "10.20.60.11",
+            "reponses": [
+              "203.0.113.10"
+            ]
+          }
+        }
+      },
+      "http": {
+        "GUEST-1": {
+          "externe": {
+            "horodatage": "2026-12-05T23:00:18.831+00:00",
+            "evenement": "http",
+            "client": "GUEST-1",
+            "cible": "externe",
+            "url": "http://www.exterieur.test/",
+            "ip": "203.0.113.10",
+            "hote": "www.exterieur.test",
+            "chemin": "/",
+            "t_debut": 1796511618.8082838,
+            "statut": 200,
+            "octets": 130,
+            "sha256": "0f1a86a5f141ce56638d88da23f1e5d97e551540d3e15a1c7cd8538b0c9f6976",
+            "marqueur": true,
+            "page": "<!doctype html><meta charset=utf-8><title>Site extérieur de test</title><h1>Site extérieur de test</h1><p>SITE-EXTERIEUR-OK</p>",
+            "t_fin": 1796511618.8151734,
+            "duree_ms": 6.9
+          },
+          "intranet": {
+            "horodatage": "2026-12-05T23:00:20.911+00:00",
+            "evenement": "http",
+            "client": "GUEST-1",
+            "cible": "intranet",
+            "url": "http://intranet.smartmall.lan/intranet/",
+            "ip": "10.20.60.10",
+            "hote": "intranet.smartmall.lan",
+            "chemin": "/intranet/",
+            "t_debut": 1796511620.8935437,
+            "statut": null,
+            "erreur": "OSError",
+            "errno": "EHOSTUNREACH",
+            "message": "[Errno 113] No route to host",
+            "t_fin": 1796511620.8953385,
+            "duree_ms": 1.8
+          }
+        },
+        "STAFF-1": {
+          "externe": {
+            "horodatage": "2026-12-05T23:00:19.215+00:00",
+            "evenement": "http",
+            "client": "STAFF-1",
+            "cible": "externe",
+            "url": "http://www.exterieur.test/",
+            "ip": "203.0.113.10",
+            "hote": "www.exterieur.test",
+            "chemin": "/",
+            "t_debut": 1796511619.1934915,
+            "statut": 200,
+            "octets": 130,
+            "sha256": "0f1a86a5f141ce56638d88da23f1e5d97e551540d3e15a1c7cd8538b0c9f6976",
+            "marqueur": true,
+            "page": "<!doctype html><meta charset=utf-8><title>Site extérieur de test</title><h1>Site extérieur de test</h1><p>SITE-EXTERIEUR-OK</p>",
+            "t_fin": 1796511619.1975482,
+            "duree_ms": 4.1
+          },
+          "intranet": {
+            "horodatage": "2026-12-05T23:00:20.115+00:00",
+            "evenement": "http",
+            "client": "STAFF-1",
+            "cible": "intranet",
+            "url": "http://intranet.smartmall.lan/intranet/",
+            "ip": "10.20.60.10",
+            "hote": "intranet.smartmall.lan",
+            "chemin": "/intranet/",
+            "t_debut": 1796511620.0974152,
+            "statut": 200,
+            "octets": 124,
+            "sha256": "2ee7006887eab01b343b02f81909eb543c177f1e1543ed2d118d890b8e26411d",
+            "marqueur": true,
+            "page": "<!doctype html><meta charset=utf-8><title>Intranet SmartMall</title><h1>Intranet SmartMall</h1><p>SMARTMALL-INTRANET-OK</p>",
+            "t_fin": 1796511620.102874,
+            "duree_ms": 5.5
+          }
+        }
+      },
+      "filtrage": {
+        "syn_visiteur_P2": 1,
+        "icmp_refus_P2": 1,
+        "delta_refus_visiteur": 1,
+        "delta_intranet_personnel": 6,
+        "paquets_personnel_vers_srv_app_P4": 6,
+        "icmp": "10.20.50.2 > 10.20.50.110: ICMP host 10.20.60.10 unreachable - admin prohibited filter, length 68"
+      }
+    },
+    "clean_after": true,
+    "ovs_pid_unchanged": true
+  }
+}

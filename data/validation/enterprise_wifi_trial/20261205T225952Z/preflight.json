@@ -1,0 +1,21 @@
+{
+  "tools": {
+    "ip": "/usr/sbin/ip",
+    "ovs-vsctl": "/usr/bin/ovs-vsctl",
+    "tcpdump": "/usr/bin/tcpdump",
+    "python3": "/usr/bin/python3",
+    "ss": "/usr/bin/ss",
+    "iptables": "/usr/sbin/iptables",
+    "dnsmasq": "/usr/sbin/dnsmasq",
+    "busybox": "/usr/bin/busybox",
+    "dig": "/usr/bin/dig"
+  },
+  "euid": 0,
+  "ovs": true,
+  "ovs_pid": "1771",
+  "kernel": "7.0.0-44-generic",
+  "udhcpc": true,
+  "dnsmasq": "Dnsmasq version 2.92  Copyright (c) 2000-2025 Simon Kelley",
+  "missing": [],
+  "ok": true
+}

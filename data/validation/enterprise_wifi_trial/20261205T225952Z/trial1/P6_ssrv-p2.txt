@@ -1,0 +1,137 @@
+1796511597.339194 e6:6b:ab:ff:31:e1 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Request who-has 10.20.60.11 tell 10.20.50.2, length 28
+.........k..1.
+.2.......
+.<.
+1796511597.340437 ee:f0:9b:b9:95:b4 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Request who-has 10.20.60.1 tell 10.20.60.11, length 28
+..............
+.<.......
+.<.
+1796511605.366334 e6:6b:ab:ff:31:e1 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Request who-has 10.20.60.10 tell 10.20.60.2, length 28
+.........k..1.
+.<.......
+.<
+
+1796511605.366352 92:90:80:cc:a4:4d > e6:6b:ab:ff:31:e1, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Reply 10.20.60.10 is-at 92:90:80:cc:a4:4d, length 28
+.............M
+.<
+.k..1.
+.<.
+1796511605.366782 e6:6b:ab:ff:31:e1 > 92:90:80:cc:a4:4d, ethertype IPv4 (0x0800), length 74: (tos 0x0, ttl 63, id 39573, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.55.28.42180 > 10.20.60.10.80: Flags [S], cksum 0xd023 (correct), seq 1438878198, win 64240, options [mss 1460,sackOK,TS val 4184700766 ecr 0,nop,wscale 10], length 0
+E..<..@.?...
+.7.
+.<
+...PU............#.........
+.mw^.......
+
+1796511605.366801 92:90:80:cc:a4:4d > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Request who-has 10.20.60.1 tell 10.20.60.10, length 28
+.............M
+.<
+......
+.<.
+1796511605.367164 e6:6b:ab:ff:31:e1 > 92:90:80:cc:a4:4d, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Reply 10.20.60.1 is-at e6:6b:ab:ff:31:e1, length 28
+.........k..1.
+.<......M
+.<
+
+1796511605.367176 92:90:80:cc:a4:4d > e6:6b:ab:ff:31:e1, ethertype IPv4 (0x0800), length 74: (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.60.10.80 > 10.20.55.28.42180: Flags [S.], cksum 0x877c (incorrect -> 0x0e8a), seq 3369499958, ack 1438878199, win 65160, options [mss 1460,sackOK,TS val 4230511546 ecr 4184700766,nop,wscale 10], length 0
+E..<..@.@..n
+.<
+
+.7..P....}6U........|.........
+.({..mw^...
+
+1796511605.367429 e6:6b:ab:ff:31:e1 > 92:90:80:cc:a4:4d, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 63, id 39574, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.55.28.42180 > 10.20.60.10.80: Flags [.], cksum 0x8774 (incorrect -> 0x3ba1), ack 1, win 63, options [nop,nop,TS val 4184700768 ecr 4230511546], length 0
+E..4..@.?...
+.7.
+.<
+...PU.....}7...?.t.....
+.mw`.({.
+1796511605.367525 e6:6b:ab:ff:31:e1 > 92:90:80:cc:a4:4d, ethertype IPv4 (0x0800), length 179: (tos 0x0, ttl 63, id 39575, offset 0, flags [DF], proto TCP (6), length 165)
+    10.20.55.28.42180 > 10.20.60.10.80: Flags [P.], cksum 0x87e5 (incorrect -> 0x5c6f), seq 1:114, ack 1, win 63, options [nop,nop,TS val 4184700768 ecr 4230511546], length 113: HTTP, length: 113
+	GET /intranet/ HTTP/1.1
+	Accept-Encoding: identity
+	Host: intranet.smartmall.lan
+	User-Agent: smw-wifi-client
+	
+E.....@.?..n
+.7.
+.<
+...PU.....}7...?.......
+.mw`.({.GET /intranet/ HTTP/1.1
+Accept-Encoding: identity
+Host: intranet.smartmall.lan
+User-Agent: smw-wifi-client
+
+
+1796511605.367530 92:90:80:cc:a4:4d > e6:6b:ab:ff:31:e1, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 37303, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.60.10.80 > 10.20.55.28.42180: Flags [.], cksum 0x8774 (incorrect -> 0x3b2e), ack 114, win 64, options [nop,nop,TS val 4230511547 ecr 4184700768], length 0
+E..4..@.@.!.
+.<
+
+.7..P....}7U..h...@.t.....
+.({..mw`
+1796511605.368001 92:90:80:cc:a4:4d > e6:6b:ab:ff:31:e1, ethertype IPv4 (0x0800), length 219: (tos 0x0, ttl 64, id 37304, offset 0, flags [DF], proto TCP (6), length 205)
+    10.20.60.10.80 > 10.20.55.28.42180: Flags [P.], cksum 0x880d (incorrect -> 0xfb99), seq 1:154, ack 114, win 64, options [nop,nop,TS val 4230511547 ecr 4184700768], length 153: HTTP, length: 153
+	HTTP/1.0 200 OK
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:00:05 GMT
+	Content-Type: text/html; charset=utf-8
+	Content-Length: 124
+	
+E.....@.@.!%
+.<
+
+.7..P....}7U..h...@.......
+.({..mw`HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.14.4
+Date: Sat, 05 Dec 2026 23:00:05 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 124
+
+
+1796511605.368058 e6:6b:ab:ff:31:e1 > 92:90:80:cc:a4:4d, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 63, id 39576, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.55.28.42180 > 10.20.60.10.80: Flags [.], cksum 0x8774 (incorrect -> 0x3a96), ack 154, win 63, options [nop,nop,TS val 4184700768 ecr 4230511547], length 0
+E..4..@.?...
+.7.
+.<
+...PU..h..}....?.t.....
+.mw`.({.
+1796511605.368108 92:90:80:cc:a4:4d > e6:6b:ab:ff:31:e1, ethertype IPv4 (0x0800), length 190: (tos 0x0, ttl 64, id 37305, offset 0, flags [DF], proto TCP (6), length 176)
+    10.20.60.10.80 > 10.20.55.28.42180: Flags [P.], cksum 0x87f0 (incorrect -> 0x4c9c), seq 154:278, ack 114, win 64, options [nop,nop,TS val 4230511548 ecr 4184700768], length 124: HTTP
+E.....@.@.!A
+.<
+
+.7..P....}.U..h...@.......
+.({..mw`<!doctype html><meta charset=utf-8><title>Intranet SmartMall</title><h1>Intranet SmartMall</h1><p>SMARTMALL-INTRANET-OK</p>
+
+1796511605.368132 e6:6b:ab:ff:31:e1 > 92:90:80:cc:a4:4d, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 63, id 39577, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.55.28.42180 > 10.20.60.10.80: Flags [.], cksum 0x8774 (incorrect -> 0x3a18), ack 278, win 63, options [nop,nop,TS val 4184700769 ecr 4230511548], length 0
+E..4..@.?...
+.7.
+.<
+...PU..h..~L...?.t.....
+.mwa.({.
+1796511605.368194 92:90:80:cc:a4:4d > e6:6b:ab:ff:31:e1, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 37306, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.60.10.80 > 10.20.55.28.42180: Flags [F.], cksum 0x8774 (incorrect -> 0x3a16), seq 278, ack 114, win 64, options [nop,nop,TS val 4230511548 ecr 4184700769], length 0
+E..4..@.@.!.
+.<
+
+.7..P....~LU..h...@.t.....
+.({..mwa
+1796511605.368365 e6:6b:ab:ff:31:e1 > 92:90:80:cc:a4:4d, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 63, id 39578, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.55.28.42180 > 10.20.60.10.80: Flags [F.], cksum 0x8774 (incorrect -> 0x3a16), seq 114, ack 279, win 63, options [nop,nop,TS val 4184700769 ecr 4230511548], length 0
+E..4..@.?...
+.7.
+.<
+...PU..h..~M...?.t.....
+.mwa.({.
+1796511605.368378 92:90:80:cc:a4:4d > e6:6b:ab:ff:31:e1, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 37307, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.60.10.80 > 10.20.55.28.42180: Flags [.], cksum 0x8774 (incorrect -> 0x3a15), ack 115, win 64, options [nop,nop,TS val 4230511548 ecr 4184700769], length 0
+E..4..@.@.!.
+.<
+
+.7..P....~MU..i...@.t.....
+.({..mwa
