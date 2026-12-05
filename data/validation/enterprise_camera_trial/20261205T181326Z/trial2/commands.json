@@ -1,0 +1,1109 @@
+[
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "smc-cam"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-cam",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "smc-pcsec"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-pcsec",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "smc-nvr"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-nvr",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "smc-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-dsw1",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "cam-eth0",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "ssec-p1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "pcsec-eth0",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "ssec-p2"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "ssec-up1",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "d1-dsec"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "d1-dsrv",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "ssrv-up1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "nvr-eth0",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "ssrv-p1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "d1-svi80",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "d1-svi80b"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "d1-svi81",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "d1-svi81b"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "--timeout=10",
+   "add-br",
+   "smc-swsec",
+   "--",
+   "set",
+   "bridge",
+   "smc-swsec",
+   "fail-mode=standalone",
+   "stp_enable=false",
+   "rstp_enable=false",
+   "--",
+   "add-port",
+   "smc-swsec",
+   "ssec-p1",
+   "--",
+   "set",
+   "port",
+   "ssec-p1",
+   "tag=80",
+   "--",
+   "add-port",
+   "smc-swsec",
+   "ssec-p2",
+   "--",
+   "set",
+   "port",
+   "ssec-p2",
+   "tag=81",
+   "--",
+   "add-port",
+   "smc-swsec",
+   "ssec-up1",
+   "--",
+   "set",
+   "port",
+   "ssec-up1",
+   "vlan_mode=native-untagged",
+   "tag=999",
+   "trunks=999,80,81"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "--timeout=10",
+   "add-br",
+   "smc-dsw1",
+   "--",
+   "set",
+   "bridge",
+   "smc-dsw1",
+   "fail-mode=standalone",
+   "stp_enable=false",
+   "rstp_enable=false",
+   "--",
+   "add-port",
+   "smc-dsw1",
+   "d1-dsec",
+   "--",
+   "set",
+   "port",
+   "d1-dsec",
+   "vlan_mode=native-untagged",
+   "tag=999",
+   "trunks=999,80,81",
+   "--",
+   "add-port",
+   "smc-dsw1",
+   "d1-dsrv",
+   "--",
+   "set",
+   "port",
+   "d1-dsrv",
+   "vlan_mode=native-untagged",
+   "tag=999",
+   "trunks=999,80",
+   "--",
+   "add-port",
+   "smc-dsw1",
+   "d1-svi80b",
+   "--",
+   "set",
+   "port",
+   "d1-svi80b",
+   "tag=80",
+   "--",
+   "add-port",
+   "smc-dsw1",
+   "d1-svi81b",
+   "--",
+   "set",
+   "port",
+   "d1-svi81b",
+   "tag=81"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "--timeout=10",
+   "add-br",
+   "smc-swsrv",
+   "--",
+   "set",
+   "bridge",
+   "smc-swsrv",
+   "fail-mode=standalone",
+   "stp_enable=false",
+   "rstp_enable=false",
+   "--",
+   "add-port",
+   "smc-swsrv",
+   "ssrv-up1",
+   "--",
+   "set",
+   "port",
+   "ssrv-up1",
+   "vlan_mode=native-untagged",
+   "tag=999",
+   "trunks=999,80",
+   "--",
+   "add-port",
+   "smc-swsrv",
+   "ssrv-p1",
+   "--",
+   "set",
+   "port",
+   "ssrv-p1",
+   "tag=80"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "cam-eth0",
+   "netns",
+   "smc-cam"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-cam",
+   "ip",
+   "link",
+   "set",
+   "cam-eth0",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "ssec-p1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "pcsec-eth0",
+   "netns",
+   "smc-pcsec"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-pcsec",
+   "ip",
+   "link",
+   "set",
+   "pcsec-eth0",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "ssec-p2",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "ssec-up1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-dsec",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-dsrv",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "ssrv-up1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "nvr-eth0",
+   "netns",
+   "smc-nvr"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-nvr",
+   "ip",
+   "link",
+   "set",
+   "nvr-eth0",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "ssrv-p1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi80",
+   "netns",
+   "smc-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-dsw1",
+   "ip",
+   "link",
+   "set",
+   "d1-svi80",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi80b",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi81",
+   "netns",
+   "smc-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-dsw1",
+   "ip",
+   "link",
+   "set",
+   "d1-svi81",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi81b",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "smc-swsec",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "smc-dsw1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "smc-swsrv",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-cam",
+   "ip",
+   "addr",
+   "add",
+   "10.20.80.10/27",
+   "dev",
+   "cam-eth0"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-cam",
+   "ip",
+   "route",
+   "add",
+   "default",
+   "via",
+   "10.20.80.1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-nvr",
+   "ip",
+   "addr",
+   "add",
+   "10.20.80.20/27",
+   "dev",
+   "nvr-eth0"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-nvr",
+   "ip",
+   "route",
+   "add",
+   "default",
+   "via",
+   "10.20.80.1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-pcsec",
+   "ip",
+   "addr",
+   "add",
+   "10.20.81.10/27",
+   "dev",
+   "pcsec-eth0"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-pcsec",
+   "ip",
+   "route",
+   "add",
+   "default",
+   "via",
+   "10.20.81.1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.80.2/27",
+   "dev",
+   "d1-svi80"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.80.1/27",
+   "dev",
+   "d1-svi80"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.81.2/27",
+   "dev",
+   "d1-svi81"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.81.1/27",
+   "dev",
+   "d1-svi81"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-dsw1",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv4.ip_forward=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "show"
+  ],
+  "rc": 0,
+  "out": "1a7f3545-f738-4e3d-8764-b771671dfcfe\n    Bridge smc-swsec\n        fail_mode: standalone\n        Port smc-swsec\n            Interface smc-swsec\n                type: internal\n        Port ssec-up1\n            tag: 999\n            trunks: [80, 81, 999]\n            Interface ssec-up1\n        Port ssec-p1\n            tag: 80\n            Interface ssec-p1\n        Port ssec-p2\n            tag: 81\n            Interface ssec-p2\n    Bridge smc-dsw1\n        fail_mode: standalone\n        Port d1-dsec\n            tag: 999\n            trunks: [80, 81, 999]\n            Interface d1-dsec\n        Port smc-dsw1\n            Interface smc-dsw1\n                type: internal\n        Port d1-dsrv\n            tag: 999\n            trunks: [80, 999]\n            Interface d1-dsrv\n        Port d1-svi80b\n            tag: 80\n            Interface d1-svi80b\n        Port d1-svi81b\n            tag: 81\n            Interface d1-svi81b\n    Bridge smc-swsrv\n        fail_mode: standalone\n        Port smc-swsrv\n            Interface smc-swsrv\n                type: internal\n        Port ssrv-p1\n            tag: 80\n            Interface ssrv-p1\n        Port ssrv-up1\n            tag: 999\n            trunks: [80, 999]\n            Interface ssrv-up1\n    ovs_version: \"3.7.1\"",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-cam",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "cam-eth0"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":22,\"link_index\":21,\"ifname\":\"cam-eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"be:7d:ba:f8:d2:e3\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-pcsec",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "pcsec-eth0"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":24,\"link_index\":23,\"ifname\":\"pcsec-eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"46:d1:bf:e2:cb:f9\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-nvr",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "nvr-eth0"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":30,\"link_index\":29,\"ifname\":\"nvr-eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"16:db:de:d5:81:9b\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-dsw1",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "d1-svi80"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":32,\"link_index\":31,\"ifname\":\"d1-svi80\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"32:b0:3a:6d:9c:2d\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-dsw1",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "d1-svi81"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":34,\"link_index\":33,\"ifname\":\"d1-svi81\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"7a:18:de:72:99:3f\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-cam",
+   "/usr/bin/python3",
+   "-B",
+   "/run/smc_camera/smc_camera_cam.py",
+   "results/camera_20261205T181326Z/trial2/camera_CAM-ENTREE.jsonl",
+   "http://10.20.80.20:8080/images/CAM-ENTREE",
+   "CAM-ENTREE",
+   "8",
+   "0.5",
+   "results/camera_20261205T181326Z/trial2/camera_images"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smc-pcsec",
+   "/usr/bin/python3",
+   "-B",
+   "/run/smc_camera/smc_camera_pcsec.py",
+   "results/camera_20261205T181326Z/trial2/poste_PC-SEC.jsonl",
+   "http://10.20.80.20:8080/cameras/CAM-ENTREE/latest",
+   "CAM-ENTREE",
+   "results/camera_20261205T181326Z/trial2/pc-sec_derniere_image.png",
+   "5.0"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "--timeout=10",
+   "--",
+   "--if-exists",
+   "del-br",
+   "smc-swsec",
+   "--",
+   "--if-exists",
+   "del-br",
+   "smc-dsw1",
+   "--",
+   "--if-exists",
+   "del-br",
+   "smc-swsrv"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "smc-cam"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "smc-pcsec"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "smc-nvr"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "smc-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "cam-eth0"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"cam-eth0\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "pcsec-eth0"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"pcsec-eth0\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "ssec-up1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "d1-dsrv"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "nvr-eth0"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"nvr-eth0\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "d1-svi80"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"d1-svi80\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "d1-svi81"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"d1-svi81\""
+ }
+]

@@ -1,0 +1,485 @@
+{
+  "camera": "CAM-ENTREE",
+  "images": 8,
+  "intervalle_s": 0.5,
+  "delai_consultation_s": 1.0,
+  "seuil_fraicheur_s": 5.0,
+  "started_utc": "2026-12-05T18:13:26+00:00",
+  "preflight": {
+    "tools": {
+      "ip": "/usr/sbin/ip",
+      "ovs-vsctl": "/usr/bin/ovs-vsctl",
+      "tcpdump": "/usr/bin/tcpdump",
+      "python3": "/usr/bin/python3",
+      "ss": "/usr/bin/ss"
+    },
+    "euid": 0,
+    "ovs": true,
+    "ovs_pid": "1713",
+    "kernel": "7.0.0-44-generic",
+    "missing": [],
+    "ok": true
+  },
+  "clean_before": {
+    "netns": [],
+    "bridges": [],
+    "links": [],
+    "processes": []
+  },
+  "ovs_show": "1a7f3545-f738-4e3d-8764-b771671dfcfe\n    Bridge smc-swsrv\n        fail_mode: standalone\n        Port smc-swsrv\n            Interface smc-swsrv\n                type: internal\n        Port ssrv-p1\n            tag: 80\n            Interface ssrv-p1\n        Port ssrv-up1\n            tag: 999\n            trunks: [80, 999]\n            Interface ssrv-up1\n    Bridge smc-dsw1\n        fail_mode: standalone\n        Port d1-svi81b\n            tag: 81\n            Interface d1-svi81b\n        Port smc-dsw1\n            Interface smc-dsw1\n                type: internal\n        Port d1-svi80b\n            tag: 80\n            Interface d1-svi80b\n        Port d1-dsrv\n            tag: 999\n            trunks: [80, 999]\n            Interface d1-dsrv\n        Port d1-dsec\n            tag: 999\n            trunks: [80, 81, 999]\n            Interface d1-dsec\n    Bridge smc-swsec\n        fail_mode: standalone\n        Port ssec-p1\n            tag: 80\n            Interface ssec-p1\n        Port smc-swsec\n            Interface smc-swsec\n                type: internal\n        Port ssec-p2\n            tag: 81\n            Interface ssec-p2\n        Port ssec-up1\n            tag: 999\n            trunks: [80, 81, 999]\n            Interface ssec-up1\n    ovs_version: \"3.7.1\"\n",
+  "camera_exit": 0,
+  "pcsec_exit": 0,
+  "clean_after": {
+    "netns": [],
+    "bridges": [],
+    "links": [],
+    "processes": []
+  },
+  "ovs_pid_after": "1713",
+  "finished_utc": "2026-12-05T18:13:34+00:00",
+  "result": {
+    "ok": true,
+    "checks": {
+      "production_complete": true,
+      "envoi_accuse_par_le_nvr": true,
+      "enregistrement_complet": true,
+      "contenu_identique_camera_nvr_disque": true,
+      "consultation_de_la_derniere_image": true,
+      "contenu_consulte_identique": true,
+      "identite_lue_dans_l_image": true,
+      "image_recente": true,
+      "consultation_journalisee_par_le_nvr": true,
+      "acces_non_etiquetes": true,
+      "vlan80_sur_les_deux_uplinks": true,
+      "enregistrement_commute_sans_routage": true,
+      "consultation_routee_81_vers_80_par_dsw1": true,
+      "memes_connexions_aux_points": true
+    },
+    "images": [
+      {
+        "sequence": 1,
+        "produite": true,
+        "accusee": true,
+        "enregistree": true,
+        "sur_disque": true,
+        "meme_contenu": true
+      },
+      {
+        "sequence": 2,
+        "produite": true,
+        "accusee": true,
+        "enregistree": true,
+        "sur_disque": true,
+        "meme_contenu": true
+      },
+      {
+        "sequence": 3,
+        "produite": true,
+        "accusee": true,
+        "enregistree": true,
+        "sur_disque": true,
+        "meme_contenu": true
+      },
+      {
+        "sequence": 4,
+        "produite": true,
+        "accusee": true,
+        "enregistree": true,
+        "sur_disque": true,
+        "meme_contenu": true
+      },
+      {
+        "sequence": 5,
+        "produite": true,
+        "accusee": true,
+        "enregistree": true,
+        "sur_disque": true,
+        "meme_contenu": true
+      },
+      {
+        "sequence": 6,
+        "produite": true,
+        "accusee": true,
+        "enregistree": true,
+        "sur_disque": true,
+        "meme_contenu": true
+      },
+      {
+        "sequence": 7,
+        "produite": true,
+        "accusee": true,
+        "enregistree": true,
+        "sur_disque": true,
+        "meme_contenu": true
+      },
+      {
+        "sequence": 8,
+        "produite": true,
+        "accusee": true,
+        "enregistree": true,
+        "sur_disque": true,
+        "meme_contenu": true
+      }
+    ],
+    "derniere_sequence_enregistree": 8,
+    "consultation": {
+      "sequence": 8,
+      "sha256": "a0aec61eabc879910c915646fb532ebbcba687fa3d62183f752848c4f028652f",
+      "produit_a": "2026-12-05T18:13:32.445+00:00",
+      "enregistre_a": "2026-12-05T18:13:32.448+00:00",
+      "consulte_a": "2026-12-05T18:13:33.543+00:00",
+      "age_s": 1.098,
+      "seuil_s": 5.0
+    },
+    "delais_enregistrement_s": {
+      "1": 0.009,
+      "2": 0.011,
+      "3": 0.007,
+      "4": 0.003,
+      "5": 0.003,
+      "6": 0.004,
+      "7": 0.004,
+      "8": 0.003
+    },
+    "passages": [
+      {
+        "trajet": "enregistrement",
+        "passage": "CAM-ENTREE → SW-SEC",
+        "point": "P1",
+        "vlan": null,
+        "aller": true,
+        "retour": true,
+        "paquets_aller": 58,
+        "paquets_retour": 55
+      },
+      {
+        "trajet": "enregistrement",
+        "passage": "SW-SEC → DSW-1",
+        "point": "P3",
+        "vlan": 80,
+        "aller": true,
+        "retour": true,
+        "paquets_aller": 58,
+        "paquets_retour": 55
+      },
+      {
+        "trajet": "enregistrement",
+        "passage": "DSW-1 → SW-SRV",
+        "point": "P4",
+        "vlan": 80,
+        "aller": true,
+        "retour": true,
+        "paquets_aller": 58,
+        "paquets_retour": 55
+      },
+      {
+        "trajet": "enregistrement",
+        "passage": "SW-SRV → NVR",
+        "point": "P5",
+        "vlan": null,
+        "aller": true,
+        "retour": true,
+        "paquets_aller": 58,
+        "paquets_retour": 55
+      },
+      {
+        "trajet": "consultation",
+        "passage": "PC-SEC → SW-SEC",
+        "point": "P2",
+        "vlan": null,
+        "aller": true,
+        "retour": true,
+        "paquets_aller": 6,
+        "paquets_retour": 6
+      },
+      {
+        "trajet": "consultation",
+        "passage": "SW-SEC → DSW-1",
+        "point": "P3",
+        "vlan": 81,
+        "aller": true,
+        "retour": true,
+        "paquets_aller": 6,
+        "paquets_retour": 6
+      },
+      {
+        "trajet": "consultation",
+        "passage": "DSW-1 → SW-SRV",
+        "point": "P4",
+        "vlan": 80,
+        "aller": true,
+        "retour": true,
+        "paquets_aller": 6,
+        "paquets_retour": 6
+      },
+      {
+        "trajet": "consultation",
+        "passage": "SW-SRV → NVR",
+        "point": "P5",
+        "vlan": null,
+        "aller": true,
+        "retour": true,
+        "paquets_aller": 6,
+        "paquets_retour": 6
+      }
+    ],
+    "flux": {
+      "enregistrement": {
+        "P1": {
+          "aller": 58,
+          "retour": 55,
+          "syn_seqs": [
+            164427188,
+            605972574,
+            875243215,
+            2093195863,
+            2357223940,
+            2621984191,
+            3605261429,
+            4030896987
+          ],
+          "vlans_aller": [
+            null
+          ],
+          "vlans_retour": [
+            null
+          ],
+          "smacs_aller": [
+            "c2:5b:08:7d:e5:34"
+          ],
+          "ttls_aller": [
+            64
+          ],
+          "smacs_retour": [
+            "7e:72:54:f0:a7:58"
+          ],
+          "ttls_retour": [
+            64
+          ]
+        },
+        "P2": {
+          "aller": 0,
+          "retour": 0,
+          "syn_seqs": [],
+          "vlans_aller": [],
+          "vlans_retour": [],
+          "smacs_aller": [],
+          "ttls_aller": [],
+          "smacs_retour": [],
+          "ttls_retour": []
+        },
+        "P3": {
+          "aller": 58,
+          "retour": 55,
+          "syn_seqs": [
+            164427188,
+            605972574,
+            875243215,
+            2093195863,
+            2357223940,
+            2621984191,
+            3605261429,
+            4030896987
+          ],
+          "vlans_aller": [
+            80
+          ],
+          "vlans_retour": [
+            80
+          ],
+          "smacs_aller": [
+            "c2:5b:08:7d:e5:34"
+          ],
+          "ttls_aller": [
+            64
+          ],
+          "smacs_retour": [
+            "7e:72:54:f0:a7:58"
+          ],
+          "ttls_retour": [
+            64
+          ]
+        },
+        "P4": {
+          "aller": 58,
+          "retour": 55,
+          "syn_seqs": [
+            164427188,
+            605972574,
+            875243215,
+            2093195863,
+            2357223940,
+            2621984191,
+            3605261429,
+            4030896987
+          ],
+          "vlans_aller": [
+            80
+          ],
+          "vlans_retour": [
+            80
+          ],
+          "smacs_aller": [
+            "c2:5b:08:7d:e5:34"
+          ],
+          "ttls_aller": [
+            64
+          ],
+          "smacs_retour": [
+            "7e:72:54:f0:a7:58"
+          ],
+          "ttls_retour": [
+            64
+          ]
+        },
+        "P5": {
+          "aller": 58,
+          "retour": 55,
+          "syn_seqs": [
+            164427188,
+            605972574,
+            875243215,
+            2093195863,
+            2357223940,
+            2621984191,
+            3605261429,
+            4030896987
+          ],
+          "vlans_aller": [
+            null
+          ],
+          "vlans_retour": [
+            null
+          ],
+          "smacs_aller": [
+            "c2:5b:08:7d:e5:34"
+          ],
+          "ttls_aller": [
+            64
+          ],
+          "smacs_retour": [
+            "7e:72:54:f0:a7:58"
+          ],
+          "ttls_retour": [
+            64
+          ]
+        }
+      },
+      "consultation": {
+        "P1": {
+          "aller": 0,
+          "retour": 0,
+          "syn_seqs": [],
+          "vlans_aller": [],
+          "vlans_retour": [],
+          "smacs_aller": [],
+          "ttls_aller": [],
+          "smacs_retour": [],
+          "ttls_retour": []
+        },
+        "P2": {
+          "aller": 6,
+          "retour": 6,
+          "syn_seqs": [
+            2379972811
+          ],
+          "vlans_aller": [
+            null
+          ],
+          "vlans_retour": [
+            null
+          ],
+          "smacs_aller": [
+            "92:cc:31:45:4e:e8"
+          ],
+          "ttls_aller": [
+            64
+          ],
+          "smacs_retour": [
+            "16:b2:cd:d8:f4:23"
+          ],
+          "ttls_retour": [
+            63
+          ]
+        },
+        "P3": {
+          "aller": 6,
+          "retour": 6,
+          "syn_seqs": [
+            2379972811
+          ],
+          "vlans_aller": [
+            81
+          ],
+          "vlans_retour": [
+            81
+          ],
+          "smacs_aller": [
+            "92:cc:31:45:4e:e8"
+          ],
+          "ttls_aller": [
+            64
+          ],
+          "smacs_retour": [
+            "16:b2:cd:d8:f4:23"
+          ],
+          "ttls_retour": [
+            63
+          ]
+        },
+        "P4": {
+          "aller": 6,
+          "retour": 6,
+          "syn_seqs": [
+            2379972811
+          ],
+          "vlans_aller": [
+            80
+          ],
+          "vlans_retour": [
+            80
+          ],
+          "smacs_aller": [
+            "3a:6f:2e:5f:52:51"
+          ],
+          "ttls_aller": [
+            63
+          ],
+          "smacs_retour": [
+            "7e:72:54:f0:a7:58"
+          ],
+          "ttls_retour": [
+            64
+          ]
+        },
+        "P5": {
+          "aller": 6,
+          "retour": 6,
+          "syn_seqs": [
+            2379972811
+          ],
+          "vlans_aller": [
+            null
+          ],
+          "vlans_retour": [
+            null
+          ],
+          "smacs_aller": [
+            "3a:6f:2e:5f:52:51"
+          ],
+          "ttls_aller": [
+            63
+          ],
+          "smacs_retour": [
+            "7e:72:54:f0:a7:58"
+          ],
+          "ttls_retour": [
+            64
+          ]
+        }
+      }
+    },
+    "clean_after": true,
+    "ovs_pid_unchanged": true
+  }
+}

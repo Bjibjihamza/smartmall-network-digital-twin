@@ -83,6 +83,12 @@ l'émulateur partagent l'horloge de la machine, donc l'âge d'une image se calcu
 Les trois caméras passent par le même switch et les mêmes uplinks. Seule la vérification par caméra
 distingue « une caméra muette » de « toute la vidéo coupée ».
 
+**Premier essai :** CAM-ENTREE a été réalisée dans la VM sur les deux chemins principaux, avec une courte
+série d'images de test et un seuil de fraîcheur de 5 s choisi pour l'essai. Les deux essais ont réussi :
+images enregistrées sans trou ni altération, dernière image consultée depuis PC-SEC, identique, âgée de
+1,1 s ; enregistrement commuté et consultation routée par DSW-1 observés. Voir
+[`HEALTHY_OPERATION_TRIAL_CAM_ENTREE.md`](HEALTHY_OPERATION_TRIAL_CAM_ENTREE.md).
+
 ## 3. Barrière : badge local et commande distante
 
 **Équipements :**
