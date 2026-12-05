@@ -196,6 +196,9 @@
         G.callout["NVR"] = [-pos["NVR"].w / 2 / s - 10, 0, "end"];
         G.callout["PC-SEC"] = [-pos["PC-SEC"].w / 2 / s - 10, -26, "end"];
         G.callout["CAM-ENTREE"] = [-pos["CAM-ENTREE"].w / 2 / s - 10, 26, "end"];
+        // Parking replay: PC-SEC sits left of IOT-GW, so IOT-GW's and the barrier's callouts go down-left, stacked.
+        G.callout["IOT-GW@park"] = [-pos["IOT-GW"].w / 2 / s - 10, 80, "end"];
+        G.callout["DOOR-PARKING@park"] = [-pos["DOOR-PARKING"].w / 2 / s - 10, 40, "end"];
       }
       this.opLayer.innerHTML = (v.drawWith || window.SMPayment.draw)(v, G, s);
     },

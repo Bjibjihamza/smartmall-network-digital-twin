@@ -231,6 +231,66 @@ python scripts/build_recorded_camera.py --check
 |---|---|---|
 | ![](screens/14_camera_enregistree_routage.png) | ![](screens/15_camera_image_recue.png) | ![](screens/16_preuve_empreintes.png) |
 
+## Opération : rejouer l'essai barrière enregistré
+
+La fiche de la barrière **DOOR-PARKING** (objet local à IOT-GW) porte le bouton « Rejouer l'essai barrière
+enregistré ». Il rejoue l'essai 1 du premier essai de la barrière, validé dans la VM le 5 décembre 2026
+(commit `12d4c53`, [compte rendu](../../docs/enterprise_study/HEALTHY_OPERATION_TRIAL_PARKING.md)), avec sa
+vraie commande `CMD-PCSEC-20261205T214211652`. Même contrôleur, mêmes rythmes de lecture et même fenêtre de
+preuve que les autres rejeux ; le bandeau indique « Essai barrière enregistré · essai réel · commit 12d4c53 ».
+
+**Cinq étapes pour les trois cas**, chacune avec sa preuve :
+
+| Étape | Ce que montre le rejeu | Preuve ouverte |
+|---|---|---|
+| 1. Réseau coupé : PC-SEC ne joint plus IOT-GW | uplink SW-IOT barré en rouge ; tentative de PC-SEC arrêtée à DSW-1, qui répond « hôte injoignable » | déroulement (coupure, `NO-CARRIER`) ; tests de joignabilité de PC-SEC ; captures P1 et P2 ; P3 : aucun paquet |
+| 2. Badge autorisé : ouverture locale | badge → IOT-GW → barrière, capteur « ouverte » puis « fermée », sur les liaisons locales (en vert) ; rétablissement | journal local d'IOT-GW ; P4 : seuls les rapports périodiques ; position connue de PC-SEC en fin de coupure |
+| 3. Badge refusé : la barrière reste fermée | relevé du capteur, badge `BADGE-9999` refusé, aucun ordre, capteur toujours « fermée » | journal local d'IOT-GW |
+| 4. Commande distante : « Commande reçue » | commande routée 81 → 70, accusé au même numéro ; PC-SEC affiche « Commande reçue » | journaux de PC-SEC et d'IOT-GW ; captures P1 à P4 (commande, puis accusé) |
+| 5. « Ouverture confirmée par le capteur » | ordre local, capteur « ouverte », position renvoyée au même numéro ; PC-SEC affiche « Ouverture confirmée par le capteur » | journaux ; captures P4 à P1 (accusé puis position) ; un rapport périodique routé ; position connue en fin d'essai |
+
+**Position connue sur PC-SEC.** Son étiquette donne la dernière position reçue par le retour périodique et
+son âge, lus dans les journaux à l'heure de chaque événement. Au-delà du seuil de l'essai (2,5 s), elle est
+marquée « périmée » en rouge. Pendant la coupure, plus aucun rapport n'arrive : elle devient périmée dès le
+premier retour de PC-SEC (3,7 s) et le reste jusqu'au rétablissement (13,0 s relevés en fin de coupure).
+Elle est de nouveau à jour avant la commande (1,5 s).
+
+**Statut de PC-SEC pendant la commande :** « Commande envoyée », puis « Commande reçue » à l'arrivée de
+l'accusé, puis « Ouverture confirmée par le capteur » à l'arrivée de la position. Les étiquettes de message
+portent le numéro de la commande et le point de capture qui les a vues, par exemple « P3 observé · 802.1Q
+vlan 70 · ttl 63 ».
+
+**Hors ligne :** [`recorded_parking.js`](recorded_parking.js) est généré par
+[`scripts/build_recorded_parking.py`](../../scripts/build_recorded_parking.py) depuis
+`data/validation/enterprise_parking_trial/20261205T214142Z/trial1/`. Les trois journaux y sont recopiés
+tels quels, et leurs extraits s'affichent ligne pour ligne comme dans les fichiers. Les lignes de capture
+réunissent l'en-tête d'un paquet, ses adresses et le message JSON qu'il porte ; pour UDP 7001, le décodage
+« rx » (AFS) de tcpdump est retiré.
+
+```powershell
+python scripts/build_recorded_parking.py --check
+```
+
+**Vérifications :**
+- [`tests/test_recorded_parking_viewer.py`](../../tests/test_recorded_parking_viewer.py) : fichier embarqué à
+  jour ; journaux identiques aux fichiers ; coupure vue aux quatre points ; commande, accusé et position au
+  même numéro et dans cet ordre à chaque point ; routage par DSW-1 ; extraits identiques aux captures ;
+  aucune donnée privée ;
+- [`tests/js/enterprise_parking.test.js`](../../tests/js/enterprise_parking.test.js) : trois cas dans l'ordre,
+  liaisons locales seulement pour les objets locaux, 5 étapes et leurs preuves, extraits de journaux
+  inchangés, position périmée pendant la coupure, « Commande reçue » avant « Ouverture confirmée par le
+  capteur », dessin de la coupure ;
+- dans le navigateur, à 1280 × 720, en vues 3D, 2D et côte à côte : à la fin de chaque étape et à cinq
+  instants en cours de passage, mêmes messages, mêmes états et même nombre de tracés dans les deux vues ;
+- hors ligne : la capture ci-dessous a été enregistrée depuis `file://`, réseau coupé, sans serveur ni VM,
+  avec de vrais clics et sans erreur.
+
+![Rejeu de l'essai barrière enregistré : trois cas en cinq étapes et leurs preuves, hors ligne à 1280 × 720](screens/17_barriere_enregistree.webp)
+
+| Étape 1 : coupure, position périmée | Étape 4 : « Commande reçue » | Étape 5 : « Ouverture confirmée par le capteur » | Preuve de l'étape 1 |
+|---|---|---|---|
+| ![](screens/17_barriere_coupure.png) | ![](screens/18_barriere_commande_recue.png) | ![](screens/19_barriere_ouverture_confirmee.png) | ![](screens/20_preuve_coupure.png) |
+
 ## Fidélité au périmètre (vérifiée par les tests)
 
 [`tests/js/enterprise_inventory.test.js`](../../tests/js/enterprise_inventory.test.js) vérifie :
@@ -273,6 +333,8 @@ sont nommés par rôle : `ACC-<hôte>`, `UP1-<switch>` et `UP2-<switch>`, `TRUNK
 | [`payment.js`](payment.js) | Paiement test et rejeu enregistré : événements, étapes de lecture et preuves, états de la caisse et du service, dessin commun aux deux vues |
 | [`recorded_payment.js`](recorded_payment.js) | Extraits des preuves de l'essai 1 (commit `2471f77`), générés, pour le rejeu hors ligne |
 | [`camera.js`](camera.js) | Rejeu de l'essai caméra : événements, étapes de lecture et preuves, états de la caméra, du NVR et de PC-SEC, SHA-256 des copies |
+| [`parking.js`](parking.js) | Rejeu de l'essai barrière : événements des trois cas, étapes de lecture et preuves, états de PC-SEC (position connue et son âge), d'IOT-GW et de la barrière, coupure |
+| [`recorded_parking.js`](recorded_parking.js) | Journaux et extraits de capture de l'essai barrière 1 (commit `12d4c53`), générés, pour le rejeu hors ligne |
 | [`recorded_camera.js`](recorded_camera.js) | Extraits des preuves et copies de l'image 008 de l'essai caméra 1 (commit `67fe39d`), générés, pour le rejeu hors ligne |
 | [`index.html`](index.html), [`style.css`](style.css) | Page et styles, lisibles au projecteur |
 | [`screens/`](screens/) | Captures en 1920×1080 et 1280×720, et comparaisons avant / après dans [`screens/avant_apres/`](screens/avant_apres/) |

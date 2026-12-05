@@ -3,7 +3,7 @@
  */
 (function () {
   "use strict";
-  const I = window.SMInventory, M = window.SMMall, NET = window.SMNet, PAY = window.SMPayment, CAMR = window.SMCamera;
+  const I = window.SMInventory, M = window.SMMall, NET = window.SMNet, PAY = window.SMPayment, CAMR = window.SMCamera, PARK = window.SMParking;
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const AREA = Object.fromEntries(I.AREAS.map((a) => [a.id, a]));
@@ -100,11 +100,11 @@
     const conn = I.connection(e.id).map((c) =>
       `<li class="c-${c.kind}"><span class="lk" data-goto="${c.link}">${esc(I.LINK_LABEL[c.kind])}</span> vers ${idLink(c.peer)}</li>`).join("");
     box.innerHTML = `<div class="kind">${esc(I.KIND_LABEL[e.kind])}</div><h2>${esc(e.label)}</h2><div class="eid">${esc(e.id)}</div>
-      ${e.id === PAY.POS ? opButtons() : e.id === CAM_ID ? camButtons() : ""}
+      ${e.id === PAY.POS ? opButtons() : e.id === CAM_ID ? camButtons() : e.id === DOOR_ID ? parkButtons() : ""}
       <table>${rows}</table><h3>Raccordement</h3><ul class="conn">${conn}</ul>${navButtons()}`;
   }
   function opButtons() {
-    const open = op.sim && op.mode !== "cam" ? (op.rec ? "rec" : "sim") : "";
+    const open = op.sim && (op.mode === "rec" || op.mode === "sim") ? op.mode : "";
     const tag = (m) => (open === m ? ` <em>· ouvert</em>` : "");
     return `<div class="opact">
       ${REC ? `<button class="opbtn rec ${open === "rec" ? "on" : ""}" data-op="rec">▶ Rejouer le paiement enregistré${tag("rec")}</button>
@@ -119,6 +119,14 @@
       <button class="opbtn rec ${open ? "on" : ""}" data-op="cam">▶ Rejouer l'essai caméra enregistré${open ? ` <em>· ouvert</em>` : ""}</button>
         <small>Essai réel validé dans la VM le ${esc(RCAM.date)} (commit ${esc(RCAM.commit)}) : image ${String(RCAM.sequence).padStart(3, "0")}
         enregistrée par le NVR puis consultée depuis PC-SEC, preuves consultables à chaque étape</small></div>`;
+  }
+  function parkButtons() {
+    if (!RPARK) return "";
+    const open = op.sim && op.mode === "park";
+    return `<div class="opact">
+      <button class="opbtn rec ${open ? "on" : ""}" data-op="park">▶ Rejouer l'essai barrière enregistré${open ? ` <em>· ouvert</em>` : ""}</button>
+        <small>Essai réel validé dans la VM le ${esc(RPARK.date)} (commit ${esc(RPARK.commit)}) : badge réseau coupé, badge refusé,
+        commande distante depuis PC-SEC ; preuves consultables à chaque étape</small></div>`;
   }
   function navButtons() {
     return `<div class="navb"><button data-mode="3d" class="${st.mode === "3d" ? "on" : ""}">Où est-il ? (bâtiment)</button>` +
@@ -155,17 +163,20 @@
   //   "rec": "Rejouer le paiement enregistré", trial 1 of commit 2471f77 replayed from its embedded evidence,
   //          in four reading steps, each with its proof. Animation pace is a reading choice, never a timing.
   //   "cam": "Rejouer l'essai caméra enregistré", the camera trial of commit 67fe39d (camera.js), same controller.
-  const REC = window.SMRecordedPayment || null, RCAM = window.SMRecordedCamera || null;
+  //   "park": "Rejouer l'essai barrière enregistré", the parking trial of commit 12d4c53 (parking.js), same controller.
+  const REC = window.SMRecordedPayment || null, RCAM = window.SMRecordedCamera || null, RPARK = window.SMRecordedParking || null;
+  const DOOR_ID = PARK ? PARK.DOOR : "DOOR-PARKING";
+  const PARK_VIEW = [2, -1, 68, 51];                 // building framing: security post, IoT room, server room and parking
   const CAM_ID = CAMR ? CAMR.CAMERA : "CAM-ENTREE";
   const op = { mode: "sim", sim: null, rec: null, k: 0, t: 0, playing: false, timer: null, last: 0,
                pace: "pas", proof: -1, shownKey: "" };
   const OP_VIEW = [7, -11, 86, 14];                  // building framing: POS-A to the simulated Internet
   const CAM_VIEW = [10, -2, 71, 38];                 // building framing: entrance, security post and server room
-  const opMod = () => (op.mode === "cam" ? CAMR : PAY);
-  const opOwner = () => (op.mode === "cam" ? CAM_ID : PAY.POS);
-  const opPaths = () => (op.mode === "cam" ? op.rec.paths : [PAY.PATH]);
-  const opNodes = () => (op.mode === "cam" ? op.rec.nodes : PAY.PATH);
-  const opView = () => (op.mode === "cam" ? CAM_VIEW : OP_VIEW);
+  const opMod = () => (op.mode === "cam" ? CAMR : op.mode === "park" ? PARK : PAY);
+  const opOwner = () => (op.mode === "cam" ? CAM_ID : op.mode === "park" ? DOOR_ID : PAY.POS);
+  const opPaths = () => (op.mode === "cam" || op.mode === "park" ? op.rec.paths : [PAY.PATH]);
+  const opNodes = () => (op.mode === "cam" || op.mode === "park" ? op.rec.nodes : PAY.PATH);
+  const opView = () => (op.mode === "cam" ? CAM_VIEW : op.mode === "park" ? PARK_VIEW : OP_VIEW);
   const HOP_MS = 1400, DWELL_MS = 2600;
   const PACES = { pas: { name: "Pas à pas", f: 1, stop: true }, lent: { name: "Lent", f: 1.8, stop: false }, normal: { name: "Continu", f: 1, stop: false } };
   const MILESTONES = [["start", "Demande créée"], ["aller", "Aller"], ["accept", "Acceptée par le service"], ["retour", "Retour"], ["confirm", "Confirmée à la caisse"]];
@@ -175,11 +186,12 @@
   function startPayment() { openOp("sim"); }
   function startRecorded() { if (REC) openOp("rec"); }
   function startCamera() { if (RCAM && CAMR) openOp("cam"); }
+  function startParking() { if (RPARK && PARK) openOp("park"); }
   function openOp(mode) {
     pause();
     op.mode = mode; op.proof = -1;
     st.parcours = null; st.sel = opOwner();
-    op.rec = mode === "rec" ? PAY.buildRecorded(REC) : mode === "cam" ? CAMR.buildRecorded(RCAM) : null;
+    op.rec = mode === "rec" ? PAY.buildRecorded(REC) : mode === "cam" ? CAMR.buildRecorded(RCAM) : mode === "park" ? PARK.buildRecorded(RPARK) : null;
     op.sim = op.rec ? op.rec.sim : PAY.build(PAY.newRef());
     op.k = 0; op.t = 0;
     if (st.mode !== "2d") M.zoomRect(opView(), true);
@@ -455,6 +467,7 @@
       if (a === "start") startPayment();
       else if (a === "rec") startRecorded();
       else if (a === "cam") startCamera();
+      else if (a === "park") startParking();
       else if (a === "close") stopPayment();
       else if (a === "toggle") op.playing ? pause() : play();
       else if (a === "next") opNext();
@@ -513,5 +526,5 @@
     render();
   }
   window.addEventListener("DOMContentLoaded", start);
-  window.SMApp = { st, op, select, startRoute, goStep, goGeneral, setMode, startPayment, startRecorded, startCamera, stopPayment, play, pause, opNext, opReplay, opGoStep, setPace, openProof, closeProof, opState };
+  window.SMApp = { st, op, select, startRoute, goStep, goGeneral, setMode, startPayment, startRecorded, startCamera, startParking, stopPayment, play, pause, opNext, opReplay, opGoStep, setPace, openProof, closeProof, opState };
 })();

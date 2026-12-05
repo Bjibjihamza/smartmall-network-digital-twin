@@ -358,3 +358,15 @@ body.operating[data-mode="duo"] .p2d .cap { display: none; }
 #proof .phash code { font: 13px Consolas, "Cascadia Mono", monospace; overflow-wrap: anywhere; }
 .oppill.cdev.legend text { font-size: 13.5px; font-weight: 700; }
 .oppill.cdev.legend text.st-idle { fill: #868e96; } .oppill.cdev.legend text.st-waiting { fill: #a35f00; } .oppill.cdev.legend text.st-done { fill: #2b8a3e; }
+
+/* ---------------------------------------------------------------- recorded parking trial (commit 12d4c53) */
+.optrail.local, .ophop.local { stroke: #2b8a3e; } .opchev.local { stroke: #2b8a3e; }
+.opmark.local circle { fill: #2b8a3e; }
+.oppill.msg.local rect { stroke: #2b8a3e; fill: #ebfbee; } .oppill.msg.local text { fill: #1e6b30; }
+.oppill.msg.local text.obs { fill: #1e6b30; font-weight: 700; }
+.oppill text.stale { fill: #c92a2a; font-weight: 800; } .oppill text.fresh { fill: #2b8a3e; font-weight: 700; }
+.oppill.cdev.ko rect { stroke: #e03131; fill: #fff5f5; stroke-width: 3; } .oppill.cdev.ko text.big { fill: #c92a2a; }
+.oppill.cdev.legend text.st-ko { fill: #c92a2a; }
+.opcut { fill: none; stroke: #e03131; stroke-width: 7; stroke-dasharray: 6 6; vector-effect: non-scaling-stroke; opacity: .9; pointer-events: none; }
+.opcutx { pointer-events: none; } .opcutx circle { fill: #e03131; stroke: #fff; stroke-width: 3; } .opcutx path { stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+.oppill.cutpill rect { stroke: #e03131; fill: #fff5f5; } .oppill.cutpill text.cutl { fill: #c92a2a; font-weight: 800; }

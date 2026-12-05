@@ -679,10 +679,20 @@
       if (!this.opLayer) return;
       if (!v || !window.SMPayment) { this.opLayer.innerHTML = ""; return; }
       const G = {
-        hop: (a, b, dir) => route(I.get(a), I.get(b), dir === "aller" ? 1.3 : 1.9),
+        hop: (a, b, dir) => {
+          const l = I.linkBetween(a, b);
+          if (l && l.kind === "local") {                             // local to IOT-GW: along the drawn arc, no cable tray
+            const A = topOf(I.get(a)), B = topOf(I.get(b)), [x1, y1] = P(A[0], A[1], A[2]), [x2, y2] = P(B[0], B[1], B[2]);
+            const mx = (x1 + x2) / 2, my = Math.min(y1, y2) - 40, out = [];
+            for (let i = 0; i <= 16; i++) { const u = i / 16, w = 1 - u; out.push([w * w * x1 + 2 * w * u * mx + u * u * x2, w * w * y1 + 2 * w * u * my + u * u * y2]); }
+            return out;
+          }
+          return route(I.get(a), I.get(b), dir === "aller" ? 1.3 : 1.9);
+        },
         anchor: (id) => { const t = topOf(I.get(id)); return P(t[0], t[1], t[2]); },
         callout: { "POS-A": [0, -34, "middle"], "SRV-EXTERNAL": [40, 30, "end"],
-                   "CAM-ENTREE": [0, 30, "middle"], "NVR": [0, 34, "middle"], "PC-SEC": [-40, -62, "start"] },
+                   "CAM-ENTREE": [0, 30, "middle"], "NVR": [0, 34, "middle"], "PC-SEC": [-40, -62, "start"],
+                   "IOT-GW@park": [30, -64, "start"], "PC-SEC@park": [40, 62, "start"], "DOOR-PARKING@park": [0, 40, "middle"] },
       };
       const r = this.svg.getBoundingClientRect();
       // Narrow pane (side by side): the camera replay groups its device statuses in the bottom-left corner.

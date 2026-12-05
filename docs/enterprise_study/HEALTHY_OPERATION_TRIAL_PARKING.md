@@ -179,7 +179,7 @@ sans root.
 
 ## Suite
 
-- Rejouer cet essai dans l'interface, après validation, comme le paiement et la caméra.
+- Fait : l'essai 1 se rejoue depuis la fiche de la barrière, hors ligne, avec ses preuves ; la position connue sur PC-SEC y apparaît périmée pendant la coupure ([`viewer/enterprise/README.md`](../../viewer/enterprise/README.md), « Rejouer l'essai barrière enregistré »).
 - Trancher O-03 et Q-24 : format des messages, délai d'ouverture attendu, période du retour de position.
   L'essai fournit une forme qui fonctionne et sépare bien réception de la commande et confirmation.
 - Ajouter les cas de panne locale : accusé sans changement du capteur (barrière bloquée), capteur muet.
