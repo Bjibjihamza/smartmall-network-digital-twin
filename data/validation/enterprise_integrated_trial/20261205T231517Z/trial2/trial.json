@@ -1,0 +1,812 @@
+{
+  "reference_paiement": "TX-POSA-INT-20261205T231543-687B7A",
+  "images": 30,
+  "intervalle_images_s": 0.5,
+  "depart_s": {
+    "wifi": 1.0,
+    "consultation": 4.0,
+    "commande": 4.5,
+    "paiement": 5.0
+  },
+  "nat": {
+    "sources": [
+      "10.20.31.0/28",
+      "10.20.32.0/28",
+      "10.20.50.0/24",
+      "10.20.55.0/27"
+    ],
+    "en_plus": [
+      "10.20.60.11/32"
+    ],
+    "vers": "198.51.100.2"
+  },
+  "divergences": {
+    "releve": [
+      {
+        "sujet": "adressage",
+        "objet": "DSW-1:d1-gi01",
+        "identique": true,
+        "par_essai": {
+          "paiement": [
+            "10.255.0.2/30"
+          ],
+          "wifi": [
+            "10.255.0.2/30"
+          ]
+        }
+      },
+      {
+        "sujet": "adressage",
+        "objet": "DSW-1:d1-svi81",
+        "identique": true,
+        "par_essai": {
+          "camera": [
+            "10.20.81.2/27",
+            "10.20.81.1/27"
+          ],
+          "parking": [
+            "10.20.81.2/27",
+            "10.20.81.1/27"
+          ]
+        }
+      },
+      {
+        "sujet": "adressage",
+        "objet": "PC-SEC:pcsec-eth0",
+        "identique": true,
+        "par_essai": {
+          "camera": [
+            "10.20.81.10/27"
+          ],
+          "parking": [
+            "10.20.81.10/27"
+          ]
+        }
+      },
+      {
+        "sujet": "adressage",
+        "objet": "R-EDGE:re-gi01",
+        "identique": true,
+        "par_essai": {
+          "paiement": [
+            "10.255.0.1/30"
+          ],
+          "wifi": [
+            "10.255.0.1/30"
+          ]
+        }
+      },
+      {
+        "sujet": "adressage",
+        "objet": "R-EDGE:re-wan",
+        "identique": true,
+        "par_essai": {
+          "paiement": [
+            "198.51.100.2/30"
+          ],
+          "wifi": [
+            "198.51.100.2/30"
+          ]
+        }
+      },
+      {
+        "sujet": "adressage",
+        "objet": "R-ISP:isp-cust",
+        "identique": true,
+        "par_essai": {
+          "paiement": [
+            "198.51.100.1/30"
+          ],
+          "wifi": [
+            "198.51.100.1/30"
+          ]
+        }
+      },
+      {
+        "sujet": "adressage",
+        "objet": "R-ISP:isp-srv",
+        "identique": true,
+        "par_essai": {
+          "paiement": [
+            "203.0.113.1/24"
+          ],
+          "wifi": [
+            "203.0.113.1/24"
+          ]
+        }
+      },
+      {
+        "sujet": "adressage",
+        "objet": "SRV-EXTERNAL:srv-eth0",
+        "identique": true,
+        "par_essai": {
+          "paiement": [
+            "203.0.113.10/24"
+          ],
+          "wifi": [
+            "203.0.113.10/24"
+          ]
+        }
+      },
+      {
+        "sujet": "routage",
+        "objet": "DSW-1 : SVI construites",
+        "par_essai": {
+          "paiement": [
+            "d1-svi31"
+          ],
+          "camera": [
+            "d1-svi80",
+            "d1-svi81"
+          ],
+          "parking": [
+            "d1-svi70",
+            "d1-svi81"
+          ],
+          "wifi": [
+            "d1-svi50",
+            "d1-svi55",
+            "d1-svi60"
+          ]
+        }
+      },
+      {
+        "sujet": "routage",
+        "objet": "DSW-1 : route par défaut vers R-EDGE",
+        "par_essai": {
+          "paiement": [
+            "default via 10.255.0.1"
+          ],
+          "camera": [],
+          "parking": [],
+          "wifi": [
+            "default via 10.255.0.1"
+          ]
+        }
+      },
+      {
+        "sujet": "NAT",
+        "objet": "R-EDGE : sources traduites",
+        "par_essai": {
+          "paiement": [
+            "10.20.31.0/28",
+            "10.20.32.0/28",
+            "10.20.50.0/24",
+            "10.20.55.0/27"
+          ],
+          "camera": [],
+          "parking": [],
+          "wifi": [
+            "10.20.31.0/28",
+            "10.20.32.0/28",
+            "10.20.50.0/24",
+            "10.20.55.0/27",
+            "10.20.60.11/32"
+          ]
+        }
+      },
+      {
+        "sujet": "filtrage",
+        "objet": "DSW-1 : règles d'accès",
+        "par_essai": {
+          "paiement": 0,
+          "camera": 0,
+          "parking": 0,
+          "wifi": 13
+        }
+      },
+      {
+        "sujet": "commutation",
+        "objet": "trunks des uplinks",
+        "par_essai": {
+          "paiement": {
+            "SW-COM-N": [
+              "999,31"
+            ],
+            "DSW-1": [
+              "999,31"
+            ]
+          },
+          "camera": {
+            "SW-SEC": [
+              "999,80,81"
+            ],
+            "DSW-1": [
+              "999,80",
+              "999,80,81"
+            ],
+            "SW-SRV": [
+              "999,80"
+            ]
+          },
+          "parking": {
+            "SW-SEC": [
+              "999,80,81"
+            ],
+            "DSW-1": [
+              "999,70",
+              "999,80,81"
+            ],
+            "SW-IOT": [
+              "999,70"
+            ]
+          },
+          "wifi": {
+            "SW-WIFI": [
+              "999,50"
+            ],
+            "DSW-1": [
+              "999,50",
+              "999,55",
+              "999,60"
+            ],
+            "SW-ADM": [
+              "999,55"
+            ],
+            "SW-SRV": [
+              "999,60"
+            ]
+          }
+        }
+      },
+      {
+        "sujet": "commutation",
+        "objet": "même nom de port, raccordement différent",
+        "par_essai": {
+          "ssrv-p1": {
+            "camera": "SW-SRV → NVR",
+            "wifi": "SW-SRV → SRV-INFRA"
+          }
+        }
+      },
+      {
+        "sujet": "services",
+        "objet": "SRV-EXTERNAL 203.0.113.10:80",
+        "par_essai": {
+          "paiement": "POST /paiement (port 80)",
+          "wifi": "GET / (port 80) et DNS 53"
+        }
+      },
+      {
+        "sujet": "IPv6",
+        "objet": "désactivé sur les interfaces de l'essai",
+        "par_essai": {
+          "paiement": false,
+          "camera": false,
+          "parking": true,
+          "wifi": true
+        }
+      }
+    ]
+  },
+  "started_utc": "2026-12-05T23:15:43+00:00",
+  "preflight": {
+    "tools": {
+      "ip": "/usr/sbin/ip",
+      "ovs-vsctl": "/usr/bin/ovs-vsctl",
+      "tcpdump": "/usr/bin/tcpdump",
+      "python3": "/usr/bin/python3",
+      "ss": "/usr/bin/ss",
+      "ping": "/usr/bin/ping",
+      "iptables": "/usr/sbin/iptables",
+      "dnsmasq": "/usr/sbin/dnsmasq",
+      "busybox": "/usr/bin/busybox",
+      "dig": "/usr/bin/dig"
+    },
+    "euid": 0,
+    "ovs_pid": "1771",
+    "kernel": "7.0.0-44-generic",
+    "ovs": true,
+    "udhcpc": true,
+    "missing": [],
+    "ok": true
+  },
+  "clean_before": {
+    "netns": [],
+    "bridges": [],
+    "links": [],
+    "processes": [],
+    "etc_netns": []
+  },
+  "ovs_show": "1a7f3545-f738-4e3d-8764-b771671dfcfe\n    Bridge smi-apga\n        fail_mode: standalone\n        Port apga-p1\n            Interface apga-p1\n        Port apga-up\n            Interface apga-up\n        Port smi-apga\n            Interface smi-apga\n                type: internal\n    Bridge smi-swcomn\n        fail_mode: standalone\n        Port swn-p1\n            tag: 31\n            Interface swn-p1\n        Port swn-up1\n            tag: 999\n            trunks: [31, 999]\n            Interface swn-up1\n        Port smi-swcomn\n            Interface smi-swcomn\n                type: internal\n    Bridge smi-swadm\n        fail_mode: standalone\n        Port smi-swadm\n            Interface smi-swadm\n                type: internal\n        Port sadm-p1\n            tag: 55\n            Interface sadm-p1\n        Port sadm-up1\n            tag: 999\n            trunks: [55, 999]\n            Interface sadm-up1\n    Bridge smi-apst\n        fail_mode: standalone\n        Port smi-apst\n            Interface smi-apst\n                type: internal\n        Port apst-up\n            Interface apst-up\n        Port apst-p1\n            Interface apst-p1\n    Bridge smi-swwifi\n        fail_mode: standalone\n        Port smi-swwifi\n            Interface smi-swwifi\n                type: internal\n        Port swwf-up1\n            tag: 999\n            trunks: [50, 999]\n            Interface swwf-up1\n        Port swwf-p1\n            tag: 50\n            Interface swwf-p1\n    Bridge smi-swiot\n        fail_mode: standalone\n        Port siot-p1\n            tag: 70\n            Interface siot-p1\n        Port siot-up1\n            tag: 999\n            trunks: [70, 999]\n            Interface siot-up1\n        Port smi-swiot\n            Interface smi-swiot\n                type: internal\n    Bridge smi-dsw1\n        fail_mode: standalone\n        Port d1-svi50b\n            tag: 50\n            Interface d1-svi50b\n        Port d1-dn1\n            tag: 999\n            trunks: [31, 999]\n            Interface d1-dn1\n        Port d1-dwifi\n            tag: 999\n            trunks: [50, 999]\n            Interface d1-dwifi\n        Port d1-svi80b\n            tag: 80\n            Interface d1-svi80b\n        Port d1-svi55b\n            tag: 55\n            Interface d1-svi55b\n        Port d1-diot\n            tag: 999\n            trunks: [70, 999]\n            Interface d1-diot\n        Port smi-dsw1\n            Interface smi-dsw1\n                type: internal\n        Port d1-svi31b\n            tag: 31\n            Interface d1-svi31b\n        Port d1-dsec\n            tag: 999\n            trunks: [80, 81, 999]\n            Interface d1-dsec\n        Port d1-svi60b\n            tag: 60\n            Interface d1-svi60b\n        Port d1-dadm\n            tag: 999\n            trunks: [55, 999]\n            Interface d1-dadm\n        Port d1-dsrv\n            tag: 999\n            trunks: [60, 80, 999]\n            Interface d1-dsrv\n        Port d1-svi81b\n            tag: 81\n            Interface d1-svi81b\n        Port d1-svi70b\n            tag: 70\n            Interface d1-svi70b\n    Bridge smi-swsec\n        fail_mode: standalone\n        Port ssec-p1\n            tag: 80\n            Interface ssec-p1\n        Port ssec-up1\n            tag: 999\n            trunks: [80, 81, 999]\n            Interface ssec-up1\n        Port smi-swsec\n            Interface smi-swsec\n                type: internal\n        Port ssec-p2\n            tag: 81\n            Interface ssec-p2\n    Bridge smi-swsrv\n        fail_mode: standalone\n        Port ssrv-p1\n            tag: 60\n            Interface ssrv-p1\n        Port ssrv-p3\n            tag: 80\n            Interface ssrv-p3\n        Port ssrv-p2\n            tag: 60\n            Interface ssrv-p2\n        Port smi-swsrv\n            Interface smi-swsrv\n                type: internal\n        Port ssrv-up1\n            tag: 999\n            trunks: [60, 80, 999]\n            Interface ssrv-up1\n    ovs_version: \"3.7.1\"\n",
+  "acl_dsw1": "-P INPUT ACCEPT\n-P FORWARD ACCEPT\n-P OUTPUT ACCEPT\n-N ACL_GUEST_IN\n-N ACL_STAFF_IN\n-A FORWARD -i d1-svi50 -j ACL_GUEST_IN\n-A FORWARD -i d1-svi55 -j ACL_STAFF_IN\n-A ACL_GUEST_IN -d 10.20.60.11/32 -p udp -m udp --dport 67 -m comment --comment GUEST-05-permit-dhcp-srv-infra -j ACCEPT\n-A ACL_GUEST_IN -d 10.0.0.0/8 -m comment --comment GUEST-10-deny-reseaux-internes -j REJECT --reject-with icmp-admin-prohibited\n-A ACL_GUEST_IN -m comment --comment GUEST-20-permit-exterieur -j ACCEPT\n-A ACL_STAFF_IN -d 10.20.60.11/32 -p udp -m udp --dport 67 -m comment --comment STAFF-05-permit-dhcp-srv-infra -j ACCEPT\n-A ACL_STAFF_IN -d 10.20.60.11/32 -p udp -m udp --dport 53 -m comment --comment STAFF-10-permit-dns-srv-infra-udp -j ACCEPT\n-A ACL_STAFF_IN -d 10.20.60.11/32 -p tcp -m tcp --dport 53 -m comment --comment STAFF-11-permit-dns-srv-infra-tcp -j ACCEPT\n-A ACL_STAFF_IN -d 10.20.60.10/32 -p tcp -m tcp --dport 80 -m comment --comment STAFF-20-permit-intranet-srv-app -j ACCEPT\n-A ACL_STAFF_IN -d 10.0.0.0/8 -m comment --comment STAFF-30-deny-autres-internes -j REJECT --reject-with icmp-admin-prohibited\n-A ACL_STAFF_IN -m comment --comment STAFF-40-permit-web-exterieur -j ACCEPT\n",
+  "nat_r_edge": "-P POSTROUTING ACCEPT\n-A POSTROUTING -s 10.20.31.0/28 -o re-wan -j SNAT --to-source 198.51.100.2\n-A POSTROUTING -s 10.20.32.0/28 -o re-wan -j SNAT --to-source 198.51.100.2\n-A POSTROUTING -s 10.20.50.0/24 -o re-wan -j SNAT --to-source 198.51.100.2\n-A POSTROUTING -s 10.20.55.0/27 -o re-wan -j SNAT --to-source 198.51.100.2\n-A POSTROUTING -s 10.20.60.11/32 -o re-wan -j SNAT --to-source 198.51.100.2\n",
+  "routes_dsw1": "default via 10.255.0.1 dev d1-gi01 \n10.20.31.0/28 dev d1-svi31 proto kernel scope link src 10.20.31.2 \n10.20.50.0/24 dev d1-svi50 proto kernel scope link src 10.20.50.2 \n10.20.55.0/27 dev d1-svi55 proto kernel scope link src 10.20.55.2 \n10.20.60.0/27 dev d1-svi60 proto kernel scope link src 10.20.60.2 \n10.20.70.0/27 dev d1-svi70 proto kernel scope link src 10.20.70.2 \n10.20.80.0/27 dev d1-svi80 proto kernel scope link src 10.20.80.2 \n10.20.81.0/27 dev d1-svi81 proto kernel scope link src 10.20.81.2 \n10.255.0.0/30 dev d1-gi01 proto kernel scope link src 10.255.0.2 \n",
+  "services_prets": {
+    "nvr:8080": true,
+    "srv-external:80": true,
+    "srv-external:53": true,
+    "srv-app:80": true,
+    "srv-infra:53": true,
+    "srv-infra:67": true,
+    "dsw-1:67": true,
+    "iot-gw:7000": true,
+    "pc-sec:7001": true
+  },
+  "consultation_exit": 0,
+  "paiement_exit": 0,
+  "commande_exit": 0,
+  "camera_exit": 0,
+  "erreurs": [],
+  "clean_after": {
+    "netns": [],
+    "bridges": [],
+    "links": [],
+    "processes": [],
+    "etc_netns": []
+  },
+  "ovs_pid_after": "1771",
+  "finished_utc": "2026-12-05T23:16:08+00:00",
+  "result": {
+    "ok": true,
+    "usages": {
+      "paiement": {
+        "ok": true,
+        "checks": {
+          "till_sent_ref": true,
+          "service_logged_ref": true,
+          "service_accepted_same_ref": true,
+          "service_saw_nat_source": true,
+          "till_confirmed_after_check": true,
+          "vlan31_on_trunk": true,
+          "untagged_on_access": true,
+          "nat_translation": true
+        },
+        "passages": [
+          {
+            "passage": "POS-A → SW-COM-N",
+            "point": "P1",
+            "aller": true,
+            "retour": true
+          },
+          {
+            "passage": "SW-COM-N → DSW-1",
+            "point": "P2",
+            "aller": true,
+            "retour": true
+          },
+          {
+            "passage": "DSW-1 → R-EDGE",
+            "point": "P3",
+            "aller": true,
+            "retour": true
+          },
+          {
+            "passage": "R-EDGE → R-ISP",
+            "point": "P4",
+            "aller": true,
+            "retour": true
+          },
+          {
+            "passage": "R-ISP → SRV-EXTERNAL",
+            "point": "P5",
+            "aller": true,
+            "retour": true
+          }
+        ]
+      },
+      "camera": {
+        "ok": true,
+        "checks": {
+          "flux_complet": true,
+          "contenu_identique_camera_nvr_disque": true,
+          "derniere_image_au_moment_de_la_demande": true,
+          "contenu_consulte_identique": true,
+          "identite_lue_dans_l_image": true,
+          "image_recente": true,
+          "flux_continue_apres_la_consultation": true,
+          "vlan80_sur_les_deux_uplinks": true,
+          "enregistrement_commute_sans_routage": true,
+          "consultation_routee_81_vers_80_par_dsw1": true,
+          "memes_connexions_aux_points": true
+        },
+        "consultation": {
+          "sequence": 9,
+          "derniere_enregistree": 9,
+          "age_s": 0.051,
+          "images_enregistrees": 30
+        }
+      },
+      "parking": {
+        "ok": true,
+        "cases": {
+          "commande_distante": {
+            "commande_recue_par_iot_gw": true,
+            "accuse_puis_position_sur_pc_sec": true,
+            "meme_numero_de_commande": true,
+            "position_issue_du_capteur": true,
+            "ordre_cote_iot_gw": true,
+            "verification_pc_sec": true,
+            "accuse_avant_position_aux_4_points": true,
+            "meme_connexion_aux_4_points": true,
+            "commande_routee_81_vers_70": true,
+            "position_routee_70_vers_81": true,
+            "acces_non_etiquetes": true
+          },
+          "retour_periodique": {
+            "recue_hors_coupure": true,
+            "position_connue_a_jour_avant_la_commande": true,
+            "position_connue_a_jour_en_fin_d_essai": true,
+            "transport_routee_70_vers_81": true,
+            "aucun_rapport_perdu": true
+          }
+        },
+        "passages": [
+          {
+            "passage": "PC-SEC → SW-SEC",
+            "point": "P1",
+            "vlan_attendu": null,
+            "commande": true,
+            "accuse_et_position": true,
+            "paquets": 12
+          },
+          {
+            "passage": "SW-SEC → DSW-1",
+            "point": "P2",
+            "vlan_attendu": 81,
+            "commande": true,
+            "accuse_et_position": true,
+            "paquets": 12
+          },
+          {
+            "passage": "DSW-1 → SW-IOT",
+            "point": "P3",
+            "vlan_attendu": 70,
+            "commande": true,
+            "accuse_et_position": true,
+            "paquets": 12
+          },
+          {
+            "passage": "SW-IOT → IOT-GW",
+            "point": "P4",
+            "vlan_attendu": null,
+            "commande": true,
+            "accuse_et_position": true,
+            "paquets": 12
+          }
+        ],
+        "commande": {
+          "commande": "CMD-PCSEC-20261205T231556640",
+          "accuse_s": 0.007,
+          "position_s": 1.025,
+          "capteur_a": "2026-12-05T23:15:57.664+00:00"
+        },
+        "rapports_recus": 10,
+        "ages_reception_s": [
+          0.004,
+          0.001,
+          0.001,
+          0.01,
+          0.001,
+          0.001,
+          0.001,
+          0.001,
+          0.0,
+          0.0
+        ]
+      },
+      "wifi": {
+        "ok": true,
+        "cases": {
+          "bail_GUEST-1": {
+            "demarre_sans_adresse_ipv4": true,
+            "bail_obtenu_par_dhcp": true,
+            "adresse_du_bon_sous_reseau": true,
+            "passerelle_recue": true,
+            "dns_recu": true,
+            "serveur_dhcp_srv_infra": true,
+            "interface_configuree": true,
+            "demande_diffusee_sans_adresse": true,
+            "relais_dsw1_vlan_observe": true,
+            "journal_et_bail_srv_infra": true
+          },
+          "bail_STAFF-1": {
+            "demarre_sans_adresse_ipv4": true,
+            "bail_obtenu_par_dhcp": true,
+            "adresse_du_bon_sous_reseau": true,
+            "passerelle_recue": true,
+            "dns_recu": true,
+            "serveur_dhcp_srv_infra": true,
+            "interface_configuree": true,
+            "demande_diffusee_sans_adresse": true,
+            "relais_dsw1_vlan_observe": true,
+            "journal_et_bail_srv_infra": true
+          },
+          "dns_GUEST-1": {
+            "nom_externe_resolu": true,
+            "par_le_dns_du_bail": true,
+            "requete_vue_par_srv_externe_apres_nat": true
+          },
+          "dns_STAFF-1": {
+            "nom_intranet_resolu": true,
+            "nom_externe_resolu": true,
+            "par_le_dns_du_bail": true,
+            "srv_infra_repond_et_relaie": true
+          },
+          "web_GUEST-1": {
+            "page_externe_recue": true,
+            "via_nat_de_r_edge": true
+          },
+          "web_STAFF-1": {
+            "page_externe_recue": true,
+            "via_nat_de_r_edge": true,
+            "page_intranet_recue": true,
+            "intranet_a_l_adresse_resolue": true,
+            "srv_app_a_servi_le_personnel": true
+          },
+          "intranet_refuse_GUEST-1": {
+            "meme_service_que_le_personnel": true,
+            "client_sans_page": true,
+            "requete_arrivee_a_dsw1": true,
+            "refus_icmp_admin_par_dsw1": true,
+            "compteur_regle_de_refus": true,
+            "aucune_autre_regle_touchee": true,
+            "le_personnel_passe_par_sa_regle": true,
+            "aucune_trace_sur_srv_app": true
+          }
+        },
+        "observations": {
+          "bail_GUEST-1": {
+            "ip": "10.20.50.180",
+            "masque": "24",
+            "passerelle": "10.20.50.1",
+            "dns": "203.0.113.10",
+            "serveur": "10.20.60.11",
+            "duree_s": "600",
+            "domaine": null,
+            "mac": "2a:6a:10:47:1d:62",
+            "giaddr": "10.20.50.2",
+            "paquets_relayes_P5": 4,
+            "resolv": "nameserver 203.0.113.10\n"
+          },
+          "bail_STAFF-1": {
+            "ip": "10.20.55.10",
+            "masque": "27",
+            "passerelle": "10.20.55.1",
+            "dns": "10.20.60.11",
+            "serveur": "10.20.60.11",
+            "duree_s": "600",
+            "domaine": "smartmall.lan",
+            "mac": "42:fb:50:4a:dc:29",
+            "giaddr": "10.20.55.2",
+            "paquets_relayes_P5": 5,
+            "resolv": "search smartmall.lan\nnameserver 10.20.60.11\n"
+          },
+          "dns": {
+            "GUEST-1": {
+              "www.exterieur.test": {
+                "statut": "NOERROR",
+                "serveur": "203.0.113.10",
+                "reponses": [
+                  "203.0.113.10"
+                ]
+              },
+              "intranet.smartmall.lan": {
+                "statut": "REFUSED",
+                "serveur": "203.0.113.10",
+                "reponses": []
+              }
+            },
+            "STAFF-1": {
+              "intranet.smartmall.lan": {
+                "statut": "NOERROR",
+                "serveur": "10.20.60.11",
+                "reponses": [
+                  "10.20.60.10"
+                ]
+              },
+              "www.exterieur.test": {
+                "statut": "NOERROR",
+                "serveur": "10.20.60.11",
+                "reponses": [
+                  "203.0.113.10"
+                ]
+              }
+            }
+          },
+          "http": {
+            "GUEST-1": {
+              "externe": {
+                "horodatage": "2026-12-05T23:15:59.408+00:00",
+                "evenement": "http",
+                "client": "GUEST-1",
+                "cible": "externe",
+                "url": "http://www.exterieur.test/",
+                "ip": "203.0.113.10",
+                "hote": "www.exterieur.test",
+                "chemin": "/",
+                "t_debut": 1796512559.393059,
+                "statut": 200,
+                "octets": 130,
+                "sha256": "0f1a86a5f141ce56638d88da23f1e5d97e551540d3e15a1c7cd8538b0c9f6976",
+                "marqueur": true,
+                "page": "<!doctype html><meta charset=utf-8><title>Site extérieur de test</title><h1>Site extérieur de test</h1><p>SITE-EXTERIEUR-OK</p>",
+                "t_fin": 1796512559.398392,
+                "duree_ms": 5.3
+              },
+              "intranet": {
+                "horodatage": "2026-12-05T23:16:00.658+00:00",
+                "evenement": "http",
+                "client": "GUEST-1",
+                "cible": "intranet",
+                "url": "http://intranet.smartmall.lan/intranet/",
+                "ip": "10.20.60.10",
+                "hote": "intranet.smartmall.lan",
+                "chemin": "/intranet/",
+                "t_debut": 1796512560.6410277,
+                "statut": null,
+                "erreur": "OSError",
+                "errno": "EHOSTUNREACH",
+                "message": "[Errno 113] No route to host",
+                "t_fin": 1796512560.646043,
+                "duree_ms": 5.0
+              }
+            },
+            "STAFF-1": {
+              "externe": {
+                "horodatage": "2026-12-05T23:15:59.436+00:00",
+                "evenement": "http",
+                "client": "STAFF-1",
+                "cible": "externe",
+                "url": "http://www.exterieur.test/",
+                "ip": "203.0.113.10",
+                "hote": "www.exterieur.test",
+                "chemin": "/",
+                "t_debut": 1796512559.4249072,
+                "statut": 200,
+                "octets": 130,
+                "sha256": "0f1a86a5f141ce56638d88da23f1e5d97e551540d3e15a1c7cd8538b0c9f6976",
+                "marqueur": true,
+                "page": "<!doctype html><meta charset=utf-8><title>Site extérieur de test</title><h1>Site extérieur de test</h1><p>SITE-EXTERIEUR-OK</p>",
+                "t_fin": 1796512559.4276345,
+                "duree_ms": 2.7
+              },
+              "intranet": {
+                "horodatage": "2026-12-05T23:15:59.825+00:00",
+                "evenement": "http",
+                "client": "STAFF-1",
+                "cible": "intranet",
+                "url": "http://intranet.smartmall.lan/intranet/",
+                "ip": "10.20.60.10",
+                "hote": "intranet.smartmall.lan",
+                "chemin": "/intranet/",
+                "t_debut": 1796512559.805295,
+                "statut": 200,
+                "octets": 124,
+                "sha256": "2ee7006887eab01b343b02f81909eb543c177f1e1543ed2d118d890b8e26411d",
+                "marqueur": true,
+                "page": "<!doctype html><meta charset=utf-8><title>Intranet SmartMall</title><h1>Intranet SmartMall</h1><p>SMARTMALL-INTRANET-OK</p>",
+                "t_fin": 1796512559.80987,
+                "duree_ms": 4.6
+              }
+            }
+          },
+          "filtrage": {
+            "syn_visiteur_P2": 1,
+            "icmp_refus_P2": 1,
+            "delta_refus_visiteur": 1,
+            "delta_intranet_personnel": 6,
+            "paquets_personnel_vers_srv_app_P4": 6,
+            "icmp": "10.20.50.2 > 10.20.50.180: ICMP host 10.20.60.10 unreachable - admin prohibited filter, length 68"
+          }
+        }
+      }
+    },
+    "simultaneite": {
+      "ok": true,
+      "checks": {
+        "instant_commun_aux_quatre_usages": true,
+        "actions_pendant_les_flux_de_fond": true,
+        "quatre_usages_sur_le_fil_dans_les_memes_2_s": true
+      },
+      "intervalle_commun": [
+        1796512557.137,
+        1796512557.173
+      ],
+      "usages": {
+        "camera": [
+          1796512552.102,
+          1796512566.627
+        ],
+        "parking": [
+          1796512556.64,
+          1796512557.665
+        ],
+        "paiement": [
+          1796512557.137,
+          1796512557.173
+        ],
+        "wifi": [
+          1796512553.0335274,
+          1796512560.646043
+        ]
+      },
+      "actions": {
+        "paiement": [
+          1796512557.137,
+          1796512557.173
+        ],
+        "consultation": [
+          1796512556.141,
+          1796512556.173
+        ],
+        "commande": [
+          1796512556.64,
+          1796512557.665
+        ],
+        "bail_GUEST-1": [
+          1796512553.0552022,
+          1796512559.2415183
+        ],
+        "bail_STAFF-1": [
+          1796512553.0335274,
+          1796512559.2785592
+        ],
+        "intranet_STAFF-1": [
+          1796512559.805295,
+          1796512559.80987
+        ],
+        "intranet_GUEST-1": [
+          1796512560.6410277,
+          1796512560.646043
+        ]
+      },
+      "encadrement": {
+        "bail_GUEST-1": {
+          "image_avant": true,
+          "image_apres": true,
+          "position_avant": true,
+          "position_apres": true
+        },
+        "bail_STAFF-1": {
+          "image_avant": true,
+          "image_apres": true,
+          "position_avant": true,
+          "position_apres": true
+        },
+        "commande": {
+          "image_avant": true,
+          "image_apres": true,
+          "position_avant": true,
+          "position_apres": true
+        },
+        "consultation": {
+          "image_avant": true,
+          "image_apres": true,
+          "position_avant": true,
+          "position_apres": true
+        },
+        "intranet_GUEST-1": {
+          "image_avant": true,
+          "image_apres": true,
+          "position_avant": true,
+          "position_apres": true
+        },
+        "intranet_STAFF-1": {
+          "image_avant": true,
+          "image_apres": true,
+          "position_avant": true,
+          "position_apres": true
+        },
+        "paiement": {
+          "image_avant": true,
+          "image_apres": true,
+          "position_avant": true,
+          "position_apres": true
+        }
+      },
+      "sur_le_fil": {
+        "fenetre": [
+          1796512556.1550002,
+          1796512558.1550002
+        ],
+        "camera_V3": 68,
+        "parking_I1": 13,
+        "paiement_C2": 15,
+        "wifi_W2_W4": 6
+      }
+    },
+    "clean_after": true,
+    "ovs_pid_unchanged": true
+  }
+}

@@ -1,0 +1,5724 @@
+[
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "smi-posa"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-posa",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-posa",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.all.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-posa",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.default.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "smi-cam"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-cam",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-cam",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.all.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-cam",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.default.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "smi-pcsec"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-pcsec",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-pcsec",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.all.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-pcsec",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.default.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "smi-nvr"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-nvr",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-nvr",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.all.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-nvr",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.default.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "smi-iotgw"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-iotgw",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-iotgw",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.all.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-iotgw",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.default.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "smi-guest1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-guest1",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-guest1",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.all.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-guest1",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.default.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "smi-staff1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-staff1",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-staff1",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.all.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-staff1",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.default.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "smi-infra"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-infra",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-infra",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.all.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-infra",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.default.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "smi-app"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-app",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-app",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.all.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-app",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.default.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "smi-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.all.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.default.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "smi-redge"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-redge",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-redge",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.all.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-redge",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.default.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "smi-risp"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-risp",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-risp",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.all.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-risp",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.default.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "smi-ext"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-ext",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-ext",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.all.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-ext",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.default.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "posa-eth0",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "swn-p1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "swn-up1",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "d1-dn1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "cam-eth0",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "ssec-p1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "pcsec-eth0",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "ssec-p2"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "ssec-up1",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "d1-dsec"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "iotgw-eth0",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "siot-p1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "d1-diot",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "siot-up1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "infra-eth0",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "ssrv-p1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "app-eth0",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "ssrv-p2"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "nvr-eth0",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "ssrv-p3"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "ssrv-up1",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "d1-dsrv"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "guest1-eth0",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "apga-p1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "apga-up",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "swwf-p1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "swwf-up1",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "d1-dwifi"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "staff1-eth0",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "apst-p1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "apst-up",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "sadm-p1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "sadm-up1",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "d1-dadm"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "d1-svi31",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "d1-svi31b"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "d1-svi50",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "d1-svi50b"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "d1-svi55",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "d1-svi55b"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "d1-svi60",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "d1-svi60b"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "d1-svi70",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "d1-svi70b"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "d1-svi80",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "d1-svi80b"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "d1-svi81",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "d1-svi81b"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "d1-gi01",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "re-gi01"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "re-wan",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "isp-cust"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "isp-srv",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "srv-eth0"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.swn-p1.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.swn-up1.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.d1-dn1.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.ssec-p1.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.ssec-p2.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.ssec-up1.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.d1-dsec.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.siot-p1.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.d1-diot.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.siot-up1.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.ssrv-p1.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.ssrv-p2.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.ssrv-p3.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.ssrv-up1.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.d1-dsrv.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.apga-p1.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.apga-up.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.swwf-p1.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.swwf-up1.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.d1-dwifi.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.apst-p1.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.apst-up.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.sadm-p1.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.sadm-up1.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.d1-dadm.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.d1-svi31b.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.d1-svi50b.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.d1-svi55b.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.d1-svi60b.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.d1-svi70b.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.d1-svi80b.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.d1-svi81b.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "--timeout=10",
+   "add-br",
+   "smi-swcomn",
+   "--",
+   "set",
+   "bridge",
+   "smi-swcomn",
+   "fail-mode=standalone",
+   "stp_enable=false",
+   "rstp_enable=false",
+   "--",
+   "add-port",
+   "smi-swcomn",
+   "swn-p1",
+   "--",
+   "set",
+   "port",
+   "swn-p1",
+   "tag=31",
+   "--",
+   "add-port",
+   "smi-swcomn",
+   "swn-up1",
+   "--",
+   "set",
+   "port",
+   "swn-up1",
+   "vlan_mode=native-untagged",
+   "tag=999",
+   "trunks=999,31"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "--timeout=10",
+   "add-br",
+   "smi-swsec",
+   "--",
+   "set",
+   "bridge",
+   "smi-swsec",
+   "fail-mode=standalone",
+   "stp_enable=false",
+   "rstp_enable=false",
+   "--",
+   "add-port",
+   "smi-swsec",
+   "ssec-p1",
+   "--",
+   "set",
+   "port",
+   "ssec-p1",
+   "tag=80",
+   "--",
+   "add-port",
+   "smi-swsec",
+   "ssec-p2",
+   "--",
+   "set",
+   "port",
+   "ssec-p2",
+   "tag=81",
+   "--",
+   "add-port",
+   "smi-swsec",
+   "ssec-up1",
+   "--",
+   "set",
+   "port",
+   "ssec-up1",
+   "vlan_mode=native-untagged",
+   "tag=999",
+   "trunks=999,80,81"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "--timeout=10",
+   "add-br",
+   "smi-swiot",
+   "--",
+   "set",
+   "bridge",
+   "smi-swiot",
+   "fail-mode=standalone",
+   "stp_enable=false",
+   "rstp_enable=false",
+   "--",
+   "add-port",
+   "smi-swiot",
+   "siot-p1",
+   "--",
+   "set",
+   "port",
+   "siot-p1",
+   "tag=70",
+   "--",
+   "add-port",
+   "smi-swiot",
+   "siot-up1",
+   "--",
+   "set",
+   "port",
+   "siot-up1",
+   "vlan_mode=native-untagged",
+   "tag=999",
+   "trunks=999,70"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "--timeout=10",
+   "add-br",
+   "smi-swsrv",
+   "--",
+   "set",
+   "bridge",
+   "smi-swsrv",
+   "fail-mode=standalone",
+   "stp_enable=false",
+   "rstp_enable=false",
+   "--",
+   "add-port",
+   "smi-swsrv",
+   "ssrv-p1",
+   "--",
+   "set",
+   "port",
+   "ssrv-p1",
+   "tag=60",
+   "--",
+   "add-port",
+   "smi-swsrv",
+   "ssrv-p2",
+   "--",
+   "set",
+   "port",
+   "ssrv-p2",
+   "tag=60",
+   "--",
+   "add-port",
+   "smi-swsrv",
+   "ssrv-p3",
+   "--",
+   "set",
+   "port",
+   "ssrv-p3",
+   "tag=80",
+   "--",
+   "add-port",
+   "smi-swsrv",
+   "ssrv-up1",
+   "--",
+   "set",
+   "port",
+   "ssrv-up1",
+   "vlan_mode=native-untagged",
+   "tag=999",
+   "trunks=999,60,80"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "--timeout=10",
+   "add-br",
+   "smi-swwifi",
+   "--",
+   "set",
+   "bridge",
+   "smi-swwifi",
+   "fail-mode=standalone",
+   "stp_enable=false",
+   "rstp_enable=false",
+   "--",
+   "add-port",
+   "smi-swwifi",
+   "swwf-p1",
+   "--",
+   "set",
+   "port",
+   "swwf-p1",
+   "tag=50",
+   "--",
+   "add-port",
+   "smi-swwifi",
+   "swwf-up1",
+   "--",
+   "set",
+   "port",
+   "swwf-up1",
+   "vlan_mode=native-untagged",
+   "tag=999",
+   "trunks=999,50"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "--timeout=10",
+   "add-br",
+   "smi-swadm",
+   "--",
+   "set",
+   "bridge",
+   "smi-swadm",
+   "fail-mode=standalone",
+   "stp_enable=false",
+   "rstp_enable=false",
+   "--",
+   "add-port",
+   "smi-swadm",
+   "sadm-p1",
+   "--",
+   "set",
+   "port",
+   "sadm-p1",
+   "tag=55",
+   "--",
+   "add-port",
+   "smi-swadm",
+   "sadm-up1",
+   "--",
+   "set",
+   "port",
+   "sadm-up1",
+   "vlan_mode=native-untagged",
+   "tag=999",
+   "trunks=999,55"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "--timeout=10",
+   "add-br",
+   "smi-apga",
+   "--",
+   "set",
+   "bridge",
+   "smi-apga",
+   "fail-mode=standalone",
+   "stp_enable=false",
+   "rstp_enable=false",
+   "--",
+   "add-port",
+   "smi-apga",
+   "apga-p1",
+   "--",
+   "add-port",
+   "smi-apga",
+   "apga-up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "--timeout=10",
+   "add-br",
+   "smi-apst",
+   "--",
+   "set",
+   "bridge",
+   "smi-apst",
+   "fail-mode=standalone",
+   "stp_enable=false",
+   "rstp_enable=false",
+   "--",
+   "add-port",
+   "smi-apst",
+   "apst-p1",
+   "--",
+   "add-port",
+   "smi-apst",
+   "apst-up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "--timeout=10",
+   "add-br",
+   "smi-dsw1",
+   "--",
+   "set",
+   "bridge",
+   "smi-dsw1",
+   "fail-mode=standalone",
+   "stp_enable=false",
+   "rstp_enable=false",
+   "--",
+   "add-port",
+   "smi-dsw1",
+   "d1-dn1",
+   "--",
+   "set",
+   "port",
+   "d1-dn1",
+   "vlan_mode=native-untagged",
+   "tag=999",
+   "trunks=999,31",
+   "--",
+   "add-port",
+   "smi-dsw1",
+   "d1-dsec",
+   "--",
+   "set",
+   "port",
+   "d1-dsec",
+   "vlan_mode=native-untagged",
+   "tag=999",
+   "trunks=999,80,81",
+   "--",
+   "add-port",
+   "smi-dsw1",
+   "d1-diot",
+   "--",
+   "set",
+   "port",
+   "d1-diot",
+   "vlan_mode=native-untagged",
+   "tag=999",
+   "trunks=999,70",
+   "--",
+   "add-port",
+   "smi-dsw1",
+   "d1-dsrv",
+   "--",
+   "set",
+   "port",
+   "d1-dsrv",
+   "vlan_mode=native-untagged",
+   "tag=999",
+   "trunks=999,60,80",
+   "--",
+   "add-port",
+   "smi-dsw1",
+   "d1-dwifi",
+   "--",
+   "set",
+   "port",
+   "d1-dwifi",
+   "vlan_mode=native-untagged",
+   "tag=999",
+   "trunks=999,50",
+   "--",
+   "add-port",
+   "smi-dsw1",
+   "d1-dadm",
+   "--",
+   "set",
+   "port",
+   "d1-dadm",
+   "vlan_mode=native-untagged",
+   "tag=999",
+   "trunks=999,55",
+   "--",
+   "add-port",
+   "smi-dsw1",
+   "d1-svi31b",
+   "--",
+   "set",
+   "port",
+   "d1-svi31b",
+   "tag=31",
+   "--",
+   "add-port",
+   "smi-dsw1",
+   "d1-svi50b",
+   "--",
+   "set",
+   "port",
+   "d1-svi50b",
+   "tag=50",
+   "--",
+   "add-port",
+   "smi-dsw1",
+   "d1-svi55b",
+   "--",
+   "set",
+   "port",
+   "d1-svi55b",
+   "tag=55",
+   "--",
+   "add-port",
+   "smi-dsw1",
+   "d1-svi60b",
+   "--",
+   "set",
+   "port",
+   "d1-svi60b",
+   "tag=60",
+   "--",
+   "add-port",
+   "smi-dsw1",
+   "d1-svi70b",
+   "--",
+   "set",
+   "port",
+   "d1-svi70b",
+   "tag=70",
+   "--",
+   "add-port",
+   "smi-dsw1",
+   "d1-svi80b",
+   "--",
+   "set",
+   "port",
+   "d1-svi80b",
+   "tag=80",
+   "--",
+   "add-port",
+   "smi-dsw1",
+   "d1-svi81b",
+   "--",
+   "set",
+   "port",
+   "d1-svi81b",
+   "tag=81"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "posa-eth0",
+   "netns",
+   "smi-posa"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-posa",
+   "ip",
+   "link",
+   "set",
+   "posa-eth0",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "swn-p1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "swn-up1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-dn1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "cam-eth0",
+   "netns",
+   "smi-cam"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-cam",
+   "ip",
+   "link",
+   "set",
+   "cam-eth0",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "ssec-p1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "pcsec-eth0",
+   "netns",
+   "smi-pcsec"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-pcsec",
+   "ip",
+   "link",
+   "set",
+   "pcsec-eth0",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "ssec-p2",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "ssec-up1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-dsec",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "iotgw-eth0",
+   "netns",
+   "smi-iotgw"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-iotgw",
+   "ip",
+   "link",
+   "set",
+   "iotgw-eth0",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "siot-p1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-diot",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "siot-up1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "infra-eth0",
+   "netns",
+   "smi-infra"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-infra",
+   "ip",
+   "link",
+   "set",
+   "infra-eth0",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "ssrv-p1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "app-eth0",
+   "netns",
+   "smi-app"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-app",
+   "ip",
+   "link",
+   "set",
+   "app-eth0",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "ssrv-p2",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "nvr-eth0",
+   "netns",
+   "smi-nvr"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-nvr",
+   "ip",
+   "link",
+   "set",
+   "nvr-eth0",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "ssrv-p3",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "ssrv-up1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-dsrv",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "guest1-eth0",
+   "netns",
+   "smi-guest1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-guest1",
+   "ip",
+   "link",
+   "set",
+   "guest1-eth0",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "apga-p1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "apga-up",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "swwf-p1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "swwf-up1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-dwifi",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "staff1-eth0",
+   "netns",
+   "smi-staff1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-staff1",
+   "ip",
+   "link",
+   "set",
+   "staff1-eth0",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "apst-p1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "apst-up",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "sadm-p1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "sadm-up1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-dadm",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi31",
+   "netns",
+   "smi-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "link",
+   "set",
+   "d1-svi31",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi31b",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi50",
+   "netns",
+   "smi-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "link",
+   "set",
+   "d1-svi50",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi50b",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi55",
+   "netns",
+   "smi-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "link",
+   "set",
+   "d1-svi55",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi55b",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi60",
+   "netns",
+   "smi-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "link",
+   "set",
+   "d1-svi60",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi60b",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi70",
+   "netns",
+   "smi-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "link",
+   "set",
+   "d1-svi70",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi70b",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi80",
+   "netns",
+   "smi-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "link",
+   "set",
+   "d1-svi80",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi80b",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi81",
+   "netns",
+   "smi-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "link",
+   "set",
+   "d1-svi81",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi81b",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-gi01",
+   "netns",
+   "smi-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "link",
+   "set",
+   "d1-gi01",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "re-gi01",
+   "netns",
+   "smi-redge"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-redge",
+   "ip",
+   "link",
+   "set",
+   "re-gi01",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "re-wan",
+   "netns",
+   "smi-redge"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-redge",
+   "ip",
+   "link",
+   "set",
+   "re-wan",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "isp-cust",
+   "netns",
+   "smi-risp"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-risp",
+   "ip",
+   "link",
+   "set",
+   "isp-cust",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "isp-srv",
+   "netns",
+   "smi-risp"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-risp",
+   "ip",
+   "link",
+   "set",
+   "isp-srv",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "srv-eth0",
+   "netns",
+   "smi-ext"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-ext",
+   "ip",
+   "link",
+   "set",
+   "srv-eth0",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.smi-swcomn.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "smi-swcomn",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.smi-swsec.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "smi-swsec",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.smi-swiot.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "smi-swiot",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.smi-swsrv.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "smi-swsrv",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.smi-swwifi.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "smi-swwifi",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.smi-swadm.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "smi-swadm",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.smi-apga.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "smi-apga",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.smi-apst.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "smi-apst",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.smi-dsw1.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "smi-dsw1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-posa",
+   "ip",
+   "addr",
+   "add",
+   "10.20.31.10/28",
+   "dev",
+   "posa-eth0"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-posa",
+   "ip",
+   "route",
+   "add",
+   "default",
+   "via",
+   "10.20.31.1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-cam",
+   "ip",
+   "addr",
+   "add",
+   "10.20.80.10/27",
+   "dev",
+   "cam-eth0"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-cam",
+   "ip",
+   "route",
+   "add",
+   "default",
+   "via",
+   "10.20.80.1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-pcsec",
+   "ip",
+   "addr",
+   "add",
+   "10.20.81.10/27",
+   "dev",
+   "pcsec-eth0"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-pcsec",
+   "ip",
+   "route",
+   "add",
+   "default",
+   "via",
+   "10.20.81.1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-nvr",
+   "ip",
+   "addr",
+   "add",
+   "10.20.80.20/27",
+   "dev",
+   "nvr-eth0"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-nvr",
+   "ip",
+   "route",
+   "add",
+   "default",
+   "via",
+   "10.20.80.1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-iotgw",
+   "ip",
+   "addr",
+   "add",
+   "10.20.70.10/27",
+   "dev",
+   "iotgw-eth0"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-iotgw",
+   "ip",
+   "route",
+   "add",
+   "default",
+   "via",
+   "10.20.70.1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-infra",
+   "ip",
+   "addr",
+   "add",
+   "10.20.60.11/27",
+   "dev",
+   "infra-eth0"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-infra",
+   "ip",
+   "route",
+   "add",
+   "default",
+   "via",
+   "10.20.60.1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-app",
+   "ip",
+   "addr",
+   "add",
+   "10.20.60.10/27",
+   "dev",
+   "app-eth0"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-app",
+   "ip",
+   "route",
+   "add",
+   "default",
+   "via",
+   "10.20.60.1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-ext",
+   "ip",
+   "addr",
+   "add",
+   "203.0.113.10/24",
+   "dev",
+   "srv-eth0"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-ext",
+   "ip",
+   "route",
+   "add",
+   "default",
+   "via",
+   "203.0.113.1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.31.2/28",
+   "dev",
+   "d1-svi31"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.31.1/28",
+   "dev",
+   "d1-svi31"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.50.2/24",
+   "dev",
+   "d1-svi50"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.50.1/24",
+   "dev",
+   "d1-svi50"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.55.2/27",
+   "dev",
+   "d1-svi55"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.55.1/27",
+   "dev",
+   "d1-svi55"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.60.2/27",
+   "dev",
+   "d1-svi60"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.60.1/27",
+   "dev",
+   "d1-svi60"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.70.2/27",
+   "dev",
+   "d1-svi70"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.70.1/27",
+   "dev",
+   "d1-svi70"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.80.2/27",
+   "dev",
+   "d1-svi80"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.80.1/27",
+   "dev",
+   "d1-svi80"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.81.2/27",
+   "dev",
+   "d1-svi81"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.81.1/27",
+   "dev",
+   "d1-svi81"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.255.0.2/30",
+   "dev",
+   "d1-gi01"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "route",
+   "add",
+   "default",
+   "via",
+   "10.255.0.1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-redge",
+   "ip",
+   "addr",
+   "add",
+   "10.255.0.1/30",
+   "dev",
+   "re-gi01"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-redge",
+   "ip",
+   "addr",
+   "add",
+   "198.51.100.2/30",
+   "dev",
+   "re-wan"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-redge",
+   "ip",
+   "route",
+   "add",
+   "10.20.0.0/16",
+   "via",
+   "10.255.0.2"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-redge",
+   "ip",
+   "route",
+   "add",
+   "default",
+   "via",
+   "198.51.100.1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-risp",
+   "ip",
+   "addr",
+   "add",
+   "198.51.100.1/30",
+   "dev",
+   "isp-cust"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-risp",
+   "ip",
+   "addr",
+   "add",
+   "203.0.113.1/24",
+   "dev",
+   "isp-srv"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv4.ip_forward=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-redge",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv4.ip_forward=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-risp",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv4.ip_forward=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-redge",
+   "iptables",
+   "-t",
+   "nat",
+   "-A",
+   "POSTROUTING",
+   "-o",
+   "re-wan",
+   "-s",
+   "10.20.31.0/28",
+   "-j",
+   "SNAT",
+   "--to-source",
+   "198.51.100.2"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-redge",
+   "iptables",
+   "-t",
+   "nat",
+   "-A",
+   "POSTROUTING",
+   "-o",
+   "re-wan",
+   "-s",
+   "10.20.32.0/28",
+   "-j",
+   "SNAT",
+   "--to-source",
+   "198.51.100.2"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-redge",
+   "iptables",
+   "-t",
+   "nat",
+   "-A",
+   "POSTROUTING",
+   "-o",
+   "re-wan",
+   "-s",
+   "10.20.50.0/24",
+   "-j",
+   "SNAT",
+   "--to-source",
+   "198.51.100.2"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-redge",
+   "iptables",
+   "-t",
+   "nat",
+   "-A",
+   "POSTROUTING",
+   "-o",
+   "re-wan",
+   "-s",
+   "10.20.55.0/27",
+   "-j",
+   "SNAT",
+   "--to-source",
+   "198.51.100.2"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-redge",
+   "iptables",
+   "-t",
+   "nat",
+   "-A",
+   "POSTROUTING",
+   "-o",
+   "re-wan",
+   "-s",
+   "10.20.60.11/32",
+   "-j",
+   "SNAT",
+   "--to-source",
+   "198.51.100.2"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "iptables",
+   "-N",
+   "ACL_GUEST_IN"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "iptables",
+   "-A",
+   "ACL_GUEST_IN",
+   "-p",
+   "udp",
+   "-d",
+   "10.20.60.11",
+   "--dport",
+   "67",
+   "-m",
+   "comment",
+   "--comment",
+   "GUEST-05-permit-dhcp-srv-infra",
+   "-j",
+   "ACCEPT"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "iptables",
+   "-A",
+   "ACL_GUEST_IN",
+   "-d",
+   "10.0.0.0/8",
+   "-m",
+   "comment",
+   "--comment",
+   "GUEST-10-deny-reseaux-internes",
+   "-j",
+   "REJECT",
+   "--reject-with",
+   "icmp-admin-prohibited"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "iptables",
+   "-A",
+   "ACL_GUEST_IN",
+   "-m",
+   "comment",
+   "--comment",
+   "GUEST-20-permit-exterieur",
+   "-j",
+   "ACCEPT"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "iptables",
+   "-A",
+   "FORWARD",
+   "-i",
+   "d1-svi50",
+   "-j",
+   "ACL_GUEST_IN"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "iptables",
+   "-N",
+   "ACL_STAFF_IN"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "iptables",
+   "-A",
+   "ACL_STAFF_IN",
+   "-p",
+   "udp",
+   "-d",
+   "10.20.60.11",
+   "--dport",
+   "67",
+   "-m",
+   "comment",
+   "--comment",
+   "STAFF-05-permit-dhcp-srv-infra",
+   "-j",
+   "ACCEPT"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "iptables",
+   "-A",
+   "ACL_STAFF_IN",
+   "-p",
+   "udp",
+   "-d",
+   "10.20.60.11",
+   "--dport",
+   "53",
+   "-m",
+   "comment",
+   "--comment",
+   "STAFF-10-permit-dns-srv-infra-udp",
+   "-j",
+   "ACCEPT"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "iptables",
+   "-A",
+   "ACL_STAFF_IN",
+   "-p",
+   "tcp",
+   "-d",
+   "10.20.60.11",
+   "--dport",
+   "53",
+   "-m",
+   "comment",
+   "--comment",
+   "STAFF-11-permit-dns-srv-infra-tcp",
+   "-j",
+   "ACCEPT"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "iptables",
+   "-A",
+   "ACL_STAFF_IN",
+   "-p",
+   "tcp",
+   "-d",
+   "10.20.60.10",
+   "--dport",
+   "80",
+   "-m",
+   "comment",
+   "--comment",
+   "STAFF-20-permit-intranet-srv-app",
+   "-j",
+   "ACCEPT"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "iptables",
+   "-A",
+   "ACL_STAFF_IN",
+   "-d",
+   "10.0.0.0/8",
+   "-m",
+   "comment",
+   "--comment",
+   "STAFF-30-deny-autres-internes",
+   "-j",
+   "REJECT",
+   "--reject-with",
+   "icmp-admin-prohibited"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "iptables",
+   "-A",
+   "ACL_STAFF_IN",
+   "-m",
+   "comment",
+   "--comment",
+   "STAFF-40-permit-web-exterieur",
+   "-j",
+   "ACCEPT"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "iptables",
+   "-A",
+   "FORWARD",
+   "-i",
+   "d1-svi55",
+   "-j",
+   "ACL_STAFF_IN"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "show"
+  ],
+  "rc": 0,
+  "out": "         tag: 999\n            trunks: [31, 999]\n            Interface d1-dn1\n        Port d1-dwifi\n            tag: 999\n            trunks: [50, 999]\n            Interface d1-dwifi\n        Port d1-svi80b\n            tag: 80\n            Interface d1-svi80b\n        Port d1-svi55b\n            tag: 55\n            Interface d1-svi55b\n        Port d1-diot\n            tag: 999\n            trunks: [70, 999]\n            Interface d1-diot\n        Port smi-dsw1\n            Interface smi-dsw1\n                type: internal\n        Port d1-svi31b\n            tag: 31\n            Interface d1-svi31b\n        Port d1-dsec\n            tag: 999\n            trunks: [80, 81, 999]\n            Interface d1-dsec\n        Port d1-svi60b\n            tag: 60\n            Interface d1-svi60b\n        Port d1-dadm\n            tag: 999\n            trunks: [55, 999]\n            Interface d1-dadm\n        Port d1-dsrv\n            tag: 999\n            trunks: [60, 80, 999]\n            Interface d1-dsrv\n        Port d1-svi81b\n            tag: 81\n            Interface d1-svi81b\n        Port d1-svi70b\n            tag: 70\n            Interface d1-svi70b\n    Bridge smi-swsec\n        fail_mode: standalone\n        Port ssec-p1\n            tag: 80\n            Interface ssec-p1\n        Port ssec-up1\n            tag: 999\n            trunks: [80, 81, 999]\n            Interface ssec-up1\n        Port smi-swsec\n            Interface smi-swsec\n                type: internal\n        Port ssec-p2\n            tag: 81\n            Interface ssec-p2\n    Bridge smi-swsrv\n        fail_mode: standalone\n        Port ssrv-p1\n            tag: 60\n            Interface ssrv-p1\n        Port ssrv-p3\n            tag: 80\n            Interface ssrv-p3\n        Port ssrv-p2\n            tag: 60\n            Interface ssrv-p2\n        Port smi-swsrv\n            Interface smi-swsrv\n                type: internal\n        Port ssrv-up1\n            tag: 999\n            trunks: [60, 80, 999]\n            Interface ssrv-up1\n    ovs_version: \"3.7.1\"",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "iptables",
+   "-S"
+  ],
+  "rc": 0,
+  "out": "-P INPUT ACCEPT\n-P FORWARD ACCEPT\n-P OUTPUT ACCEPT\n-N ACL_GUEST_IN\n-N ACL_STAFF_IN\n-A FORWARD -i d1-svi50 -j ACL_GUEST_IN\n-A FORWARD -i d1-svi55 -j ACL_STAFF_IN\n-A ACL_GUEST_IN -d 10.20.60.11/32 -p udp -m udp --dport 67 -m comment --comment GUEST-05-permit-dhcp-srv-infra -j ACCEPT\n-A ACL_GUEST_IN -d 10.0.0.0/8 -m comment --comment GUEST-10-deny-reseaux-internes -j REJECT --reject-with icmp-admin-prohibited\n-A ACL_GUEST_IN -m comment --comment GUEST-20-permit-exterieur -j ACCEPT\n-A ACL_STAFF_IN -d 10.20.60.11/32 -p udp -m udp --dport 67 -m comment --comment STAFF-05-permit-dhcp-srv-infra -j ACCEPT\n-A ACL_STAFF_IN -d 10.20.60.11/32 -p udp -m udp --dport 53 -m comment --comment STAFF-10-permit-dns-srv-infra-udp -j ACCEPT\n-A ACL_STAFF_IN -d 10.20.60.11/32 -p tcp -m tcp --dport 53 -m comment --comment STAFF-11-permit-dns-srv-infra-tcp -j ACCEPT\n-A ACL_STAFF_IN -d 10.20.60.10/32 -p tcp -m tcp --dport 80 -m comment --comment STAFF-20-permit-intranet-srv-app -j ACCEPT\n-A ACL_STAFF_IN -d 10.0.0.0/8 -m comment --comment STAFF-30-deny-autres-internes -j REJECT --reject-with icmp-admin-prohibited\n-A ACL_STAFF_IN -m comment --comment STAFF-40-permit-web-exterieur -j ACCEPT",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-redge",
+   "iptables",
+   "-t",
+   "nat",
+   "-S",
+   "POSTROUTING"
+  ],
+  "rc": 0,
+  "out": "-P POSTROUTING ACCEPT\n-A POSTROUTING -s 10.20.31.0/28 -o re-wan -j SNAT --to-source 198.51.100.2\n-A POSTROUTING -s 10.20.32.0/28 -o re-wan -j SNAT --to-source 198.51.100.2\n-A POSTROUTING -s 10.20.50.0/24 -o re-wan -j SNAT --to-source 198.51.100.2\n-A POSTROUTING -s 10.20.55.0/27 -o re-wan -j SNAT --to-source 198.51.100.2\n-A POSTROUTING -s 10.20.60.11/32 -o re-wan -j SNAT --to-source 198.51.100.2",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "-4",
+   "route"
+  ],
+  "rc": 0,
+  "out": "default via 10.255.0.1 dev d1-gi01 \n10.20.31.0/28 dev d1-svi31 proto kernel scope link src 10.20.31.2 \n10.20.50.0/24 dev d1-svi50 proto kernel scope link src 10.20.50.2 \n10.20.55.0/27 dev d1-svi55 proto kernel scope link src 10.20.55.2 \n10.20.60.0/27 dev d1-svi60 proto kernel scope link src 10.20.60.2 \n10.20.70.0/27 dev d1-svi70 proto kernel scope link src 10.20.70.2 \n10.20.80.0/27 dev d1-svi80 proto kernel scope link src 10.20.80.2 \n10.20.81.0/27 dev d1-svi81 proto kernel scope link src 10.20.81.2 \n10.255.0.0/30 dev d1-gi01 proto kernel scope link src 10.255.0.2",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-posa",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "posa-eth0"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":503,\"link_index\":502,\"ifname\":\"posa-eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"6e:69:20:55:0f:ef\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-cam",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "cam-eth0"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":507,\"link_index\":506,\"ifname\":\"cam-eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"c2:0b:aa:c8:c1:a0\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-pcsec",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "pcsec-eth0"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":509,\"link_index\":508,\"ifname\":\"pcsec-eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"ce:bf:e3:5b:2a:24\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-nvr",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "nvr-eth0"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":521,\"link_index\":520,\"ifname\":\"nvr-eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"ba:79:58:57:ab:f0\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-iotgw",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "iotgw-eth0"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":513,\"link_index\":512,\"ifname\":\"iotgw-eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"86:e6:3a:0f:10:17\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-infra",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "infra-eth0"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":517,\"link_index\":516,\"ifname\":\"infra-eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"ce:36:01:14:40:4f\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-app",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "app-eth0"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":519,\"link_index\":518,\"ifname\":\"app-eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"1a:bb:e5:d9:af:c2\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-ext",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "srv-eth0"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":554,\"link_index\":555,\"ifname\":\"srv-eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"9e:67:a2:b1:c5:9f\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-guest1",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "guest1-eth0"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":525,\"link_index\":524,\"ifname\":\"guest1-eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"2a:6a:10:47:1d:62\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-staff1",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "staff1-eth0"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":531,\"link_index\":530,\"ifname\":\"staff1-eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"42:fb:50:4a:dc:29\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "d1-gi01"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":551,\"link_index\":550,\"ifname\":\"d1-gi01\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"ae:8a:d9:40:1e:34\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":1}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-redge",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "re-wan"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":553,\"link_index\":552,\"ifname\":\"re-wan\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"4e:df:47:99:68:71\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":2}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "d1-svi31"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":537,\"link_index\":536,\"ifname\":\"d1-svi31\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"ba:eb:db:10:d2:ff\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "d1-svi50"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":539,\"link_index\":538,\"ifname\":\"d1-svi50\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"92:f2:a4:bc:5a:2c\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "d1-svi55"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":541,\"link_index\":540,\"ifname\":\"d1-svi55\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"32:f1:46:50:50:76\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "d1-svi60"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":543,\"link_index\":542,\"ifname\":\"d1-svi60\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"7a:a1:f8:62:eb:5a\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "d1-svi70"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":545,\"link_index\":544,\"ifname\":\"d1-svi70\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"36:91:60:bd:29:5d\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "d1-svi80"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":547,\"link_index\":546,\"ifname\":\"d1-svi80\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"0a:81:70:02:51:81\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "d1-svi81"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":549,\"link_index\":548,\"ifname\":\"d1-svi81\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"02:c1:bb:3d:da:53\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-pcsec",
+   "/usr/bin/python3",
+   "-B",
+   "/run/smi_integre/park_known.py",
+   "results/integrated_20261205T231517Z/trial2/parking/poste_PC-SEC.jsonl",
+   "/run/smi_integre/pcsec_position.json",
+   "initial",
+   "2.5"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-staff1",
+   "ip",
+   "-4",
+   "-j",
+   "addr",
+   "show",
+   "dev",
+   "staff1-eth0"
+  ],
+  "rc": 0,
+  "out": "[]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-guest1",
+   "ip",
+   "-4",
+   "-j",
+   "addr",
+   "show",
+   "dev",
+   "guest1-eth0"
+  ],
+  "rc": 0,
+  "out": "[]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-staff1",
+   "ip",
+   "-4",
+   "-j",
+   "route",
+   "show",
+   "default"
+  ],
+  "rc": 0,
+  "out": "[]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-guest1",
+   "ip",
+   "-4",
+   "-j",
+   "route",
+   "show",
+   "default"
+  ],
+  "rc": 0,
+  "out": "[]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-pcsec",
+   "/usr/bin/python3",
+   "-B",
+   "/run/smi_integre/cam_pcsec.py",
+   "results/integrated_20261205T231517Z/trial2/camera/poste_PC-SEC.jsonl",
+   "http://10.20.80.20:8080/cameras/CAM-ENTREE/latest",
+   "CAM-ENTREE",
+   "results/integrated_20261205T231517Z/trial2/camera/pc-sec_derniere_image.png",
+   "5.0"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-pcsec",
+   "/usr/bin/python3",
+   "-B",
+   "/run/smi_integre/park_known.py",
+   "results/integrated_20261205T231517Z/trial2/parking/poste_PC-SEC.jsonl",
+   "/run/smi_integre/pcsec_position.json",
+   "avant_commande",
+   "2.5"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-redge",
+   "iptables",
+   "-t",
+   "nat",
+   "-L",
+   "POSTROUTING",
+   "-v",
+   "-n",
+   "-x"
+  ],
+  "rc": 0,
+  "out": "Chain POSTROUTING (policy ACCEPT 0 packets, 0 bytes)\n    pkts      bytes target     prot opt in     out     source               destination         \n       0        0 SNAT       all  --  *      re-wan  10.20.31.0/28        0.0.0.0/0            to:198.51.100.2\n       0        0 SNAT       all  --  *      re-wan  10.20.32.0/28        0.0.0.0/0            to:198.51.100.2\n       0        0 SNAT       all  --  *      re-wan  10.20.50.0/24        0.0.0.0/0            to:198.51.100.2\n       0        0 SNAT       all  --  *      re-wan  10.20.55.0/27        0.0.0.0/0            to:198.51.100.2\n       0        0 SNAT       all  --  *      re-wan  10.20.60.11          0.0.0.0/0            to:198.51.100.2",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-posa",
+   "/usr/bin/python3",
+   "-B",
+   "/run/smi_integre/pay_till.py",
+   "results/integrated_20261205T231517Z/trial2/paiement/caisse_POS-A.jsonl",
+   "http://203.0.113.10:80/paiement",
+   "TX-POSA-INT-20261205T231543-687B7A"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-redge",
+   "iptables",
+   "-t",
+   "nat",
+   "-L",
+   "POSTROUTING",
+   "-v",
+   "-n",
+   "-x"
+  ],
+  "rc": 0,
+  "out": "Chain POSTROUTING (policy ACCEPT 0 packets, 0 bytes)\n    pkts      bytes target     prot opt in     out     source               destination         \n       1       60 SNAT       all  --  *      re-wan  10.20.31.0/28        0.0.0.0/0            to:198.51.100.2\n       0        0 SNAT       all  --  *      re-wan  10.20.32.0/28        0.0.0.0/0            to:198.51.100.2\n       0        0 SNAT       all  --  *      re-wan  10.20.50.0/24        0.0.0.0/0            to:198.51.100.2\n       0        0 SNAT       all  --  *      re-wan  10.20.55.0/27        0.0.0.0/0            to:198.51.100.2\n       0        0 SNAT       all  --  *      re-wan  10.20.60.11          0.0.0.0/0            to:198.51.100.2",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-pcsec",
+   "/usr/bin/python3",
+   "-B",
+   "/run/smi_integre/park_cmd.py",
+   "results/integrated_20261205T231517Z/trial2/parking/poste_PC-SEC.jsonl",
+   "10.20.70.10",
+   "7000",
+   "7.0"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-guest1",
+   "busybox",
+   "udhcpc",
+   "-i",
+   "guest1-eth0",
+   "-f",
+   "-q",
+   "-n",
+   "-t",
+   "5",
+   "-T",
+   "2",
+   "-A",
+   "1",
+   "-s",
+   "/run/smi_integre/udhcpc.sh",
+   "-x",
+   "hostname:GUEST-1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": "udhcpc: started, v1.37.0\nudhcpc: broadcasting discover\nudhcpc: broadcasting discover\nudhcpc: broadcasting select for 10.20.50.180, server 10.20.60.11\nudhcpc: broadcasting select for 10.20.50.180, server 10.20.60.11\nudhcpc: lease of 10.20.50.180 obtained from 10.20.60.11, lease time 600"
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-guest1",
+   "ip",
+   "-4",
+   "-j",
+   "addr",
+   "show",
+   "dev",
+   "guest1-eth0"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":525,\"link_index\":524,\"ifname\":\"guest1-eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_netnsid\":0,\"addr_info\":[{\"family\":\"inet\",\"local\":\"10.20.50.180\",\"prefixlen\":24,\"broadcast\":\"10.20.50.255\",\"scope\":\"global\",\"label\":\"guest1-eth0\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-guest1",
+   "ip",
+   "-4",
+   "-j",
+   "route",
+   "show",
+   "default"
+  ],
+  "rc": 0,
+  "out": "[{\"dst\":\"default\",\"gateway\":\"10.20.50.1\",\"dev\":\"guest1-eth0\",\"flags\":[]}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-staff1",
+   "busybox",
+   "udhcpc",
+   "-i",
+   "staff1-eth0",
+   "-f",
+   "-q",
+   "-n",
+   "-t",
+   "5",
+   "-T",
+   "2",
+   "-A",
+   "1",
+   "-s",
+   "/run/smi_integre/udhcpc.sh",
+   "-x",
+   "hostname:STAFF-1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": "udhcpc: started, v1.37.0\nudhcpc: broadcasting discover\nudhcpc: broadcasting discover\nudhcpc: broadcasting discover\nudhcpc: broadcasting discover\nudhcpc: broadcasting select for 10.20.55.10, server 10.20.60.11\nudhcpc: lease of 10.20.55.10 obtained from 10.20.60.11, lease time 600"
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-staff1",
+   "ip",
+   "-4",
+   "-j",
+   "addr",
+   "show",
+   "dev",
+   "staff1-eth0"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":531,\"link_index\":530,\"ifname\":\"staff1-eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_netnsid\":0,\"addr_info\":[{\"family\":\"inet\",\"local\":\"10.20.55.10\",\"prefixlen\":27,\"broadcast\":\"10.20.55.31\",\"scope\":\"global\",\"label\":\"staff1-eth0\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-guest1",
+   "dig",
+   "+tries=1",
+   "+time=3",
+   "A",
+   "www.exterieur.test"
+  ],
+  "rc": 0,
+  "out": "; <<>> DiG 9.20.24-1ubuntu0.2-Ubuntu <<>> +tries=1 +time=3 A www.exterieur.test\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 48265\n;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;www.exterieur.test.\t\tIN\tA\n\n;; ANSWER SECTION:\nwww.exterieur.test.\t0\tIN\tA\t203.0.113.10\n\n;; Query time: 0 msec\n;; SERVER: 203.0.113.10#53(203.0.113.10) (UDP)\n;; WHEN: Sat Dec 05 23:15:59 GMT 2026\n;; MSG SIZE  rcvd: 63",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-staff1",
+   "ip",
+   "-4",
+   "-j",
+   "route",
+   "show",
+   "default"
+  ],
+  "rc": 0,
+  "out": "[{\"dst\":\"default\",\"gateway\":\"10.20.55.1\",\"dev\":\"staff1-eth0\",\"flags\":[]}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-staff1",
+   "dig",
+   "+tries=1",
+   "+time=3",
+   "A",
+   "intranet.smartmall.lan"
+  ],
+  "rc": 0,
+  "out": "; <<>> DiG 9.20.24-1ubuntu0.2-Ubuntu <<>> +tries=1 +time=3 A intranet.smartmall.lan\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 2233\n;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;intranet.smartmall.lan.\t\tIN\tA\n\n;; ANSWER SECTION:\nintranet.smartmall.lan.\t0\tIN\tA\t10.20.60.10\n\n;; Query time: 0 msec\n;; SERVER: 10.20.60.11#53(10.20.60.11) (UDP)\n;; WHEN: Sat Dec 05 23:15:59 GMT 2026\n;; MSG SIZE  rcvd: 67",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-guest1",
+   "dig",
+   "+tries=1",
+   "+time=3",
+   "A",
+   "intranet.smartmall.lan"
+  ],
+  "rc": 0,
+  "out": "; <<>> DiG 9.20.24-1ubuntu0.2-Ubuntu <<>> +tries=1 +time=3 A intranet.smartmall.lan\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: REFUSED, id: 9358\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n; EDE: 14 (Not Ready)\n;; QUESTION SECTION:\n;intranet.smartmall.lan.\t\tIN\tA\n\n;; Query time: 0 msec\n;; SERVER: 203.0.113.10#53(203.0.113.10) (UDP)\n;; WHEN: Sat Dec 05 23:15:59 GMT 2026\n;; MSG SIZE  rcvd: 57",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-staff1",
+   "dig",
+   "+tries=1",
+   "+time=3",
+   "A",
+   "www.exterieur.test"
+  ],
+  "rc": 0,
+  "out": "; <<>> DiG 9.20.24-1ubuntu0.2-Ubuntu <<>> +tries=1 +time=3 A www.exterieur.test\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 727\n;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags:; udp: 1232\n;; QUESTION SECTION:\n;www.exterieur.test.\t\tIN\tA\n\n;; ANSWER SECTION:\nwww.exterieur.test.\t0\tIN\tA\t203.0.113.10\n\n;; Query time: 0 msec\n;; SERVER: 10.20.60.11#53(10.20.60.11) (UDP)\n;; WHEN: Sat Dec 05 23:15:59 GMT 2026\n;; MSG SIZE  rcvd: 63",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-guest1",
+   "/usr/bin/python3",
+   "-B",
+   "/run/smi_integre/wifi_client.py",
+   "203.0.113.10",
+   "www.exterieur.test",
+   "/",
+   "SITE-EXTERIEUR-OK"
+  ],
+  "rc": 0,
+  "out": "{\"url\": \"http://www.exterieur.test/\", \"ip\": \"203.0.113.10\", \"hote\": \"www.exterieur.test\", \"chemin\": \"/\", \"t_debut\": 1796512559.393059, \"statut\": 200, \"octets\": 130, \"sha256\": \"0f1a86a5f141ce56638d88da23f1e5d97e551540d3e15a1c7cd8538b0c9f6976\", \"marqueur\": true, \"page\": \"<!doctype html><meta charset=utf-8><title>Site extérieur de test</title><h1>Site extérieur de test</h1><p>SITE-EXTERIEUR-OK</p>\", \"t_fin\": 1796512559.398392, \"duree_ms\": 5.3}",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-staff1",
+   "/usr/bin/python3",
+   "-B",
+   "/run/smi_integre/wifi_client.py",
+   "203.0.113.10",
+   "www.exterieur.test",
+   "/",
+   "SITE-EXTERIEUR-OK"
+  ],
+  "rc": 0,
+  "out": "{\"url\": \"http://www.exterieur.test/\", \"ip\": \"203.0.113.10\", \"hote\": \"www.exterieur.test\", \"chemin\": \"/\", \"t_debut\": 1796512559.4249072, \"statut\": 200, \"octets\": 130, \"sha256\": \"0f1a86a5f141ce56638d88da23f1e5d97e551540d3e15a1c7cd8538b0c9f6976\", \"marqueur\": true, \"page\": \"<!doctype html><meta charset=utf-8><title>Site extérieur de test</title><h1>Site extérieur de test</h1><p>SITE-EXTERIEUR-OK</p>\", \"t_fin\": 1796512559.4276345, \"duree_ms\": 2.7}",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "iptables",
+   "-L",
+   "ACL_GUEST_IN",
+   "-v",
+   "-x",
+   "-n"
+  ],
+  "rc": 0,
+  "out": "Chain ACL_GUEST_IN (1 references)\n    pkts      bytes target     prot opt in     out     source               destination         \n       0        0 ACCEPT     udp  --  *      *       0.0.0.0/0            10.20.60.11          udp dpt:67 /* GUEST-05-permit-dhcp-srv-infra */\n       0        0 REJECT     all  --  *      *       0.0.0.0/0            10.0.0.0/8           /* GUEST-10-deny-reseaux-internes */ reject-with icmp-admin-prohibited\n       8      598 ACCEPT     all  --  *      *       0.0.0.0/0            0.0.0.0/0            /* GUEST-20-permit-exterieur */",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "iptables",
+   "-L",
+   "ACL_STAFF_IN",
+   "-v",
+   "-x",
+   "-n"
+  ],
+  "rc": 0,
+  "out": "Chain ACL_STAFF_IN (1 references)\n    pkts      bytes target     prot opt in     out     source               destination         \n       0        0 ACCEPT     udp  --  *      *       0.0.0.0/0            10.20.60.11          udp dpt:67 /* STAFF-05-permit-dhcp-srv-infra */\n       2      178 ACCEPT     udp  --  *      *       0.0.0.0/0            10.20.60.11          udp dpt:53 /* STAFF-10-permit-dns-srv-infra-udp */\n       0        0 ACCEPT     tcp  --  *      *       0.0.0.0/0            10.20.60.11          tcp dpt:53 /* STAFF-11-permit-dns-srv-infra-tcp */\n       0        0 ACCEPT     tcp  --  *      *       0.0.0.0/0            10.20.60.10          tcp dpt:80 /* STAFF-20-permit-intranet-srv-app */\n       0        0 REJECT     all  --  *      *       0.0.0.0/0            10.0.0.0/8           /* STAFF-30-deny-autres-internes */ reject-with icmp-admin-prohibited\n       6      420 ACCEPT     all  --  *      *       0.0.0.0/0            0.0.0.0/0            /* STAFF-40-permit-web-exterieur */",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-staff1",
+   "/usr/bin/python3",
+   "-B",
+   "/run/smi_integre/wifi_client.py",
+   "10.20.60.10",
+   "intranet.smartmall.lan",
+   "/intranet/",
+   "SMARTMALL-INTRANET-OK"
+  ],
+  "rc": 0,
+  "out": "{\"url\": \"http://intranet.smartmall.lan/intranet/\", \"ip\": \"10.20.60.10\", \"hote\": \"intranet.smartmall.lan\", \"chemin\": \"/intranet/\", \"t_debut\": 1796512559.805295, \"statut\": 200, \"octets\": 124, \"sha256\": \"2ee7006887eab01b343b02f81909eb543c177f1e1543ed2d118d890b8e26411d\", \"marqueur\": true, \"page\": \"<!doctype html><meta charset=utf-8><title>Intranet SmartMall</title><h1>Intranet SmartMall</h1><p>SMARTMALL-INTRANET-OK</p>\", \"t_fin\": 1796512559.80987, \"duree_ms\": 4.6}",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "iptables",
+   "-L",
+   "ACL_GUEST_IN",
+   "-v",
+   "-x",
+   "-n"
+  ],
+  "rc": 0,
+  "out": "Chain ACL_GUEST_IN (1 references)\n    pkts      bytes target     prot opt in     out     source               destination         \n       0        0 ACCEPT     udp  --  *      *       0.0.0.0/0            10.20.60.11          udp dpt:67 /* GUEST-05-permit-dhcp-srv-infra */\n       0        0 REJECT     all  --  *      *       0.0.0.0/0            10.0.0.0/8           /* GUEST-10-deny-reseaux-internes */ reject-with icmp-admin-prohibited\n       8      598 ACCEPT     all  --  *      *       0.0.0.0/0            0.0.0.0/0            /* GUEST-20-permit-exterieur */",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "iptables",
+   "-L",
+   "ACL_STAFF_IN",
+   "-v",
+   "-x",
+   "-n"
+  ],
+  "rc": 0,
+  "out": "Chain ACL_STAFF_IN (1 references)\n    pkts      bytes target     prot opt in     out     source               destination         \n       0        0 ACCEPT     udp  --  *      *       0.0.0.0/0            10.20.60.11          udp dpt:67 /* STAFF-05-permit-dhcp-srv-infra */\n       2      178 ACCEPT     udp  --  *      *       0.0.0.0/0            10.20.60.11          udp dpt:53 /* STAFF-10-permit-dns-srv-infra-udp */\n       0        0 ACCEPT     tcp  --  *      *       0.0.0.0/0            10.20.60.11          tcp dpt:53 /* STAFF-11-permit-dns-srv-infra-tcp */\n       6      433 ACCEPT     tcp  --  *      *       0.0.0.0/0            10.20.60.10          tcp dpt:80 /* STAFF-20-permit-intranet-srv-app */\n       0        0 REJECT     all  --  *      *       0.0.0.0/0            10.0.0.0/8           /* STAFF-30-deny-autres-internes */ reject-with icmp-admin-prohibited\n       6      420 ACCEPT     all  --  *      *       0.0.0.0/0            0.0.0.0/0            /* STAFF-40-permit-web-exterieur */",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-guest1",
+   "/usr/bin/python3",
+   "-B",
+   "/run/smi_integre/wifi_client.py",
+   "10.20.60.10",
+   "intranet.smartmall.lan",
+   "/intranet/",
+   "SMARTMALL-INTRANET-OK"
+  ],
+  "rc": 0,
+  "out": "{\"url\": \"http://intranet.smartmall.lan/intranet/\", \"ip\": \"10.20.60.10\", \"hote\": \"intranet.smartmall.lan\", \"chemin\": \"/intranet/\", \"t_debut\": 1796512560.6410277, \"statut\": null, \"erreur\": \"OSError\", \"errno\": \"EHOSTUNREACH\", \"message\": \"[Errno 113] No route to host\", \"t_fin\": 1796512560.646043, \"duree_ms\": 5.0}",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "iptables",
+   "-L",
+   "ACL_GUEST_IN",
+   "-v",
+   "-x",
+   "-n"
+  ],
+  "rc": 0,
+  "out": "Chain ACL_GUEST_IN (1 references)\n    pkts      bytes target     prot opt in     out     source               destination         \n       0        0 ACCEPT     udp  --  *      *       0.0.0.0/0            10.20.60.11          udp dpt:67 /* GUEST-05-permit-dhcp-srv-infra */\n       1       60 REJECT     all  --  *      *       0.0.0.0/0            10.0.0.0/8           /* GUEST-10-deny-reseaux-internes */ reject-with icmp-admin-prohibited\n       8      598 ACCEPT     all  --  *      *       0.0.0.0/0            0.0.0.0/0            /* GUEST-20-permit-exterieur */",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-dsw1",
+   "iptables",
+   "-L",
+   "ACL_STAFF_IN",
+   "-v",
+   "-x",
+   "-n"
+  ],
+  "rc": 0,
+  "out": "Chain ACL_STAFF_IN (1 references)\n    pkts      bytes target     prot opt in     out     source               destination         \n       0        0 ACCEPT     udp  --  *      *       0.0.0.0/0            10.20.60.11          udp dpt:67 /* STAFF-05-permit-dhcp-srv-infra */\n       2      178 ACCEPT     udp  --  *      *       0.0.0.0/0            10.20.60.11          udp dpt:53 /* STAFF-10-permit-dns-srv-infra-udp */\n       0        0 ACCEPT     tcp  --  *      *       0.0.0.0/0            10.20.60.11          tcp dpt:53 /* STAFF-11-permit-dns-srv-infra-tcp */\n       6      433 ACCEPT     tcp  --  *      *       0.0.0.0/0            10.20.60.10          tcp dpt:80 /* STAFF-20-permit-intranet-srv-app */\n       0        0 REJECT     all  --  *      *       0.0.0.0/0            10.0.0.0/8           /* STAFF-30-deny-autres-internes */ reject-with icmp-admin-prohibited\n       6      420 ACCEPT     all  --  *      *       0.0.0.0/0            0.0.0.0/0            /* STAFF-40-permit-web-exterieur */",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smi-pcsec",
+   "/usr/bin/python3",
+   "-B",
+   "/run/smi_integre/park_known.py",
+   "results/integrated_20261205T231517Z/trial2/parking/poste_PC-SEC.jsonl",
+   "/run/smi_integre/pcsec_position.json",
+   "fin_essai",
+   "2.5"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "--timeout=10",
+   "--",
+   "--if-exists",
+   "del-br",
+   "smi-swcomn",
+   "--",
+   "--if-exists",
+   "del-br",
+   "smi-swsec",
+   "--",
+   "--if-exists",
+   "del-br",
+   "smi-swiot",
+   "--",
+   "--if-exists",
+   "del-br",
+   "smi-swsrv",
+   "--",
+   "--if-exists",
+   "del-br",
+   "smi-swwifi",
+   "--",
+   "--if-exists",
+   "del-br",
+   "smi-swadm",
+   "--",
+   "--if-exists",
+   "del-br",
+   "smi-apga",
+   "--",
+   "--if-exists",
+   "del-br",
+   "smi-apst",
+   "--",
+   "--if-exists",
+   "del-br",
+   "smi-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "smi-posa"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "smi-cam"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "smi-pcsec"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "smi-nvr"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "smi-iotgw"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "smi-guest1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "smi-staff1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "smi-infra"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "smi-app"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "smi-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "smi-redge"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "smi-risp"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "smi-ext"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "posa-eth0"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"posa-eth0\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "swn-up1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "cam-eth0"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"cam-eth0\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "pcsec-eth0"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"pcsec-eth0\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "ssec-up1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "iotgw-eth0"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"iotgw-eth0\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "d1-diot"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "infra-eth0"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"infra-eth0\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "app-eth0"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"app-eth0\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "nvr-eth0"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"nvr-eth0\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "ssrv-up1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "guest1-eth0"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"guest1-eth0\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "apga-up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "swwf-up1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "staff1-eth0"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"staff1-eth0\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "apst-up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "sadm-up1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "d1-svi31"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"d1-svi31\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "d1-svi50"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"d1-svi50\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "d1-svi55"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"d1-svi55\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "d1-svi60"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"d1-svi60\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "d1-svi70"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"d1-svi70\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "d1-svi80"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"d1-svi80\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "d1-svi81"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"d1-svi81\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "d1-gi01"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"d1-gi01\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "re-wan"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"re-wan\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "isp-srv"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"isp-srv\""
+ }
+]

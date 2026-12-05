@@ -1,0 +1,327 @@
+1796512547.665607 02:c1:bb:3d:da:53 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Request who-has 10.20.81.10 tell 10.20.81.2, length 28
+...........=.S
+.Q.......
+.Q
+
+1796512547.665620 ce:bf:e3:5b:2a:24 > 02:c1:bb:3d:da:53, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Reply 10.20.81.10 is-at ce:bf:e3:5b:2a:24, length 28
+...........[*$
+.Q
+...=.S
+.Q.
+1796512547.665809 02:c1:bb:3d:da:53 > ce:bf:e3:5b:2a:24, ethertype IPv4 (0x0800), length 224: (tos 0x0, ttl 63, id 64110, offset 0, flags [DF], proto UDP (17), length 210)
+    10.20.70.10.57209 > 10.20.81.10.7001:  rx type 101 seq 1936290921 ser 1869504368 (182)
+E....n@.?..p
+.F
+
+.Q
+.y.Y..U	{"type": "position_periodique", "source": "CAPTEUR-PARKING", "seq": 1, "position": "ferm..e", "depuis": "2026-12-05T23:15:47.642+00:00", "mesure_a": "2026-12-05T23:15:47.663+00:00"}
+
+1796512549.663727 02:c1:bb:3d:da:53 > ce:bf:e3:5b:2a:24, ethertype IPv4 (0x0800), length 224: (tos 0x0, ttl 63, id 64641, offset 0, flags [DF], proto UDP (17), length 210)
+    10.20.70.10.57209 > 10.20.81.10.7001:  rx type 101 seq 1936290921 ser 1869504368 (182)
+E.....@.?..]
+.F
+
+.Q
+.y.Y....{"type": "position_periodique", "source": "CAPTEUR-PARKING", "seq": 2, "position": "ferm..e", "depuis": "2026-12-05T23:15:47.642+00:00", "mesure_a": "2026-12-05T23:15:49.663+00:00"}
+
+1796512551.664660 02:c1:bb:3d:da:53 > ce:bf:e3:5b:2a:24, ethertype IPv4 (0x0800), length 224: (tos 0x0, ttl 63, id 441, offset 0, flags [DF], proto UDP (17), length 210)
+    10.20.70.10.57209 > 10.20.81.10.7001:  rx type 101 seq 1936290921 ser 1869504368 (182)
+E.....@.?..&
+.F
+
+.Q
+.y.Y....{"type": "position_periodique", "source": "CAPTEUR-PARKING", "seq": 3, "position": "ferm..e", "depuis": "2026-12-05T23:15:47.642+00:00", "mesure_a": "2026-12-05T23:15:51.664+00:00"}
+
+1796512553.665475 02:c1:bb:3d:da:53 > ce:bf:e3:5b:2a:24, ethertype IPv4 (0x0800), length 224: (tos 0x0, ttl 63, id 1616, offset 0, flags [DF], proto UDP (17), length 210)
+    10.20.70.10.57209 > 10.20.81.10.7001:  rx type 101 seq 1936290921 ser 1869504368 (182)
+E....P@.?...
+.F
+
+.Q
+.y.Y....{"type": "position_periodique", "source": "CAPTEUR-PARKING", "seq": 4, "position": "ferm..e", "depuis": "2026-12-05T23:15:47.642+00:00", "mesure_a": "2026-12-05T23:15:53.665+00:00"}
+
+1796512555.667007 02:c1:bb:3d:da:53 > ce:bf:e3:5b:2a:24, ethertype IPv4 (0x0800), length 224: (tos 0x0, ttl 63, id 2802, offset 0, flags [DF], proto UDP (17), length 210)
+    10.20.70.10.57209 > 10.20.81.10.7001:  rx type 101 seq 1936290921 ser 1869504368 (182)
+E...
+.@.?...
+.F
+
+.Q
+.y.Y....{"type": "position_periodique", "source": "CAPTEUR-PARKING", "seq": 5, "position": "ferm..e", "depuis": "2026-12-05T23:15:47.642+00:00", "mesure_a": "2026-12-05T23:15:55.666+00:00"}
+
+1796512556.168620 ce:bf:e3:5b:2a:24 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Request who-has 10.20.81.1 tell 10.20.81.10, length 28
+...........[*$
+.Q
+......
+.Q.
+1796512556.168945 02:c1:bb:3d:da:53 > ce:bf:e3:5b:2a:24, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Reply 10.20.81.1 is-at 02:c1:bb:3d:da:53, length 28
+...........=.S
+.Q....[*$
+.Q
+
+1796512556.168957 ce:bf:e3:5b:2a:24 > 02:c1:bb:3d:da:53, ethertype IPv4 (0x0800), length 74: (tos 0x0, ttl 64, id 37986, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.81.10.52068 > 10.20.80.20.8080: Flags [S], cksum 0xb574 (incorrect -> 0xe28c), seq 1435251569, win 64240, options [mss 1460,sackOK,TS val 3295509721 ecr 0,nop,wscale 10], length 0
+E..<.b@.@...
+.Q
+
+.P..d..U.3q.........t.........
+.m|........
+
+1796512556.169631 02:c1:bb:3d:da:53 > ce:bf:e3:5b:2a:24, ethertype IPv4 (0x0800), length 74: (tos 0x0, ttl 63, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.81.10.52068: Flags [S.], cksum 0xd95b (correct), seq 4116228145, ack 1435251570, win 65160, options [mss 1460,sackOK,TS val 1737752681 ecr 3295509721,nop,wscale 10], length 0
+E..<..@.?..v
+.P.
+.Q
+...d.X.1U.3r.....[.........
+g..i.m|....
+
+1796512556.169656 ce:bf:e3:5b:2a:24 > 02:c1:bb:3d:da:53, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 37987, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.81.10.52068 > 10.20.80.20.8080: Flags [.], cksum 0xb56c (incorrect -> 0x0674), ack 1, win 63, options [nop,nop,TS val 3295509722 ecr 1737752681], length 0
+E..4.c@.@...
+.Q
+
+.P..d..U.3r.X.2...?.l.....
+.m|.g..i
+1796512556.169838 ce:bf:e3:5b:2a:24 > 02:c1:bb:3d:da:53, ethertype IPv4 (0x0800), length 211: (tos 0x0, ttl 64, id 37988, offset 0, flags [DF], proto TCP (6), length 197)
+    10.20.81.10.52068 > 10.20.80.20.8080: Flags [P.], cksum 0xb5fd (incorrect -> 0x2ae6), seq 1:146, ack 1, win 63, options [nop,nop,TS val 3295509722 ecr 1737752681], length 145: HTTP, length: 145
+	GET /cameras/CAM-ENTREE/latest HTTP/1.1
+	Accept-Encoding: identity
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Connection: close
+	
+E....d@.@...
+.Q
+
+.P..d..U.3r.X.2...?.......
+.m|.g..iGET /cameras/CAM-ENTREE/latest HTTP/1.1
+Accept-Encoding: identity
+Host: 10.20.80.20:8080
+User-Agent: Python-urllib/3.14
+Connection: close
+
+
+1796512556.169870 02:c1:bb:3d:da:53 > ce:bf:e3:5b:2a:24, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 63, id 63233, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.81.10.52068: Flags [.], cksum 0xb56c (incorrect -> 0x05e2), ack 146, win 64, options [nop,nop,TS val 1737752681 ecr 3295509722], length 0
+E..4..@.?..|
+.P.
+.Q
+...d.X.2U.4....@.l.....
+g..i.m|.
+1796512556.172364 02:c1:bb:3d:da:53 > ce:bf:e3:5b:2a:24, ethertype IPv4 (0x0800), length 408: (tos 0x0, ttl 63, id 63234, offset 0, flags [DF], proto TCP (6), length 394)
+    10.20.80.20.8080 > 10.20.81.10.52068: Flags [P.], cksum 0xb6c2 (incorrect -> 0xb564), seq 1:343, ack 146, win 64, options [nop,nop,TS val 1737752684 ecr 3295509722], length 342: HTTP, length: 342
+	HTTP/1.0 200 OK
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:56 GMT
+	Content-Type: image/png
+	Content-Length: 471
+	X-Camera: CAM-ENTREE
+	X-Sequence: 9
+	X-Produit-A: 2026-12-05T23:15:56.122+00:00
+	X-Enregistre-A: 2026-12-05T23:15:56.131+00:00
+	X-SHA256: ed20d406c8823a75de7772041f038063040b2bcaa23a7eff2d2ec61b1bb31211
+	
+E.....@.?..%
+.P.
+.Q
+...d.X.2U.4....@.......
+g..l.m|.HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.14.4
+Date: Sat, 05 Dec 2026 23:15:56 GMT
+Content-Type: image/png
+Content-Length: 471
+X-Camera: CAM-ENTREE
+X-Sequence: 9
+X-Produit-A: 2026-12-05T23:15:56.122+00:00
+X-Enregistre-A: 2026-12-05T23:15:56.131+00:00
+X-SHA256: ed20d406c8823a75de7772041f038063040b2bcaa23a7eff2d2ec61b1bb31211
+
+
+1796512556.172388 ce:bf:e3:5b:2a:24 > 02:c1:bb:3d:da:53, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 37989, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.81.10.52068 > 10.20.80.20.8080: Flags [.], cksum 0xb56c (incorrect -> 0x0487), ack 343, win 63, options [nop,nop,TS val 3295509725 ecr 1737752684], length 0
+E..4.e@.@...
+.Q
+
+.P..d..U.4..X.....?.l.....
+.m|.g..l
+1796512556.172572 02:c1:bb:3d:da:53 > ce:bf:e3:5b:2a:24, ethertype IPv4 (0x0800), length 537: (tos 0x0, ttl 63, id 63235, offset 0, flags [DF], proto TCP (6), length 523)
+    10.20.80.20.8080 > 10.20.81.10.52068: Flags [P.], cksum 0xb743 (incorrect -> 0x78d0), seq 343:814, ack 146, win 64, options [nop,nop,TS val 1737752684 ecr 3295509725], length 471: HTTP
+E.....@.?...
+.P.
+.Q
+...d.X..U.4....@.C.....
+g..l.m|..PNG
+.
+....IHDR.......h.............tEXtcamera.CAM-ENTREE .X....
+tEXtsequence.9e.p....'tEXtproduit_a.2026-12-05T23:15:56.122+00:00!..?...8IDATx......0..P...k...Exe.IvC$.^.*cB.3~...k..x}.......}....,.../.-.z~.ut> .......K'...}`[.... ...-.Q...P..2..'.F.`......,.D..v.xh5..x2...    .....k.).)............x@@.x(.
+.......<..g8.
++@.Y....t.. .	.A]5@@@@...[....9{.....1....p........l...f`.@....( .x`.$./x4x"..=!..xE`.Fn...?..5E..................w.@@@!.8/p.....v/.P.Z....IEND.B`.
+1796512556.172581 ce:bf:e3:5b:2a:24 > 02:c1:bb:3d:da:53, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 37990, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.81.10.52068 > 10.20.80.20.8080: Flags [.], cksum 0xb56c (incorrect -> 0x02b0), ack 814, win 63, options [nop,nop,TS val 3295509725 ecr 1737752684], length 0
+E..4.f@.@...
+.Q
+
+.P..d..U.4..X._...?.l.....
+.m|.g..l
+1796512556.172693 02:c1:bb:3d:da:53 > ce:bf:e3:5b:2a:24, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 63, id 63236, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.81.10.52068: Flags [F.], cksum 0xb56c (incorrect -> 0x02ae), seq 814, ack 146, win 64, options [nop,nop,TS val 1737752684 ecr 3295509725], length 0
+E..4..@.?..y
+.P.
+.Q
+...d.X._U.4....@.l.....
+g..l.m|.
+1796512556.172884 ce:bf:e3:5b:2a:24 > 02:c1:bb:3d:da:53, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 37991, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.81.10.52068 > 10.20.80.20.8080: Flags [F.], cksum 0xb56c (incorrect -> 0x02ae), seq 146, ack 815, win 63, options [nop,nop,TS val 3295509725 ecr 1737752684], length 0
+E..4.g@.@...
+.Q
+
+.P..d..U.4..X.`...?.l.....
+.m|.g..l
+1796512556.173034 02:c1:bb:3d:da:53 > ce:bf:e3:5b:2a:24, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 63, id 63237, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.81.10.52068: Flags [.], cksum 0xb56c (incorrect -> 0x02ad), ack 147, win 64, options [nop,nop,TS val 1737752684 ecr 3295509725], length 0
+E..4..@.?..x
+.P.
+.Q
+...d.X.`U.4....@.l.....
+g..l.m|.
+1796512556.644362 ce:bf:e3:5b:2a:24 > 02:c1:bb:3d:da:53, ethertype IPv4 (0x0800), length 74: (tos 0x0, ttl 64, id 58480, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.81.10.40168 > 10.20.70.10.7000: Flags [S], cksum 0xab6a (incorrect -> 0xe88b), seq 4016813957, win 64240, options [mss 1460,sackOK,TS val 837691428 ecr 0,nop,wscale 10], length 0
+E..<.p@.@...
+.Q
+
+.F
+...X.k...........j.........
+1.($.......
+
+1796512556.644904 02:c1:bb:3d:da:53 > ce:bf:e3:5b:2a:24, ethertype IPv4 (0x0800), length 74: (tos 0x0, ttl 63, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.70.10.7000 > 10.20.81.10.40168: Flags [S.], cksum 0xab6a (incorrect -> 0x0883), seq 1621258490, ack 4016813958, win 65160, options [mss 1460,sackOK,TS val 3438558670 ecr 837691428,nop,wscale 10], length 0
+E..<..@.?...
+.F
+
+.Q
+.X..`.p..k.......j.........
+..=.1.($...
+
+1796512556.644953 ce:bf:e3:5b:2a:24 > 02:c1:bb:3d:da:53, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 58481, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.81.10.40168 > 10.20.70.10.7000: Flags [.], cksum 0xab62 (incorrect -> 0x359c), ack 1, win 63, options [nop,nop,TS val 837691428 ecr 3438558670], length 0
+E..4.q@.@...
+.Q
+
+.F
+...X.k..`.p....?.b.....
+1.($..=.
+1796512556.645104 ce:bf:e3:5b:2a:24 > 02:c1:bb:3d:da:53, ethertype IPv4 (0x0800), length 170: (tos 0x0, ttl 64, id 58482, offset 0, flags [DF], proto TCP (6), length 156)
+    10.20.81.10.40168 > 10.20.70.10.7000: Flags [P.], cksum 0xabca (incorrect -> 0x2e21), seq 1:105, ack 1, win 63, options [nop,nop,TS val 837691428 ecr 3438558670], length 104
+E....r@.@...
+.Q
+
+.F
+...X.k..`.p....?.......
+1.($..=.{"type": "commande", "commande": "CMD-PCSEC-20261205T231556640", "action": "ouvrir", "poste": "PC-SEC"}
+
+1796512556.645147 02:c1:bb:3d:da:53 > ce:bf:e3:5b:2a:24, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 63, id 30525, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.70.10.7000 > 10.20.81.10.40168: Flags [.], cksum 0xab62 (incorrect -> 0x3532), ack 105, win 64, options [nop,nop,TS val 3438558671 ecr 837691428], length 0
+E..4w=@.?..K
+.F
+
+.Q
+.X..`.p..k.....@.b.....
+..=.1.($
+1796512556.647739 02:c1:bb:3d:da:53 > ce:bf:e3:5b:2a:24, ethertype IPv4 (0x0800), length 172: (tos 0x0, ttl 63, id 30526, offset 0, flags [DF], proto TCP (6), length 158)
+    10.20.70.10.7000 > 10.20.81.10.40168: Flags [P.], cksum 0xabcc (incorrect -> 0x87f7), seq 1:107, ack 105, win 64, options [nop,nop,TS val 3438558673 ecr 837691428], length 106
+E...w>@.?...
+.F
+
+.Q
+.X..`.p..k.....@.......
+..=.1.(${"type": "accuse", "commande": "CMD-PCSEC-20261205T231556640", "recu_a": "2026-12-05T23:15:56.647+00:00"}
+
+1796512556.647795 ce:bf:e3:5b:2a:24 > 02:c1:bb:3d:da:53, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 58483, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.81.10.40168 > 10.20.70.10.7000: Flags [.], cksum 0xab62 (incorrect -> 0x34c4), ack 107, win 63, options [nop,nop,TS val 837691431 ecr 3438558673], length 0
+E..4.s@.@...
+.Q
+
+.F
+...X.k..`.qe...?.b.....
+1.('..=.
+1796512557.665470 02:c1:bb:3d:da:53 > ce:bf:e3:5b:2a:24, ethertype IPv4 (0x0800), length 274: (tos 0x0, ttl 63, id 30527, offset 0, flags [DF], proto TCP (6), length 260)
+    10.20.70.10.7000 > 10.20.81.10.40168: Flags [P.], cksum 0xac32 (incorrect -> 0x3001), seq 107:315, ack 105, win 64, options [nop,nop,TS val 3438559690 ecr 837691431], length 208
+E...w?@.?..y
+.F
+
+.Q
+.X..`.qe.k.....@.2.....
+..A.1.('{"type": "position", "commande": "CMD-PCSEC-20261205T231556640", "source": "CAPTEUR-PARKING", "position": "ouverte", "capteur_a": "2026-12-05T23:15:57.664+00:00", "envoye_a": "2026-12-05T23:15:57.664+00:00"}
+
+1796512557.665526 ce:bf:e3:5b:2a:24 > 02:c1:bb:3d:da:53, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 58484, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.81.10.40168 > 10.20.70.10.7000: Flags [.], cksum 0xab62 (incorrect -> 0x2c01), ack 315, win 63, options [nop,nop,TS val 837692449 ecr 3438559690], length 0
+E..4.t@.@...
+.Q
+
+.F
+...X.k..`.r5...?.b.....
+1.,!..A.
+1796512557.666411 02:c1:bb:3d:da:53 > ce:bf:e3:5b:2a:24, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 63, id 30528, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.70.10.7000 > 10.20.81.10.40168: Flags [F.], cksum 0xab62 (incorrect -> 0x2bfd), seq 315, ack 105, win 64, options [nop,nop,TS val 3438559692 ecr 837692449], length 0
+E..4w@@.?..H
+.F
+
+.Q
+.X..`.r5.k.....@.b.....
+..A.1.,!
+1796512557.667894 02:c1:bb:3d:da:53 > ce:bf:e3:5b:2a:24, ethertype IPv4 (0x0800), length 224: (tos 0x0, ttl 63, id 4019, offset 0, flags [DF], proto UDP (17), length 210)
+    10.20.70.10.57209 > 10.20.81.10.7001:  rx type 101 seq 1936290921 ser 1869504368 (182)
+E.....@.?..,
+.F
+
+.Q
+.y.Y....{"type": "position_periodique", "source": "CAPTEUR-PARKING", "seq": 6, "position": "ouverte", "depuis": "2026-12-05T23:15:57.664+00:00", "mesure_a": "2026-12-05T23:15:57.667+00:00"}
+
+1796512557.672820 ce:bf:e3:5b:2a:24 > 02:c1:bb:3d:da:53, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 58485, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.81.10.40168 > 10.20.70.10.7000: Flags [F.], cksum 0xab62 (incorrect -> 0x2bf6), seq 105, ack 316, win 63, options [nop,nop,TS val 837692456 ecr 3438559692], length 0
+E..4.u@.@...
+.Q
+
+.F
+...X.k..`.r6...?.b.....
+1.,(..A.
+1796512557.673026 02:c1:bb:3d:da:53 > ce:bf:e3:5b:2a:24, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 63, id 30529, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.70.10.7000 > 10.20.81.10.40168: Flags [.], cksum 0xab62 (incorrect -> 0x2bef), ack 106, win 64, options [nop,nop,TS val 3438559698 ecr 837692456], length 0
+E..4wA@.?..G
+.F
+
+.Q
+.X..`.r6.k.....@.b.....
+..A.1.,(
+1796512559.667999 02:c1:bb:3d:da:53 > ce:bf:e3:5b:2a:24, ethertype IPv4 (0x0800), length 229: (tos 0x0, ttl 63, id 5535, offset 0, flags [DF], proto UDP (17), length 215)
+    10.20.70.10.57209 > 10.20.81.10.7001:  rx type 101 seq 1936290921 ser 1869504368 (187)
+E.....@.?.z;
+.F
+
+.Q
+.y.Y....{"type": "position_periodique", "source": "CAPTEUR-PARKING", "seq": 7, "position": "en mouvement", "depuis": "2026-12-05T23:15:59.665+00:00", "mesure_a": "2026-12-05T23:15:59.667+00:00"}
+
+1796512561.668147 02:c1:bb:3d:da:53 > ce:bf:e3:5b:2a:24, ethertype IPv4 (0x0800), length 224: (tos 0x0, ttl 63, id 6749, offset 0, flags [DF], proto UDP (17), length 210)
+    10.20.70.10.57209 > 10.20.81.10.7001:  rx type 101 seq 1936290921 ser 1869504368 (182)
+E....]@.?.u.
+.F
+
+.Q
+.y.Y....{"type": "position_periodique", "source": "CAPTEUR-PARKING", "seq": 8, "position": "ferm..e", "depuis": "2026-12-05T23:16:00.672+00:00", "mesure_a": "2026-12-05T23:16:01.667+00:00"}
+
+1796512563.668300 02:c1:bb:3d:da:53 > ce:bf:e3:5b:2a:24, ethertype IPv4 (0x0800), length 224: (tos 0x0, ttl 63, id 8708, offset 0, flags [DF], proto UDP (17), length 210)
+    10.20.70.10.57209 > 10.20.81.10.7001:  rx type 101 seq 1936290921 ser 1869504368 (182)
+E...".@.?.m.
+.F
+
+.Q
+.y.Y....{"type": "position_periodique", "source": "CAPTEUR-PARKING", "seq": 9, "position": "ferm..e", "depuis": "2026-12-05T23:16:00.672+00:00", "mesure_a": "2026-12-05T23:16:03.668+00:00"}
+
+1796512565.668332 02:c1:bb:3d:da:53 > ce:bf:e3:5b:2a:24, ethertype IPv4 (0x0800), length 225: (tos 0x0, ttl 63, id 10465, offset 0, flags [DF], proto UDP (17), length 211)
+    10.20.70.10.57209 > 10.20.81.10.7001:  rx type 101 seq 1936290921 ser 1869504368 (183)
+E...(.@.?.f.
+.F
+
+.Q
+.y.Y....{"type": "position_periodique", "source": "CAPTEUR-PARKING", "seq": 10, "position": "ferm..e", "depuis": "2026-12-05T23:16:00.672+00:00", "mesure_a": "2026-12-05T23:16:05.668+00:00"}
+

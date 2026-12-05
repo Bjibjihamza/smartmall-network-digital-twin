@@ -1,0 +1,11 @@
+Dec  5 23:15:21 dnsmasq[18919]: started, version 2.92 cachesize 150
+Dec  5 23:15:21 dnsmasq[18919]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+Dec  5 23:15:21 dnsmasq[18919]: warning: no upstream servers configured
+Dec  5 23:15:21 dnsmasq[18919]: cleared cache
+Dec  5 23:15:33 dnsmasq[18919]: query[A] www.exterieur.test from 198.51.100.2
+Dec  5 23:15:33 dnsmasq[18919]: config www.exterieur.test is 203.0.113.10
+Dec  5 23:15:33 dnsmasq[18919]: query[A] www.exterieur.test from 198.51.100.2
+Dec  5 23:15:33 dnsmasq[18919]: config www.exterieur.test is 203.0.113.10
+Dec  5 23:15:33 dnsmasq[18919]: query[A] intranet.smartmall.lan from 198.51.100.2
+Dec  5 23:15:33 dnsmasq[18919]: config error is REFUSED (EDE: not ready)
+Dec  5 23:15:41 dnsmasq[18919]: exiting on receipt of SIGTERM

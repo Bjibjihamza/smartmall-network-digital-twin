@@ -1,0 +1,305 @@
+1796512531.377169 8a:fa:82:b1:d9:27 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Request who-has 203.0.113.10 tell 203.0.113.1, length 28
+.............'..q.........q
+
+1796512531.377177 42:ac:79:02:a8:66 > 8a:fa:82:b1:d9:27, ethertype ARP (0x0806), length 42: Ethernet (len 6), IPv4 (len 4), Reply 203.0.113.10 is-at 42:ac:79:02:a8:66, length 28
+........B.y..f..q
+.....'..q.
+1796512531.377180 8a:fa:82:b1:d9:27 > 42:ac:79:02:a8:66, ethertype IPv4 (0x0800), length 74: (tos 0x0, ttl 61, id 63433, offset 0, flags [DF], proto TCP (6), length 60)
+    198.51.100.2.40072 > 203.0.113.10.80: Flags [S], cksum 0x5578 (correct), seq 1279191774, win 64240, options [mss 1460,sackOK,TS val 2484873537 ecr 0,nop,wscale 10], length 0
+E..<..@.=....3d...q
+...PL>..........Ux.........
+..)A.......
+
+1796512531.377196 42:ac:79:02:a8:66 > 8a:fa:82:b1:d9:27, ethertype IPv4 (0x0800), length 74: (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    203.0.113.10.80 > 198.51.100.2.40072: Flags [S.], cksum 0x666f (incorrect -> 0xa54a), seq 3925512298, ack 1279191775, win 65160, options [mss 1460,sackOK,TS val 2788854756 ecr 2484873537,nop,wscale 10], length 0
+E..<..@.@..{..q
+.3d..P.....jL>......fo.........
+.:....)A...
+
+1796512531.377358 8a:fa:82:b1:d9:27 > 42:ac:79:02:a8:66, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 61, id 63434, offset 0, flags [DF], proto TCP (6), length 52)
+    198.51.100.2.40072 > 203.0.113.10.80: Flags [.], cksum 0x6667 (incorrect -> 0xd260), ack 1, win 63, options [nop,nop,TS val 2484873540 ecr 2788854756], length 0
+E..4..@.=....3d...q
+...PL>.....k...?fg.....
+..)D.:..
+1796512531.377477 8a:fa:82:b1:d9:27 > 42:ac:79:02:a8:66, ethertype IPv4 (0x0800), length 247: (tos 0x0, ttl 61, id 63435, offset 0, flags [DF], proto TCP (6), length 233)
+    198.51.100.2.40072 > 203.0.113.10.80: Flags [P.], cksum 0x671c (incorrect -> 0x2d64), seq 1:182, ack 1, win 63, options [nop,nop,TS val 2484873540 ecr 2788854756], length 181: HTTP, length: 181
+	POST /paiement HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 139
+	Host: 203.0.113.10:80
+	User-Agent: Python-urllib/3.14
+	Content-Type: application/json
+	Connection: close
+	
+E.....@.=....3d...q
+...PL>.....k...?g......
+..)D.:..POST /paiement HTTP/1.1
+Accept-Encoding: identity
+Content-Length: 139
+Host: 203.0.113.10:80
+User-Agent: Python-urllib/3.14
+Content-Type: application/json
+Connection: close
+
+
+1796512531.377485 42:ac:79:02:a8:66 > 8a:fa:82:b1:d9:27, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 41454, offset 0, flags [DF], proto TCP (6), length 52)
+    203.0.113.10.80 > 198.51.100.2.40072: Flags [.], cksum 0x6667 (incorrect -> 0xd1aa), ack 182, win 64, options [nop,nop,TS val 2788854756 ecr 2484873540], length 0
+E..4..@.@.2...q
+.3d..P.....kL>.....@fg.....
+.:....)D
+1796512531.377546 8a:fa:82:b1:d9:27 > 42:ac:79:02:a8:66, ethertype IPv4 (0x0800), length 205: (tos 0x0, ttl 61, id 63436, offset 0, flags [DF], proto TCP (6), length 191)
+    198.51.100.2.40072 > 203.0.113.10.80: Flags [P.], cksum 0x66f2 (incorrect -> 0xadf7), seq 182:321, ack 1, win 63, options [nop,nop,TS val 2484873540 ecr 2788854756], length 139: HTTP
+E.....@.=..+.3d...q
+...PL>.....k...?f......
+..)D.:..{"caisse": "POS-A", "reference": "TX-POSA-INT-20261205T231517-2E48D6", "montant": "1.00", "devise": "MAD", "nature": "transaction de test"}
+1796512531.377550 42:ac:79:02:a8:66 > 8a:fa:82:b1:d9:27, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 41455, offset 0, flags [DF], proto TCP (6), length 52)
+    203.0.113.10.80 > 198.51.100.2.40072: Flags [.], cksum 0x6667 (incorrect -> 0xd11f), ack 321, win 64, options [nop,nop,TS val 2788854756 ecr 2484873540], length 0
+E..4..@.@.2...q
+.3d..P.....kL>.....@fg.....
+.:....)D
+1796512531.379335 42:ac:79:02:a8:66 > 8a:fa:82:b1:d9:27, ethertype IPv4 (0x0800), length 226: (tos 0x0, ttl 64, id 41456, offset 0, flags [DF], proto TCP (6), length 212)
+    203.0.113.10.80 > 198.51.100.2.40072: Flags [P.], cksum 0x6707 (incorrect -> 0xcb66), seq 1:161, ack 321, win 64, options [nop,nop,TS val 2788854758 ecr 2484873540], length 160: HTTP, length: 160
+	HTTP/1.0 200 OK
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:31 GMT
+	Content-Type: application/json; charset=utf-8
+	Content-Length: 139
+	
+E.....@.@.1...q
+.3d..P.....kL>.....@g......
+.:....)DHTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.14.4
+Date: Sat, 05 Dec 2026 23:15:31 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 139
+
+
+1796512531.379504 8a:fa:82:b1:d9:27 > 42:ac:79:02:a8:66, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 61, id 63437, offset 0, flags [DF], proto TCP (6), length 52)
+    198.51.100.2.40072 > 203.0.113.10.80: Flags [.], cksum 0x6667 (incorrect -> 0xd07c), ack 161, win 63, options [nop,nop,TS val 2484873542 ecr 2788854758], length 0
+E..4..@.=....3d...q
+...PL>.........?fg.....
+..)F.:..
+1796512531.379571 42:ac:79:02:a8:66 > 8a:fa:82:b1:d9:27, ethertype IPv4 (0x0800), length 205: (tos 0x0, ttl 64, id 41457, offset 0, flags [DF], proto TCP (6), length 191)
+    203.0.113.10.80 > 198.51.100.2.40072: Flags [P.], cksum 0x66f2 (incorrect -> 0x5bf9), seq 161:300, ack 321, win 64, options [nop,nop,TS val 2788854758 ecr 2484873542], length 139: HTTP
+E.....@.@.2...q
+.3d..P......L>.....@f......
+.:....)F{"reference": "TX-POSA-INT-20261205T231517-2E48D6", "caisse": "POS-A", "resultat": "accept..e", "service": "paiement simul.. SRV-EXTERNAL"}
+1796512531.379622 8a:fa:82:b1:d9:27 > 42:ac:79:02:a8:66, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 61, id 63438, offset 0, flags [DF], proto TCP (6), length 52)
+    198.51.100.2.40072 > 203.0.113.10.80: Flags [.], cksum 0x6667 (incorrect -> 0xcff1), ack 300, win 63, options [nop,nop,TS val 2484873542 ecr 2788854758], length 0
+E..4..@.=....3d...q
+...PL>.........?fg.....
+..)F.:..
+1796512531.379694 42:ac:79:02:a8:66 > 8a:fa:82:b1:d9:27, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 41458, offset 0, flags [DF], proto TCP (6), length 52)
+    203.0.113.10.80 > 198.51.100.2.40072: Flags [F.], cksum 0x6667 (incorrect -> 0xcfef), seq 300, ack 321, win 64, options [nop,nop,TS val 2788854758 ecr 2484873542], length 0
+E..4..@.@.2...q
+.3d..P......L>.....@fg.....
+.:....)F
+1796512531.382608 8a:fa:82:b1:d9:27 > 42:ac:79:02:a8:66, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 61, id 63439, offset 0, flags [DF], proto TCP (6), length 52)
+    198.51.100.2.40072 > 203.0.113.10.80: Flags [F.], cksum 0x6667 (incorrect -> 0xcfec), seq 321, ack 301, win 63, options [nop,nop,TS val 2484873545 ecr 2788854758], length 0
+E..4..@.=....3d...q
+...PL>.........?fg.....
+..)I.:..
+1796512531.382622 42:ac:79:02:a8:66 > 8a:fa:82:b1:d9:27, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 41459, offset 0, flags [DF], proto TCP (6), length 52)
+    203.0.113.10.80 > 198.51.100.2.40072: Flags [.], cksum 0x6667 (incorrect -> 0xcfe8), ack 322, win 64, options [nop,nop,TS val 2788854761 ecr 2484873545], length 0
+E..4..@.@.2...q
+.3d..P......L>. ...@fg.....
+.:....)I
+1796512533.535134 8a:fa:82:b1:d9:27 > 42:ac:79:02:a8:66, ethertype IPv4 (0x0800), length 101: (tos 0x0, ttl 61, id 3367, offset 0, flags [DF], proto UDP (17), length 87)
+    198.51.100.2.55764 > 203.0.113.10.53: 25968+ [1au] A? www.exterieur.test. (59)
+E..W.'@.=....3d...q
+...5.Cf.ep. .........www	exterieur.test.......).........
+...e....J.
+1796512533.535486 42:ac:79:02:a8:66 > 8a:fa:82:b1:d9:27, ethertype IPv4 (0x0800), length 105: (tos 0x0, ttl 64, id 45325, offset 0, flags [DF], proto UDP (17), length 91)
+    203.0.113.10.53 > 198.51.100.2.55764: 25968* 1/0/1 www.exterieur.test. A 203.0.113.10 (63)
+E..[..@.@.#D..q
+.3d..5...Gf.ep...........www	exterieur.test...................q
+..)........
+1796512533.535896 8a:fa:82:b1:d9:27 > 42:ac:79:02:a8:66, ethertype IPv4 (0x0800), length 101: (tos 0x0, ttl 61, id 40766, offset 0, flags [none], proto UDP (17), length 87)
+    198.51.100.2.53212 > 203.0.113.10.53: 45288+ [1au] A? www.exterieur.test. (59)
+E..W.>..=.x..3d...q
+...5.C.m... .........www	exterieur.test.......).........
+..8...*...
+1796512533.536229 42:ac:79:02:a8:66 > 8a:fa:82:b1:d9:27, ethertype IPv4 (0x0800), length 105: (tos 0x0, ttl 64, id 45326, offset 0, flags [DF], proto UDP (17), length 91)
+    203.0.113.10.53 > 198.51.100.2.53212: 45288* 1/0/1 www.exterieur.test. A 203.0.113.10 (63)
+E..[..@.@.#C..q
+.3d..5...Gf..............www	exterieur.test...................q
+..)........
+1796512533.586407 8a:fa:82:b1:d9:27 > 42:ac:79:02:a8:66, ethertype IPv4 (0x0800), length 105: (tos 0x0, ttl 61, id 51687, offset 0, flags [none], proto UDP (17), length 91)
+    198.51.100.2.49527 > 203.0.113.10.53: 44488+ [1au] A? intranet.smartmall.lan. (63)
+E..[....=.Mj.3d...q
+.w.5.Gf.... .........intranet	smartmall.lan.......).........
+..3......5
+1796512533.586663 42:ac:79:02:a8:66 > 8a:fa:82:b1:d9:27, ethertype IPv4 (0x0800), length 99: (tos 0x0, ttl 64, id 45338, offset 0, flags [DF], proto UDP (17), length 85)
+    203.0.113.10.53 > 198.51.100.2.49527: 44488 Refused 0/0/1 (57)
+E..U..@.@.#=..q
+.3d..5.w.Af..............intranet	smartmall.lan.......)..............
+1796512533.679606 8a:fa:82:b1:d9:27 > 42:ac:79:02:a8:66, ethertype IPv4 (0x0800), length 74: (tos 0x0, ttl 61, id 13373, offset 0, flags [DF], proto TCP (6), length 60)
+    198.51.100.2.37754 > 203.0.113.10.80: Flags [S], cksum 0x666f (incorrect -> 0x62df), seq 1404233726, win 64240, options [mss 1460,sackOK,TS val 120958267 ecr 0,nop,wscale 10], length 0
+E..<4=@.=..>.3d...q
+.z.PS...........fo.........
+.5.;.......
+
+1796512533.679660 42:ac:79:02:a8:66 > 8a:fa:82:b1:d9:27, ethertype IPv4 (0x0800), length 74: (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    203.0.113.10.80 > 198.51.100.2.37754: Flags [S.], cksum 0x666f (incorrect -> 0x3188), seq 4234621744, ack 1404233727, win 65160, options [mss 1460,sackOK,TS val 1548657095 ecr 120958267,nop,wscale 10], length 0
+E..<..@.@..{..q
+.3d..P.z.g30S.......fo.........
+\N...5.;...
+
+1796512533.679733 8a:fa:82:b1:d9:27 > 42:ac:79:02:a8:66, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 61, id 13374, offset 0, flags [DF], proto TCP (6), length 52)
+    198.51.100.2.37754 > 203.0.113.10.80: Flags [.], cksum 0x6667 (incorrect -> 0x5ea1), ack 1, win 63, options [nop,nop,TS val 120958267 ecr 1548657095], length 0
+E..44>@.=..E.3d...q
+.z.PS....g31...?fg.....
+.5.;\N..
+1796512533.679863 8a:fa:82:b1:d9:27 > 42:ac:79:02:a8:66, ethertype IPv4 (0x0800), length 166: (tos 0x0, ttl 61, id 13375, offset 0, flags [DF], proto TCP (6), length 152)
+    198.51.100.2.37754 > 203.0.113.10.80: Flags [P.], cksum 0x66cb (incorrect -> 0x5ea1), seq 1:101, ack 1, win 63, options [nop,nop,TS val 120958267 ecr 1548657095], length 100: HTTP, length: 100
+	GET / HTTP/1.1
+	Accept-Encoding: identity
+	Host: www.exterieur.test
+	User-Agent: smw-wifi-client
+	
+E...4?@.=....3d...q
+.z.PS....g31...?f......
+.5.;\N..GET / HTTP/1.1
+Accept-Encoding: identity
+Host: www.exterieur.test
+User-Agent: smw-wifi-client
+
+
+1796512533.679869 42:ac:79:02:a8:66 > 8a:fa:82:b1:d9:27, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 47333, offset 0, flags [DF], proto TCP (6), length 52)
+    203.0.113.10.80 > 198.51.100.2.37754: Flags [.], cksum 0x6667 (incorrect -> 0x5e3c), ack 101, win 64, options [nop,nop,TS val 1548657095 ecr 120958267], length 0
+E..4..@.@.....q
+.3d..P.z.g31S..c...@fg.....
+\N...5.;
+1796512533.681573 42:ac:79:02:a8:66 > 8a:fa:82:b1:d9:27, ethertype IPv4 (0x0800), length 219: (tos 0x0, ttl 64, id 47334, offset 0, flags [DF], proto TCP (6), length 205)
+    203.0.113.10.80 > 198.51.100.2.37754: Flags [P.], cksum 0x6700 (incorrect -> 0x1aa6), seq 1:154, ack 101, win 64, options [nop,nop,TS val 1548657097 ecr 120958267], length 153: HTTP, length: 153
+	HTTP/1.0 200 OK
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:33 GMT
+	Content-Type: text/html; charset=utf-8
+	Content-Length: 130
+	
+E.....@.@.....q
+.3d..P.z.g31S..c...@g......
+\N...5.;HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.14.4
+Date: Sat, 05 Dec 2026 23:15:33 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 130
+
+
+1796512533.682065 8a:fa:82:b1:d9:27 > 42:ac:79:02:a8:66, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 61, id 13376, offset 0, flags [DF], proto TCP (6), length 52)
+    198.51.100.2.37754 > 203.0.113.10.80: Flags [.], cksum 0x6667 (incorrect -> 0x5da0), ack 154, win 63, options [nop,nop,TS val 120958269 ecr 1548657097], length 0
+E..44@@.=..C.3d...q
+.z.PS..c.g3....?fg.....
+.5.=\N..
+1796512533.682207 42:ac:79:02:a8:66 > 8a:fa:82:b1:d9:27, ethertype IPv4 (0x0800), length 196: (tos 0x0, ttl 64, id 47335, offset 0, flags [DF], proto TCP (6), length 182)
+    203.0.113.10.80 > 198.51.100.2.37754: Flags [P.], cksum 0x66e9 (incorrect -> 0x1933), seq 154:284, ack 101, win 64, options [nop,nop,TS val 1548657098 ecr 120958269], length 130: HTTP
+E.....@.@.....q
+.3d..P.z.g3.S..c...@f......
+\N...5.=<!doctype html><meta charset=utf-8><title>Site ext..rieur de test</title><h1>Site ext..rieur de test</h1><p>SITE-EXTERIEUR-OK</p>
+
+1796512533.682297 8a:fa:82:b1:d9:27 > 42:ac:79:02:a8:66, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 61, id 13377, offset 0, flags [DF], proto TCP (6), length 52)
+    198.51.100.2.37754 > 203.0.113.10.80: Flags [.], cksum 0x6667 (incorrect -> 0x5d1c), ack 284, win 63, options [nop,nop,TS val 120958270 ecr 1548657098], length 0
+E..44A@.=..B.3d...q
+.z.PS..c.g4L...?fg.....
+.5.>\N..
+1796512533.682371 42:ac:79:02:a8:66 > 8a:fa:82:b1:d9:27, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 47336, offset 0, flags [DF], proto TCP (6), length 52)
+    203.0.113.10.80 > 198.51.100.2.37754: Flags [F.], cksum 0x6667 (incorrect -> 0x5d1a), seq 284, ack 101, win 64, options [nop,nop,TS val 1548657098 ecr 120958270], length 0
+E..4..@.@.....q
+.3d..P.z.g4LS..c...@fg.....
+\N...5.>
+1796512533.683488 8a:fa:82:b1:d9:27 > 42:ac:79:02:a8:66, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 61, id 13378, offset 0, flags [DF], proto TCP (6), length 52)
+    198.51.100.2.37754 > 203.0.113.10.80: Flags [F.], cksum 0x6667 (incorrect -> 0x5d19), seq 101, ack 285, win 63, options [nop,nop,TS val 120958271 ecr 1548657098], length 0
+E..44B@.=..A.3d...q
+.z.PS..c.g4M...?fg.....
+.5.?\N..
+1796512533.683505 42:ac:79:02:a8:66 > 8a:fa:82:b1:d9:27, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 47337, offset 0, flags [DF], proto TCP (6), length 52)
+    203.0.113.10.80 > 198.51.100.2.37754: Flags [.], cksum 0x6667 (incorrect -> 0x5d17), ack 102, win 64, options [nop,nop,TS val 1548657099 ecr 120958271], length 0
+E..4..@.@.....q
+.3d..P.z.g4MS..d...@fg.....
+\N...5.?
+1796512533.727365 8a:fa:82:b1:d9:27 > 42:ac:79:02:a8:66, ethertype IPv4 (0x0800), length 74: (tos 0x0, ttl 61, id 34138, offset 0, flags [DF], proto TCP (6), length 60)
+    198.51.100.2.55308 > 203.0.113.10.80: Flags [S], cksum 0x666f (incorrect -> 0xca58), seq 2254687685, win 64240, options [mss 1460,sackOK,TS val 3619887145 ecr 0,nop,wscale 10], length 0
+E..<.Z@.=.R!.3d...q
+...P.c..........fo.........
+...).......
+
+1796512533.727383 42:ac:79:02:a8:66 > 8a:fa:82:b1:d9:27, ethertype IPv4 (0x0800), length 74: (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    203.0.113.10.80 > 198.51.100.2.55308: Flags [S.], cksum 0x666f (incorrect -> 0xb917), seq 62124271, ack 2254687686, win 65160, options [mss 1460,sackOK,TS val 501218069 ecr 3619887145,nop,wscale 10], length 0
+E..<..@.@..{..q
+.3d..P.......c......fo.........
+.......)...
+
+1796512533.727581 8a:fa:82:b1:d9:27 > 42:ac:79:02:a8:66, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 61, id 34139, offset 0, flags [DF], proto TCP (6), length 52)
+    198.51.100.2.55308 > 203.0.113.10.80: Flags [.], cksum 0x6667 (incorrect -> 0xe630), ack 1, win 63, options [nop,nop,TS val 3619887145 ecr 501218069], length 0
+E..4.[@.=.R(.3d...q
+...P.c.........?fg.....
+...)....
+1796512533.727784 8a:fa:82:b1:d9:27 > 42:ac:79:02:a8:66, ethertype IPv4 (0x0800), length 166: (tos 0x0, ttl 61, id 34140, offset 0, flags [DF], proto TCP (6), length 152)
+    198.51.100.2.55308 > 203.0.113.10.80: Flags [P.], cksum 0x66cb (incorrect -> 0xe630), seq 1:101, ack 1, win 63, options [nop,nop,TS val 3619887145 ecr 501218069], length 100: HTTP, length: 100
+	GET / HTTP/1.1
+	Accept-Encoding: identity
+	Host: www.exterieur.test
+	User-Agent: smw-wifi-client
+	
+E....\@.=.Q..3d...q
+...P.c.........?f......
+...)....GET / HTTP/1.1
+Accept-Encoding: identity
+Host: www.exterieur.test
+User-Agent: smw-wifi-client
+
+
+1796512533.727791 42:ac:79:02:a8:66 > 8a:fa:82:b1:d9:27, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 41850, offset 0, flags [DF], proto TCP (6), length 52)
+    203.0.113.10.80 > 198.51.100.2.55308: Flags [.], cksum 0x6667 (incorrect -> 0xe5cb), ack 101, win 64, options [nop,nop,TS val 501218069 ecr 3619887145], length 0
+E..4.z@.@.1	..q
+.3d..P.......c.*...@fg.....
+.......)
+1796512533.728797 42:ac:79:02:a8:66 > 8a:fa:82:b1:d9:27, ethertype IPv4 (0x0800), length 219: (tos 0x0, ttl 64, id 41851, offset 0, flags [DF], proto TCP (6), length 205)
+    203.0.113.10.80 > 198.51.100.2.55308: Flags [P.], cksum 0x6700 (incorrect -> 0xa236), seq 1:154, ack 101, win 64, options [nop,nop,TS val 501218070 ecr 3619887145], length 153: HTTP, length: 153
+	HTTP/1.0 200 OK
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:33 GMT
+	Content-Type: text/html; charset=utf-8
+	Content-Length: 130
+	
+E....{@.@.0o..q
+.3d..P.......c.*...@g......
+.......)HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.14.4
+Date: Sat, 05 Dec 2026 23:15:33 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 130
+
+
+1796512533.728904 8a:fa:82:b1:d9:27 > 42:ac:79:02:a8:66, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 61, id 34141, offset 0, flags [DF], proto TCP (6), length 52)
+    198.51.100.2.55308 > 203.0.113.10.80: Flags [.], cksum 0x6667 (incorrect -> 0xe531), ack 154, win 63, options [nop,nop,TS val 3619887146 ecr 501218070], length 0
+E..4.]@.=.R&.3d...q
+...P.c.*.......?fg.....
+...*....
+1796512533.728930 42:ac:79:02:a8:66 > 8a:fa:82:b1:d9:27, ethertype IPv4 (0x0800), length 196: (tos 0x0, ttl 64, id 41852, offset 0, flags [DF], proto TCP (6), length 182)
+    203.0.113.10.80 > 198.51.100.2.55308: Flags [P.], cksum 0x66e9 (incorrect -> 0xa0c5), seq 154:284, ack 101, win 64, options [nop,nop,TS val 501218070 ecr 3619887146], length 130: HTTP
+E....|@.@.0...q
+.3d..P.......c.*...@f......
+.......*<!doctype html><meta charset=utf-8><title>Site ext..rieur de test</title><h1>Site ext..rieur de test</h1><p>SITE-EXTERIEUR-OK</p>
+
+1796512533.728960 8a:fa:82:b1:d9:27 > 42:ac:79:02:a8:66, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 61, id 34142, offset 0, flags [DF], proto TCP (6), length 52)
+    198.51.100.2.55308 > 203.0.113.10.80: Flags [.], cksum 0x6667 (incorrect -> 0xe4af), ack 284, win 63, options [nop,nop,TS val 3619887146 ecr 501218070], length 0
+E..4.^@.=.R%.3d...q
+...P.c.*.......?fg.....
+...*....
+1796512533.728996 42:ac:79:02:a8:66 > 8a:fa:82:b1:d9:27, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 41853, offset 0, flags [DF], proto TCP (6), length 52)
+    203.0.113.10.80 > 198.51.100.2.55308: Flags [F.], cksum 0x6667 (incorrect -> 0xe4ad), seq 284, ack 101, win 64, options [nop,nop,TS val 501218070 ecr 3619887146], length 0
+E..4.}@.@.1...q
+.3d..P.......c.*...@fg.....
+.......*
+1796512533.729344 8a:fa:82:b1:d9:27 > 42:ac:79:02:a8:66, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 61, id 34143, offset 0, flags [DF], proto TCP (6), length 52)
+    198.51.100.2.55308 > 203.0.113.10.80: Flags [F.], cksum 0x6667 (incorrect -> 0xe4ac), seq 101, ack 285, win 63, options [nop,nop,TS val 3619887147 ecr 501218070], length 0
+E..4._@.=.R$.3d...q
+...P.c.*.......?fg.....
+...+....
+1796512533.729354 42:ac:79:02:a8:66 > 8a:fa:82:b1:d9:27, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 41854, offset 0, flags [DF], proto TCP (6), length 52)
+    203.0.113.10.80 > 198.51.100.2.55308: Flags [.], cksum 0x6667 (incorrect -> 0xe4aa), ack 102, win 64, options [nop,nop,TS val 501218071 ecr 3619887147], length 0
+E..4.~@.@.1...q
+.3d..P.......c.+...@fg.....
+.......+

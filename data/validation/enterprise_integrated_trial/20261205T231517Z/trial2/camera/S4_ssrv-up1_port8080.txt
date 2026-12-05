@@ -1,0 +1,1391 @@
+23:15:52.106750 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38161, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.59620 > 10.20.80.20.8080: Flags [S], cksum 0x1600 (correct), seq 1327005029, win 64240, options [mss 1460,sackOK,TS val 3582056529 ecr 0,nop,wscale 10], length 0
+23:15:52.106898 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.59620: Flags [S.], cksum 0x8570 (correct), seq 1239183521, ack 1327005030, win 65160, options [mss 1460,sackOK,TS val 4084195064 ecr 3582056529,nop,wscale 10], length 0
+23:15:52.107034 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38162, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59620 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xb288), ack 1, win 63, options [nop,nop,TS val 3582056530 ecr 4084195064], length 0
+23:15:52.107117 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 335: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38163, offset 0, flags [DF], proto TCP (6), length 317)
+    10.20.80.10.59620 > 10.20.80.20.8080: Flags [P.], cksum 0xb575 (incorrect -> 0x73f4), seq 1:266, ack 1, win 63, options [nop,nop,TS val 3582056531 ecr 4084195064], length 265: HTTP, length: 265
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 472
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 1
+	X-Produit-A: 2026-12-05T23:15:52.094+00:00
+	Connection: close
+	
+23:15:52.107145 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63057, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59620: Flags [.], cksum 0xb46c (incorrect -> 0xb17c), ack 266, win 64, options [nop,nop,TS val 4084195065 ecr 3582056531], length 0
+23:15:52.107503 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 542: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38164, offset 0, flags [DF], proto TCP (6), length 524)
+    10.20.80.10.59620 > 10.20.80.20.8080: Flags [P.], cksum 0xb644 (incorrect -> 0x0caf), seq 266:738, ack 1, win 63, options [nop,nop,TS val 3582056531 ecr 4084195065], length 472: HTTP
+23:15:52.107518 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63058, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59620: Flags [.], cksum 0xb46c (incorrect -> 0xafa4), ack 738, win 64, options [nop,nop,TS val 4084195065 ecr 3582056531], length 0
+23:15:52.155758 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63059, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.59620: Flags [P.], cksum 0xb502 (incorrect -> 0x4347), seq 1:151, ack 738, win 64, options [nop,nop,TS val 4084195113 ecr 3582056531], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:52 GMT
+	Content-Type: application/json
+	Content-Length: 263
+	
+23:15:52.155858 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38165, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59620 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xaeaf), ack 151, win 63, options [nop,nop,TS val 3582056579 ecr 4084195113], length 0
+23:15:52.155899 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 333: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63060, offset 0, flags [DF], proto TCP (6), length 315)
+    10.20.80.20.8080 > 10.20.80.10.59620: Flags [P.], cksum 0xb573 (incorrect -> 0xb4e5), seq 151:414, ack 738, win 64, options [nop,nop,TS val 4084195113 ecr 3582056579], length 263: HTTP
+23:15:52.155913 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38166, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59620 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xada8), ack 414, win 63, options [nop,nop,TS val 3582056579 ecr 4084195113], length 0
+23:15:52.156377 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38167, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59620 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0xada6), seq 738, ack 414, win 63, options [nop,nop,TS val 3582056580 ecr 4084195113], length 0
+23:15:52.168487 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63061, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59620: Flags [F.], cksum 0xb46c (incorrect -> 0xad97), seq 414, ack 739, win 64, options [nop,nop,TS val 4084195126 ecr 3582056580], length 0
+23:15:52.168543 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38168, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59620 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xad8c), ack 415, win 63, options [nop,nop,TS val 3582056592 ecr 4084195126], length 0
+23:15:52.599213 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 9528, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.59634 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0xa845), seq 531330038, win 64240, options [mss 1460,sackOK,TS val 2954470466 ecr 0,nop,wscale 10], length 0
+23:15:52.599267 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.59634: Flags [S.], cksum 0xb474 (incorrect -> 0x0795), seq 662841856, ack 531330039, win 65160, options [mss 1460,sackOK,TS val 880350988 ecr 2954470466,nop,wscale 10], length 0
+23:15:52.599299 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 9529, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59634 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x34ae), ack 1, win 63, options [nop,nop,TS val 2954470466 ecr 880350988], length 0
+23:15:52.599392 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 335: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 9530, offset 0, flags [DF], proto TCP (6), length 317)
+    10.20.80.10.59634 > 10.20.80.20.8080: Flags [P.], cksum 0xb575 (incorrect -> 0xf70e), seq 1:266, ack 1, win 63, options [nop,nop,TS val 2954470466 ecr 880350988], length 265: HTTP, length: 265
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 468
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 2
+	X-Produit-A: 2026-12-05T23:15:52.594+00:00
+	Connection: close
+	
+23:15:52.599406 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 4141, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59634: Flags [.], cksum 0xb46c (incorrect -> 0x33a4), ack 266, win 64, options [nop,nop,TS val 880350988 ecr 2954470466], length 0
+23:15:52.599442 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 538: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 9531, offset 0, flags [DF], proto TCP (6), length 520)
+    10.20.80.10.59634 > 10.20.80.20.8080: Flags [P.], cksum 0xb640 (incorrect -> 0x3c3c), seq 266:734, ack 1, win 63, options [nop,nop,TS val 2954470466 ecr 880350988], length 468: HTTP
+23:15:52.599449 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 4142, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59634: Flags [.], cksum 0xb46c (incorrect -> 0x31d0), ack 734, win 64, options [nop,nop,TS val 880350988 ecr 2954470466], length 0
+23:15:52.602558 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 4143, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.59634: Flags [P.], cksum 0xb502 (incorrect -> 0xc59f), seq 1:151, ack 734, win 64, options [nop,nop,TS val 880350991 ecr 2954470466], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:52 GMT
+	Content-Type: application/json
+	Content-Length: 263
+	
+23:15:52.602605 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 9532, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59634 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x3135), ack 151, win 63, options [nop,nop,TS val 2954470469 ecr 880350991], length 0
+23:15:52.602635 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 333: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 4144, offset 0, flags [DF], proto TCP (6), length 315)
+    10.20.80.20.8080 > 10.20.80.10.59634: Flags [P.], cksum 0xb573 (incorrect -> 0x7a62), seq 151:414, ack 734, win 64, options [nop,nop,TS val 880350991 ecr 2954470469], length 263: HTTP
+23:15:52.602649 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 9533, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59634 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x302e), ack 414, win 63, options [nop,nop,TS val 2954470469 ecr 880350991], length 0
+23:15:52.602745 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 4145, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59634: Flags [F.], cksum 0xb46c (incorrect -> 0x302c), seq 414, ack 734, win 64, options [nop,nop,TS val 880350991 ecr 2954470469], length 0
+23:15:52.603242 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 9534, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59634 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0x302b), seq 734, ack 415, win 63, options [nop,nop,TS val 2954470470 ecr 880350991], length 0
+23:15:52.603266 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 4146, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59634: Flags [.], cksum 0xb46c (incorrect -> 0x3029), ack 735, win 64, options [nop,nop,TS val 880350992 ecr 2954470470], length 0
+23:15:53.102494 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 42756, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.59642 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0xe46e), seq 1300391027, win 64240, options [mss 1460,sackOK,TS val 3504679153 ecr 0,nop,wscale 10], length 0
+23:15:53.102522 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.59642: Flags [S.], cksum 0xb474 (incorrect -> 0x4805), seq 2059621850, ack 1300391028, win 65160, options [mss 1460,sackOK,TS val 366785094 ecr 3504679153,nop,wscale 10], length 0
+23:15:53.102548 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 42757, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59642 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x751e), ack 1, win 63, options [nop,nop,TS val 3504679153 ecr 366785094], length 0
+23:15:53.102619 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 335: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 42758, offset 0, flags [DF], proto TCP (6), length 317)
+    10.20.80.10.59642 > 10.20.80.20.8080: Flags [P.], cksum 0xb575 (incorrect -> 0x3689), seq 1:266, ack 1, win 63, options [nop,nop,TS val 3504679153 ecr 366785094], length 265: HTTP, length: 265
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 470
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 3
+	X-Produit-A: 2026-12-05T23:15:53.095+00:00
+	Connection: close
+	
+23:15:53.102629 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 33242, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59642: Flags [.], cksum 0xb46c (incorrect -> 0x7414), ack 266, win 64, options [nop,nop,TS val 366785094 ecr 3504679153], length 0
+23:15:53.102656 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 540: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 42759, offset 0, flags [DF], proto TCP (6), length 522)
+    10.20.80.10.59642 > 10.20.80.20.8080: Flags [P.], cksum 0xb642 (incorrect -> 0x7ce5), seq 266:736, ack 1, win 63, options [nop,nop,TS val 3504679153 ecr 366785094], length 470: HTTP
+23:15:53.102664 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 33243, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59642: Flags [.], cksum 0xb46c (incorrect -> 0x723e), ack 736, win 64, options [nop,nop,TS val 366785094 ecr 3504679153], length 0
+23:15:53.111279 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 33244, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.59642: Flags [P.], cksum 0xb502 (incorrect -> 0x0508), seq 1:151, ack 736, win 64, options [nop,nop,TS val 366785103 ecr 3504679153], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:53 GMT
+	Content-Type: application/json
+	Content-Length: 263
+	
+23:15:53.111320 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 42760, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59642 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x7197), ack 151, win 63, options [nop,nop,TS val 3504679162 ecr 366785103], length 0
+23:15:53.111345 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 333: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 33245, offset 0, flags [DF], proto TCP (6), length 315)
+    10.20.80.20.8080 > 10.20.80.10.59642: Flags [P.], cksum 0xb573 (incorrect -> 0xa44e), seq 151:414, ack 736, win 64, options [nop,nop,TS val 366785103 ecr 3504679162], length 263: HTTP
+23:15:53.111356 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 42761, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59642 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x7090), ack 414, win 63, options [nop,nop,TS val 3504679162 ecr 366785103], length 0
+23:15:53.111454 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 33246, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59642: Flags [F.], cksum 0xb46c (incorrect -> 0x708e), seq 414, ack 736, win 64, options [nop,nop,TS val 366785103 ecr 3504679162], length 0
+23:15:53.112346 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 42762, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59642 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0x708d), seq 736, ack 415, win 63, options [nop,nop,TS val 3504679163 ecr 366785103], length 0
+23:15:53.112373 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 33247, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59642: Flags [.], cksum 0xb46c (incorrect -> 0x708b), ack 737, win 64, options [nop,nop,TS val 366785104 ecr 3504679163], length 0
+23:15:53.612840 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 54406, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.59646 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0x53a6), seq 4060844180, win 64240, options [mss 1460,sackOK,TS val 850429760 ecr 0,nop,wscale 10], length 0
+23:15:53.612866 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.59646: Flags [S.], cksum 0xb474 (incorrect -> 0x164c), seq 840129004, ack 4060844181, win 65160, options [mss 1460,sackOK,TS val 59615780 ecr 850429760,nop,wscale 10], length 0
+23:15:53.612892 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 54407, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59646 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x4365), ack 1, win 63, options [nop,nop,TS val 850429760 ecr 59615780], length 0
+23:15:53.612966 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 335: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 54408, offset 0, flags [DF], proto TCP (6), length 317)
+    10.20.80.10.59646 > 10.20.80.20.8080: Flags [P.], cksum 0xb575 (incorrect -> 0x05c3), seq 1:266, ack 1, win 63, options [nop,nop,TS val 850429760 ecr 59615780], length 265: HTTP, length: 265
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 467
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 4
+	X-Produit-A: 2026-12-05T23:15:53.595+00:00
+	Connection: close
+	
+23:15:53.612975 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30206, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59646: Flags [.], cksum 0xb46c (incorrect -> 0x425b), ack 266, win 64, options [nop,nop,TS val 59615780 ecr 850429760], length 0
+23:15:53.613173 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 537: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 54409, offset 0, flags [DF], proto TCP (6), length 519)
+    10.20.80.10.59646 > 10.20.80.20.8080: Flags [P.], cksum 0xb63f (incorrect -> 0xab80), seq 266:733, ack 1, win 63, options [nop,nop,TS val 850429761 ecr 59615780], length 467: HTTP
+23:15:53.613211 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30207, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59646: Flags [.], cksum 0xb46c (incorrect -> 0x4086), ack 733, win 64, options [nop,nop,TS val 59615781 ecr 850429761], length 0
+23:15:53.630672 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30208, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.59646: Flags [P.], cksum 0xb502 (incorrect -> 0xd347), seq 1:151, ack 733, win 64, options [nop,nop,TS val 59615798 ecr 850429761], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:53 GMT
+	Content-Type: application/json
+	Content-Length: 263
+	
+23:15:53.630737 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 54410, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59646 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x3fcf), ack 151, win 63, options [nop,nop,TS val 850429778 ecr 59615798], length 0
+23:15:53.630767 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 333: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30209, offset 0, flags [DF], proto TCP (6), length 315)
+    10.20.80.20.8080 > 10.20.80.10.59646: Flags [P.], cksum 0xb573 (incorrect -> 0xe590), seq 151:414, ack 733, win 64, options [nop,nop,TS val 59615798 ecr 850429778], length 263: HTTP
+23:15:53.630780 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 54411, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59646 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x3ec8), ack 414, win 63, options [nop,nop,TS val 850429778 ecr 59615798], length 0
+23:15:53.630982 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30210, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59646: Flags [F.], cksum 0xb46c (incorrect -> 0x3ec6), seq 414, ack 733, win 64, options [nop,nop,TS val 59615798 ecr 850429778], length 0
+23:15:53.634132 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 54412, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59646 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0x3ec3), seq 733, ack 415, win 63, options [nop,nop,TS val 850429781 ecr 59615798], length 0
+23:15:53.634206 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30211, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59646: Flags [.], cksum 0xb46c (incorrect -> 0x3ebe), ack 734, win 64, options [nop,nop,TS val 59615802 ecr 850429781], length 0
+23:15:54.100825 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 21333, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.59662 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0x3997), seq 342386320, win 64240, options [mss 1460,sackOK,TS val 883730155 ecr 0,nop,wscale 10], length 0
+23:15:54.100851 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.59662: Flags [S.], cksum 0xb474 (incorrect -> 0xf95c), seq 3377280750, ack 342386321, win 65160, options [mss 1460,sackOK,TS val 898041550 ecr 883730155,nop,wscale 10], length 0
+23:15:54.100878 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 21334, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59662 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x2676), ack 1, win 63, options [nop,nop,TS val 883730155 ecr 898041550], length 0
+23:15:54.100934 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 335: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 21335, offset 0, flags [DF], proto TCP (6), length 317)
+    10.20.80.10.59662 > 10.20.80.20.8080: Flags [P.], cksum 0xb575 (incorrect -> 0xe7d6), seq 1:266, ack 1, win 63, options [nop,nop,TS val 883730155 ecr 898041550], length 265: HTTP, length: 265
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 476
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 5
+	X-Produit-A: 2026-12-05T23:15:54.096+00:00
+	Connection: close
+	
+23:15:54.100942 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38417, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59662: Flags [.], cksum 0xb46c (incorrect -> 0x256c), ack 266, win 64, options [nop,nop,TS val 898041550 ecr 883730155], length 0
+23:15:54.100966 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 546: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 21336, offset 0, flags [DF], proto TCP (6), length 528)
+    10.20.80.10.59662 > 10.20.80.20.8080: Flags [P.], cksum 0xb648 (incorrect -> 0xe53d), seq 266:742, ack 1, win 63, options [nop,nop,TS val 883730155 ecr 898041550], length 476: HTTP
+23:15:54.100972 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38418, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59662: Flags [.], cksum 0xb46c (incorrect -> 0x2390), ack 742, win 64, options [nop,nop,TS val 898041550 ecr 883730155], length 0
+23:15:54.107711 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38419, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.59662: Flags [P.], cksum 0xb502 (incorrect -> 0xb55b), seq 1:151, ack 742, win 64, options [nop,nop,TS val 898041557 ecr 883730155], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:54 GMT
+	Content-Type: application/json
+	Content-Length: 263
+	
+23:15:54.107764 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 21337, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59662 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x22ed), ack 151, win 63, options [nop,nop,TS val 883730162 ecr 898041557], length 0
+23:15:54.107794 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 333: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38420, offset 0, flags [DF], proto TCP (6), length 315)
+    10.20.80.20.8080 > 10.20.80.10.59662: Flags [P.], cksum 0xb573 (incorrect -> 0xe7d6), seq 151:414, ack 742, win 64, options [nop,nop,TS val 898041557 ecr 883730162], length 263: HTTP
+23:15:54.107808 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 21338, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59662 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x21e6), ack 414, win 63, options [nop,nop,TS val 883730162 ecr 898041557], length 0
+23:15:54.107912 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38421, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59662: Flags [F.], cksum 0xb46c (incorrect -> 0x21e4), seq 414, ack 742, win 64, options [nop,nop,TS val 898041557 ecr 883730162], length 0
+23:15:54.109923 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 21339, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59662 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0x21e2), seq 742, ack 415, win 63, options [nop,nop,TS val 883730164 ecr 898041557], length 0
+23:15:54.109951 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38422, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59662: Flags [.], cksum 0xb46c (incorrect -> 0x21df), ack 743, win 64, options [nop,nop,TS val 898041559 ecr 883730164], length 0
+23:15:54.602191 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 33153, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.59678 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0xe944), seq 2643966107, win 64240, options [mss 1460,sackOK,TS val 774578804 ecr 0,nop,wscale 10], length 0
+23:15:54.602220 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.59678: Flags [S.], cksum 0xb474 (incorrect -> 0x5a92), seq 589568403, ack 2643966108, win 65160, options [mss 1460,sackOK,TS val 2833884520 ecr 774578804,nop,wscale 10], length 0
+23:15:54.602253 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 33154, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59678 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x87ab), ack 1, win 63, options [nop,nop,TS val 774578804 ecr 2833884520], length 0
+23:15:54.602312 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 335: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 33155, offset 0, flags [DF], proto TCP (6), length 317)
+    10.20.80.10.59678 > 10.20.80.20.8080: Flags [P.], cksum 0xb575 (incorrect -> 0x4909), seq 1:266, ack 1, win 63, options [nop,nop,TS val 774578804 ecr 2833884520], length 265: HTTP, length: 265
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 471
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 6
+	X-Produit-A: 2026-12-05T23:15:54.598+00:00
+	Connection: close
+	
+23:15:54.602323 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 32583, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59678: Flags [.], cksum 0xb46c (incorrect -> 0x86a1), ack 266, win 64, options [nop,nop,TS val 2833884520 ecr 774578804], length 0
+23:15:54.602355 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 541: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 33156, offset 0, flags [DF], proto TCP (6), length 523)
+    10.20.80.10.59678 > 10.20.80.20.8080: Flags [P.], cksum 0xb643 (incorrect -> 0x36f6), seq 266:737, ack 1, win 63, options [nop,nop,TS val 774578804 ecr 2833884520], length 471: HTTP
+23:15:54.602362 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 32584, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59678: Flags [.], cksum 0xb46c (incorrect -> 0x84ca), ack 737, win 64, options [nop,nop,TS val 2833884520 ecr 774578804], length 0
+23:15:54.604985 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 32585, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.59678: Flags [P.], cksum 0xb502 (incorrect -> 0x169b), seq 1:151, ack 737, win 64, options [nop,nop,TS val 2833884522 ecr 774578804], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:54 GMT
+	Content-Type: application/json
+	Content-Length: 263
+	
+23:15:54.605089 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 33157, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59678 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x8431), ack 151, win 63, options [nop,nop,TS val 774578806 ecr 2833884522], length 0
+23:15:54.605127 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 333: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 32586, offset 0, flags [DF], proto TCP (6), length 315)
+    10.20.80.20.8080 > 10.20.80.10.59678: Flags [P.], cksum 0xb573 (incorrect -> 0xb391), seq 151:414, ack 737, win 64, options [nop,nop,TS val 2833884523 ecr 774578806], length 263: HTTP
+23:15:54.605142 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 33158, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59678 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x8328), ack 414, win 63, options [nop,nop,TS val 774578807 ecr 2833884523], length 0
+23:15:54.605246 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 32587, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59678: Flags [F.], cksum 0xb46c (incorrect -> 0x8326), seq 414, ack 737, win 64, options [nop,nop,TS val 2833884523 ecr 774578807], length 0
+23:15:54.605358 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 33159, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59678 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0x8326), seq 737, ack 415, win 63, options [nop,nop,TS val 774578807 ecr 2833884523], length 0
+23:15:54.605380 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 32588, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59678: Flags [.], cksum 0xb46c (incorrect -> 0x8325), ack 738, win 64, options [nop,nop,TS val 2833884523 ecr 774578807], length 0
+23:15:55.126206 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 12724, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.59684 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0xf164), seq 3197072823, win 64240, options [mss 1460,sackOK,TS val 485576052 ecr 0,nop,wscale 10], length 0
+23:15:55.126233 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.59684: Flags [S.], cksum 0xb474 (incorrect -> 0x00bc), seq 2046866036, ack 3197072824, win 65160, options [mss 1460,sackOK,TS val 1776506535 ecr 485576052,nop,wscale 10], length 0
+23:15:55.126261 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 12725, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59684 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x2dd5), ack 1, win 63, options [nop,nop,TS val 485576052 ecr 1776506535], length 0
+23:15:55.126316 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 335: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 12726, offset 0, flags [DF], proto TCP (6), length 317)
+    10.20.80.10.59684 > 10.20.80.20.8080: Flags [P.], cksum 0xb575 (incorrect -> 0xf738), seq 1:266, ack 1, win 63, options [nop,nop,TS val 485576052 ecr 1776506535], length 265: HTTP, length: 265
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 464
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 7
+	X-Produit-A: 2026-12-05T23:15:55.121+00:00
+	Connection: close
+	
+23:15:55.126325 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 53830, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59684: Flags [.], cksum 0xb46c (incorrect -> 0x2ccb), ack 266, win 64, options [nop,nop,TS val 1776506535 ecr 485576052], length 0
+23:15:55.126351 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 534: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 12727, offset 0, flags [DF], proto TCP (6), length 516)
+    10.20.80.10.59684 > 10.20.80.20.8080: Flags [P.], cksum 0xb63c (incorrect -> 0x13e3), seq 266:730, ack 1, win 63, options [nop,nop,TS val 485576052 ecr 1776506535], length 464: HTTP
+23:15:55.126358 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 53831, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59684: Flags [.], cksum 0xb46c (incorrect -> 0x2afb), ack 730, win 64, options [nop,nop,TS val 1776506535 ecr 485576052], length 0
+23:15:55.128333 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 53832, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.59684: Flags [P.], cksum 0xb502 (incorrect -> 0xbbcb), seq 1:151, ack 730, win 64, options [nop,nop,TS val 1776506537 ecr 485576052], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:55 GMT
+	Content-Type: application/json
+	Content-Length: 263
+	
+23:15:55.128383 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 12728, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59684 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x2a62), ack 151, win 63, options [nop,nop,TS val 485576054 ecr 1776506537], length 0
+23:15:55.128415 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 333: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 53833, offset 0, flags [DF], proto TCP (6), length 315)
+    10.20.80.20.8080 > 10.20.80.10.59684: Flags [P.], cksum 0xb573 (incorrect -> 0x2a89), seq 151:414, ack 730, win 64, options [nop,nop,TS val 1776506537 ecr 485576054], length 263: HTTP
+23:15:55.128428 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 12729, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59684 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x295b), ack 414, win 63, options [nop,nop,TS val 485576054 ecr 1776506537], length 0
+23:15:55.128520 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 53834, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59684: Flags [F.], cksum 0xb46c (incorrect -> 0x2959), seq 414, ack 730, win 64, options [nop,nop,TS val 1776506537 ecr 485576054], length 0
+23:15:55.128621 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 12730, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59684 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0x2959), seq 730, ack 415, win 63, options [nop,nop,TS val 485576054 ecr 1776506537], length 0
+23:15:55.128642 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 53835, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59684: Flags [.], cksum 0xb46c (incorrect -> 0x2958), ack 731, win 64, options [nop,nop,TS val 1776506537 ecr 485576054], length 0
+23:15:55.627526 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30750, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.59688 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0x0280), seq 1854061882, win 64240, options [mss 1460,sackOK,TS val 1045963640 ecr 0,nop,wscale 10], length 0
+23:15:55.627555 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.59688: Flags [S.], cksum 0xb474 (incorrect -> 0x0f29), seq 440944017, ack 1854061883, win 65160, options [mss 1460,sackOK,TS val 1282687840 ecr 1045963640,nop,wscale 10], length 0
+23:15:55.627584 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30751, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59688 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x3c42), ack 1, win 63, options [nop,nop,TS val 1045963640 ecr 1282687840], length 0
+23:15:55.627642 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 335: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30752, offset 0, flags [DF], proto TCP (6), length 317)
+    10.20.80.10.59688 > 10.20.80.20.8080: Flags [P.], cksum 0xb575 (incorrect -> 0x05a1), seq 1:266, ack 1, win 63, options [nop,nop,TS val 1045963640 ecr 1282687840], length 265: HTTP, length: 265
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 463
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 8
+	X-Produit-A: 2026-12-05T23:15:55.621+00:00
+	Connection: close
+	
+23:15:55.627651 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 14196, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59688: Flags [.], cksum 0xb46c (incorrect -> 0x3b38), ack 266, win 64, options [nop,nop,TS val 1282687840 ecr 1045963640], length 0
+23:15:55.627677 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 533: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30753, offset 0, flags [DF], proto TCP (6), length 515)
+    10.20.80.10.59688 > 10.20.80.20.8080: Flags [P.], cksum 0xb63b (incorrect -> 0x27c3), seq 266:729, ack 1, win 63, options [nop,nop,TS val 1045963640 ecr 1282687840], length 463: HTTP
+23:15:55.627684 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 14197, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59688: Flags [.], cksum 0xb46c (incorrect -> 0x3969), ack 729, win 64, options [nop,nop,TS val 1282687840 ecr 1045963640], length 0
+23:15:55.637027 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 14198, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.59688: Flags [P.], cksum 0xb502 (incorrect -> 0xca32), seq 1:151, ack 729, win 64, options [nop,nop,TS val 1282687849 ecr 1045963640], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:55 GMT
+	Content-Type: application/json
+	Content-Length: 263
+	
+23:15:55.637118 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30754, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59688 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x38c1), ack 151, win 63, options [nop,nop,TS val 1045963650 ecr 1282687849], length 0
+23:15:55.637156 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 333: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 14199, offset 0, flags [DF], proto TCP (6), length 315)
+    10.20.80.20.8080 > 10.20.80.10.59688: Flags [P.], cksum 0xb573 (incorrect -> 0xba8d), seq 151:414, ack 729, win 64, options [nop,nop,TS val 1282687850 ecr 1045963650], length 263: HTTP
+23:15:55.637170 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30755, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59688 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x37b9), ack 414, win 63, options [nop,nop,TS val 1045963650 ecr 1282687850], length 0
+23:15:55.637523 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 14200, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59688: Flags [F.], cksum 0xb46c (incorrect -> 0x37b7), seq 414, ack 729, win 64, options [nop,nop,TS val 1282687850 ecr 1045963650], length 0
+23:15:55.637805 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30756, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59688 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0x37b7), seq 729, ack 415, win 63, options [nop,nop,TS val 1045963650 ecr 1282687850], length 0
+23:15:55.637826 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 14201, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59688: Flags [.], cksum 0xb46c (incorrect -> 0x37b6), ack 730, win 64, options [nop,nop,TS val 1282687850 ecr 1045963650], length 0
+23:15:56.129820 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 59624, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.59698 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0x34a2), seq 193521372, win 64240, options [mss 1460,sackOK,TS val 2652883676 ecr 0,nop,wscale 10], length 0
+23:15:56.129854 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.59698: Flags [S.], cksum 0xb474 (incorrect -> 0x22c8), seq 2310683136, ack 193521373, win 65160, options [mss 1460,sackOK,TS val 1635707127 ecr 2652883676,nop,wscale 10], length 0
+23:15:56.129888 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 59625, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59698 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x4fe1), ack 1, win 63, options [nop,nop,TS val 2652883676 ecr 1635707127], length 0
+23:15:56.131293 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 335: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 59626, offset 0, flags [DF], proto TCP (6), length 317)
+    10.20.80.10.59698 > 10.20.80.20.8080: Flags [P.], cksum 0xb575 (incorrect -> 0x1842), seq 1:266, ack 1, win 63, options [nop,nop,TS val 2652883678 ecr 1635707127], length 265: HTTP, length: 265
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 471
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 9
+	X-Produit-A: 2026-12-05T23:15:56.122+00:00
+	Connection: close
+	
+23:15:56.131319 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 33661, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59698: Flags [.], cksum 0xb46c (incorrect -> 0x4ed3), ack 266, win 64, options [nop,nop,TS val 1635707129 ecr 2652883678], length 0
+23:15:56.131365 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 541: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 59627, offset 0, flags [DF], proto TCP (6), length 523)
+    10.20.80.10.59698 > 10.20.80.20.8080: Flags [P.], cksum 0xb643 (incorrect -> 0xc31e), seq 266:737, ack 1, win 63, options [nop,nop,TS val 2652883678 ecr 1635707129], length 471: HTTP
+23:15:56.131374 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 33662, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59698: Flags [.], cksum 0xb46c (incorrect -> 0x4cfc), ack 737, win 64, options [nop,nop,TS val 1635707129 ecr 2652883678], length 0
+23:15:56.137056 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 33663, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.59698: Flags [P.], cksum 0xb502 (incorrect -> 0xdcc9), seq 1:151, ack 737, win 64, options [nop,nop,TS val 1635707134 ecr 2652883678], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:56 GMT
+	Content-Type: application/json
+	Content-Length: 263
+	
+23:15:56.137145 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 59628, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59698 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x4c5c), ack 151, win 63, options [nop,nop,TS val 2652883684 ecr 1635707134], length 0
+23:15:56.137181 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 333: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 33664, offset 0, flags [DF], proto TCP (6), length 315)
+    10.20.80.20.8080 > 10.20.80.10.59698: Flags [P.], cksum 0xb573 (incorrect -> 0x132d), seq 151:414, ack 737, win 64, options [nop,nop,TS val 1635707135 ecr 2652883684], length 263: HTTP
+23:15:56.137193 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 59629, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59698 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x4b54), ack 414, win 63, options [nop,nop,TS val 2652883684 ecr 1635707135], length 0
+23:15:56.137291 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 33665, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59698: Flags [F.], cksum 0xb46c (incorrect -> 0x4b52), seq 414, ack 737, win 64, options [nop,nop,TS val 1635707135 ecr 2652883684], length 0
+23:15:56.139167 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 59630, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59698 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0x4b50), seq 737, ack 415, win 63, options [nop,nop,TS val 2652883686 ecr 1635707135], length 0
+23:15:56.139203 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 33666, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59698: Flags [.], cksum 0xb46c (incorrect -> 0x4b4d), ack 738, win 64, options [nop,nop,TS val 1635707137 ecr 2652883686], length 0
+23:15:56.169313 0a:81:70:02:51:81 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 63, id 37986, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.81.10.52068 > 10.20.80.20.8080: Flags [S], cksum 0xe28c (correct), seq 1435251569, win 64240, options [mss 1460,sackOK,TS val 3295509721 ecr 0,nop,wscale 10], length 0
+23:15:56.169584 ba:79:58:57:ab:f0 > 0a:81:70:02:51:81, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.81.10.52068: Flags [S.], cksum 0xd95b (correct), seq 4116228145, ack 1435251570, win 65160, options [mss 1460,sackOK,TS val 1737752681 ecr 3295509721,nop,wscale 10], length 0
+23:15:56.169665 0a:81:70:02:51:81 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 63, id 37987, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.81.10.52068 > 10.20.80.20.8080: Flags [.], cksum 0xb56c (incorrect -> 0x0674), ack 1, win 63, options [nop,nop,TS val 3295509722 ecr 1737752681], length 0
+23:15:56.169852 0a:81:70:02:51:81 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 215: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 63, id 37988, offset 0, flags [DF], proto TCP (6), length 197)
+    10.20.81.10.52068 > 10.20.80.20.8080: Flags [P.], cksum 0xb5fd (incorrect -> 0x2ae6), seq 1:146, ack 1, win 63, options [nop,nop,TS val 3295509722 ecr 1737752681], length 145: HTTP, length: 145
+	GET /cameras/CAM-ENTREE/latest HTTP/1.1
+	Accept-Encoding: identity
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Connection: close
+	
+23:15:56.169863 ba:79:58:57:ab:f0 > 0a:81:70:02:51:81, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63233, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.81.10.52068: Flags [.], cksum 0xb56c (incorrect -> 0x05e2), ack 146, win 64, options [nop,nop,TS val 1737752681 ecr 3295509722], length 0
+23:15:56.172334 ba:79:58:57:ab:f0 > 0a:81:70:02:51:81, ethertype 802.1Q (0x8100), length 412: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63234, offset 0, flags [DF], proto TCP (6), length 394)
+    10.20.80.20.8080 > 10.20.81.10.52068: Flags [P.], cksum 0xb6c2 (incorrect -> 0xb564), seq 1:343, ack 146, win 64, options [nop,nop,TS val 1737752684 ecr 3295509722], length 342: HTTP, length: 342
+	HTTP/1.0 200 OK
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:56 GMT
+	Content-Type: image/png
+	Content-Length: 471
+	X-Camera: CAM-ENTREE
+	X-Sequence: 9
+	X-Produit-A: 2026-12-05T23:15:56.122+00:00
+	X-Enregistre-A: 2026-12-05T23:15:56.131+00:00
+	X-SHA256: ed20d406c8823a75de7772041f038063040b2bcaa23a7eff2d2ec61b1bb31211
+	
+23:15:56.172406 0a:81:70:02:51:81 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 63, id 37989, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.81.10.52068 > 10.20.80.20.8080: Flags [.], cksum 0xb56c (incorrect -> 0x0487), ack 343, win 63, options [nop,nop,TS val 3295509725 ecr 1737752684], length 0
+23:15:56.172553 ba:79:58:57:ab:f0 > 0a:81:70:02:51:81, ethertype 802.1Q (0x8100), length 541: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63235, offset 0, flags [DF], proto TCP (6), length 523)
+    10.20.80.20.8080 > 10.20.81.10.52068: Flags [P.], cksum 0xb743 (incorrect -> 0x78d0), seq 343:814, ack 146, win 64, options [nop,nop,TS val 1737752684 ecr 3295509725], length 471: HTTP
+23:15:56.172590 0a:81:70:02:51:81 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 63, id 37990, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.81.10.52068 > 10.20.80.20.8080: Flags [.], cksum 0xb56c (incorrect -> 0x02b0), ack 814, win 63, options [nop,nop,TS val 3295509725 ecr 1737752684], length 0
+23:15:56.172681 ba:79:58:57:ab:f0 > 0a:81:70:02:51:81, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63236, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.81.10.52068: Flags [F.], cksum 0xb56c (incorrect -> 0x02ae), seq 814, ack 146, win 64, options [nop,nop,TS val 1737752684 ecr 3295509725], length 0
+23:15:56.172905 0a:81:70:02:51:81 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 63, id 37991, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.81.10.52068 > 10.20.80.20.8080: Flags [F.], cksum 0xb56c (incorrect -> 0x02ae), seq 146, ack 815, win 63, options [nop,nop,TS val 3295509725 ecr 1737752684], length 0
+23:15:56.173018 ba:79:58:57:ab:f0 > 0a:81:70:02:51:81, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63237, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.81.10.52068: Flags [.], cksum 0xb56c (incorrect -> 0x02ad), ack 147, win 64, options [nop,nop,TS val 1737752684 ecr 3295509725], length 0
+23:15:56.628364 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30850, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.59706 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0x9073), seq 1215866260, win 64240, options [mss 1460,sackOK,TS val 2464972430 ecr 0,nop,wscale 10], length 0
+23:15:56.628395 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.59706: Flags [S.], cksum 0xb474 (incorrect -> 0xff31), seq 3054008030, ack 1215866261, win 65160, options [mss 1460,sackOK,TS val 901851888 ecr 2464972430,nop,wscale 10], length 0
+23:15:56.628423 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30851, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59706 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x2c4b), ack 1, win 63, options [nop,nop,TS val 2464972430 ecr 901851888], length 0
+23:15:56.628489 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 336: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30852, offset 0, flags [DF], proto TCP (6), length 318)
+    10.20.80.10.59706 > 10.20.80.20.8080: Flags [P.], cksum 0xb576 (incorrect -> 0x4331), seq 1:267, ack 1, win 63, options [nop,nop,TS val 2464972430 ecr 901851888], length 266: HTTP, length: 266
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 471
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 10
+	X-Produit-A: 2026-12-05T23:15:56.622+00:00
+	Connection: close
+	
+23:15:56.628498 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 49558, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59706: Flags [.], cksum 0xb46c (incorrect -> 0x2b40), ack 267, win 64, options [nop,nop,TS val 901851888 ecr 2464972430], length 0
+23:15:56.628528 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 541: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30853, offset 0, flags [DF], proto TCP (6), length 523)
+    10.20.80.10.59706 > 10.20.80.20.8080: Flags [P.], cksum 0xb643 (incorrect -> 0xe599), seq 267:738, ack 1, win 63, options [nop,nop,TS val 2464972430 ecr 901851888], length 471: HTTP
+23:15:56.628535 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 49559, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59706: Flags [.], cksum 0xb46c (incorrect -> 0x2969), ack 738, win 64, options [nop,nop,TS val 901851888 ecr 2464972430], length 0
+23:15:56.636620 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 49560, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.59706: Flags [P.], cksum 0xb502 (incorrect -> 0xb932), seq 1:151, ack 738, win 64, options [nop,nop,TS val 901851896 ecr 2464972430], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:56 GMT
+	Content-Type: application/json
+	Content-Length: 264
+	
+23:15:56.636675 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30854, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59706 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x28c4), ack 151, win 63, options [nop,nop,TS val 2464972438 ecr 901851896], length 0
+23:15:56.636712 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 334: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 49561, offset 0, flags [DF], proto TCP (6), length 316)
+    10.20.80.20.8080 > 10.20.80.10.59706: Flags [P.], cksum 0xb574 (incorrect -> 0x7124), seq 151:415, ack 738, win 64, options [nop,nop,TS val 901851896 ecr 2464972438], length 264: HTTP
+23:15:56.636726 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30855, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59706 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x27bc), ack 415, win 63, options [nop,nop,TS val 2464972438 ecr 901851896], length 0
+23:15:56.636830 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 49562, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59706: Flags [F.], cksum 0xb46c (incorrect -> 0x27ba), seq 415, ack 738, win 64, options [nop,nop,TS val 901851896 ecr 2464972438], length 0
+23:15:56.637296 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30856, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.59706 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0x27b9), seq 738, ack 416, win 63, options [nop,nop,TS val 2464972439 ecr 901851896], length 0
+23:15:56.637339 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 49563, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.59706: Flags [.], cksum 0xb46c (incorrect -> 0x27b7), ack 739, win 64, options [nop,nop,TS val 901851897 ecr 2464972439], length 0
+23:15:57.131610 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 46192, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.49704 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0xb31e), seq 1427210665, win 64240, options [mss 1460,sackOK,TS val 60893587 ecr 0,nop,wscale 10], length 0
+23:15:57.131639 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.49704: Flags [S.], cksum 0xb474 (incorrect -> 0x2fc0), seq 3664723971, ack 1427210666, win 65160, options [mss 1460,sackOK,TS val 442256102 ecr 60893587,nop,wscale 10], length 0
+23:15:57.131666 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 46193, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49704 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x5cd9), ack 1, win 63, options [nop,nop,TS val 60893587 ecr 442256102], length 0
+23:15:57.131732 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 336: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 46194, offset 0, flags [DF], proto TCP (6), length 318)
+    10.20.80.10.49704 > 10.20.80.20.8080: Flags [P.], cksum 0xb576 (incorrect -> 0x75bf), seq 1:267, ack 1, win 63, options [nop,nop,TS val 60893587 ecr 442256102], length 266: HTTP, length: 266
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 481
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 11
+	X-Produit-A: 2026-12-05T23:15:57.122+00:00
+	Connection: close
+	
+23:15:57.131741 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 10632, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49704: Flags [.], cksum 0xb46c (incorrect -> 0x5bce), ack 267, win 64, options [nop,nop,TS val 442256102 ecr 60893587], length 0
+23:15:57.131767 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 551: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 46195, offset 0, flags [DF], proto TCP (6), length 533)
+    10.20.80.10.49704 > 10.20.80.20.8080: Flags [P.], cksum 0xb64d (incorrect -> 0x4215), seq 267:748, ack 1, win 63, options [nop,nop,TS val 60893587 ecr 442256102], length 481: HTTP
+23:15:57.131774 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 10633, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49704: Flags [.], cksum 0xb46c (incorrect -> 0x59ed), ack 748, win 64, options [nop,nop,TS val 442256102 ecr 60893587], length 0
+23:15:57.140287 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 10634, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.49704: Flags [P.], cksum 0xb502 (incorrect -> 0xe8b5), seq 1:151, ack 748, win 64, options [nop,nop,TS val 442256111 ecr 60893587], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:57 GMT
+	Content-Type: application/json
+	Content-Length: 264
+	
+23:15:57.140328 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 46196, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49704 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x5946), ack 151, win 63, options [nop,nop,TS val 60893596 ecr 442256111], length 0
+23:15:57.140355 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 334: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 10635, offset 0, flags [DF], proto TCP (6), length 316)
+    10.20.80.20.8080 > 10.20.80.10.49704: Flags [P.], cksum 0xb574 (incorrect -> 0x6191), seq 151:415, ack 748, win 64, options [nop,nop,TS val 442256111 ecr 60893596], length 264: HTTP
+23:15:57.140367 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 46197, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49704 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x583e), ack 415, win 63, options [nop,nop,TS val 60893596 ecr 442256111], length 0
+23:15:57.159688 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 46198, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49704 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0x582a), seq 748, ack 415, win 63, options [nop,nop,TS val 60893615 ecr 442256111], length 0
+23:15:57.169250 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 10636, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49704: Flags [F.], cksum 0xb46c (incorrect -> 0x580b), seq 415, ack 749, win 64, options [nop,nop,TS val 442256140 ecr 60893615], length 0
+23:15:57.169314 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 46199, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49704 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x5802), ack 416, win 63, options [nop,nop,TS val 60893625 ecr 442256140], length 0
+23:15:57.627623 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 32092, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.49708 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0x4a51), seq 270495011, win 64240, options [mss 1460,sackOK,TS val 3731099921 ecr 0,nop,wscale 10], length 0
+23:15:57.627650 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.49708: Flags [S.], cksum 0xb474 (incorrect -> 0x0ddd), seq 2357088442, ack 270495012, win 65160, options [mss 1460,sackOK,TS val 1467221022 ecr 3731099921,nop,wscale 10], length 0
+23:15:57.627677 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 32093, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49708 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x3af6), ack 1, win 63, options [nop,nop,TS val 3731099921 ecr 1467221022], length 0
+23:15:57.627749 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 336: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 32094, offset 0, flags [DF], proto TCP (6), length 318)
+    10.20.80.10.49708 > 10.20.80.20.8080: Flags [P.], cksum 0xb576 (incorrect -> 0x4ed7), seq 1:267, ack 1, win 63, options [nop,nop,TS val 3731099921 ecr 1467221022], length 266: HTTP, length: 266
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 476
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 12
+	X-Produit-A: 2026-12-05T23:15:57.622+00:00
+	Connection: close
+	
+23:15:57.627852 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 20041, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49708: Flags [.], cksum 0xb46c (incorrect -> 0x39eb), ack 267, win 64, options [nop,nop,TS val 1467221022 ecr 3731099921], length 0
+23:15:57.627921 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 546: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 32095, offset 0, flags [DF], proto TCP (6), length 528)
+    10.20.80.10.49708 > 10.20.80.20.8080: Flags [P.], cksum 0xb648 (incorrect -> 0x7111), seq 267:743, ack 1, win 63, options [nop,nop,TS val 3731099921 ecr 1467221022], length 476: HTTP
+23:15:57.627933 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 20042, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49708: Flags [.], cksum 0xb46c (incorrect -> 0x380f), ack 743, win 64, options [nop,nop,TS val 1467221022 ecr 3731099921], length 0
+23:15:57.630918 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 20043, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.49708: Flags [P.], cksum 0xb502 (incorrect -> 0xc6dd), seq 1:151, ack 743, win 64, options [nop,nop,TS val 1467221025 ecr 3731099921], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:57 GMT
+	Content-Type: application/json
+	Content-Length: 264
+	
+23:15:57.630964 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 32096, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49708 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x3774), ack 151, win 63, options [nop,nop,TS val 3731099924 ecr 1467221025], length 0
+23:15:57.630993 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 334: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 20044, offset 0, flags [DF], proto TCP (6), length 316)
+    10.20.80.20.8080 > 10.20.80.10.49708: Flags [P.], cksum 0xb574 (incorrect -> 0x9e2f), seq 151:415, ack 743, win 64, options [nop,nop,TS val 1467221025 ecr 3731099924], length 264: HTTP
+23:15:57.631005 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 32097, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49708 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x366c), ack 415, win 63, options [nop,nop,TS val 3731099924 ecr 1467221025], length 0
+23:15:57.631128 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 20045, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49708: Flags [F.], cksum 0xb46c (incorrect -> 0x3669), seq 415, ack 743, win 64, options [nop,nop,TS val 1467221026 ecr 3731099924], length 0
+23:15:57.631760 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 32098, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49708 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0x3668), seq 743, ack 416, win 63, options [nop,nop,TS val 3731099925 ecr 1467221026], length 0
+23:15:57.631786 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 20046, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49708: Flags [.], cksum 0xb46c (incorrect -> 0x3667), ack 744, win 64, options [nop,nop,TS val 1467221026 ecr 3731099925], length 0
+23:15:58.126240 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 25424, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.49722 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0xe9ef), seq 291514871, win 64240, options [mss 1460,sackOK,TS val 1113018205 ecr 0,nop,wscale 10], length 0
+23:15:58.126263 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.49722: Flags [S.], cksum 0xb474 (incorrect -> 0xa3a7), seq 3251167855, ack 291514872, win 65160, options [mss 1460,sackOK,TS val 2578580660 ecr 1113018205,nop,wscale 10], length 0
+23:15:58.126281 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 25425, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49722 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xd0c0), ack 1, win 63, options [nop,nop,TS val 1113018205 ecr 2578580660], length 0
+23:15:58.126356 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 336: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 25426, offset 0, flags [DF], proto TCP (6), length 318)
+    10.20.80.10.49722 > 10.20.80.20.8080: Flags [P.], cksum 0xb576 (incorrect -> 0xe79e), seq 1:267, ack 1, win 63, options [nop,nop,TS val 1113018205 ecr 2578580660], length 266: HTTP, length: 266
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 479
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 13
+	X-Produit-A: 2026-12-05T23:15:58.122+00:00
+	Connection: close
+	
+23:15:58.126362 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 22440, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49722: Flags [.], cksum 0xb46c (incorrect -> 0xcfb5), ack 267, win 64, options [nop,nop,TS val 2578580660 ecr 1113018205], length 0
+23:15:58.126378 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 549: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 25427, offset 0, flags [DF], proto TCP (6), length 531)
+    10.20.80.10.49722 > 10.20.80.20.8080: Flags [P.], cksum 0xb64b (incorrect -> 0x00ee), seq 267:746, ack 1, win 63, options [nop,nop,TS val 1113018205 ecr 2578580660], length 479: HTTP
+23:15:58.126382 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 22441, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49722: Flags [.], cksum 0xb46c (incorrect -> 0xcdd6), ack 746, win 64, options [nop,nop,TS val 2578580660 ecr 1113018205], length 0
+23:15:58.128506 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 22442, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.49722: Flags [P.], cksum 0xb502 (incorrect -> 0x5ba6), seq 1:151, ack 746, win 64, options [nop,nop,TS val 2578580662 ecr 1113018205], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:58 GMT
+	Content-Type: application/json
+	Content-Length: 264
+	
+23:15:58.128586 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 25428, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49722 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xcd3d), ack 151, win 63, options [nop,nop,TS val 1113018207 ecr 2578580662], length 0
+23:15:58.128622 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 334: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 22443, offset 0, flags [DF], proto TCP (6), length 316)
+    10.20.80.20.8080 > 10.20.80.10.49722: Flags [P.], cksum 0xb574 (incorrect -> 0xecc6), seq 151:415, ack 746, win 64, options [nop,nop,TS val 2578580662 ecr 1113018207], length 264: HTTP
+23:15:58.128633 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 25429, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49722 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xcc35), ack 415, win 63, options [nop,nop,TS val 1113018207 ecr 2578580662], length 0
+23:15:58.128974 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 25430, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49722 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0xcc34), seq 746, ack 415, win 63, options [nop,nop,TS val 1113018207 ecr 2578580662], length 0
+23:15:58.129039 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 22444, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49722: Flags [F.], cksum 0xb46c (incorrect -> 0xcc32), seq 415, ack 747, win 64, options [nop,nop,TS val 2578580662 ecr 1113018207], length 0
+23:15:58.129118 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 25431, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49722 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xcc33), ack 416, win 63, options [nop,nop,TS val 1113018207 ecr 2578580662], length 0
+23:15:58.626121 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 27696, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.49724 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0x877b), seq 1143199632, win 64240, options [mss 1460,sackOK,TS val 3479913566 ecr 0,nop,wscale 10], length 0
+23:15:58.626149 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.49724: Flags [S.], cksum 0xb474 (incorrect -> 0xbcbe), seq 995189481, ack 1143199633, win 65160, options [mss 1460,sackOK,TS val 1573833482 ecr 3479913566,nop,wscale 10], length 0
+23:15:58.626175 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 27697, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49724 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xe9d7), ack 1, win 63, options [nop,nop,TS val 3479913566 ecr 1573833482], length 0
+23:15:58.626226 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 336: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 27698, offset 0, flags [DF], proto TCP (6), length 318)
+    10.20.80.10.49724 > 10.20.80.20.8080: Flags [P.], cksum 0xb576 (incorrect -> 0xf9b9), seq 1:267, ack 1, win 63, options [nop,nop,TS val 3479913566 ecr 1573833482], length 266: HTTP, length: 266
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 475
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 14
+	X-Produit-A: 2026-12-05T23:15:58.623+00:00
+	Connection: close
+	
+23:15:58.626234 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 12024, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49724: Flags [.], cksum 0xb46c (incorrect -> 0xe8cc), ack 267, win 64, options [nop,nop,TS val 1573833482 ecr 3479913566], length 0
+23:15:58.626254 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 545: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 27699, offset 0, flags [DF], proto TCP (6), length 527)
+    10.20.80.10.49724 > 10.20.80.20.8080: Flags [P.], cksum 0xb647 (incorrect -> 0x4d76), seq 267:742, ack 1, win 63, options [nop,nop,TS val 3479913566 ecr 1573833482], length 475: HTTP
+23:15:58.626261 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 12025, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49724: Flags [.], cksum 0xb46c (incorrect -> 0xe6f1), ack 742, win 64, options [nop,nop,TS val 1573833482 ecr 3479913566], length 0
+23:15:58.628249 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 12026, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.49724: Flags [P.], cksum 0xb502 (incorrect -> 0x74c1), seq 1:151, ack 742, win 64, options [nop,nop,TS val 1573833484 ecr 3479913566], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:58 GMT
+	Content-Type: application/json
+	Content-Length: 264
+	
+23:15:58.628292 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 27700, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49724 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xe658), ack 151, win 63, options [nop,nop,TS val 3479913568 ecr 1573833484], length 0
+23:15:58.628314 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 334: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 12027, offset 0, flags [DF], proto TCP (6), length 316)
+    10.20.80.20.8080 > 10.20.80.10.49724: Flags [P.], cksum 0xb574 (incorrect -> 0xc2b8), seq 151:415, ack 742, win 64, options [nop,nop,TS val 1573833484 ecr 3479913568], length 264: HTTP
+23:15:58.628324 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 27701, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49724 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xe550), ack 415, win 63, options [nop,nop,TS val 3479913568 ecr 1573833484], length 0
+23:15:58.628355 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 12028, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49724: Flags [F.], cksum 0xb46c (incorrect -> 0xe54e), seq 415, ack 742, win 64, options [nop,nop,TS val 1573833484 ecr 3479913568], length 0
+23:15:58.628591 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 27702, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49724 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0xe54e), seq 742, ack 416, win 63, options [nop,nop,TS val 3479913568 ecr 1573833484], length 0
+23:15:58.628616 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 12029, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49724: Flags [.], cksum 0xb46c (incorrect -> 0xe54d), ack 743, win 64, options [nop,nop,TS val 1573833484 ecr 3479913568], length 0
+23:15:59.126233 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 22284, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.49738 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0xcde2), seq 3937887973, win 64240, options [mss 1460,sackOK,TS val 4281702453 ecr 0,nop,wscale 10], length 0
+23:15:59.126262 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.49738: Flags [S.], cksum 0xb474 (incorrect -> 0x162f), seq 1255517182, ack 3937887974, win 65160, options [mss 1460,sackOK,TS val 3760839948 ecr 4281702453,nop,wscale 10], length 0
+23:15:59.126287 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 22285, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49738 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x4348), ack 1, win 63, options [nop,nop,TS val 4281702453 ecr 3760839948], length 0
+23:15:59.126363 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 336: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 22286, offset 0, flags [DF], proto TCP (6), length 318)
+    10.20.80.10.49738 > 10.20.80.20.8080: Flags [P.], cksum 0xb576 (incorrect -> 0x5627), seq 1:267, ack 1, win 63, options [nop,nop,TS val 4281702453 ecr 3760839948], length 266: HTTP, length: 266
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 478
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 15
+	X-Produit-A: 2026-12-05T23:15:59.123+00:00
+	Connection: close
+	
+23:15:59.126373 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 25131, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49738: Flags [.], cksum 0xb46c (incorrect -> 0x423d), ack 267, win 64, options [nop,nop,TS val 3760839948 ecr 4281702453], length 0
+23:15:59.126394 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 548: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 22287, offset 0, flags [DF], proto TCP (6), length 530)
+    10.20.80.10.49738 > 10.20.80.20.8080: Flags [P.], cksum 0xb64a (incorrect -> 0x1a30), seq 267:745, ack 1, win 63, options [nop,nop,TS val 4281702453 ecr 3760839948], length 478: HTTP
+23:15:59.126401 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 25132, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49738: Flags [.], cksum 0xb46c (incorrect -> 0x405f), ack 745, win 64, options [nop,nop,TS val 3760839948 ecr 4281702453], length 0
+23:15:59.128561 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 25133, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.49738: Flags [P.], cksum 0xb502 (incorrect -> 0xcd2e), seq 1:151, ack 745, win 64, options [nop,nop,TS val 3760839950 ecr 4281702453], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:59 GMT
+	Content-Type: application/json
+	Content-Length: 264
+	
+23:15:59.128628 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 22288, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49738 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x3fc6), ack 151, win 63, options [nop,nop,TS val 4281702455 ecr 3760839950], length 0
+23:15:59.128659 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 334: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 25134, offset 0, flags [DF], proto TCP (6), length 316)
+    10.20.80.20.8080 > 10.20.80.10.49738: Flags [P.], cksum 0xb574 (incorrect -> 0x3627), seq 151:415, ack 745, win 64, options [nop,nop,TS val 3760839950 ecr 4281702455], length 264: HTTP
+23:15:59.128672 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 22289, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49738 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x3ebe), ack 415, win 63, options [nop,nop,TS val 4281702455 ecr 3760839950], length 0
+23:15:59.128710 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 25135, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49738: Flags [F.], cksum 0xb46c (incorrect -> 0x3ebc), seq 415, ack 745, win 64, options [nop,nop,TS val 3760839950 ecr 4281702455], length 0
+23:15:59.128902 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 22290, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49738 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0x3ebc), seq 745, ack 416, win 63, options [nop,nop,TS val 4281702455 ecr 3760839950], length 0
+23:15:59.128926 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 25136, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49738: Flags [.], cksum 0xb46c (incorrect -> 0x3ebb), ack 746, win 64, options [nop,nop,TS val 3760839950 ecr 4281702455], length 0
+23:15:59.626881 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 53490, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.49750 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0x273b), seq 2829834404, win 64240, options [mss 1460,sackOK,TS val 218956103 ecr 0,nop,wscale 10], length 0
+23:15:59.626932 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.49750: Flags [S.], cksum 0xb474 (incorrect -> 0x403e), seq 2907497843, ack 2829834405, win 65160, options [mss 1460,sackOK,TS val 466433222 ecr 218956103,nop,wscale 10], length 0
+23:15:59.627015 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 53491, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49750 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x6d57), ack 1, win 63, options [nop,nop,TS val 218956103 ecr 466433222], length 0
+23:15:59.627135 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 336: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 53492, offset 0, flags [DF], proto TCP (6), length 318)
+    10.20.80.10.49750 > 10.20.80.20.8080: Flags [P.], cksum 0xb576 (incorrect -> 0x7a38), seq 1:267, ack 1, win 63, options [nop,nop,TS val 218956104 ecr 466433222], length 266: HTTP, length: 266
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 475
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 16
+	X-Produit-A: 2026-12-05T23:15:59.623+00:00
+	Connection: close
+	
+23:15:59.627147 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 3923, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49750: Flags [.], cksum 0xb46c (incorrect -> 0x6c4a), ack 267, win 64, options [nop,nop,TS val 466433223 ecr 218956104], length 0
+23:15:59.627185 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 545: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 53493, offset 0, flags [DF], proto TCP (6), length 527)
+    10.20.80.10.49750 > 10.20.80.20.8080: Flags [P.], cksum 0xb647 (incorrect -> 0x414f), seq 267:742, ack 1, win 63, options [nop,nop,TS val 218956104 ecr 466433223], length 475: HTTP
+23:15:59.627192 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 3924, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49750: Flags [.], cksum 0xb46c (incorrect -> 0x6a6f), ack 742, win 64, options [nop,nop,TS val 466433223 ecr 218956104], length 0
+23:15:59.629530 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 3925, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.49750: Flags [P.], cksum 0xb502 (incorrect -> 0xf73e), seq 1:151, ack 742, win 64, options [nop,nop,TS val 466433225 ecr 218956104], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:59 GMT
+	Content-Type: application/json
+	Content-Length: 264
+	
+23:15:59.629563 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 53494, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49750 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x69d6), ack 151, win 63, options [nop,nop,TS val 218956106 ecr 466433225], length 0
+23:15:59.629583 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 334: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 3926, offset 0, flags [DF], proto TCP (6), length 316)
+    10.20.80.20.8080 > 10.20.80.10.49750: Flags [P.], cksum 0xb574 (incorrect -> 0xbc32), seq 151:415, ack 742, win 64, options [nop,nop,TS val 466433225 ecr 218956106], length 264: HTTP
+23:15:59.629590 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 53495, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49750 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x68ce), ack 415, win 63, options [nop,nop,TS val 218956106 ecr 466433225], length 0
+23:15:59.629617 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 3927, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49750: Flags [F.], cksum 0xb46c (incorrect -> 0x68cc), seq 415, ack 742, win 64, options [nop,nop,TS val 466433225 ecr 218956106], length 0
+23:15:59.629807 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 53496, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49750 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0x68cc), seq 742, ack 416, win 63, options [nop,nop,TS val 218956106 ecr 466433225], length 0
+23:15:59.629826 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 3928, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49750: Flags [.], cksum 0xb46c (incorrect -> 0x68cb), ack 743, win 64, options [nop,nop,TS val 466433225 ecr 218956106], length 0
+23:16:00.126057 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 50135, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.49758 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0x7fc2), seq 3979846430, win 64240, options [mss 1460,sackOK,TS val 2691827276 ecr 0,nop,wscale 10], length 0
+23:16:00.126093 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.49758: Flags [S.], cksum 0xb474 (incorrect -> 0x9852), seq 798810139, ack 3979846431, win 65160, options [mss 1460,sackOK,TS val 1911185956 ecr 2691827276,nop,wscale 10], length 0
+23:16:00.126108 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 50136, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49758 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xc56a), ack 1, win 63, options [nop,nop,TS val 2691827277 ecr 1911185956], length 0
+23:16:00.126164 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 336: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 50137, offset 0, flags [DF], proto TCP (6), length 318)
+    10.20.80.10.49758 > 10.20.80.20.8080: Flags [P.], cksum 0xb576 (incorrect -> 0xdf4e), seq 1:267, ack 1, win 63, options [nop,nop,TS val 2691827277 ecr 1911185956], length 266: HTTP, length: 266
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 477
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 17
+	X-Produit-A: 2026-12-05T23:16:00.123+00:00
+	Connection: close
+	
+23:16:00.126170 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 10835, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49758: Flags [.], cksum 0xb46c (incorrect -> 0xc45f), ack 267, win 64, options [nop,nop,TS val 1911185956 ecr 2691827277], length 0
+23:16:00.126184 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 547: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 50138, offset 0, flags [DF], proto TCP (6), length 529)
+    10.20.80.10.49758 > 10.20.80.20.8080: Flags [P.], cksum 0xb649 (incorrect -> 0xa997), seq 267:744, ack 1, win 63, options [nop,nop,TS val 2691827277 ecr 1911185956], length 477: HTTP
+23:16:00.126188 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 10836, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49758: Flags [.], cksum 0xb46c (incorrect -> 0xc282), ack 744, win 64, options [nop,nop,TS val 1911185956 ecr 2691827277], length 0
+23:16:00.128684 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 10837, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.49758: Flags [P.], cksum 0xb502 (incorrect -> 0x5856), seq 1:151, ack 744, win 64, options [nop,nop,TS val 1911185958 ecr 2691827277], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:16:00 GMT
+	Content-Type: application/json
+	Content-Length: 264
+	
+23:16:00.128745 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 50139, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49758 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xc1e9), ack 151, win 63, options [nop,nop,TS val 2691827279 ecr 1911185958], length 0
+23:16:00.128778 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 334: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 10838, offset 0, flags [DF], proto TCP (6), length 316)
+    10.20.80.20.8080 > 10.20.80.10.49758: Flags [P.], cksum 0xb574 (incorrect -> 0xb11c), seq 151:415, ack 744, win 64, options [nop,nop,TS val 1911185958 ecr 2691827279], length 264: HTTP
+23:16:00.128792 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 50140, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49758 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xc0e1), ack 415, win 63, options [nop,nop,TS val 2691827279 ecr 1911185958], length 0
+23:16:00.128847 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 10839, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49758: Flags [F.], cksum 0xb46c (incorrect -> 0xc0df), seq 415, ack 744, win 64, options [nop,nop,TS val 1911185958 ecr 2691827279], length 0
+23:16:00.128987 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 50141, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49758 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0xc0df), seq 744, ack 416, win 63, options [nop,nop,TS val 2691827279 ecr 1911185958], length 0
+23:16:00.129003 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 10840, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49758: Flags [.], cksum 0xb46c (incorrect -> 0xc0de), ack 745, win 64, options [nop,nop,TS val 1911185958 ecr 2691827279], length 0
+23:16:00.626226 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 17938, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.49770 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0x713a), seq 687314131, win 64240, options [mss 1460,sackOK,TS val 3632443203 ecr 0,nop,wscale 10], length 0
+23:16:00.626253 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.49770: Flags [S.], cksum 0xb474 (incorrect -> 0xc65b), seq 382527011, ack 687314132, win 65160, options [mss 1460,sackOK,TS val 1612204589 ecr 3632443203,nop,wscale 10], length 0
+23:16:00.626274 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 17939, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49770 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xf374), ack 1, win 63, options [nop,nop,TS val 3632443203 ecr 1612204589], length 0
+23:16:00.626318 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 336: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 17940, offset 0, flags [DF], proto TCP (6), length 318)
+    10.20.80.10.49770 > 10.20.80.20.8080: Flags [P.], cksum 0xb576 (incorrect -> 0x0758), seq 1:267, ack 1, win 63, options [nop,nop,TS val 3632443203 ecr 1612204589], length 266: HTTP, length: 266
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 478
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 18
+	X-Produit-A: 2026-12-05T23:16:00.623+00:00
+	Connection: close
+	
+23:16:00.626324 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 18901, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49770: Flags [.], cksum 0xb46c (incorrect -> 0xf269), ack 267, win 64, options [nop,nop,TS val 1612204589 ecr 3632443203], length 0
+23:16:00.626341 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 548: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 17941, offset 0, flags [DF], proto TCP (6), length 530)
+    10.20.80.10.49770 > 10.20.80.20.8080: Flags [P.], cksum 0xb64a (incorrect -> 0xccb3), seq 267:745, ack 1, win 63, options [nop,nop,TS val 3632443203 ecr 1612204589], length 478: HTTP
+23:16:00.626345 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 18902, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49770: Flags [.], cksum 0xb46c (incorrect -> 0xf08b), ack 745, win 64, options [nop,nop,TS val 1612204589 ecr 3632443203], length 0
+23:16:00.628311 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 18903, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.49770: Flags [P.], cksum 0xb502 (incorrect -> 0x865f), seq 1:151, ack 745, win 64, options [nop,nop,TS val 1612204591 ecr 3632443203], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:16:00 GMT
+	Content-Type: application/json
+	Content-Length: 264
+	
+23:16:00.628353 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 17942, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49770 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xeff2), ack 151, win 63, options [nop,nop,TS val 3632443205 ecr 1612204591], length 0
+23:16:00.628377 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 334: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 18904, offset 0, flags [DF], proto TCP (6), length 316)
+    10.20.80.20.8080 > 10.20.80.10.49770: Flags [P.], cksum 0xb574 (incorrect -> 0x0816), seq 151:415, ack 745, win 64, options [nop,nop,TS val 1612204591 ecr 3632443205], length 264: HTTP
+23:16:00.628387 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 17943, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49770 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xeeea), ack 415, win 63, options [nop,nop,TS val 3632443205 ecr 1612204591], length 0
+23:16:00.628423 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 18905, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49770: Flags [F.], cksum 0xb46c (incorrect -> 0xeee8), seq 415, ack 745, win 64, options [nop,nop,TS val 1612204591 ecr 3632443205], length 0
+23:16:00.628655 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 17944, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49770 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0xeee8), seq 745, ack 416, win 63, options [nop,nop,TS val 3632443205 ecr 1612204591], length 0
+23:16:00.628672 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 18906, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49770: Flags [.], cksum 0xb46c (incorrect -> 0xeee7), ack 746, win 64, options [nop,nop,TS val 1612204591 ecr 3632443205], length 0
+23:16:01.126974 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 24938, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.49782 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0x45bb), seq 3855480855, win 64240, options [mss 1460,sackOK,TS val 4073037912 ecr 0,nop,wscale 10], length 0
+23:16:01.127003 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.49782: Flags [S.], cksum 0xb474 (incorrect -> 0xb94b), seq 2349624505, ack 3855480856, win 65160, options [mss 1460,sackOK,TS val 3684086889 ecr 4073037912,nop,wscale 10], length 0
+23:16:01.127031 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 24939, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49782 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xe664), ack 1, win 63, options [nop,nop,TS val 4073037912 ecr 3684086889], length 0
+23:16:01.127163 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 336: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 24940, offset 0, flags [DF], proto TCP (6), length 318)
+    10.20.80.10.49782 > 10.20.80.20.8080: Flags [P.], cksum 0xb576 (incorrect -> 0xfc46), seq 1:267, ack 1, win 63, options [nop,nop,TS val 4073037913 ecr 3684086889], length 266: HTTP, length: 266
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 488
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 19
+	X-Produit-A: 2026-12-05T23:16:01.123+00:00
+	Connection: close
+	
+23:16:01.127169 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 4773, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49782: Flags [.], cksum 0xb46c (incorrect -> 0xe557), ack 267, win 64, options [nop,nop,TS val 3684086890 ecr 4073037913], length 0
+23:16:01.127186 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 558: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 24941, offset 0, flags [DF], proto TCP (6), length 540)
+    10.20.80.10.49782 > 10.20.80.20.8080: Flags [P.], cksum 0xb654 (incorrect -> 0x3634), seq 267:755, ack 1, win 63, options [nop,nop,TS val 4073037913 ecr 3684086890], length 488: HTTP
+23:16:01.127190 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 4774, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49782: Flags [.], cksum 0xb46c (incorrect -> 0xe36f), ack 755, win 64, options [nop,nop,TS val 3684086890 ecr 4073037913], length 0
+23:16:01.129292 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 4775, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.49782: Flags [P.], cksum 0xb502 (incorrect -> 0x7843), seq 1:151, ack 755, win 64, options [nop,nop,TS val 3684086892 ecr 4073037913], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:16:01 GMT
+	Content-Type: application/json
+	Content-Length: 264
+	
+23:16:01.129365 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 24942, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49782 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xe2d6), ack 151, win 63, options [nop,nop,TS val 4073037915 ecr 3684086892], length 0
+23:16:01.129403 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 334: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 4776, offset 0, flags [DF], proto TCP (6), length 316)
+    10.20.80.20.8080 > 10.20.80.10.49782: Flags [P.], cksum 0xb574 (incorrect -> 0x3881), seq 151:415, ack 755, win 64, options [nop,nop,TS val 3684086892 ecr 4073037915], length 264: HTTP
+23:16:01.129419 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 24943, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49782 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xe1ce), ack 415, win 63, options [nop,nop,TS val 4073037915 ecr 3684086892], length 0
+23:16:01.129463 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 4777, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49782: Flags [F.], cksum 0xb46c (incorrect -> 0xe1cc), seq 415, ack 755, win 64, options [nop,nop,TS val 3684086892 ecr 4073037915], length 0
+23:16:01.129595 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 24944, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49782 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0xe1cc), seq 755, ack 416, win 63, options [nop,nop,TS val 4073037915 ecr 3684086892], length 0
+23:16:01.129614 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 4778, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49782: Flags [.], cksum 0xb46c (incorrect -> 0xe1cb), ack 756, win 64, options [nop,nop,TS val 3684086892 ecr 4073037915], length 0
+23:16:01.626528 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 62526, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.49786 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0x8649), seq 772821398, win 64240, options [mss 1460,sackOK,TS val 1768245094 ecr 0,nop,wscale 10], length 0
+23:16:01.626551 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.49786: Flags [S.], cksum 0xb474 (incorrect -> 0x11e8), seq 1415374190, ack 772821399, win 65160, options [mss 1460,sackOK,TS val 2139076461 ecr 1768245094,nop,wscale 10], length 0
+23:16:01.626573 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 62527, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49786 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x3f01), ack 1, win 63, options [nop,nop,TS val 1768245094 ecr 2139076461], length 0
+23:16:01.626651 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 336: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 62528, offset 0, flags [DF], proto TCP (6), length 318)
+    10.20.80.10.49786 > 10.20.80.20.8080: Flags [P.], cksum 0xb576 (incorrect -> 0x58eb), seq 1:267, ack 1, win 63, options [nop,nop,TS val 1768245094 ecr 2139076461], length 266: HTTP, length: 266
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 480
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 20
+	X-Produit-A: 2026-12-05T23:16:01.623+00:00
+	Connection: close
+	
+23:16:01.626660 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 57247, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49786: Flags [.], cksum 0xb46c (incorrect -> 0x3df6), ack 267, win 64, options [nop,nop,TS val 2139076461 ecr 1768245094], length 0
+23:16:01.626685 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 550: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 62529, offset 0, flags [DF], proto TCP (6), length 532)
+    10.20.80.10.49786 > 10.20.80.20.8080: Flags [P.], cksum 0xb64c (incorrect -> 0x544c), seq 267:747, ack 1, win 63, options [nop,nop,TS val 1768245094 ecr 2139076461], length 480: HTTP
+23:16:01.626691 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 57248, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49786: Flags [.], cksum 0xb46c (incorrect -> 0x3c16), ack 747, win 64, options [nop,nop,TS val 2139076461 ecr 1768245094], length 0
+23:16:01.629214 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 57249, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.49786: Flags [P.], cksum 0xb502 (incorrect -> 0xd0e8), seq 1:151, ack 747, win 64, options [nop,nop,TS val 2139076464 ecr 1768245094], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:16:01 GMT
+	Content-Type: application/json
+	Content-Length: 264
+	
+23:16:01.629267 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 62530, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49786 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x3b7b), ack 151, win 63, options [nop,nop,TS val 1768245097 ecr 2139076464], length 0
+23:16:01.629292 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 334: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 57250, offset 0, flags [DF], proto TCP (6), length 316)
+    10.20.80.20.8080 > 10.20.80.10.49786: Flags [P.], cksum 0xb574 (incorrect -> 0xea8d), seq 151:415, ack 747, win 64, options [nop,nop,TS val 2139076464 ecr 1768245097], length 264: HTTP
+23:16:01.629303 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 62531, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49786 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x3a73), ack 415, win 63, options [nop,nop,TS val 1768245097 ecr 2139076464], length 0
+23:16:01.629335 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 57251, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49786: Flags [F.], cksum 0xb46c (incorrect -> 0x3a71), seq 415, ack 747, win 64, options [nop,nop,TS val 2139076464 ecr 1768245097], length 0
+23:16:01.629485 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 62532, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49786 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0x3a71), seq 747, ack 416, win 63, options [nop,nop,TS val 1768245097 ecr 2139076464], length 0
+23:16:01.629503 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 57252, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49786: Flags [.], cksum 0xb46c (incorrect -> 0x3a70), ack 748, win 64, options [nop,nop,TS val 2139076464 ecr 1768245097], length 0
+23:16:02.127985 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 35821, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.49802 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0x9c33), seq 1701948780, win 64240, options [mss 1460,sackOK,TS val 2755486556 ecr 0,nop,wscale 10], length 0
+23:16:02.128008 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.49802: Flags [S.], cksum 0xb474 (incorrect -> 0x50ba), seq 889381064, ack 1701948781, win 65160, options [mss 1460,sackOK,TS val 2740883110 ecr 2755486556,nop,wscale 10], length 0
+23:16:02.128026 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 35822, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49802 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x7dd3), ack 1, win 63, options [nop,nop,TS val 2755486556 ecr 2740883110], length 0
+23:16:02.128126 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 336: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 35823, offset 0, flags [DF], proto TCP (6), length 318)
+    10.20.80.10.49802 > 10.20.80.20.8080: Flags [P.], cksum 0xb576 (incorrect -> 0x99bb), seq 1:267, ack 1, win 63, options [nop,nop,TS val 2755486557 ecr 2740883110], length 266: HTTP, length: 266
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 481
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 21
+	X-Produit-A: 2026-12-05T23:16:02.124+00:00
+	Connection: close
+	
+23:16:02.128132 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 64832, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49802: Flags [.], cksum 0xb46c (incorrect -> 0x7cc6), ack 267, win 64, options [nop,nop,TS val 2740883111 ecr 2755486557], length 0
+23:16:02.128149 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 551: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 35824, offset 0, flags [DF], proto TCP (6), length 533)
+    10.20.80.10.49802 > 10.20.80.20.8080: Flags [P.], cksum 0xb64d (incorrect -> 0xcfae), seq 267:748, ack 1, win 63, options [nop,nop,TS val 2755486557 ecr 2740883111], length 481: HTTP
+23:16:02.128152 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 64833, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49802: Flags [.], cksum 0xb46c (incorrect -> 0x7ae5), ack 748, win 64, options [nop,nop,TS val 2740883111 ecr 2755486557], length 0
+23:16:02.130147 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 64834, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.49802: Flags [P.], cksum 0xb502 (incorrect -> 0x0eb9), seq 1:151, ack 748, win 64, options [nop,nop,TS val 2740883113 ecr 2755486557], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:16:02 GMT
+	Content-Type: application/json
+	Content-Length: 264
+	
+23:16:02.130197 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 35825, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49802 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x7a4c), ack 151, win 63, options [nop,nop,TS val 2755486559 ecr 2740883113], length 0
+23:16:02.130219 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 334: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 64835, offset 0, flags [DF], proto TCP (6), length 316)
+    10.20.80.20.8080 > 10.20.80.10.49802: Flags [P.], cksum 0xb574 (incorrect -> 0x1354), seq 151:415, ack 748, win 64, options [nop,nop,TS val 2740883113 ecr 2755486559], length 264: HTTP
+23:16:02.130245 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 35826, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49802 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x7944), ack 415, win 63, options [nop,nop,TS val 2755486559 ecr 2740883113], length 0
+23:16:02.130246 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 64836, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49802: Flags [F.], cksum 0xb46c (incorrect -> 0x7942), seq 415, ack 748, win 64, options [nop,nop,TS val 2740883113 ecr 2755486559], length 0
+23:16:02.130473 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 35827, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49802 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0x7942), seq 748, ack 416, win 63, options [nop,nop,TS val 2755486559 ecr 2740883113], length 0
+23:16:02.130493 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 64837, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49802: Flags [.], cksum 0xb46c (incorrect -> 0x7941), ack 749, win 64, options [nop,nop,TS val 2740883113 ecr 2755486559], length 0
+23:16:02.628227 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 19103, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.49814 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0xf0ef), seq 1564358448, win 64240, options [mss 1460,sackOK,TS val 2823719154 ecr 0,nop,wscale 10], length 0
+23:16:02.628255 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.49814: Flags [S.], cksum 0xb474 (incorrect -> 0x4ae4), seq 2833461563, ack 1564358449, win 65160, options [mss 1460,sackOK,TS val 2209694862 ecr 2823719154,nop,wscale 10], length 0
+23:16:02.628281 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 19104, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49814 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x77fd), ack 1, win 63, options [nop,nop,TS val 2823719154 ecr 2209694862], length 0
+23:16:02.628362 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 336: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 19105, offset 0, flags [DF], proto TCP (6), length 318)
+    10.20.80.10.49814 > 10.20.80.20.8080: Flags [P.], cksum 0xb576 (incorrect -> 0x8ee2), seq 1:267, ack 1, win 63, options [nop,nop,TS val 2823719154 ecr 2209694862], length 266: HTTP, length: 266
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 475
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 22
+	X-Produit-A: 2026-12-05T23:16:02.624+00:00
+	Connection: close
+	
+23:16:02.628371 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 6863, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49814: Flags [.], cksum 0xb46c (incorrect -> 0x76f2), ack 267, win 64, options [nop,nop,TS val 2209694862 ecr 2823719154], length 0
+23:16:02.628395 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 545: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 19106, offset 0, flags [DF], proto TCP (6), length 527)
+    10.20.80.10.49814 > 10.20.80.20.8080: Flags [P.], cksum 0xb647 (incorrect -> 0x1592), seq 267:742, ack 1, win 63, options [nop,nop,TS val 2823719154 ecr 2209694862], length 475: HTTP
+23:16:02.628402 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 6864, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49814: Flags [.], cksum 0xb46c (incorrect -> 0x7517), ack 742, win 64, options [nop,nop,TS val 2209694862 ecr 2823719154], length 0
+23:16:02.630632 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 6865, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.49814: Flags [P.], cksum 0xb502 (incorrect -> 0x08eb), seq 1:151, ack 742, win 64, options [nop,nop,TS val 2209694864 ecr 2823719154], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:16:02 GMT
+	Content-Type: application/json
+	Content-Length: 264
+	
+23:16:02.630703 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 19107, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49814 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x747e), ack 151, win 63, options [nop,nop,TS val 2823719156 ecr 2209694864], length 0
+23:16:02.630733 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 334: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 6866, offset 0, flags [DF], proto TCP (6), length 316)
+    10.20.80.20.8080 > 10.20.80.10.49814: Flags [P.], cksum 0xb574 (incorrect -> 0x8f8d), seq 151:415, ack 742, win 64, options [nop,nop,TS val 2209694864 ecr 2823719156], length 264: HTTP
+23:16:02.630745 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 19108, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49814 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x7376), ack 415, win 63, options [nop,nop,TS val 2823719156 ecr 2209694864], length 0
+23:16:02.630782 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 6867, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49814: Flags [F.], cksum 0xb46c (incorrect -> 0x7374), seq 415, ack 742, win 64, options [nop,nop,TS val 2209694864 ecr 2823719156], length 0
+23:16:02.631415 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 19109, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49814 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0x7373), seq 742, ack 416, win 63, options [nop,nop,TS val 2823719157 ecr 2209694864], length 0
+23:16:02.631450 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 6868, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49814: Flags [.], cksum 0xb46c (incorrect -> 0x7371), ack 743, win 64, options [nop,nop,TS val 2209694865 ecr 2823719157], length 0
+23:16:03.127178 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 46810, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.49824 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0x956e), seq 3765023725, win 64240, options [mss 1460,sackOK,TS val 3398877752 ecr 0,nop,wscale 10], length 0
+23:16:03.127208 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.49824: Flags [S.], cksum 0xb474 (incorrect -> 0x0199), seq 4029129186, ack 3765023726, win 65160, options [mss 1460,sackOK,TS val 664721027 ecr 3398877752,nop,wscale 10], length 0
+23:16:03.127235 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 46811, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49824 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x2eb2), ack 1, win 63, options [nop,nop,TS val 3398877752 ecr 664721027], length 0
+23:16:03.127318 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 336: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 46812, offset 0, flags [DF], proto TCP (6), length 318)
+    10.20.80.10.49824 > 10.20.80.20.8080: Flags [P.], cksum 0xb576 (incorrect -> 0x4899), seq 1:267, ack 1, win 63, options [nop,nop,TS val 3398877752 ecr 664721027], length 266: HTTP, length: 266
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 473
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 23
+	X-Produit-A: 2026-12-05T23:16:03.124+00:00
+	Connection: close
+	
+23:16:03.127328 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 13852, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49824: Flags [.], cksum 0xb46c (incorrect -> 0x2da7), ack 267, win 64, options [nop,nop,TS val 664721027 ecr 3398877752], length 0
+23:16:03.127354 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 543: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 46813, offset 0, flags [DF], proto TCP (6), length 525)
+    10.20.80.10.49824 > 10.20.80.20.8080: Flags [P.], cksum 0xb645 (incorrect -> 0x8b7a), seq 267:740, ack 1, win 63, options [nop,nop,TS val 3398877752 ecr 664721027], length 473: HTTP
+23:16:03.127360 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 13853, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49824: Flags [.], cksum 0xb46c (incorrect -> 0x2bce), ack 740, win 64, options [nop,nop,TS val 664721027 ecr 3398877752], length 0
+23:16:03.130418 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 13854, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.49824: Flags [P.], cksum 0xb502 (incorrect -> 0xbea0), seq 1:151, ack 740, win 64, options [nop,nop,TS val 664721030 ecr 3398877752], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:16:03 GMT
+	Content-Type: application/json
+	Content-Length: 264
+	
+23:16:03.130493 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 46814, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49824 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x2b33), ack 151, win 63, options [nop,nop,TS val 3398877755 ecr 664721030], length 0
+23:16:03.130676 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 334: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 13855, offset 0, flags [DF], proto TCP (6), length 316)
+    10.20.80.20.8080 > 10.20.80.10.49824: Flags [P.], cksum 0xb574 (incorrect -> 0xb815), seq 151:415, ack 740, win 64, options [nop,nop,TS val 664721030 ecr 3398877755], length 264: HTTP
+23:16:03.130702 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 46815, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49824 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x2a2b), ack 415, win 63, options [nop,nop,TS val 3398877755 ecr 664721030], length 0
+23:16:03.130761 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 13856, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49824: Flags [F.], cksum 0xb46c (incorrect -> 0x2a29), seq 415, ack 740, win 64, options [nop,nop,TS val 664721030 ecr 3398877755], length 0
+23:16:03.131288 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 46816, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49824 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0x2a28), seq 740, ack 416, win 63, options [nop,nop,TS val 3398877756 ecr 664721030], length 0
+23:16:03.131310 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 13857, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49824: Flags [.], cksum 0xb46c (incorrect -> 0x2a26), ack 741, win 64, options [nop,nop,TS val 664721031 ecr 3398877756], length 0
+23:16:03.631341 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 128, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.49838 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0x0d78), seq 3442580999, win 64240, options [mss 1460,sackOK,TS val 208941410 ecr 0,nop,wscale 10], length 0
+23:16:03.631370 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.49838: Flags [S.], cksum 0xb474 (incorrect -> 0x39fc), seq 173482336, ack 3442581000, win 65160, options [mss 1460,sackOK,TS val 155359961 ecr 208941410,nop,wscale 10], length 0
+23:16:03.631397 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 129, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49838 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x6711), ack 1, win 63, options [nop,nop,TS val 208941414 ecr 155359961], length 0
+23:16:03.631486 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 336: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 130, offset 0, flags [DF], proto TCP (6), length 318)
+    10.20.80.10.49838 > 10.20.80.20.8080: Flags [P.], cksum 0xb576 (incorrect -> 0x7bf2), seq 1:267, ack 1, win 63, options [nop,nop,TS val 208941414 ecr 155359961], length 266: HTTP, length: 266
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 469
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 24
+	X-Produit-A: 2026-12-05T23:16:03.624+00:00
+	Connection: close
+	
+23:16:03.631497 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 57696, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49838: Flags [.], cksum 0xb46c (incorrect -> 0x6606), ack 267, win 64, options [nop,nop,TS val 155359961 ecr 208941414], length 0
+23:16:03.631518 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 539: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 131, offset 0, flags [DF], proto TCP (6), length 521)
+    10.20.80.10.49838 > 10.20.80.20.8080: Flags [P.], cksum 0xb641 (incorrect -> 0x4b0e), seq 267:736, ack 1, win 63, options [nop,nop,TS val 208941414 ecr 155359961], length 469: HTTP
+23:16:03.631524 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 57697, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49838: Flags [.], cksum 0xb46c (incorrect -> 0x6431), ack 736, win 64, options [nop,nop,TS val 155359961 ecr 208941414], length 0
+23:16:03.636337 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 57698, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.49838: Flags [P.], cksum 0xb502 (incorrect -> 0xf701), seq 1:151, ack 736, win 64, options [nop,nop,TS val 155359966 ecr 208941414], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:16:03 GMT
+	Content-Type: application/json
+	Content-Length: 264
+	
+23:16:03.636406 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 132, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49838 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x6392), ack 151, win 63, options [nop,nop,TS val 208941419 ecr 155359966], length 0
+23:16:03.636434 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 334: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 57699, offset 0, flags [DF], proto TCP (6), length 316)
+    10.20.80.20.8080 > 10.20.80.10.49838: Flags [P.], cksum 0xb574 (incorrect -> 0x79c9), seq 151:415, ack 736, win 64, options [nop,nop,TS val 155359966 ecr 208941419], length 264: HTTP
+23:16:03.636446 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 133, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49838 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x628a), ack 415, win 63, options [nop,nop,TS val 208941419 ecr 155359966], length 0
+23:16:03.636480 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 57700, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49838: Flags [F.], cksum 0xb46c (incorrect -> 0x6288), seq 415, ack 736, win 64, options [nop,nop,TS val 155359966 ecr 208941419], length 0
+23:16:03.636654 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 134, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49838 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0x6288), seq 736, ack 416, win 63, options [nop,nop,TS val 208941419 ecr 155359966], length 0
+23:16:03.636677 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 57701, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49838: Flags [.], cksum 0xb46c (incorrect -> 0x6287), ack 737, win 64, options [nop,nop,TS val 155359966 ecr 208941419], length 0
+23:16:04.127710 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 632, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.49852 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0x874b), seq 2774356685, win 64240, options [mss 1460,sackOK,TS val 425270698 ecr 0,nop,wscale 10], length 0
+23:16:04.127735 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.49852: Flags [S.], cksum 0xb474 (incorrect -> 0x923c), seq 425518951, ack 2774356686, win 65160, options [mss 1460,sackOK,TS val 1702202156 ecr 425270698,nop,wscale 10], length 0
+23:16:04.127756 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 633, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49852 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xbf55), ack 1, win 63, options [nop,nop,TS val 425270698 ecr 1702202156], length 0
+23:16:04.127800 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 336: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 634, offset 0, flags [DF], proto TCP (6), length 318)
+    10.20.80.10.49852 > 10.20.80.20.8080: Flags [P.], cksum 0xb576 (incorrect -> 0xd638), seq 1:267, ack 1, win 63, options [nop,nop,TS val 425270698 ecr 1702202156], length 266: HTTP, length: 266
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 477
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 25
+	X-Produit-A: 2026-12-05T23:16:04.124+00:00
+	Connection: close
+	
+23:16:04.127807 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 10295, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49852: Flags [.], cksum 0xb46c (incorrect -> 0xbe4a), ack 267, win 64, options [nop,nop,TS val 1702202156 ecr 425270698], length 0
+23:16:04.127825 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 547: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 635, offset 0, flags [DF], proto TCP (6), length 529)
+    10.20.80.10.49852 > 10.20.80.20.8080: Flags [P.], cksum 0xb649 (incorrect -> 0x79c1), seq 267:744, ack 1, win 63, options [nop,nop,TS val 425270698 ecr 1702202156], length 477: HTTP
+23:16:04.127830 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 10296, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49852: Flags [.], cksum 0xb46c (incorrect -> 0xbc6d), ack 744, win 64, options [nop,nop,TS val 1702202156 ecr 425270698], length 0
+23:16:04.129742 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 10297, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.49852: Flags [P.], cksum 0xb502 (incorrect -> 0x4e41), seq 1:151, ack 744, win 64, options [nop,nop,TS val 1702202158 ecr 425270698], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:16:04 GMT
+	Content-Type: application/json
+	Content-Length: 264
+	
+23:16:04.129790 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 636, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49852 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xbbd4), ack 151, win 63, options [nop,nop,TS val 425270700 ecr 1702202158], length 0
+23:16:04.129819 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 334: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 10298, offset 0, flags [DF], proto TCP (6), length 316)
+    10.20.80.20.8080 > 10.20.80.10.49852: Flags [P.], cksum 0xb574 (incorrect -> 0xae0e), seq 151:415, ack 744, win 64, options [nop,nop,TS val 1702202158 ecr 425270700], length 264: HTTP
+23:16:04.129832 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 637, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49852 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xbacc), ack 415, win 63, options [nop,nop,TS val 425270700 ecr 1702202158], length 0
+23:16:04.129899 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 10299, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49852: Flags [F.], cksum 0xb46c (incorrect -> 0xbaca), seq 415, ack 744, win 64, options [nop,nop,TS val 1702202158 ecr 425270700], length 0
+23:16:04.130424 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 638, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49852 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0xbac9), seq 744, ack 416, win 63, options [nop,nop,TS val 425270701 ecr 1702202158], length 0
+23:16:04.130445 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 10300, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49852: Flags [.], cksum 0xb46c (incorrect -> 0xbac7), ack 745, win 64, options [nop,nop,TS val 1702202159 ecr 425270701], length 0
+23:16:04.627294 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63916, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.49868 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0x8d64), seq 3645132491, win 64240, options [mss 1460,sackOK,TS val 3170649080 ecr 0,nop,wscale 10], length 0
+23:16:04.627319 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.49868: Flags [S.], cksum 0xb474 (incorrect -> 0xac2e), seq 2821805269, ack 3645132492, win 65160, options [mss 1460,sackOK,TS val 761377572 ecr 3170649080,nop,wscale 10], length 0
+23:16:04.627339 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63917, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49868 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xd947), ack 1, win 63, options [nop,nop,TS val 3170649080 ecr 761377572], length 0
+23:16:04.627378 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 336: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63918, offset 0, flags [DF], proto TCP (6), length 318)
+    10.20.80.10.49868 > 10.20.80.20.8080: Flags [P.], cksum 0xb576 (incorrect -> 0xea2b), seq 1:267, ack 1, win 63, options [nop,nop,TS val 3170649080 ecr 761377572], length 266: HTTP, length: 266
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 476
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 26
+	X-Produit-A: 2026-12-05T23:16:04.624+00:00
+	Connection: close
+	
+23:16:04.627383 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38552, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49868: Flags [.], cksum 0xb46c (incorrect -> 0xd83c), ack 267, win 64, options [nop,nop,TS val 761377572 ecr 3170649080], length 0
+23:16:04.627398 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 546: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63919, offset 0, flags [DF], proto TCP (6), length 528)
+    10.20.80.10.49868 > 10.20.80.20.8080: Flags [P.], cksum 0xb648 (incorrect -> 0xba16), seq 267:743, ack 1, win 63, options [nop,nop,TS val 3170649080 ecr 761377572], length 476: HTTP
+23:16:04.627402 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38553, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49868: Flags [.], cksum 0xb46c (incorrect -> 0xd660), ack 743, win 64, options [nop,nop,TS val 761377572 ecr 3170649080], length 0
+23:16:04.629044 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38554, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.49868: Flags [P.], cksum 0xb502 (incorrect -> 0x6835), seq 1:151, ack 743, win 64, options [nop,nop,TS val 761377573 ecr 3170649080], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:16:04 GMT
+	Content-Type: application/json
+	Content-Length: 264
+	
+23:16:04.629090 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63920, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49868 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xd5c9), ack 151, win 63, options [nop,nop,TS val 3170649081 ecr 761377573], length 0
+23:16:04.629108 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 334: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38555, offset 0, flags [DF], proto TCP (6), length 316)
+    10.20.80.20.8080 > 10.20.80.10.49868: Flags [P.], cksum 0xb574 (incorrect -> 0x92c7), seq 151:415, ack 743, win 64, options [nop,nop,TS val 761377574 ecr 3170649081], length 264: HTTP
+23:16:04.629115 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63921, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49868 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xd4bf), ack 415, win 63, options [nop,nop,TS val 3170649082 ecr 761377574], length 0
+23:16:04.629141 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38556, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49868: Flags [F.], cksum 0xb46c (incorrect -> 0xd4bd), seq 415, ack 743, win 64, options [nop,nop,TS val 761377574 ecr 3170649082], length 0
+23:16:04.629636 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63922, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49868 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0xd4bd), seq 743, ack 416, win 63, options [nop,nop,TS val 3170649082 ecr 761377574], length 0
+23:16:04.629654 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38557, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49868: Flags [.], cksum 0xb46c (incorrect -> 0xd4bc), ack 744, win 64, options [nop,nop,TS val 761377574 ecr 3170649082], length 0
+23:16:05.127490 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 60884, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.49880 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0x144f), seq 1197321578, win 64240, options [mss 1460,sackOK,TS val 1936669143 ecr 0,nop,wscale 10], length 0
+23:16:05.127510 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.49880: Flags [S.], cksum 0xb474 (incorrect -> 0x9088), seq 3840733577, ack 1197321579, win 65160, options [mss 1460,sackOK,TS val 2656963400 ecr 1936669143,nop,wscale 10], length 0
+23:16:05.127528 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 60885, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49880 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xbda1), ack 1, win 63, options [nop,nop,TS val 1936669143 ecr 2656963400], length 0
+23:16:05.127567 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 336: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 60886, offset 0, flags [DF], proto TCP (6), length 318)
+    10.20.80.10.49880 > 10.20.80.20.8080: Flags [P.], cksum 0xb576 (incorrect -> 0xd187), seq 1:267, ack 1, win 63, options [nop,nop,TS val 1936669143 ecr 2656963400], length 266: HTTP, length: 266
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 474
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 27
+	X-Produit-A: 2026-12-05T23:16:05.124+00:00
+	Connection: close
+	
+23:16:05.127573 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63049, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49880: Flags [.], cksum 0xb46c (incorrect -> 0xbc96), ack 267, win 64, options [nop,nop,TS val 2656963400 ecr 1936669143], length 0
+23:16:05.127588 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 544: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 60887, offset 0, flags [DF], proto TCP (6), length 526)
+    10.20.80.10.49880 > 10.20.80.20.8080: Flags [P.], cksum 0xb646 (incorrect -> 0xcc36), seq 267:741, ack 1, win 63, options [nop,nop,TS val 1936669143 ecr 2656963400], length 474: HTTP
+23:16:05.127592 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63050, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49880: Flags [.], cksum 0xb46c (incorrect -> 0xbabc), ack 741, win 64, options [nop,nop,TS val 2656963400 ecr 1936669143], length 0
+23:16:05.129705 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63051, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.49880: Flags [P.], cksum 0xb502 (incorrect -> 0x4b90), seq 1:151, ack 741, win 64, options [nop,nop,TS val 2656963402 ecr 1936669143], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:16:05 GMT
+	Content-Type: application/json
+	Content-Length: 264
+	
+23:16:05.129747 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 60888, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49880 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xba23), ack 151, win 63, options [nop,nop,TS val 1936669145 ecr 2656963402], length 0
+23:16:05.129771 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 334: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63052, offset 0, flags [DF], proto TCP (6), length 316)
+    10.20.80.20.8080 > 10.20.80.10.49880: Flags [P.], cksum 0xb574 (incorrect -> 0x11b9), seq 151:415, ack 741, win 64, options [nop,nop,TS val 2656963402 ecr 1936669145], length 264: HTTP
+23:16:05.129780 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 60889, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49880 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xb91b), ack 415, win 63, options [nop,nop,TS val 1936669145 ecr 2656963402], length 0
+23:16:05.129813 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63053, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49880: Flags [F.], cksum 0xb46c (incorrect -> 0xb919), seq 415, ack 741, win 64, options [nop,nop,TS val 2656963402 ecr 1936669145], length 0
+23:16:05.129969 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 60890, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49880 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0xb919), seq 741, ack 416, win 63, options [nop,nop,TS val 1936669145 ecr 2656963402], length 0
+23:16:05.129989 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63054, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49880: Flags [.], cksum 0xb46c (incorrect -> 0xb918), ack 742, win 64, options [nop,nop,TS val 2656963402 ecr 1936669145], length 0
+23:16:05.628481 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 14984, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.49886 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0x4232), seq 3532538802, win 64240, options [mss 1460,sackOK,TS val 4007096076 ecr 0,nop,wscale 10], length 0
+23:16:05.628509 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.49886: Flags [S.], cksum 0xb474 (incorrect -> 0xac90), seq 2877700649, ack 3532538803, win 65160, options [mss 1460,sackOK,TS val 2447055469 ecr 4007096076,nop,wscale 10], length 0
+23:16:05.628534 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 14985, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49886 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xd9a9), ack 1, win 63, options [nop,nop,TS val 4007096076 ecr 2447055469], length 0
+23:16:05.628589 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 336: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 14986, offset 0, flags [DF], proto TCP (6), length 318)
+    10.20.80.10.49886 > 10.20.80.20.8080: Flags [P.], cksum 0xb576 (incorrect -> 0xe68d), seq 1:267, ack 1, win 63, options [nop,nop,TS val 4007096076 ecr 2447055469], length 266: HTTP, length: 266
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 476
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 28
+	X-Produit-A: 2026-12-05T23:16:05.625+00:00
+	Connection: close
+	
+23:16:05.628598 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 27158, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49886: Flags [.], cksum 0xb46c (incorrect -> 0xd89e), ack 267, win 64, options [nop,nop,TS val 2447055469 ecr 4007096076], length 0
+23:16:05.628624 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 546: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 14987, offset 0, flags [DF], proto TCP (6), length 528)
+    10.20.80.10.49886 > 10.20.80.20.8080: Flags [P.], cksum 0xb648 (incorrect -> 0x174e), seq 267:743, ack 1, win 63, options [nop,nop,TS val 4007096076 ecr 2447055469], length 476: HTTP
+23:16:05.628630 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 27159, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49886: Flags [.], cksum 0xb46c (incorrect -> 0xd6c2), ack 743, win 64, options [nop,nop,TS val 2447055469 ecr 4007096076], length 0
+23:16:05.630303 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 27160, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.49886: Flags [P.], cksum 0xb502 (incorrect -> 0x6796), seq 1:151, ack 743, win 64, options [nop,nop,TS val 2447055471 ecr 4007096076], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:16:05 GMT
+	Content-Type: application/json
+	Content-Length: 264
+	
+23:16:05.630335 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 14988, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49886 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xd629), ack 151, win 63, options [nop,nop,TS val 4007096078 ecr 2447055471], length 0
+23:16:05.630351 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 334: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 27161, offset 0, flags [DF], proto TCP (6), length 316)
+    10.20.80.20.8080 > 10.20.80.10.49886: Flags [P.], cksum 0xb574 (incorrect -> 0xa42d), seq 151:415, ack 743, win 64, options [nop,nop,TS val 2447055471 ecr 4007096078], length 264: HTTP
+23:16:05.630357 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 14989, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49886 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xd521), ack 415, win 63, options [nop,nop,TS val 4007096078 ecr 2447055471], length 0
+23:16:05.630381 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 27162, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49886: Flags [F.], cksum 0xb46c (incorrect -> 0xd51f), seq 415, ack 743, win 64, options [nop,nop,TS val 2447055471 ecr 4007096078], length 0
+23:16:05.630554 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 14990, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49886 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0xd51f), seq 743, ack 416, win 63, options [nop,nop,TS val 4007096078 ecr 2447055471], length 0
+23:16:05.630567 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 27163, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49886: Flags [.], cksum 0xb46c (incorrect -> 0xd51e), ack 744, win 64, options [nop,nop,TS val 2447055471 ecr 4007096078], length 0
+23:16:06.127446 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38586, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.49902 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0x9586), seq 1051829959, win 64240, options [mss 1460,sackOK,TS val 2071379921 ecr 0,nop,wscale 10], length 0
+23:16:06.127465 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.49902: Flags [S.], cksum 0xb474 (incorrect -> 0xd878), seq 3440664200, ack 1051829960, win 65160, options [mss 1460,sackOK,TS val 210731320 ecr 2071379921,nop,wscale 10], length 0
+23:16:06.127481 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38587, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49902 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x0592), ack 1, win 63, options [nop,nop,TS val 2071379921 ecr 210731320], length 0
+23:16:06.127517 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 336: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38588, offset 0, flags [DF], proto TCP (6), length 318)
+    10.20.80.10.49902 > 10.20.80.20.8080: Flags [P.], cksum 0xb576 (incorrect -> 0x147b), seq 1:267, ack 1, win 63, options [nop,nop,TS val 2071379921 ecr 210731320], length 266: HTTP, length: 266
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 481
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 29
+	X-Produit-A: 2026-12-05T23:16:06.125+00:00
+	Connection: close
+	
+23:16:06.127522 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 16572, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49902: Flags [.], cksum 0xb46c (incorrect -> 0x0487), ack 267, win 64, options [nop,nop,TS val 210731320 ecr 2071379921], length 0
+23:16:06.127535 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 551: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38589, offset 0, flags [DF], proto TCP (6), length 533)
+    10.20.80.10.49902 > 10.20.80.20.8080: Flags [P.], cksum 0xb64d (incorrect -> 0x841d), seq 267:748, ack 1, win 63, options [nop,nop,TS val 2071379921 ecr 210731320], length 481: HTTP
+23:16:06.127539 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 16573, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49902: Flags [.], cksum 0xb46c (incorrect -> 0x02a6), ack 748, win 64, options [nop,nop,TS val 210731320 ecr 2071379921], length 0
+23:16:06.129362 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 16574, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.49902: Flags [P.], cksum 0xb502 (incorrect -> 0x9279), seq 1:151, ack 748, win 64, options [nop,nop,TS val 210731322 ecr 2071379921], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:16:06 GMT
+	Content-Type: application/json
+	Content-Length: 264
+	
+23:16:06.129405 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38590, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49902 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x020d), ack 151, win 63, options [nop,nop,TS val 2071379923 ecr 210731322], length 0
+23:16:06.129429 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 334: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 16575, offset 0, flags [DF], proto TCP (6), length 316)
+    10.20.80.20.8080 > 10.20.80.10.49902: Flags [P.], cksum 0xb574 (incorrect -> 0xaa0b), seq 151:415, ack 748, win 64, options [nop,nop,TS val 210731322 ecr 2071379923], length 264: HTTP
+23:16:06.129439 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38591, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49902 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0x0105), ack 415, win 63, options [nop,nop,TS val 2071379923 ecr 210731322], length 0
+23:16:06.129471 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 16576, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49902: Flags [F.], cksum 0xb46c (incorrect -> 0x0103), seq 415, ack 748, win 64, options [nop,nop,TS val 210731322 ecr 2071379923], length 0
+23:16:06.129694 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 38592, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49902 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0x0103), seq 748, ack 416, win 63, options [nop,nop,TS val 2071379923 ecr 210731322], length 0
+23:16:06.129711 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 16577, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49902: Flags [.], cksum 0xb46c (incorrect -> 0x0102), ack 749, win 64, options [nop,nop,TS val 210731322 ecr 2071379923], length 0
+23:16:06.627570 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 37655, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.10.49910 > 10.20.80.20.8080: Flags [S], cksum 0xb474 (incorrect -> 0x7873), seq 889150391, win 64240, options [mss 1460,sackOK,TS val 2220501179 ecr 0,nop,wscale 10], length 0
+23:16:06.627590 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 78: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.80.20.8080 > 10.20.80.10.49910: Flags [S.], cksum 0xb474 (incorrect -> 0xa1e6), seq 2879551945, ack 889150392, win 65160, options [mss 1460,sackOK,TS val 2144218537 ecr 2220501179,nop,wscale 10], length 0
+23:16:06.627606 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 37656, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49910 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xceff), ack 1, win 63, options [nop,nop,TS val 2220501179 ecr 2144218537], length 0
+23:16:06.627671 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 336: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 37657, offset 0, flags [DF], proto TCP (6), length 318)
+    10.20.80.10.49910 > 10.20.80.20.8080: Flags [P.], cksum 0xb576 (incorrect -> 0xe2e4), seq 1:267, ack 1, win 63, options [nop,nop,TS val 2220501179 ecr 2144218537], length 266: HTTP, length: 266
+	POST /images/CAM-ENTREE HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 474
+	Host: 10.20.80.20:8080
+	User-Agent: Python-urllib/3.14
+	Content-Type: image/png
+	X-Camera: CAM-ENTREE
+	X-Sequence: 30
+	X-Produit-A: 2026-12-05T23:16:06.625+00:00
+	Connection: close
+	
+23:16:06.627679 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 54297, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49910: Flags [.], cksum 0xb46c (incorrect -> 0xcdf4), ack 267, win 64, options [nop,nop,TS val 2144218537 ecr 2220501179], length 0
+23:16:06.627699 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 544: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 37658, offset 0, flags [DF], proto TCP (6), length 526)
+    10.20.80.10.49910 > 10.20.80.20.8080: Flags [P.], cksum 0xb646 (incorrect -> 0xf73b), seq 267:741, ack 1, win 63, options [nop,nop,TS val 2220501179 ecr 2144218537], length 474: HTTP
+23:16:06.627705 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 54298, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49910: Flags [.], cksum 0xb46c (incorrect -> 0xcc1a), ack 741, win 64, options [nop,nop,TS val 2144218537 ecr 2220501179], length 0
+23:16:06.629045 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 220: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 54299, offset 0, flags [DF], proto TCP (6), length 202)
+    10.20.80.20.8080 > 10.20.80.10.49910: Flags [P.], cksum 0xb502 (incorrect -> 0x5bef), seq 1:151, ack 741, win 64, options [nop,nop,TS val 2144218538 ecr 2220501179], length 150: HTTP, length: 150
+	HTTP/1.0 201 Created
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:16:06 GMT
+	Content-Type: application/json
+	Content-Length: 264
+	
+23:16:06.629105 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 37659, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49910 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xcb83), ack 151, win 63, options [nop,nop,TS val 2220501180 ecr 2144218538], length 0
+23:16:06.629129 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 334: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 54300, offset 0, flags [DF], proto TCP (6), length 316)
+    10.20.80.20.8080 > 10.20.80.10.49910: Flags [P.], cksum 0xb574 (incorrect -> 0x5c91), seq 151:415, ack 741, win 64, options [nop,nop,TS val 2144218539 ecr 2220501180], length 264: HTTP
+23:16:06.629137 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 37660, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49910 > 10.20.80.20.8080: Flags [.], cksum 0xb46c (incorrect -> 0xca79), ack 415, win 63, options [nop,nop,TS val 2220501181 ecr 2144218539], length 0
+23:16:06.629163 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 54301, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49910: Flags [F.], cksum 0xb46c (incorrect -> 0xca77), seq 415, ack 741, win 64, options [nop,nop,TS val 2144218539 ecr 2220501181], length 0
+23:16:06.629330 c2:0b:aa:c8:c1:a0 > ba:79:58:57:ab:f0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 37661, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.10.49910 > 10.20.80.20.8080: Flags [F.], cksum 0xb46c (incorrect -> 0xca77), seq 741, ack 416, win 63, options [nop,nop,TS val 2220501181 ecr 2144218539], length 0
+23:16:06.629349 ba:79:58:57:ab:f0 > c2:0b:aa:c8:c1:a0, ethertype 802.1Q (0x8100), length 70: vlan 80, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 54302, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.80.20.8080 > 10.20.80.10.49910: Flags [.], cksum 0xb46c (incorrect -> 0xca76), ack 742, win 64, options [nop,nop,TS val 2144218539 ecr 2220501181], length 0

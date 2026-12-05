@@ -1,0 +1,21 @@
+{
+  "tools": {
+    "ip": "/usr/sbin/ip",
+    "ovs-vsctl": "/usr/bin/ovs-vsctl",
+    "tcpdump": "/usr/bin/tcpdump",
+    "python3": "/usr/bin/python3",
+    "ss": "/usr/bin/ss",
+    "ping": "/usr/bin/ping",
+    "iptables": "/usr/sbin/iptables",
+    "dnsmasq": "/usr/sbin/dnsmasq",
+    "busybox": "/usr/bin/busybox",
+    "dig": "/usr/bin/dig"
+  },
+  "euid": 0,
+  "ovs_pid": "1771",
+  "kernel": "7.0.0-44-generic",
+  "ovs": true,
+  "udhcpc": true,
+  "missing": [],
+  "ok": true
+}

@@ -1,0 +1,21 @@
+{
+  "posa-eth0": "6e:69:20:55:0f:ef",
+  "cam-eth0": "c2:0b:aa:c8:c1:a0",
+  "pcsec-eth0": "ce:bf:e3:5b:2a:24",
+  "nvr-eth0": "ba:79:58:57:ab:f0",
+  "iotgw-eth0": "86:e6:3a:0f:10:17",
+  "infra-eth0": "ce:36:01:14:40:4f",
+  "app-eth0": "1a:bb:e5:d9:af:c2",
+  "srv-eth0": "9e:67:a2:b1:c5:9f",
+  "guest1-eth0": "2a:6a:10:47:1d:62",
+  "staff1-eth0": "42:fb:50:4a:dc:29",
+  "d1-gi01": "ae:8a:d9:40:1e:34",
+  "re-wan": "4e:df:47:99:68:71",
+  "d1-svi31": "ba:eb:db:10:d2:ff",
+  "d1-svi50": "92:f2:a4:bc:5a:2c",
+  "d1-svi55": "32:f1:46:50:50:76",
+  "d1-svi60": "7a:a1:f8:62:eb:5a",
+  "d1-svi70": "36:91:60:bd:29:5d",
+  "d1-svi80": "0a:81:70:02:51:81",
+  "d1-svi81": "02:c1:bb:3d:da:53"
+}

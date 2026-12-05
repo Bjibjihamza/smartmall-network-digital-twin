@@ -1,0 +1,395 @@
+1796512527.389643 12:95:f6:60:82:2b > ff:ff:ff:ff:ff:ff, ethertype 802.1Q (0x8100), length 346: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 328)
+    0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 12:95:f6:60:82:2b, length 300, xid 0xec0ae60a, Flags [none]
+	  Client-Ethernet-Address 12:95:f6:60:82:2b
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Discover
+	    MSZ (57), length 2: 576
+	    Parameter-Request (55), length 7: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), BR (28), NTP (42)
+	    Hostname (12), length 7: "GUEST-1"
+	    Vendor-Class (60), length 12: "udhcp 1.37.0"
+	    Client-ID (61), length 7: ether 12:95:f6:60:82:2b
+E..H....@.y..........D.C.4.......
+.
+.......................`.+..........................................................................................................................................................................................................c.Sc5..9..@7.......*..GUEST-1<.udhcp 1.37.0=.....`.+............
+1796512529.417233 12:95:f6:60:82:2b > ff:ff:ff:ff:ff:ff, ethertype 802.1Q (0x8100), length 346: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 328)
+    0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 12:95:f6:60:82:2b, length 300, xid 0xec0ae60a, secs 2, Flags [none]
+	  Client-Ethernet-Address 12:95:f6:60:82:2b
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Discover
+	    MSZ (57), length 2: 576
+	    Parameter-Request (55), length 7: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), BR (28), NTP (42)
+	    Hostname (12), length 7: "GUEST-1"
+	    Vendor-Class (60), length 12: "udhcp 1.37.0"
+	    Client-ID (61), length 7: ether 12:95:f6:60:82:2b
+E..H....@.y..........D.C.4.......
+.
+.......................`.+..........................................................................................................................................................................................................c.Sc5..9..@7.......*..GUEST-1<.udhcp 1.37.0=.....`.+............
+1796512530.381625 ba:0c:6a:bc:58:e2 > ff:ff:ff:ff:ff:ff, ethertype 802.1Q (0x8100), length 46: vlan 50, p 0, ethertype ARP (0x0806), Ethernet (len 6), IPv4 (len 4), Request who-has 10.20.50.106 tell 10.20.50.2, length 28
+..........j.X.
+.2.......
+.2j
+1796512531.408928 ba:0c:6a:bc:58:e2 > ff:ff:ff:ff:ff:ff, ethertype 802.1Q (0x8100), length 46: vlan 50, p 0, ethertype ARP (0x0806), Ethernet (len 6), IPv4 (len 4), Request who-has 10.20.50.106 tell 10.20.50.2, length 28
+..........j.X.
+.2.......
+.2j
+1796512531.460896 12:95:f6:60:82:2b > ff:ff:ff:ff:ff:ff, ethertype 802.1Q (0x8100), length 346: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 328)
+    0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 12:95:f6:60:82:2b, length 300, xid 0xec0ae60a, secs 4, Flags [none]
+	  Client-Ethernet-Address 12:95:f6:60:82:2b
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Discover
+	    MSZ (57), length 2: 576
+	    Parameter-Request (55), length 7: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), BR (28), NTP (42)
+	    Hostname (12), length 7: "GUEST-1"
+	    Vendor-Class (60), length 12: "udhcp 1.37.0"
+	    Client-ID (61), length 7: ether 12:95:f6:60:82:2b
+E..H....@.y..........D.C.4.......
+.
+.......................`.+..........................................................................................................................................................................................................c.Sc5..9..@7.......*..GUEST-1<.udhcp 1.37.0=.....`.+............
+1796512532.431221 ba:0c:6a:bc:58:e2 > ff:ff:ff:ff:ff:ff, ethertype 802.1Q (0x8100), length 46: vlan 50, p 0, ethertype ARP (0x0806), Ethernet (len 6), IPv4 (len 4), Request who-has 10.20.50.106 tell 10.20.50.2, length 28
+..........j.X.
+.2.......
+.2j
+1796512533.401952 ba:0c:6a:bc:58:e2 > 12:95:f6:60:82:2b, ethertype 802.1Q (0x8100), length 66: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 63, id 9264, offset 0, flags [DF], proto ICMP (1), length 48)
+    10.20.60.11 > 10.20.50.106: ICMP echo request, id 54462, seq 0, length 28
+E..0$0@.?...
+.<.
+.2j..#A........................
+1796512533.402010 ba:0c:6a:bc:58:e2 > 12:95:f6:60:82:2b, ethertype 802.1Q (0x8100), length 346: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0xc0, ttl 64, id 35317, offset 0, flags [none], proto UDP (17), length 328)
+    10.20.50.2.67 > 10.20.50.106.68: BOOTP/DHCP, Reply, length 300, hops 1, xid 0xec0ae60a, Flags [none]
+	  Your-IP 10.20.50.106
+	  Server-IP 10.20.60.11
+	  Gateway-IP 10.20.50.2
+	  Client-Ethernet-Address 12:95:f6:60:82:2b
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Server-ID (54), length 4: 10.20.60.11
+	    Lease-Time (51), length 4: 600
+	    RN (58), length 4: 300
+	    RB (59), length 4: 525
+	    Subnet-Mask (1), length 4: 255.255.255.0
+	    BR (28), length 4: 10.20.50.255
+	    Domain-Name-Server (6), length 4: 203.0.113.10
+	    Default-Gateway (3), length 4: 10.20.50.1
+E..H....@.v\
+.2.
+.2j.C.D.4k......
+.
+........
+.2j
+.<.
+.2....`.+..........................................................................................................................................................................................................c.Sc5..6.
+.<.3....X:....,;.............
+.2.....q
+..
+.2..........
+1796512533.402018 ba:0c:6a:bc:58:e2 > 12:95:f6:60:82:2b, ethertype 802.1Q (0x8100), length 346: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0xc0, ttl 64, id 35318, offset 0, flags [none], proto UDP (17), length 328)
+    10.20.50.2.67 > 10.20.50.106.68: BOOTP/DHCP, Reply, length 300, hops 1, xid 0xec0ae60a, secs 2, Flags [none]
+	  Your-IP 10.20.50.106
+	  Server-IP 10.20.60.11
+	  Gateway-IP 10.20.50.2
+	  Client-Ethernet-Address 12:95:f6:60:82:2b
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Server-ID (54), length 4: 10.20.60.11
+	    Lease-Time (51), length 4: 600
+	    RN (58), length 4: 300
+	    RB (59), length 4: 525
+	    Subnet-Mask (1), length 4: 255.255.255.0
+	    BR (28), length 4: 10.20.50.255
+	    Domain-Name-Server (6), length 4: 203.0.113.10
+	    Default-Gateway (3), length 4: 10.20.50.1
+E..H....@.v[
+.2.
+.2j.C.D.4k......
+.
+........
+.2j
+.<.
+.2....`.+..........................................................................................................................................................................................................c.Sc5..6.
+.<.3....X:....,;.............
+.2.....q
+..
+.2..........
+1796512533.402765 ba:0c:6a:bc:58:e2 > 12:95:f6:60:82:2b, ethertype 802.1Q (0x8100), length 346: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0xc0, ttl 64, id 35319, offset 0, flags [none], proto UDP (17), length 328)
+    10.20.50.2.67 > 10.20.50.106.68: BOOTP/DHCP, Reply, length 300, hops 1, xid 0xec0ae60a, secs 4, Flags [none]
+	  Your-IP 10.20.50.106
+	  Server-IP 10.20.60.11
+	  Gateway-IP 10.20.50.2
+	  Client-Ethernet-Address 12:95:f6:60:82:2b
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Server-ID (54), length 4: 10.20.60.11
+	    Lease-Time (51), length 4: 600
+	    RN (58), length 4: 300
+	    RB (59), length 4: 525
+	    Subnet-Mask (1), length 4: 255.255.255.0
+	    BR (28), length 4: 10.20.50.255
+	    Domain-Name-Server (6), length 4: 203.0.113.10
+	    Default-Gateway (3), length 4: 10.20.50.1
+E..H....@.vZ
+.2.
+.2j.C.D.4y......
+.
+........
+.2j
+.<.
+.2....`.+..........................................................................................................................................................................................................c.Sc5..6.
+.<.3....X:....,;.............
+.2.....q
+..
+.2..........
+1796512533.410275 12:95:f6:60:82:2b > ff:ff:ff:ff:ff:ff, ethertype 802.1Q (0x8100), length 346: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 328)
+    0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 12:95:f6:60:82:2b, length 300, xid 0xec0ae60a, secs 6, Flags [none]
+	  Client-Ethernet-Address 12:95:f6:60:82:2b
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Discover
+	    MSZ (57), length 2: 576
+	    Parameter-Request (55), length 7: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), BR (28), NTP (42)
+	    Hostname (12), length 7: "GUEST-1"
+	    Vendor-Class (60), length 12: "udhcp 1.37.0"
+	    Client-ID (61), length 7: ether 12:95:f6:60:82:2b
+E..H....@.y..........D.C.4.......
+.
+.......................`.+..........................................................................................................................................................................................................c.Sc5..9..@7.......*..GUEST-1<.udhcp 1.37.0=.....`.+............
+1796512533.411011 ba:0c:6a:bc:58:e2 > 12:95:f6:60:82:2b, ethertype 802.1Q (0x8100), length 346: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0xc0, ttl 64, id 35321, offset 0, flags [none], proto UDP (17), length 328)
+    10.20.50.2.67 > 10.20.50.106.68: BOOTP/DHCP, Reply, length 300, hops 1, xid 0xec0ae60a, secs 6, Flags [none]
+	  Your-IP 10.20.50.106
+	  Server-IP 10.20.60.11
+	  Gateway-IP 10.20.50.2
+	  Client-Ethernet-Address 12:95:f6:60:82:2b
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Server-ID (54), length 4: 10.20.60.11
+	    Lease-Time (51), length 4: 600
+	    RN (58), length 4: 300
+	    RB (59), length 4: 525
+	    Subnet-Mask (1), length 4: 255.255.255.0
+	    BR (28), length 4: 10.20.50.255
+	    Domain-Name-Server (6), length 4: 203.0.113.10
+	    Default-Gateway (3), length 4: 10.20.50.1
+E..H....@.vX
+.2.
+.2j.C.D.4y......
+.
+........
+.2j
+.<.
+.2....`.+..........................................................................................................................................................................................................c.Sc5..6.
+.<.3....X:....,;.............
+.2.....q
+..
+.2..........
+1796512533.426222 12:95:f6:60:82:2b > ff:ff:ff:ff:ff:ff, ethertype 802.1Q (0x8100), length 347: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 329)
+    0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from 12:95:f6:60:82:2b, length 301, xid 0xec0ae60a, secs 6, Flags [none]
+	  Client-Ethernet-Address 12:95:f6:60:82:2b
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Request
+	    Requested-IP (50), length 4: 10.20.50.106
+	    Server-ID (54), length 4: 10.20.60.11
+	    MSZ (57), length 2: 576
+	    Parameter-Request (55), length 7: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), BR (28), NTP (42)
+	    Hostname (12), length 7: "GUEST-1"
+	    Vendor-Class (60), length 12: "udhcp 1.37.0"
+	    Client-ID (61), length 7: ether 12:95:f6:60:82:2b
+E..I....@.y..........D.C.5U......
+.
+.......................`.+..........................................................................................................................................................................................................c.Sc5..2.
+.2j6.
+.<.9..@7.......*..GUEST-1<.udhcp 1.37.0=.....`.+.
+1796512533.426720 ba:0c:6a:bc:58:e2 > 12:95:f6:60:82:2b, ethertype 802.1Q (0x8100), length 347: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0xc0, ttl 64, id 35333, offset 0, flags [none], proto UDP (17), length 329)
+    10.20.50.2.67 > 10.20.50.106.68: BOOTP/DHCP, Reply, length 301, hops 1, xid 0xec0ae60a, secs 6, Flags [none]
+	  Your-IP 10.20.50.106
+	  Server-IP 10.20.60.11
+	  Gateway-IP 10.20.50.2
+	  Client-Ethernet-Address 12:95:f6:60:82:2b
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: ACK
+	    Server-ID (54), length 4: 10.20.60.11
+	    Lease-Time (51), length 4: 600
+	    RN (58), length 4: 300
+	    RB (59), length 4: 525
+	    Subnet-Mask (1), length 4: 255.255.255.0
+	    BR (28), length 4: 10.20.50.255
+	    Hostname (12), length 7: "GUEST-1"
+	    Domain-Name-Server (6), length 4: 203.0.113.10
+	    Default-Gateway (3), length 4: 10.20.50.1
+E..I....@.vK
+.2.
+.2j.C.D.5y......
+.
+........
+.2j
+.<.
+.2....`.+..........................................................................................................................................................................................................c.Sc5..6.
+.<.3....X:....,;.............
+.2...GUEST-1....q
+..
+.2..
+1796512533.534776 12:95:f6:60:82:2b > ff:ff:ff:ff:ff:ff, ethertype 802.1Q (0x8100), length 46: vlan 50, p 0, ethertype ARP (0x0806), Ethernet (len 6), IPv4 (len 4), Request who-has 10.20.50.1 tell 10.20.50.106, length 28
+...........`.+
+.2j......
+.2.
+1796512533.535156 ba:0c:6a:bc:58:e2 > 12:95:f6:60:82:2b, ethertype 802.1Q (0x8100), length 46: vlan 50, p 0, ethertype ARP (0x0806), Ethernet (len 6), IPv4 (len 4), Reply 10.20.50.1 is-at ba:0c:6a:bc:58:e2, length 28
+..........j.X.
+.2....`.+
+.2j
+1796512533.535776 12:95:f6:60:82:2b > ba:0c:6a:bc:58:e2, ethertype 802.1Q (0x8100), length 105: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 40766, offset 0, flags [none], proto UDP (17), length 87)
+    10.20.50.106.53212 > 203.0.113.10.53: 45288+ [1au] A? www.exterieur.test. (59)
+E..W.>..@.b.
+.2j..q
+...5.C.%... .........www	exterieur.test.......).........
+..8...*...
+1796512533.536267 ba:0c:6a:bc:58:e2 > 12:95:f6:60:82:2b, ethertype 802.1Q (0x8100), length 109: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 61, id 45326, offset 0, flags [DF], proto UDP (17), length 91)
+    203.0.113.10.53 > 10.20.50.106.53212: 45288* 1/0/1 www.exterieur.test. A 203.0.113.10 (63)
+E..[..@.=.....q
+
+.2j.5...Gx..............www	exterieur.test...................q
+..)........
+1796512533.586349 12:95:f6:60:82:2b > ba:0c:6a:bc:58:e2, ethertype 802.1Q (0x8100), length 109: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 51687, offset 0, flags [none], proto UDP (17), length 91)
+    10.20.50.106.49527 > 203.0.113.10.53: 44488+ [1au] A? intranet.smartmall.lan. (63)
+E..[....@.8"
+.2j..q
+.w.5.Gx.... .........intranet	smartmall.lan.......).........
+..3......5
+1796512533.586703 ba:0c:6a:bc:58:e2 > 12:95:f6:60:82:2b, ethertype 802.1Q (0x8100), length 103: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 61, id 45338, offset 0, flags [DF], proto UDP (17), length 85)
+    203.0.113.10.53 > 10.20.50.106.49527: 44488 Refused 0/0/1 (57)
+E..U..@.=.....q
+
+.2j.5.w.Ax..............intranet	smartmall.lan.......)..............
+1796512533.727301 12:95:f6:60:82:2b > ba:0c:6a:bc:58:e2, ethertype 802.1Q (0x8100), length 78: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 34138, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.50.106.55308 > 203.0.113.10.80: Flags [S], cksum 0x78b7 (incorrect -> 0xb810), seq 2254687685, win 64240, options [mss 1460,sackOK,TS val 3619887145 ecr 0,nop,wscale 10], length 0
+E..<.Z@.@.<.
+.2j..q
+...P.c..........x..........
+...).......
+
+1796512533.727402 ba:0c:6a:bc:58:e2 > 12:95:f6:60:82:2b, ethertype 802.1Q (0x8100), length 78: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 61, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    203.0.113.10.80 > 10.20.50.106.55308: Flags [S.], cksum 0x78b7 (incorrect -> 0xa6cf), seq 62124271, ack 2254687686, win 65160, options [mss 1460,sackOK,TS val 501218069 ecr 3619887145,nop,wscale 10], length 0
+E..<..@.=..3..q
+
+.2j.P.......c......x..........
+.......)...
+
+1796512533.727518 12:95:f6:60:82:2b > ba:0c:6a:bc:58:e2, ethertype 802.1Q (0x8100), length 70: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 34139, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.50.106.55308 > 203.0.113.10.80: Flags [.], cksum 0x78af (incorrect -> 0xd3e8), ack 1, win 63, options [nop,nop,TS val 3619887145 ecr 501218069], length 0
+E..4.[@.@.<.
+.2j..q
+...P.c.........?x......
+...)....
+1796512533.727748 12:95:f6:60:82:2b > ba:0c:6a:bc:58:e2, ethertype 802.1Q (0x8100), length 170: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 34140, offset 0, flags [DF], proto TCP (6), length 152)
+    10.20.50.106.55308 > 203.0.113.10.80: Flags [P.], cksum 0x7913 (incorrect -> 0xd3e8), seq 1:101, ack 1, win 63, options [nop,nop,TS val 3619887145 ecr 501218069], length 100: HTTP, length: 100
+	GET / HTTP/1.1
+	Accept-Encoding: identity
+	Host: www.exterieur.test
+	User-Agent: smw-wifi-client
+	
+E....\@.@.<{
+.2j..q
+...P.c.........?y......
+...)....GET / HTTP/1.1
+Accept-Encoding: identity
+Host: www.exterieur.test
+User-Agent: smw-wifi-client
+
+
+1796512533.727813 ba:0c:6a:bc:58:e2 > 12:95:f6:60:82:2b, ethertype 802.1Q (0x8100), length 70: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 61, id 41850, offset 0, flags [DF], proto TCP (6), length 52)
+    203.0.113.10.80 > 10.20.50.106.55308: Flags [.], cksum 0x78af (incorrect -> 0xd383), ack 101, win 64, options [nop,nop,TS val 501218069 ecr 3619887145], length 0
+E..4.z@.=.!...q
+
+.2j.P.......c.*...@x......
+.......)
+1796512533.728849 ba:0c:6a:bc:58:e2 > 12:95:f6:60:82:2b, ethertype 802.1Q (0x8100), length 223: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 61, id 41851, offset 0, flags [DF], proto TCP (6), length 205)
+    203.0.113.10.80 > 10.20.50.106.55308: Flags [P.], cksum 0x7948 (incorrect -> 0x8fee), seq 1:154, ack 101, win 64, options [nop,nop,TS val 501218070 ecr 3619887145], length 153: HTTP, length: 153
+	HTTP/1.0 200 OK
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:33 GMT
+	Content-Type: text/html; charset=utf-8
+	Content-Length: 130
+	
+E....{@.=.!'..q
+
+.2j.P.......c.*...@yH.....
+.......)HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.14.4
+Date: Sat, 05 Dec 2026 23:15:33 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 130
+
+
+1796512533.728884 12:95:f6:60:82:2b > ba:0c:6a:bc:58:e2, ethertype 802.1Q (0x8100), length 70: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 34141, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.50.106.55308 > 203.0.113.10.80: Flags [.], cksum 0x78af (incorrect -> 0xd2e9), ack 154, win 63, options [nop,nop,TS val 3619887146 ecr 501218070], length 0
+E..4.]@.@.<.
+.2j..q
+...P.c.*.......?x......
+...*....
+1796512533.728942 ba:0c:6a:bc:58:e2 > 12:95:f6:60:82:2b, ethertype 802.1Q (0x8100), length 200: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 61, id 41852, offset 0, flags [DF], proto TCP (6), length 182)
+    203.0.113.10.80 > 10.20.50.106.55308: Flags [P.], cksum 0x7931 (incorrect -> 0x8e7d), seq 154:284, ack 101, win 64, options [nop,nop,TS val 501218070 ecr 3619887146], length 130: HTTP
+E....|@.=.!=..q
+
+.2j.P.......c.*...@y1.....
+.......*<!doctype html><meta charset=utf-8><title>Site ext..rieur de test</title><h1>Site ext..rieur de test</h1><p>SITE-EXTERIEUR-OK</p>
+
+1796512533.728952 12:95:f6:60:82:2b > ba:0c:6a:bc:58:e2, ethertype 802.1Q (0x8100), length 70: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 34142, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.50.106.55308 > 203.0.113.10.80: Flags [.], cksum 0x78af (incorrect -> 0xd267), ack 284, win 63, options [nop,nop,TS val 3619887146 ecr 501218070], length 0
+E..4.^@.@.<.
+.2j..q
+...P.c.*.......?x......
+...*....
+1796512533.729056 ba:0c:6a:bc:58:e2 > 12:95:f6:60:82:2b, ethertype 802.1Q (0x8100), length 70: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 61, id 41853, offset 0, flags [DF], proto TCP (6), length 52)
+    203.0.113.10.80 > 10.20.50.106.55308: Flags [F.], cksum 0x78af (incorrect -> 0xd265), seq 284, ack 101, win 64, options [nop,nop,TS val 501218070 ecr 3619887146], length 0
+E..4.}@.=.!...q
+
+.2j.P.......c.*...@x......
+.......*
+1796512533.729311 12:95:f6:60:82:2b > ba:0c:6a:bc:58:e2, ethertype 802.1Q (0x8100), length 70: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 34143, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.50.106.55308 > 203.0.113.10.80: Flags [F.], cksum 0x78af (incorrect -> 0xd264), seq 101, ack 285, win 63, options [nop,nop,TS val 3619887147 ecr 501218070], length 0
+E..4._@.@.<.
+.2j..q
+...P.c.*.......?x......
+...+....
+1796512533.729382 ba:0c:6a:bc:58:e2 > 12:95:f6:60:82:2b, ethertype 802.1Q (0x8100), length 70: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 61, id 41854, offset 0, flags [DF], proto TCP (6), length 52)
+    203.0.113.10.80 > 10.20.50.106.55308: Flags [.], cksum 0x78af (incorrect -> 0xd262), ack 102, win 64, options [nop,nop,TS val 501218071 ecr 3619887147], length 0
+E..4.~@.=.!...q
+
+.2j.P.......c.+...@x......
+.......+
+1796512534.989621 12:95:f6:60:82:2b > ba:0c:6a:bc:58:e2, ethertype 802.1Q (0x8100), length 78: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 62724, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.50.106.50314 > 10.20.60.10.80: Flags [S], cksum 0x82ca (incorrect -> 0x3b44), seq 648046421, win 64240, options [mss 1460,sackOK,TS val 2783286902 ecr 0,nop,wscale 10], length 0
+E..<..@.@...
+.2j
+.<
+...P&.gU...................
+...v.......
+
+1796512534.989719 ba:0c:6a:bc:58:e2 > 12:95:f6:60:82:2b, ethertype 802.1Q (0x8100), length 106: vlan 50, p 0, ethertype IPv4 (0x0800), (tos 0xc0, ttl 64, id 56202, offset 0, flags [none], proto ICMP (1), length 88)
+    10.20.50.2 > 10.20.50.106: ICMP host 10.20.60.10 unreachable - admin prohibited filter, length 68
+	(tos 0x0, ttl 63, id 62724, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.50.106.50314 > 10.20.60.10.80: Flags [S], cksum 0x82ca (incorrect -> 0x3b44), seq 648046421, win 64240, options [mss 1460,sackOK,TS val 2783286902 ecr 0,nop,wscale 10], length 0
+E..X....@.%.
+.2.
+.2j..87....E..<..@.?...
+.2j
+.<
+...P&.gU...................
+...v.......
+

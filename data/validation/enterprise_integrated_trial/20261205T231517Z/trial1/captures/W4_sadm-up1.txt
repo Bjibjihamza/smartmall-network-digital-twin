@@ -1,0 +1,434 @@
+1796512527.368856 ea:cc:49:22:a4:2a > ff:ff:ff:ff:ff:ff, ethertype 802.1Q (0x8100), length 346: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 328)
+    0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from ea:cc:49:22:a4:2a, length 300, xid 0x68835c3a, Flags [none]
+	  Client-Ethernet-Address ea:cc:49:22:a4:2a
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Discover
+	    MSZ (57), length 2: 576
+	    Parameter-Request (55), length 7: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), BR (28), NTP (42)
+	    Hostname (12), length 7: "STAFF-1"
+	    Vendor-Class (60), length 12: "udhcp 1.37.0"
+	    Client-ID (61), length 7: ether ea:cc:49:22:a4:2a
+E..H....@.y..........D.C.4wI....h.\:......................I".*..........................................................................................................................................................................................................c.Sc5..9..@7.......*..STAFF-1<.udhcp 1.37.0=....I".*............
+1796512527.381285 f2:13:8a:ec:89:df > ff:ff:ff:ff:ff:ff, ethertype 802.1Q (0x8100), length 46: vlan 55, p 0, ethertype ARP (0x0806), Ethernet (len 6), IPv4 (len 4), Request who-has 10.20.55.23 tell 10.20.55.2, length 28
+..............
+.7.......
+.7.
+1796512528.401112 f2:13:8a:ec:89:df > ff:ff:ff:ff:ff:ff, ethertype 802.1Q (0x8100), length 46: vlan 55, p 0, ethertype ARP (0x0806), Ethernet (len 6), IPv4 (len 4), Request who-has 10.20.55.23 tell 10.20.55.2, length 28
+..............
+.7.......
+.7.
+1796512529.403595 ea:cc:49:22:a4:2a > ff:ff:ff:ff:ff:ff, ethertype 802.1Q (0x8100), length 346: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 328)
+    0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from ea:cc:49:22:a4:2a, length 300, xid 0x68835c3a, secs 2, Flags [none]
+	  Client-Ethernet-Address ea:cc:49:22:a4:2a
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Discover
+	    MSZ (57), length 2: 576
+	    Parameter-Request (55), length 7: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), BR (28), NTP (42)
+	    Hostname (12), length 7: "STAFF-1"
+	    Vendor-Class (60), length 12: "udhcp 1.37.0"
+	    Client-ID (61), length 7: ether ea:cc:49:22:a4:2a
+E..H....@.y..........D.C.4wG....h.\:......................I".*..........................................................................................................................................................................................................c.Sc5..9..@7.......*..STAFF-1<.udhcp 1.37.0=....I".*............
+1796512529.423102 f2:13:8a:ec:89:df > ff:ff:ff:ff:ff:ff, ethertype 802.1Q (0x8100), length 46: vlan 55, p 0, ethertype ARP (0x0806), Ethernet (len 6), IPv4 (len 4), Request who-has 10.20.55.23 tell 10.20.55.2, length 28
+..............
+.7.......
+.7.
+1796512530.388661 f2:13:8a:ec:89:df > ea:cc:49:22:a4:2a, ethertype 802.1Q (0x8100), length 66: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 63, id 39595, offset 0, flags [DF], proto ICMP (1), length 48)
+    10.20.60.11 > 10.20.55.23: ICMP echo request, id 12182, seq 0, length 28
+E..0..@.?...
+.<.
+.7....i/.......................
+1796512530.388716 f2:13:8a:ec:89:df > ea:cc:49:22:a4:2a, ethertype 802.1Q (0x8100), length 353: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0xc0, ttl 64, id 48796, offset 0, flags [none], proto UDP (17), length 335)
+    10.20.55.2.67 > 10.20.55.23.68: BOOTP/DHCP, Reply, length 307, hops 1, xid 0x68835c3a, Flags [none]
+	  Your-IP 10.20.55.23
+	  Server-IP 10.20.60.11
+	  Gateway-IP 10.20.55.2
+	  Client-Ethernet-Address ea:cc:49:22:a4:2a
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Server-ID (54), length 4: 10.20.60.11
+	    Lease-Time (51), length 4: 600
+	    RN (58), length 4: 300
+	    RB (59), length 4: 525
+	    Subnet-Mask (1), length 4: 255.255.255.224
+	    BR (28), length 4: 10.20.55.31
+	    Domain-Name (15), length 13: "smartmall.lan"
+	    Domain-Name-Server (6), length 4: 10.20.60.11
+	    Default-Gateway (3), length 4: 10.20.55.1
+E..O....@.8.
+.7.
+.7..C.D.;[.....h.\:........
+.7.
+.<.
+.7...I".*..........................................................................................................................................................................................................c.Sc5..6.
+.<.3....X:....,;.............
+.7...smartmall.lan..
+.<...
+.7..
+1796512530.400770 ea:cc:49:22:a4:2a > ff:ff:ff:ff:ff:ff, ethertype 802.1Q (0x8100), length 347: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 329)
+    0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from ea:cc:49:22:a4:2a, length 301, xid 0x68835c3a, secs 3, Flags [none]
+	  Client-Ethernet-Address ea:cc:49:22:a4:2a
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Request
+	    Requested-IP (50), length 4: 10.20.55.23
+	    Server-ID (54), length 4: 10.20.60.11
+	    MSZ (57), length 2: 576
+	    Parameter-Request (55), length 7: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), BR (28), NTP (42)
+	    Hostname (12), length 7: "STAFF-1"
+	    Vendor-Class (60), length 12: "udhcp 1.37.0"
+	    Client-ID (61), length 7: ether ea:cc:49:22:a4:2a
+E..I....@.y..........D.C.5"U....h.\:......................I".*..........................................................................................................................................................................................................c.Sc5..2.
+.7.6.
+.<.9..@7.......*..STAFF-1<.udhcp 1.37.0=....I".*.
+1796512532.414272 ea:cc:49:22:a4:2a > ff:ff:ff:ff:ff:ff, ethertype 802.1Q (0x8100), length 347: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 329)
+    0.0.0.0.68 > 255.255.255.255.67: BOOTP/DHCP, Request from ea:cc:49:22:a4:2a, length 301, xid 0x68835c3a, secs 5, Flags [none]
+	  Client-Ethernet-Address ea:cc:49:22:a4:2a
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Request
+	    Requested-IP (50), length 4: 10.20.55.23
+	    Server-ID (54), length 4: 10.20.60.11
+	    MSZ (57), length 2: 576
+	    Parameter-Request (55), length 7: 
+	      Subnet-Mask (1), Default-Gateway (3), Domain-Name-Server (6), Hostname (12)
+	      Domain-Name (15), BR (28), NTP (42)
+	    Hostname (12), length 7: "STAFF-1"
+	    Vendor-Class (60), length 12: "udhcp 1.37.0"
+	    Client-ID (61), length 7: ether ea:cc:49:22:a4:2a
+E..I....@.y..........D.C.5"S....h.\:......................I".*..........................................................................................................................................................................................................c.Sc5..2.
+.7.6.
+.<.9..@7.......*..STAFF-1<.udhcp 1.37.0=....I".*.
+1796512533.401504 f2:13:8a:ec:89:df > ea:cc:49:22:a4:2a, ethertype 802.1Q (0x8100), length 353: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0xc0, ttl 64, id 48890, offset 0, flags [none], proto UDP (17), length 335)
+    10.20.55.2.67 > 10.20.55.23.68: BOOTP/DHCP, Reply, length 307, hops 1, xid 0x68835c3a, secs 2, Flags [none]
+	  Your-IP 10.20.55.23
+	  Server-IP 10.20.60.11
+	  Gateway-IP 10.20.55.2
+	  Client-Ethernet-Address ea:cc:49:22:a4:2a
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Server-ID (54), length 4: 10.20.60.11
+	    Lease-Time (51), length 4: 600
+	    RN (58), length 4: 300
+	    RB (59), length 4: 525
+	    Subnet-Mask (1), length 4: 255.255.255.224
+	    BR (28), length 4: 10.20.55.31
+	    Domain-Name (15), length 13: "smartmall.lan"
+	    Domain-Name-Server (6), length 4: 10.20.60.11
+	    Default-Gateway (3), length 4: 10.20.55.1
+E..O....@.7.
+.7.
+.7..C.D.;......h.\:........
+.7.
+.<.
+.7...I".*..........................................................................................................................................................................................................c.Sc5..6.
+.<.3....X:....,;.............
+.7...smartmall.lan..
+.<...
+.7..
+1796512533.402248 f2:13:8a:ec:89:df > ea:cc:49:22:a4:2a, ethertype 802.1Q (0x8100), length 362: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0xc0, ttl 64, id 48891, offset 0, flags [none], proto UDP (17), length 344)
+    10.20.55.2.67 > 10.20.55.23.68: BOOTP/DHCP, Reply, length 316, hops 1, xid 0x68835c3a, secs 3, Flags [none]
+	  Your-IP 10.20.55.23
+	  Server-IP 10.20.60.11
+	  Gateway-IP 10.20.55.2
+	  Client-Ethernet-Address ea:cc:49:22:a4:2a
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: ACK
+	    Server-ID (54), length 4: 10.20.60.11
+	    Lease-Time (51), length 4: 600
+	    RN (58), length 4: 300
+	    RB (59), length 4: 525
+	    Subnet-Mask (1), length 4: 255.255.255.224
+	    BR (28), length 4: 10.20.55.31
+	    Hostname (12), length 7: "STAFF-1"
+	    Domain-Name (15), length 13: "smartmall.lan"
+	    Domain-Name-Server (6), length 4: 10.20.60.11
+	    Default-Gateway (3), length 4: 10.20.55.1
+E..X....@.7.
+.7.
+.7..C.D.D......h.\:........
+.7.
+.<.
+.7...I".*..........................................................................................................................................................................................................c.Sc5..6.
+.<.3....X:....,;.............
+.7...STAFF-1..smartmall.lan..
+.<...
+.7..
+1796512533.403031 f2:13:8a:ec:89:df > ea:cc:49:22:a4:2a, ethertype 802.1Q (0x8100), length 362: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0xc0, ttl 64, id 48892, offset 0, flags [none], proto UDP (17), length 344)
+    10.20.55.2.67 > 10.20.55.23.68: BOOTP/DHCP, Reply, length 316, hops 1, xid 0x68835c3a, secs 5, Flags [none]
+	  Your-IP 10.20.55.23
+	  Server-IP 10.20.60.11
+	  Gateway-IP 10.20.55.2
+	  Client-Ethernet-Address ea:cc:49:22:a4:2a
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: ACK
+	    Server-ID (54), length 4: 10.20.60.11
+	    Lease-Time (51), length 4: 600
+	    RN (58), length 4: 300
+	    RB (59), length 4: 525
+	    Subnet-Mask (1), length 4: 255.255.255.224
+	    BR (28), length 4: 10.20.55.31
+	    Hostname (12), length 7: "STAFF-1"
+	    Domain-Name (15), length 13: "smartmall.lan"
+	    Domain-Name-Server (6), length 4: 10.20.60.11
+	    Default-Gateway (3), length 4: 10.20.55.1
+E..X....@.7.
+.7.
+.7..C.D.D......h.\:........
+.7.
+.<.
+.7...I".*..........................................................................................................................................................................................................c.Sc5..6.
+.<.3....X:....,;.............
+.7...STAFF-1..smartmall.lan..
+.<...
+.7..
+1796512533.495866 ea:cc:49:22:a4:2a > ff:ff:ff:ff:ff:ff, ethertype 802.1Q (0x8100), length 46: vlan 55, p 0, ethertype ARP (0x0806), Ethernet (len 6), IPv4 (len 4), Request who-has 10.20.55.1 tell 10.20.55.23, length 28
+..........I".*
+.7.......
+.7.
+1796512533.496066 f2:13:8a:ec:89:df > ea:cc:49:22:a4:2a, ethertype 802.1Q (0x8100), length 46: vlan 55, p 0, ethertype ARP (0x0806), Ethernet (len 6), IPv4 (len 4), Reply 10.20.55.1 is-at f2:13:8a:ec:89:df, length 28
+..............
+.7...I".*
+.7.
+1796512533.496533 ea:cc:49:22:a4:2a > f2:13:8a:ec:89:df, ethertype 802.1Q (0x8100), length 109: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 25481, offset 0, flags [none], proto UDP (17), length 91)
+    10.20.55.23.54501 > 10.20.60.11.53: 25631+ [1au] A? intranet.smartmall.lan. (63)
+E..[c...@...
+.7.
+.<....5.G..d.. .........intranet	smartmall.lan.......).........
+.....a....
+1796512533.496883 f2:13:8a:ec:89:df > ea:cc:49:22:a4:2a, ethertype 802.1Q (0x8100), length 113: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 63, id 8305, offset 0, flags [DF], proto UDP (17), length 95)
+    10.20.60.11.53 > 10.20.55.23.54501: 25631* 1/0/1 intranet.smartmall.lan. A 10.20.60.10 (67)
+E.._ q@.?...
+.<.
+.7..5...K..d............intranet	smartmall.lan.................
+.<
+..)........
+1796512533.534728 ea:cc:49:22:a4:2a > f2:13:8a:ec:89:df, ethertype 802.1Q (0x8100), length 105: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 28740, offset 0, flags [none], proto UDP (17), length 87)
+    10.20.55.23.52003 > 10.20.60.11.53: 8146+ [1au] A? www.exterieur.test. (59)
+E..WpD..@...
+.7.
+.<..#.5.C..... .........www	exterieur.test.......).........
+...e....J.
+1796512533.535873 f2:13:8a:ec:89:df > ea:cc:49:22:a4:2a, ethertype 802.1Q (0x8100), length 109: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 63, id 8310, offset 0, flags [DF], proto UDP (17), length 91)
+    10.20.60.11.53 > 10.20.55.23.52003: 8146* 1/0/1 www.exterieur.test. A 203.0.113.10 (63)
+E..[ v@.?...
+.<.
+.7..5.#.G...............www	exterieur.test...................q
+..)........
+1796512533.679542 ea:cc:49:22:a4:2a > f2:13:8a:ec:89:df, ethertype 802.1Q (0x8100), length 78: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 13373, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.55.23.37754 > 203.0.113.10.80: Flags [S], cksum 0x7d64 (incorrect -> 0x4bea), seq 1404233726, win 64240, options [mss 1460,sackOK,TS val 120958267 ecr 0,nop,wscale 10], length 0
+E..<4=@.@..I
+.7...q
+.z.PS...........}d.........
+.5.;.......
+
+1796512533.679690 f2:13:8a:ec:89:df > ea:cc:49:22:a4:2a, ethertype 802.1Q (0x8100), length 78: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 61, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    203.0.113.10.80 > 10.20.55.23.37754: Flags [S.], cksum 0x7d64 (incorrect -> 0x1a93), seq 4234621744, ack 1404233727, win 65160, options [mss 1460,sackOK,TS val 1548657095 ecr 120958267,nop,wscale 10], length 0
+E..<..@.=.....q
+
+.7..P.z.g30S.......}d.........
+\N...5.;...
+
+1796512533.679718 ea:cc:49:22:a4:2a > f2:13:8a:ec:89:df, ethertype 802.1Q (0x8100), length 70: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 13374, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.55.23.37754 > 203.0.113.10.80: Flags [.], cksum 0x7d5c (incorrect -> 0x47ac), ack 1, win 63, options [nop,nop,TS val 120958267 ecr 1548657095], length 0
+E..44>@.@..P
+.7...q
+.z.PS....g31...?}\.....
+.5.;\N..
+1796512533.679845 ea:cc:49:22:a4:2a > f2:13:8a:ec:89:df, ethertype 802.1Q (0x8100), length 170: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 13375, offset 0, flags [DF], proto TCP (6), length 152)
+    10.20.55.23.37754 > 203.0.113.10.80: Flags [P.], cksum 0x7dc0 (incorrect -> 0x47ac), seq 1:101, ack 1, win 63, options [nop,nop,TS val 120958267 ecr 1548657095], length 100: HTTP, length: 100
+	GET / HTTP/1.1
+	Accept-Encoding: identity
+	Host: www.exterieur.test
+	User-Agent: smw-wifi-client
+	
+E...4?@.@...
+.7...q
+.z.PS....g31...?}......
+.5.;\N..GET / HTTP/1.1
+Accept-Encoding: identity
+Host: www.exterieur.test
+User-Agent: smw-wifi-client
+
+
+1796512533.679879 f2:13:8a:ec:89:df > ea:cc:49:22:a4:2a, ethertype 802.1Q (0x8100), length 70: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 61, id 47333, offset 0, flags [DF], proto TCP (6), length 52)
+    203.0.113.10.80 > 10.20.55.23.37754: Flags [.], cksum 0x7d5c (incorrect -> 0x4747), ack 101, win 64, options [nop,nop,TS val 1548657095 ecr 120958267], length 0
+E..4..@.=.....q
+
+.7..P.z.g31S..c...@}\.....
+\N...5.;
+1796512533.681651 f2:13:8a:ec:89:df > ea:cc:49:22:a4:2a, ethertype 802.1Q (0x8100), length 223: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 61, id 47334, offset 0, flags [DF], proto TCP (6), length 205)
+    203.0.113.10.80 > 10.20.55.23.37754: Flags [P.], cksum 0x7df5 (incorrect -> 0x03b1), seq 1:154, ack 101, win 64, options [nop,nop,TS val 1548657097 ecr 120958267], length 153: HTTP, length: 153
+	HTTP/1.0 200 OK
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:33 GMT
+	Content-Type: text/html; charset=utf-8
+	Content-Length: 130
+	
+E.....@.=.....q
+
+.7..P.z.g31S..c...@}......
+\N...5.;HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.14.4
+Date: Sat, 05 Dec 2026 23:15:33 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 130
+
+
+1796512533.681714 ea:cc:49:22:a4:2a > f2:13:8a:ec:89:df, ethertype 802.1Q (0x8100), length 70: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 13376, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.55.23.37754 > 203.0.113.10.80: Flags [.], cksum 0x7d5c (incorrect -> 0x46ab), ack 154, win 63, options [nop,nop,TS val 120958269 ecr 1548657097], length 0
+E..44@@.@..N
+.7...q
+.z.PS..c.g3....?}\.....
+.5.=\N..
+1796512533.682248 f2:13:8a:ec:89:df > ea:cc:49:22:a4:2a, ethertype 802.1Q (0x8100), length 200: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 61, id 47335, offset 0, flags [DF], proto TCP (6), length 182)
+    203.0.113.10.80 > 10.20.55.23.37754: Flags [P.], cksum 0x7dde (incorrect -> 0x023e), seq 154:284, ack 101, win 64, options [nop,nop,TS val 1548657098 ecr 120958269], length 130: HTTP
+E.....@.=..%..q
+
+.7..P.z.g3.S..c...@}......
+\N...5.=<!doctype html><meta charset=utf-8><title>Site ext..rieur de test</title><h1>Site ext..rieur de test</h1><p>SITE-EXTERIEUR-OK</p>
+
+1796512533.682276 ea:cc:49:22:a4:2a > f2:13:8a:ec:89:df, ethertype 802.1Q (0x8100), length 70: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 13377, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.55.23.37754 > 203.0.113.10.80: Flags [.], cksum 0x7d5c (incorrect -> 0x4627), ack 284, win 63, options [nop,nop,TS val 120958270 ecr 1548657098], length 0
+E..44A@.@..M
+.7...q
+.z.PS..c.g4L...?}\.....
+.5.>\N..
+1796512533.682392 f2:13:8a:ec:89:df > ea:cc:49:22:a4:2a, ethertype 802.1Q (0x8100), length 70: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 61, id 47336, offset 0, flags [DF], proto TCP (6), length 52)
+    203.0.113.10.80 > 10.20.55.23.37754: Flags [F.], cksum 0x7d5c (incorrect -> 0x4625), seq 284, ack 101, win 64, options [nop,nop,TS val 1548657098 ecr 120958270], length 0
+E..4..@.=.....q
+
+.7..P.z.g4LS..c...@}\.....
+\N...5.>
+1796512533.683425 ea:cc:49:22:a4:2a > f2:13:8a:ec:89:df, ethertype 802.1Q (0x8100), length 70: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 13378, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.55.23.37754 > 203.0.113.10.80: Flags [F.], cksum 0x7d5c (incorrect -> 0x4624), seq 101, ack 285, win 63, options [nop,nop,TS val 120958271 ecr 1548657098], length 0
+E..44B@.@..L
+.7...q
+.z.PS..c.g4M...?}\.....
+.5.?\N..
+1796512533.683546 f2:13:8a:ec:89:df > ea:cc:49:22:a4:2a, ethertype 802.1Q (0x8100), length 70: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 61, id 47337, offset 0, flags [DF], proto TCP (6), length 52)
+    203.0.113.10.80 > 10.20.55.23.37754: Flags [.], cksum 0x7d5c (incorrect -> 0x4622), ack 102, win 64, options [nop,nop,TS val 1548657099 ecr 120958271], length 0
+E..4..@.=.....q
+
+.7..P.z.g4MS..d...@}\.....
+\N...5.?
+1796512534.148853 ea:cc:49:22:a4:2a > f2:13:8a:ec:89:df, ethertype 802.1Q (0x8100), length 78: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 56160, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.55.23.50324 > 10.20.60.10.80: Flags [S], cksum 0x8777 (incorrect -> 0x681b), seq 3076495927, win 64240, options [mss 1460,sackOK,TS val 3095957155 ecr 0,nop,wscale 10], length 0
+E..<.`@.@...
+.7.
+.<
+...P._.7.........w.........
+...........
+
+1796512534.150448 f2:13:8a:ec:89:df > ea:cc:49:22:a4:2a, ethertype 802.1Q (0x8100), length 78: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 63, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.60.10.80 > 10.20.55.23.50324: Flags [S.], cksum 0x6d8f (correct), seq 2320530344, ack 3076495928, win 65160, options [mss 1460,sackOK,TS val 3609663938 ecr 3095957155,nop,wscale 10], length 0
+E..<..@.?..s
+.<
+
+.7..P...P{.._.8....m..........
+.'.........
+
+1796512534.150513 ea:cc:49:22:a4:2a > f2:13:8a:ec:89:df, ethertype 802.1Q (0x8100), length 70: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 56161, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.55.23.50324 > 10.20.60.10.80: Flags [.], cksum 0x876f (incorrect -> 0x9aa6), ack 1, win 63, options [nop,nop,TS val 3095957157 ecr 3609663938], length 0
+E..4.a@.@...
+.7.
+.<
+...P._.8.P{....?.o.....
+.....'..
+1796512534.150653 ea:cc:49:22:a4:2a > f2:13:8a:ec:89:df, ethertype 802.1Q (0x8100), length 183: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 56162, offset 0, flags [DF], proto TCP (6), length 165)
+    10.20.55.23.50324 > 10.20.60.10.80: Flags [P.], cksum 0x87e0 (incorrect -> 0xbb74), seq 1:114, ack 1, win 63, options [nop,nop,TS val 3095957157 ecr 3609663938], length 113: HTTP, length: 113
+	GET /intranet/ HTTP/1.1
+	Accept-Encoding: identity
+	Host: intranet.smartmall.lan
+	User-Agent: smw-wifi-client
+	
+E....b@.@...
+.7.
+.<
+...P._.8.P{....?.......
+.....'..GET /intranet/ HTTP/1.1
+Accept-Encoding: identity
+Host: intranet.smartmall.lan
+User-Agent: smw-wifi-client
+
+
+1796512534.150697 f2:13:8a:ec:89:df > ea:cc:49:22:a4:2a, ethertype 802.1Q (0x8100), length 70: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 63, id 26726, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.60.10.80 > 10.20.55.23.50324: Flags [.], cksum 0x876f (incorrect -> 0x9a33), ack 114, win 64, options [nop,nop,TS val 3609663939 ecr 3095957157], length 0
+E..4hf@.?.L.
+.<
+
+.7..P...P{.._.....@.o.....
+.'......
+1796512534.152043 f2:13:8a:ec:89:df > ea:cc:49:22:a4:2a, ethertype 802.1Q (0x8100), length 223: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 63, id 26727, offset 0, flags [DF], proto TCP (6), length 205)
+    10.20.60.10.80 > 10.20.55.23.50324: Flags [P.], cksum 0x8808 (incorrect -> 0x529e), seq 1:154, ack 114, win 64, options [nop,nop,TS val 3609663940 ecr 3095957157], length 153: HTTP, length: 153
+	HTTP/1.0 200 OK
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:34 GMT
+	Content-Type: text/html; charset=utf-8
+	Content-Length: 124
+	
+E...hg@.?.K{
+.<
+
+.7..P...P{.._.....@.......
+.'......HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.14.4
+Date: Sat, 05 Dec 2026 23:15:34 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 124
+
+
+1796512534.152142 ea:cc:49:22:a4:2a > f2:13:8a:ec:89:df, ethertype 802.1Q (0x8100), length 70: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 56163, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.55.23.50324 > 10.20.60.10.80: Flags [.], cksum 0x876f (incorrect -> 0x9999), ack 154, win 63, options [nop,nop,TS val 3095957158 ecr 3609663940], length 0
+E..4.c@.@...
+.7.
+.<
+...P._...P|B...?.o.....
+.....'..
+1796512534.152204 f2:13:8a:ec:89:df > ea:cc:49:22:a4:2a, ethertype 802.1Q (0x8100), length 194: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 63, id 26728, offset 0, flags [DF], proto TCP (6), length 176)
+    10.20.60.10.80 > 10.20.55.23.50324: Flags [P.], cksum 0x87eb (incorrect -> 0xab9f), seq 154:278, ack 114, win 64, options [nop,nop,TS val 3609663941 ecr 3095957158], length 124: HTTP
+E...hh@.?.K.
+.<
+
+.7..P...P|B._.....@.......
+.'......<!doctype html><meta charset=utf-8><title>Intranet SmartMall</title><h1>Intranet SmartMall</h1><p>SMARTMALL-INTRANET-OK</p>
+
+1796512534.152215 ea:cc:49:22:a4:2a > f2:13:8a:ec:89:df, ethertype 802.1Q (0x8100), length 70: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 56164, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.55.23.50324 > 10.20.60.10.80: Flags [.], cksum 0x876f (incorrect -> 0x991b), ack 278, win 63, options [nop,nop,TS val 3095957159 ecr 3609663941], length 0
+E..4.d@.@...
+.7.
+.<
+...P._...P|....?.o.....
+.....'..
+1796512534.152296 f2:13:8a:ec:89:df > ea:cc:49:22:a4:2a, ethertype 802.1Q (0x8100), length 70: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 63, id 26729, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.60.10.80 > 10.20.55.23.50324: Flags [F.], cksum 0x876f (incorrect -> 0x9919), seq 278, ack 114, win 64, options [nop,nop,TS val 3609663941 ecr 3095957159], length 0
+E..4hi@.?.L.
+.<
+
+.7..P...P|.._.....@.o.....
+.'......
+1796512534.152394 ea:cc:49:22:a4:2a > f2:13:8a:ec:89:df, ethertype 802.1Q (0x8100), length 70: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 56165, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.55.23.50324 > 10.20.60.10.80: Flags [F.], cksum 0x876f (incorrect -> 0x9919), seq 114, ack 279, win 63, options [nop,nop,TS val 3095957159 ecr 3609663941], length 0
+E..4.e@.@...
+.7.
+.<
+...P._...P|....?.o.....
+.....'..
+1796512534.152433 f2:13:8a:ec:89:df > ea:cc:49:22:a4:2a, ethertype 802.1Q (0x8100), length 70: vlan 55, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 63, id 26730, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.60.10.80 > 10.20.55.23.50324: Flags [.], cksum 0x876f (incorrect -> 0x9918), ack 115, win 64, options [nop,nop,TS val 3609663941 ecr 3095957159], length 0
+E..4hj@.?.L.
+.<
+
+.7..P...P|.._.....@.o.....
+.'......

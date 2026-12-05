@@ -1,0 +1,148 @@
+1796512531.376331 fe:49:e7:26:74:09 > ff:ff:ff:ff:ff:ff, ethertype 802.1Q (0x8100), length 46: vlan 31, p 0, ethertype ARP (0x0806), Ethernet (len 6), IPv4 (len 4), Request who-has 10.20.31.1 tell 10.20.31.10, length 28
+.........I.&t	
+..
+......
+...
+1796512531.376923 62:b3:e0:10:44:d2 > fe:49:e7:26:74:09, ethertype 802.1Q (0x8100), length 46: vlan 31, p 0, ethertype ARP (0x0806), Ethernet (len 6), IPv4 (len 4), Reply 10.20.31.1 is-at 62:b3:e0:10:44:d2, length 28
+........b...D.
+....I.&t	
+..
+
+1796512531.377015 fe:49:e7:26:74:09 > 62:b3:e0:10:44:d2, ethertype 802.1Q (0x8100), length 78: vlan 31, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63433, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.31.10.40072 > 203.0.113.10.80: Flags [S], cksum 0x5690 (correct), seq 1279191774, win 64240, options [mss 1460,sackOK,TS val 2484873537 ecr 0,nop,wscale 10], length 0
+E..<..@.@...
+..
+..q
+...PL>..........V..........
+..)A.......
+
+1796512531.377261 62:b3:e0:10:44:d2 > fe:49:e7:26:74:09, ethertype 802.1Q (0x8100), length 78: vlan 31, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 61, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    203.0.113.10.80 > 10.20.31.10.40072: Flags [S.], cksum 0xa662 (correct), seq 3925512298, ack 1279191775, win 65160, options [mss 1460,sackOK,TS val 2788854756 ecr 2484873537,nop,wscale 10], length 0
+E..<..@.=.....q
+
+..
+.P.....jL>.......b.........
+.:....)A...
+
+1796512531.377343 fe:49:e7:26:74:09 > 62:b3:e0:10:44:d2, ethertype 802.1Q (0x8100), length 70: vlan 31, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63434, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.31.10.40072 > 203.0.113.10.80: Flags [.], cksum 0x654f (incorrect -> 0xd378), ack 1, win 63, options [nop,nop,TS val 2484873540 ecr 2788854756], length 0
+E..4..@.@...
+..
+..q
+...PL>.....k...?eO.....
+..)D.:..
+1796512531.377452 fe:49:e7:26:74:09 > 62:b3:e0:10:44:d2, ethertype 802.1Q (0x8100), length 251: vlan 31, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63435, offset 0, flags [DF], proto TCP (6), length 233)
+    10.20.31.10.40072 > 203.0.113.10.80: Flags [P.], cksum 0x6604 (incorrect -> 0x2e7c), seq 1:182, ack 1, win 63, options [nop,nop,TS val 2484873540 ecr 2788854756], length 181: HTTP, length: 181
+	POST /paiement HTTP/1.1
+	Accept-Encoding: identity
+	Content-Length: 139
+	Host: 203.0.113.10:80
+	User-Agent: Python-urllib/3.14
+	Content-Type: application/json
+	Connection: close
+	
+E.....@.@...
+..
+..q
+...PL>.....k...?f......
+..)D.:..POST /paiement HTTP/1.1
+Accept-Encoding: identity
+Content-Length: 139
+Host: 203.0.113.10:80
+User-Agent: Python-urllib/3.14
+Content-Type: application/json
+Connection: close
+
+
+1796512531.377497 62:b3:e0:10:44:d2 > fe:49:e7:26:74:09, ethertype 802.1Q (0x8100), length 70: vlan 31, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 61, id 41454, offset 0, flags [DF], proto TCP (6), length 52)
+    203.0.113.10.80 > 10.20.31.10.40072: Flags [.], cksum 0x654f (incorrect -> 0xd2c2), ack 182, win 64, options [nop,nop,TS val 2788854756 ecr 2484873540], length 0
+E..4..@.=.6...q
+
+..
+.P.....kL>.....@eO.....
+.:....)D
+1796512531.377535 fe:49:e7:26:74:09 > 62:b3:e0:10:44:d2, ethertype 802.1Q (0x8100), length 209: vlan 31, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63436, offset 0, flags [DF], proto TCP (6), length 191)
+    10.20.31.10.40072 > 203.0.113.10.80: Flags [P.], cksum 0x65da (incorrect -> 0xaf0f), seq 182:321, ack 1, win 63, options [nop,nop,TS val 2484873540 ecr 2788854756], length 139: HTTP
+E.....@.@..C
+..
+..q
+...PL>.....k...?e......
+..)D.:..{"caisse": "POS-A", "reference": "TX-POSA-INT-20261205T231517-2E48D6", "montant": "1.00", "devise": "MAD", "nature": "transaction de test"}
+1796512531.377558 62:b3:e0:10:44:d2 > fe:49:e7:26:74:09, ethertype 802.1Q (0x8100), length 70: vlan 31, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 61, id 41455, offset 0, flags [DF], proto TCP (6), length 52)
+    203.0.113.10.80 > 10.20.31.10.40072: Flags [.], cksum 0x654f (incorrect -> 0xd237), ack 321, win 64, options [nop,nop,TS val 2788854756 ecr 2484873540], length 0
+E..4..@.=.6...q
+
+..
+.P.....kL>.....@eO.....
+.:....)D
+1796512531.379425 62:b3:e0:10:44:d2 > fe:49:e7:26:74:09, ethertype 802.1Q (0x8100), length 230: vlan 31, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 61, id 41456, offset 0, flags [DF], proto TCP (6), length 212)
+    203.0.113.10.80 > 10.20.31.10.40072: Flags [P.], cksum 0x65ef (incorrect -> 0xcc7e), seq 1:161, ack 321, win 64, options [nop,nop,TS val 2788854758 ecr 2484873540], length 160: HTTP, length: 160
+	HTTP/1.0 200 OK
+	Server: BaseHTTP/0.6 Python/3.14.4
+	Date: Sat, 05 Dec 2026 23:15:31 GMT
+	Content-Type: application/json; charset=utf-8
+	Content-Length: 139
+	
+E.....@.=.6...q
+
+..
+.P.....kL>.....@e......
+.:....)DHTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.14.4
+Date: Sat, 05 Dec 2026 23:15:31 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 139
+
+
+1796512531.379469 fe:49:e7:26:74:09 > 62:b3:e0:10:44:d2, ethertype 802.1Q (0x8100), length 70: vlan 31, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63437, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.31.10.40072 > 203.0.113.10.80: Flags [.], cksum 0x654f (incorrect -> 0xd194), ack 161, win 63, options [nop,nop,TS val 2484873542 ecr 2788854758], length 0
+E..4..@.@...
+..
+..q
+...PL>.........?eO.....
+..)F.:..
+1796512531.379596 62:b3:e0:10:44:d2 > fe:49:e7:26:74:09, ethertype 802.1Q (0x8100), length 209: vlan 31, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 61, id 41457, offset 0, flags [DF], proto TCP (6), length 191)
+    203.0.113.10.80 > 10.20.31.10.40072: Flags [P.], cksum 0x65da (incorrect -> 0x5d11), seq 161:300, ack 321, win 64, options [nop,nop,TS val 2788854758 ecr 2484873542], length 139: HTTP
+E.....@.=.6...q
+
+..
+.P......L>.....@e......
+.:....)F{"reference": "TX-POSA-INT-20261205T231517-2E48D6", "caisse": "POS-A", "resultat": "accept..e", "service": "paiement simul.. SRV-EXTERNAL"}
+1796512531.379610 fe:49:e7:26:74:09 > 62:b3:e0:10:44:d2, ethertype 802.1Q (0x8100), length 70: vlan 31, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63438, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.31.10.40072 > 203.0.113.10.80: Flags [.], cksum 0x654f (incorrect -> 0xd109), ack 300, win 63, options [nop,nop,TS val 2484873542 ecr 2788854758], length 0
+E..4..@.@...
+..
+..q
+...PL>.........?eO.....
+..)F.:..
+1796512531.379709 62:b3:e0:10:44:d2 > fe:49:e7:26:74:09, ethertype 802.1Q (0x8100), length 70: vlan 31, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 61, id 41458, offset 0, flags [DF], proto TCP (6), length 52)
+    203.0.113.10.80 > 10.20.31.10.40072: Flags [F.], cksum 0x654f (incorrect -> 0xd107), seq 300, ack 321, win 64, options [nop,nop,TS val 2788854758 ecr 2484873542], length 0
+E..4..@.=.6...q
+
+..
+.P......L>.....@eO.....
+.:....)F
+1796512531.382562 fe:49:e7:26:74:09 > 62:b3:e0:10:44:d2, ethertype 802.1Q (0x8100), length 70: vlan 31, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 63439, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.31.10.40072 > 203.0.113.10.80: Flags [F.], cksum 0x654f (incorrect -> 0xd104), seq 321, ack 301, win 63, options [nop,nop,TS val 2484873545 ecr 2788854758], length 0
+E..4..@.@...
+..
+..q
+...PL>.........?eO.....
+..)I.:..
+1796512531.382651 62:b3:e0:10:44:d2 > fe:49:e7:26:74:09, ethertype 802.1Q (0x8100), length 70: vlan 31, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 61, id 41459, offset 0, flags [DF], proto TCP (6), length 52)
+    203.0.113.10.80 > 10.20.31.10.40072: Flags [.], cksum 0x654f (incorrect -> 0xd100), ack 322, win 64, options [nop,nop,TS val 2788854761 ecr 2484873545], length 0
+E..4..@.=.6...q
+
+..
+.P......L>. ...@eO.....
+.:....)I
+1796512536.655276 62:b3:e0:10:44:d2 > fe:49:e7:26:74:09, ethertype 802.1Q (0x8100), length 46: vlan 31, p 0, ethertype ARP (0x0806), Ethernet (len 6), IPv4 (len 4), Request who-has 10.20.31.10 tell 10.20.31.2, length 28
+........b...D.
+.........
+..
+
+1796512536.655522 fe:49:e7:26:74:09 > 62:b3:e0:10:44:d2, ethertype 802.1Q (0x8100), length 46: vlan 31, p 0, ethertype ARP (0x0806), Ethernet (len 6), IPv4 (len 4), Reply 10.20.31.10 is-at fe:49:e7:26:74:09, length 28
+.........I.&t	
+..
+b...D.
+...

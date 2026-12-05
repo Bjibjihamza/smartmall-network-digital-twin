@@ -153,6 +153,15 @@ trace chez SRV-APP). Plusieurs choix de configuration restent ouverts, dont l'aj
 pour ses requêtes DNS externes. Voir
 [`HEALTHY_OPERATION_TRIAL_WIFI.md`](HEALTHY_OPERATION_TRIAL_WIFI.md).
 
+## 4 bis. Les quatre usages ensemble
+
+**Premier essai intégré :** les quatre essais ci-dessus ont tourné en même temps dans la VM, sur une seule
+instance de la topologie, avec tous les liens opérationnels. Le paiement a eu lieu pendant que la caméra
+envoyait ses images, que la barrière s'ouvrait sur commande et que les clients Wi-Fi attendaient leur bail.
+Les deux essais ont réussi, usage par usage et pour la simultanéité. Les choix provisoires sont documentés,
+dont l'exception NAT de SRV-INFRA, et le périmètre émulé aussi (sans DSW-2, ni HSRP, ni la matrice §7.1 hors
+Wi-Fi). Voir [`HEALTHY_OPERATION_TRIAL_INTEGRATED.md`](HEALTHY_OPERATION_TRIAL_INTEGRATED.md).
+
 ## 5. Observations que l'émulateur devra rendre possibles
 
 Aucun des usages ci-dessus n'est vérifiable de bout en bout aujourd'hui. Il manque :

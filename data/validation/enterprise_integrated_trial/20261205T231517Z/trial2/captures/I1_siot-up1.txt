@@ -1,0 +1,202 @@
+1796512547.664293 86:e6:3a:0f:10:17 > ff:ff:ff:ff:ff:ff, ethertype 802.1Q (0x8100), length 46: vlan 70, p 0, ethertype ARP (0x0806), Ethernet (len 6), IPv4 (len 4), Request who-has 10.20.70.1 tell 10.20.70.10, length 28
+..........:...
+.F
+......
+.F.
+1796512547.664948 36:91:60:bd:29:5d > 86:e6:3a:0f:10:17, ethertype 802.1Q (0x8100), length 46: vlan 70, p 0, ethertype ARP (0x0806), Ethernet (len 6), IPv4 (len 4), Reply 10.20.70.1 is-at 36:91:60:bd:29:5d, length 28
+........6.`.)]
+.F...:...
+.F
+
+1796512547.665403 86:e6:3a:0f:10:17 > 36:91:60:bd:29:5d, ethertype 802.1Q (0x8100), length 228: vlan 70, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 64110, offset 0, flags [DF], proto UDP (17), length 210)
+    10.20.70.10.57209 > 10.20.81.10.7001:  rx type 101 seq 1936290921 ser 1869504368 (182)
+E....n@.@..p
+.F
+
+.Q
+.y.Y..U	{"type": "position_periodique", "source": "CAPTEUR-PARKING", "seq": 1, "position": "ferm..e", "depuis": "2026-12-05T23:15:47.642+00:00", "mesure_a": "2026-12-05T23:15:47.663+00:00"}
+
+1796512549.663701 86:e6:3a:0f:10:17 > 36:91:60:bd:29:5d, ethertype 802.1Q (0x8100), length 228: vlan 70, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 64641, offset 0, flags [DF], proto UDP (17), length 210)
+    10.20.70.10.57209 > 10.20.81.10.7001:  rx type 101 seq 1936290921 ser 1869504368 (182)
+E.....@.@..]
+.F
+
+.Q
+.y.Y....{"type": "position_periodique", "source": "CAPTEUR-PARKING", "seq": 2, "position": "ferm..e", "depuis": "2026-12-05T23:15:47.642+00:00", "mesure_a": "2026-12-05T23:15:49.663+00:00"}
+
+1796512551.664635 86:e6:3a:0f:10:17 > 36:91:60:bd:29:5d, ethertype 802.1Q (0x8100), length 228: vlan 70, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 441, offset 0, flags [DF], proto UDP (17), length 210)
+    10.20.70.10.57209 > 10.20.81.10.7001:  rx type 101 seq 1936290921 ser 1869504368 (182)
+E.....@.@..&
+.F
+
+.Q
+.y.Y....{"type": "position_periodique", "source": "CAPTEUR-PARKING", "seq": 3, "position": "ferm..e", "depuis": "2026-12-05T23:15:47.642+00:00", "mesure_a": "2026-12-05T23:15:51.664+00:00"}
+
+1796512553.665446 86:e6:3a:0f:10:17 > 36:91:60:bd:29:5d, ethertype 802.1Q (0x8100), length 228: vlan 70, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 1616, offset 0, flags [DF], proto UDP (17), length 210)
+    10.20.70.10.57209 > 10.20.81.10.7001:  rx type 101 seq 1936290921 ser 1869504368 (182)
+E....P@.@...
+.F
+
+.Q
+.y.Y....{"type": "position_periodique", "source": "CAPTEUR-PARKING", "seq": 4, "position": "ferm..e", "depuis": "2026-12-05T23:15:47.642+00:00", "mesure_a": "2026-12-05T23:15:53.665+00:00"}
+
+1796512555.666979 86:e6:3a:0f:10:17 > 36:91:60:bd:29:5d, ethertype 802.1Q (0x8100), length 228: vlan 70, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 2802, offset 0, flags [DF], proto UDP (17), length 210)
+    10.20.70.10.57209 > 10.20.81.10.7001:  rx type 101 seq 1936290921 ser 1869504368 (182)
+E...
+.@.@...
+.F
+
+.Q
+.y.Y....{"type": "position_periodique", "source": "CAPTEUR-PARKING", "seq": 5, "position": "ferm..e", "depuis": "2026-12-05T23:15:47.642+00:00", "mesure_a": "2026-12-05T23:15:55.666+00:00"}
+
+1796512556.644712 36:91:60:bd:29:5d > 86:e6:3a:0f:10:17, ethertype 802.1Q (0x8100), length 78: vlan 70, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 63, id 58480, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.81.10.40168 > 10.20.70.10.7000: Flags [S], cksum 0xe88b (correct), seq 4016813957, win 64240, options [mss 1460,sackOK,TS val 837691428 ecr 0,nop,wscale 10], length 0
+E..<.p@.?...
+.Q
+
+.F
+...X.k.....................
+1.($.......
+
+1796512556.644884 86:e6:3a:0f:10:17 > 36:91:60:bd:29:5d, ethertype 802.1Q (0x8100), length 78: vlan 70, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 0, offset 0, flags [DF], proto TCP (6), length 60)
+    10.20.70.10.7000 > 10.20.81.10.40168: Flags [S.], cksum 0xab6a (incorrect -> 0x0883), seq 1621258490, ack 4016813958, win 65160, options [mss 1460,sackOK,TS val 3438558670 ecr 837691428,nop,wscale 10], length 0
+E..<..@.@...
+.F
+
+.Q
+.X..`.p..k.......j.........
+..=.1.($...
+
+1796512556.644968 36:91:60:bd:29:5d > 86:e6:3a:0f:10:17, ethertype 802.1Q (0x8100), length 70: vlan 70, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 63, id 58481, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.81.10.40168 > 10.20.70.10.7000: Flags [.], cksum 0xab62 (incorrect -> 0x359c), ack 1, win 63, options [nop,nop,TS val 837691428 ecr 3438558670], length 0
+E..4.q@.?...
+.Q
+
+.F
+...X.k..`.p....?.b.....
+1.($..=.
+1796512556.645125 36:91:60:bd:29:5d > 86:e6:3a:0f:10:17, ethertype 802.1Q (0x8100), length 174: vlan 70, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 63, id 58482, offset 0, flags [DF], proto TCP (6), length 156)
+    10.20.81.10.40168 > 10.20.70.10.7000: Flags [P.], cksum 0xabca (incorrect -> 0x2e21), seq 1:105, ack 1, win 63, options [nop,nop,TS val 837691428 ecr 3438558670], length 104
+E....r@.?...
+.Q
+
+.F
+...X.k..`.p....?.......
+1.($..=.{"type": "commande", "commande": "CMD-PCSEC-20261205T231556640", "action": "ouvrir", "poste": "PC-SEC"}
+
+1796512556.645138 86:e6:3a:0f:10:17 > 36:91:60:bd:29:5d, ethertype 802.1Q (0x8100), length 70: vlan 70, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30525, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.70.10.7000 > 10.20.81.10.40168: Flags [.], cksum 0xab62 (incorrect -> 0x3532), ack 105, win 64, options [nop,nop,TS val 3438558671 ecr 837691428], length 0
+E..4w=@.@..K
+.F
+
+.Q
+.X..`.p..k.....@.b.....
+..=.1.($
+1796512556.647690 86:e6:3a:0f:10:17 > 36:91:60:bd:29:5d, ethertype 802.1Q (0x8100), length 176: vlan 70, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30526, offset 0, flags [DF], proto TCP (6), length 158)
+    10.20.70.10.7000 > 10.20.81.10.40168: Flags [P.], cksum 0xabcc (incorrect -> 0x87f7), seq 1:107, ack 105, win 64, options [nop,nop,TS val 3438558673 ecr 837691428], length 106
+E...w>@.@...
+.F
+
+.Q
+.X..`.p..k.....@.......
+..=.1.(${"type": "accuse", "commande": "CMD-PCSEC-20261205T231556640", "recu_a": "2026-12-05T23:15:56.647+00:00"}
+
+1796512556.647821 36:91:60:bd:29:5d > 86:e6:3a:0f:10:17, ethertype 802.1Q (0x8100), length 70: vlan 70, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 63, id 58483, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.81.10.40168 > 10.20.70.10.7000: Flags [.], cksum 0xab62 (incorrect -> 0x34c4), ack 107, win 63, options [nop,nop,TS val 837691431 ecr 3438558673], length 0
+E..4.s@.?...
+.Q
+
+.F
+...X.k..`.qe...?.b.....
+1.('..=.
+1796512557.665434 86:e6:3a:0f:10:17 > 36:91:60:bd:29:5d, ethertype 802.1Q (0x8100), length 278: vlan 70, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30527, offset 0, flags [DF], proto TCP (6), length 260)
+    10.20.70.10.7000 > 10.20.81.10.40168: Flags [P.], cksum 0xac32 (incorrect -> 0x3001), seq 107:315, ack 105, win 64, options [nop,nop,TS val 3438559690 ecr 837691431], length 208
+E...w?@.@..y
+.F
+
+.Q
+.X..`.qe.k.....@.2.....
+..A.1.('{"type": "position", "commande": "CMD-PCSEC-20261205T231556640", "source": "CAPTEUR-PARKING", "position": "ouverte", "capteur_a": "2026-12-05T23:15:57.664+00:00", "envoye_a": "2026-12-05T23:15:57.664+00:00"}
+
+1796512557.665546 36:91:60:bd:29:5d > 86:e6:3a:0f:10:17, ethertype 802.1Q (0x8100), length 70: vlan 70, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 63, id 58484, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.81.10.40168 > 10.20.70.10.7000: Flags [.], cksum 0xab62 (incorrect -> 0x2c01), ack 315, win 63, options [nop,nop,TS val 837692449 ecr 3438559690], length 0
+E..4.t@.?...
+.Q
+
+.F
+...X.k..`.r5...?.b.....
+1.,!..A.
+1796512557.666384 86:e6:3a:0f:10:17 > 36:91:60:bd:29:5d, ethertype 802.1Q (0x8100), length 70: vlan 70, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30528, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.70.10.7000 > 10.20.81.10.40168: Flags [F.], cksum 0xab62 (incorrect -> 0x2bfd), seq 315, ack 105, win 64, options [nop,nop,TS val 3438559692 ecr 837692449], length 0
+E..4w@@.@..H
+.F
+
+.Q
+.X..`.r5.k.....@.b.....
+..A.1.,!
+1796512557.667865 86:e6:3a:0f:10:17 > 36:91:60:bd:29:5d, ethertype 802.1Q (0x8100), length 228: vlan 70, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 4019, offset 0, flags [DF], proto UDP (17), length 210)
+    10.20.70.10.57209 > 10.20.81.10.7001:  rx type 101 seq 1936290921 ser 1869504368 (182)
+E.....@.@..,
+.F
+
+.Q
+.y.Y....{"type": "position_periodique", "source": "CAPTEUR-PARKING", "seq": 6, "position": "ouverte", "depuis": "2026-12-05T23:15:57.664+00:00", "mesure_a": "2026-12-05T23:15:57.667+00:00"}
+
+1796512557.672943 36:91:60:bd:29:5d > 86:e6:3a:0f:10:17, ethertype 802.1Q (0x8100), length 70: vlan 70, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 63, id 58485, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.81.10.40168 > 10.20.70.10.7000: Flags [F.], cksum 0xab62 (incorrect -> 0x2bf6), seq 105, ack 316, win 63, options [nop,nop,TS val 837692456 ecr 3438559692], length 0
+E..4.u@.?...
+.Q
+
+.F
+...X.k..`.r6...?.b.....
+1.,(..A.
+1796512557.673004 86:e6:3a:0f:10:17 > 36:91:60:bd:29:5d, ethertype 802.1Q (0x8100), length 70: vlan 70, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 30529, offset 0, flags [DF], proto TCP (6), length 52)
+    10.20.70.10.7000 > 10.20.81.10.40168: Flags [.], cksum 0xab62 (incorrect -> 0x2bef), ack 106, win 64, options [nop,nop,TS val 3438559698 ecr 837692456], length 0
+E..4wA@.@..G
+.F
+
+.Q
+.X..`.r6.k.....@.b.....
+..A.1.,(
+1796512559.667972 86:e6:3a:0f:10:17 > 36:91:60:bd:29:5d, ethertype 802.1Q (0x8100), length 233: vlan 70, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 5535, offset 0, flags [DF], proto UDP (17), length 215)
+    10.20.70.10.57209 > 10.20.81.10.7001:  rx type 101 seq 1936290921 ser 1869504368 (187)
+E.....@.@.y;
+.F
+
+.Q
+.y.Y....{"type": "position_periodique", "source": "CAPTEUR-PARKING", "seq": 7, "position": "en mouvement", "depuis": "2026-12-05T23:15:59.665+00:00", "mesure_a": "2026-12-05T23:15:59.667+00:00"}
+
+1796512561.668122 86:e6:3a:0f:10:17 > 36:91:60:bd:29:5d, ethertype 802.1Q (0x8100), length 228: vlan 70, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 6749, offset 0, flags [DF], proto UDP (17), length 210)
+    10.20.70.10.57209 > 10.20.81.10.7001:  rx type 101 seq 1936290921 ser 1869504368 (182)
+E....]@.@.t.
+.F
+
+.Q
+.y.Y....{"type": "position_periodique", "source": "CAPTEUR-PARKING", "seq": 8, "position": "ferm..e", "depuis": "2026-12-05T23:16:00.672+00:00", "mesure_a": "2026-12-05T23:16:01.667+00:00"}
+
+1796512561.743295 36:91:60:bd:29:5d > 86:e6:3a:0f:10:17, ethertype 802.1Q (0x8100), length 46: vlan 70, p 0, ethertype ARP (0x0806), Ethernet (len 6), IPv4 (len 4), Request who-has 10.20.70.10 tell 10.20.70.2, length 28
+........6.`.)]
+.F.......
+.F
+
+1796512561.743500 86:e6:3a:0f:10:17 > 36:91:60:bd:29:5d, ethertype 802.1Q (0x8100), length 46: vlan 70, p 0, ethertype ARP (0x0806), Ethernet (len 6), IPv4 (len 4), Reply 10.20.70.10 is-at 86:e6:3a:0f:10:17, length 28
+..........:...
+.F
+6.`.)]
+.F.
+1796512563.668271 86:e6:3a:0f:10:17 > 36:91:60:bd:29:5d, ethertype 802.1Q (0x8100), length 228: vlan 70, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 8708, offset 0, flags [DF], proto UDP (17), length 210)
+    10.20.70.10.57209 > 10.20.81.10.7001:  rx type 101 seq 1936290921 ser 1869504368 (182)
+E...".@.@.l.
+.F
+
+.Q
+.y.Y....{"type": "position_periodique", "source": "CAPTEUR-PARKING", "seq": 9, "position": "ferm..e", "depuis": "2026-12-05T23:16:00.672+00:00", "mesure_a": "2026-12-05T23:16:03.668+00:00"}
+
+1796512565.668311 86:e6:3a:0f:10:17 > 36:91:60:bd:29:5d, ethertype 802.1Q (0x8100), length 229: vlan 70, p 0, ethertype IPv4 (0x0800), (tos 0x0, ttl 64, id 10465, offset 0, flags [DF], proto UDP (17), length 211)
+    10.20.70.10.57209 > 10.20.81.10.7001:  rx type 101 seq 1936290921 ser 1869504368 (183)
+E...(.@.@.e.
+.F
+
+.Q
+.y.Y....{"type": "position_periodique", "source": "CAPTEUR-PARKING", "seq": 10, "position": "ferm..e", "depuis": "2026-12-05T23:16:00.672+00:00", "mesure_a": "2026-12-05T23:16:05.668+00:00"}
+

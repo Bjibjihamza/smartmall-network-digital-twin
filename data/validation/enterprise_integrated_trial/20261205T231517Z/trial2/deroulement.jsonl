@@ -1,0 +1,10 @@
+{"horodatage": "2026-12-05T23:15:51.946+00:00", "evenement": "fenetre_debut", "t": 1796512551.9460046, "depart_s": {"wifi": 1.0, "consultation": 4.0, "commande": 4.5, "paiement": 5.0}}
+{"horodatage": "2026-12-05T23:15:52.947+00:00", "evenement": "action_lancee", "action": "wifi", "t": 1796512552.9477131}
+{"horodatage": "2026-12-05T23:15:55.954+00:00", "evenement": "action_lancee", "action": "consultation", "t": 1796512555.9545999}
+{"horodatage": "2026-12-05T23:15:56.446+00:00", "evenement": "action_lancee", "action": "commande", "t": 1796512556.4461002}
+{"horodatage": "2026-12-05T23:15:56.946+00:00", "evenement": "action_lancee", "action": "paiement", "t": 1796512556.946134}
+{"horodatage": "2026-12-05T23:16:01.374+00:00", "evenement": "action_terminee", "action": "wifi", "t": 1796512561.3742056}
+{"horodatage": "2026-12-05T23:16:01.374+00:00", "evenement": "action_terminee", "action": "consultation", "t": 1796512561.3743536}
+{"horodatage": "2026-12-05T23:16:03.218+00:00", "evenement": "action_terminee", "action": "commande", "t": 1796512563.2185473}
+{"horodatage": "2026-12-05T23:16:03.218+00:00", "evenement": "action_terminee", "action": "paiement", "t": 1796512563.2188296}
+{"horodatage": "2026-12-05T23:16:06.644+00:00", "evenement": "fenetre_fin", "t": 1796512566.6441913}

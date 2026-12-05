@@ -1,0 +1,302 @@
+[
+ {
+  "t_s": -4.308,
+  "usage": "parking",
+  "evenement": "position périodique n° 1 reçue (fermée)"
+ },
+ {
+  "t_s": -2.317,
+  "usage": "parking",
+  "evenement": "position périodique n° 2 reçue (fermée)"
+ },
+ {
+  "t_s": -0.317,
+  "usage": "parking",
+  "evenement": "position périodique n° 3 reçue (fermée)"
+ },
+ {
+  "t_s": 0.11,
+  "usage": "caméra",
+  "evenement": "image 001 enregistrée par le NVR"
+ },
+ {
+  "t_s": 0.604,
+  "usage": "caméra",
+  "evenement": "image 002 enregistrée par le NVR"
+ },
+ {
+  "t_s": 1.061,
+  "usage": "wifi",
+  "evenement": "STAFF-1 démarre sans adresse, demande DHCP"
+ },
+ {
+  "t_s": 1.061,
+  "usage": "wifi",
+  "evenement": "GUEST-1 démarre sans adresse, demande DHCP"
+ },
+ {
+  "t_s": 1.126,
+  "usage": "caméra",
+  "evenement": "image 003 enregistrée par le NVR"
+ },
+ {
+  "t_s": 1.605,
+  "usage": "caméra",
+  "evenement": "image 004 enregistrée par le NVR"
+ },
+ {
+  "t_s": 1.683,
+  "usage": "parking",
+  "evenement": "position périodique n° 4 reçue (fermée)"
+ },
+ {
+  "t_s": 2.106,
+  "usage": "caméra",
+  "evenement": "image 005 enregistrée par le NVR"
+ },
+ {
+  "t_s": 2.609,
+  "usage": "caméra",
+  "evenement": "image 006 enregistrée par le NVR"
+ },
+ {
+  "t_s": 3.112,
+  "usage": "caméra",
+  "evenement": "image 007 enregistrée par le NVR"
+ },
+ {
+  "t_s": 3.608,
+  "usage": "caméra",
+  "evenement": "image 008 enregistrée par le NVR"
+ },
+ {
+  "t_s": 3.684,
+  "usage": "parking",
+  "evenement": "position périodique n° 5 reçue (fermée)"
+ },
+ {
+  "t_s": 4.112,
+  "usage": "caméra",
+  "evenement": "image 009 enregistrée par le NVR"
+ },
+ {
+  "t_s": 4.138,
+  "usage": "caméra",
+  "evenement": "PC-SEC demande la dernière image"
+ },
+ {
+  "t_s": 4.158,
+  "usage": "caméra",
+  "evenement": "NVR sert l'image 009 à PC-SEC"
+ },
+ {
+  "t_s": 4.159,
+  "usage": "caméra",
+  "evenement": "PC-SEC affiche l'image 9 (âge 0.058 s)"
+ },
+ {
+  "t_s": 4.609,
+  "usage": "caméra",
+  "evenement": "image 010 enregistrée par le NVR"
+ },
+ {
+  "t_s": 4.63,
+  "usage": "parking",
+  "evenement": "PC-SEC envoie la commande"
+ },
+ {
+  "t_s": 4.682,
+  "usage": "parking",
+  "evenement": "Commande reçue (accusé)"
+ },
+ {
+  "t_s": 5.115,
+  "usage": "caméra",
+  "evenement": "image 011 enregistrée par le NVR"
+ },
+ {
+  "t_s": 5.145,
+  "usage": "paiement",
+  "evenement": "POS-A envoie le paiement"
+ },
+ {
+  "t_s": 5.189,
+  "usage": "paiement",
+  "evenement": "Paiement confirmé"
+ },
+ {
+  "t_s": 5.615,
+  "usage": "caméra",
+  "evenement": "image 012 enregistrée par le NVR"
+ },
+ {
+  "t_s": 5.686,
+  "usage": "parking",
+  "evenement": "position périodique n° 6 reçue (en mouvement)"
+ },
+ {
+  "t_s": 5.692,
+  "usage": "parking",
+  "evenement": "Ouverture confirmée par le capteur"
+ },
+ {
+  "t_s": 6.114,
+  "usage": "caméra",
+  "evenement": "image 013 enregistrée par le NVR"
+ },
+ {
+  "t_s": 6.613,
+  "usage": "caméra",
+  "evenement": "image 014 enregistrée par le NVR"
+ },
+ {
+  "t_s": 7.112,
+  "usage": "caméra",
+  "evenement": "image 015 enregistrée par le NVR"
+ },
+ {
+  "t_s": 7.251,
+  "usage": "wifi",
+  "evenement": "STAFF-1 reçoit le bail 10.20.55.23"
+ },
+ {
+  "t_s": 7.286,
+  "usage": "wifi",
+  "evenement": "GUEST-1 reçoit le bail 10.20.50.106"
+ },
+ {
+  "t_s": 7.314,
+  "usage": "wifi",
+  "evenement": "STAFF-1 résout intranet.smartmall.lan : NOERROR 10.20.60.10"
+ },
+ {
+  "t_s": 7.349,
+  "usage": "wifi",
+  "evenement": "STAFF-1 résout www.exterieur.test : NOERROR 203.0.113.10"
+ },
+ {
+  "t_s": 7.352,
+  "usage": "wifi",
+  "evenement": "GUEST-1 résout www.exterieur.test : NOERROR 203.0.113.10"
+ },
+ {
+  "t_s": 7.401,
+  "usage": "wifi",
+  "evenement": "GUEST-1 résout intranet.smartmall.lan : REFUSED"
+ },
+ {
+  "t_s": 7.49,
+  "usage": "wifi",
+  "evenement": "STAFF-1 demande la page externe : statut 200"
+ },
+ {
+  "t_s": 7.536,
+  "usage": "wifi",
+  "evenement": "GUEST-1 demande la page externe : statut 200"
+ },
+ {
+  "t_s": 7.612,
+  "usage": "caméra",
+  "evenement": "image 016 enregistrée par le NVR"
+ },
+ {
+  "t_s": 7.685,
+  "usage": "parking",
+  "evenement": "position périodique n° 7 reçue (ouverte)"
+ },
+ {
+  "t_s": 7.959,
+  "usage": "wifi",
+  "evenement": "STAFF-1 demande la page intranet : statut 200"
+ },
+ {
+  "t_s": 8.113,
+  "usage": "caméra",
+  "evenement": "image 017 enregistrée par le NVR"
+ },
+ {
+  "t_s": 8.612,
+  "usage": "caméra",
+  "evenement": "image 018 enregistrée par le NVR"
+ },
+ {
+  "t_s": 8.797,
+  "usage": "wifi",
+  "evenement": "GUEST-1 demande la page intranet : refusé (EHOSTUNREACH)"
+ },
+ {
+  "t_s": 9.11,
+  "usage": "caméra",
+  "evenement": "image 019 enregistrée par le NVR"
+ },
+ {
+  "t_s": 9.61,
+  "usage": "caméra",
+  "evenement": "image 020 enregistrée par le NVR"
+ },
+ {
+  "t_s": 9.685,
+  "usage": "parking",
+  "evenement": "position périodique n° 8 reçue (fermée)"
+ },
+ {
+  "t_s": 10.11,
+  "usage": "caméra",
+  "evenement": "image 021 enregistrée par le NVR"
+ },
+ {
+  "t_s": 10.611,
+  "usage": "caméra",
+  "evenement": "image 022 enregistrée par le NVR"
+ },
+ {
+  "t_s": 11.12,
+  "usage": "caméra",
+  "evenement": "image 023 enregistrée par le NVR"
+ },
+ {
+  "t_s": 11.616,
+  "usage": "caméra",
+  "evenement": "image 024 enregistrée par le NVR"
+ },
+ {
+  "t_s": 11.685,
+  "usage": "parking",
+  "evenement": "position périodique n° 9 reçue (fermée)"
+ },
+ {
+  "t_s": 12.115,
+  "usage": "caméra",
+  "evenement": "image 025 enregistrée par le NVR"
+ },
+ {
+  "t_s": 12.616,
+  "usage": "caméra",
+  "evenement": "image 026 enregistrée par le NVR"
+ },
+ {
+  "t_s": 13.117,
+  "usage": "caméra",
+  "evenement": "image 027 enregistrée par le NVR"
+ },
+ {
+  "t_s": 13.616,
+  "usage": "caméra",
+  "evenement": "image 028 enregistrée par le NVR"
+ },
+ {
+  "t_s": 13.685,
+  "usage": "parking",
+  "evenement": "position périodique n° 10 reçue (fermée)"
+ },
+ {
+  "t_s": 14.116,
+  "usage": "caméra",
+  "evenement": "image 029 enregistrée par le NVR"
+ },
+ {
+  "t_s": 14.617,
+  "usage": "caméra",
+  "evenement": "image 030 enregistrée par le NVR"
+ }
+]
