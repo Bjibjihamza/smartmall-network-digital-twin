@@ -1,3 +1,0 @@
-ens33
-lo
-datapaths=0

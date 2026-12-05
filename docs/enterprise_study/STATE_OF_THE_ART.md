@@ -11,13 +11,13 @@ faire (voir [`STUDY_BACKLOG.md`](STUDY_BACKLOG.md)).
 
 | Enseignement | Source |
 |---|---|
-| L'émulation, l'injection et l'audit sont fiables : 225/225 expériences acceptées, 224/225 classes d'observabilité conformes à la prédiction | [rapport final de production LARGE](../../data/validation/linux_migration/smartmallVX/production/final/README.md) |
-| Le prédicteur d'arbre RSTP reproduit les arbres mesurés. Il permet de prévoir l'observabilité **avant** de lancer une campagne | [`LARGE_PHASE4_DATASET_DESIGN.md`](../large/LARGE_PHASE4_DATASET_DESIGN.md) §1 et §3 |
+| L'émulation, l'injection et l'audit sont fiables : 225/225 expériences acceptées, 224/225 classes d'observabilité conformes à la prédiction | [rapport final de production LARGE](https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/data/validation/linux_migration/smartmallVX/production/final/README.md) |
+| Le prédicteur d'arbre RSTP reproduit les arbres mesurés. Il permet de prévoir l'observabilité **avant** de lancer une campagne | [`LARGE_PHASE4_DATASET_DESIGN.md`](https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/docs/large/LARGE_PHASE4_DATASET_DESIGN.md) §1 et §3 |
 | Les sondes entre hôtes ne voient ni les liens bloqués ni un switch sans trafic. Ajouter des paires d'hôtes ne change rien : il faut un autre canal d'observation | idem §2 |
-| Des modèles très différents (GB, MLP, GCN) plafonnent au même niveau sur cible inédite (0,43 à 0,51 en Top-1). La limite vient surtout des données | [`P8_FINAL_REPORT.md`](../graph_ai/P8_FINAL_REPORT.md) |
-| Sur les fenêtres ambiguës, le bon groupe de candidats est trouvé bien plus souvent que la bonne cible exacte | [`LARGE_DATASET_REVIEW.md`](../large/LARGE_DATASET_REVIEW.md) §4 |
-| Inter-switch : la perte au-delà de 5 % et la congestion déplacent l'arbre RSTP. Ces cas ont été exclus | [`LARGE_PHASE3_PILOT_VALIDATION.md`](../large/LARGE_PHASE3_PILOT_VALIDATION.md) |
-| Les compteurs d'interface (G2) voient des pannes invisibles aux sondes, par exemple L40 classé 1er en P7. Les indicateurs administratifs (G3) révèlent la réponse et restent exclus des entrées | [`P7_INFERENCE.md`](../graph_ai/P7_INFERENCE.md), design §7 |
+| Des modèles très différents (GB, MLP, GCN) plafonnent au même niveau sur cible inédite (0,43 à 0,51 en Top-1). La limite vient surtout des données | [`P8_FINAL_REPORT.md`](https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/docs/graph_ai/P8_FINAL_REPORT.md) |
+| Sur les fenêtres ambiguës, le bon groupe de candidats est trouvé bien plus souvent que la bonne cible exacte | [`LARGE_DATASET_REVIEW.md`](https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/docs/large/LARGE_DATASET_REVIEW.md) §4 |
+| Inter-switch : la perte au-delà de 5 % et la congestion déplacent l'arbre RSTP. Ces cas ont été exclus | [`LARGE_PHASE3_PILOT_VALIDATION.md`](https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/docs/large/LARGE_PHASE3_PILOT_VALIDATION.md) |
+| Les compteurs d'interface (G2) voient des pannes invisibles aux sondes, par exemple L40 classé 1er en P7. Les indicateurs administratifs (G3) révèlent la réponse et restent exclus des entrées | [`P7_INFERENCE.md`](https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/docs/graph_ai/P7_INFERENCE.md), design §7 |
 
 ## 2. Réseau de référence
 

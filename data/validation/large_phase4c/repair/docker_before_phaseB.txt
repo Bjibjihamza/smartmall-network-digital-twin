@@ -1,6 +1,0 @@
-msw-admin-1 Up 2 hours (healthy)
-msw-web-1 Up 2 hours (healthy)
-msw-api-1 Up 2 hours (healthy)
-kalamos-latex Up 2 hours
-msw-postgres-1 Up 2 hours (healthy)
-msw-redis-1 Up 2 hours (healthy)

@@ -1,5 +1,0 @@
-57/57 audits PASS
-Clock: max |step|=0.0000s (tol 0.005), max |rate dev|=0.000% (tol 0.2%)
-Receiver segments: [4.9954, 4.997]
-Guard peak: 624.1
-Impaired RTT increase, ms: 40.063

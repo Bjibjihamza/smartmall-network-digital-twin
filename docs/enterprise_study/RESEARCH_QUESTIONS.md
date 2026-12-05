@@ -5,7 +5,7 @@ les hypothèses qui doivent être vérifiées.
 
 **Comment s'en servir :**
 - chaque question porte un identifiant stable et renvoie vers l'axe de la revue de LARGE
-  ([`LARGE_DATASET_REVIEW.md`](../large/LARGE_DATASET_REVIEW.md)) qui l'a fait naître ;
+  ([`LARGE_DATASET_REVIEW.md`](https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/docs/large/LARGE_DATASET_REVIEW.md)) qui l'a fait naître ;
 - quand une question est tranchée, la décision va dans [`DECISIONS.md`](DECISIONS.md) et la question
   passe à l'état « tranchée ».
 

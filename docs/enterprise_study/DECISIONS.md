@@ -17,7 +17,7 @@ statut (en vigueur · remplacée par D-xxx).
   Enterprise.
 - **Justification :** ces données sont validées (225/225 expériences acceptées), leurs limites sont
   mesurées, et les résultats publiés en dépendent.
-- **Source :** [`LARGE_DATASET_REVIEW.md`](../large/LARGE_DATASET_REVIEW.md).
+- **Source :** [`LARGE_DATASET_REVIEW.md`](https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/docs/large/LARGE_DATASET_REVIEW.md).
 - **Statut :** en vigueur.
 
 ## D-002 : étudier avant de générer

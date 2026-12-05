@@ -1,4 +1,0 @@
-6/16 recorded; best possible final median 0.00000 s versus reference 0.29070 s
-7/16 recorded; best possible final median 0.00000 s versus reference 0.29070 s
-8/16 recorded; best possible final median 0.31080 s versus reference 0.29070 s
-An experiment is already active. Waiting for the next clean boundary.

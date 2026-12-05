@@ -1,4 +1,0 @@
-scn_20261202T135230Z_583ecd LINK_FAILURE     L1           {}                                 load= 5 audit=PASS obs=interface_only unreach=0/0 tree_moved=True
-scn_20261202T135516Z_ed06a7 LINK_LOSS        L28          {"loss_pct": 5.0}                  load= 5 audit=PASS obs=probe_degradation unreach=0/0 tree_moved=False
-design comparison: 2/2 experiments agree with the predicted class
--> data/validation/linux_migration/smartmallVX/production/tranche5/retry2b/analysis.json

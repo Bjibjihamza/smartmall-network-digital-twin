@@ -1,7 +1,0 @@
-{
-  "description": "Campaigns that must never enter a dataset. Enforced by scripts/build_small_dataset.py (refuses to build). Evidence is preserved unchanged.",
-  "campaigns": {
-    "campaign_LARGE_phase4_dataset_20261129T203658Z_22007c": "LARGE Phase 4C attempt 1: aborted; WSL2 clock skew (realtime steps, mis-rated kernel clock); runs predate clock_integrity records. SHA-256: data/validation/large_phase4c/attempt1_evidence_sha256.json",
-    "campaign_LARGE_phase4_dataset_20261130T181211Z_03563d": "LARGE Phase 4C tranche 1 attempt 2 (WSL2): stopped at 30/45 by decision; 15 valid runs kept only as a WSL2 cross-environment reference, never mixed into the Linux-generated dataset. Analysis: data/validation/large_phase4c/tranche1_attempt2_analysis.json"
-  }
-}

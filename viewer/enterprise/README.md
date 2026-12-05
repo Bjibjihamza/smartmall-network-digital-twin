@@ -337,7 +337,7 @@ sont nommés par rôle : `ACC-<hôte>`, `UP1-<switch>` et `UP2-<switch>`, `TRUNK
 | [`recorded_parking.js`](recorded_parking.js) | Journaux et extraits de capture de l'essai barrière 1 (commit `12d4c53`), générés, pour le rejeu hors ligne |
 | [`recorded_camera.js`](recorded_camera.js) | Extraits des preuves et copies de l'image 008 de l'essai caméra 1 (commit `67fe39d`), générés, pour le rejeu hors ligne |
 | [`index.html`](index.html), [`style.css`](style.css) | Page et styles, lisibles au projecteur |
-| [`screens/`](screens/) | Captures en 1920×1080 et 1280×720, et comparaisons avant / après dans [`screens/avant_apres/`](screens/avant_apres/) |
+| [`screens/`](screens/) | Captures en 1920×1080 et 1280×720 |
 
 ## Captures
 
@@ -356,13 +356,3 @@ sont nommés par rôle : `ACC-<hôte>`, `UP1-<switch>` et `UP2-<switch>`, `TRUNK
 | Parcours Caisse, étapes 1 à 4 (1280 × 720) |
 |---|
 | ![](screens/09_caisse_etapes_1280x720.png) |
-
-## Deuxième passe : avant / après
-
-Mêmes résolution, adresse, sélection et cadrage avant et après les changements.
-
-| Vue | Conditions |
-|---|---|
-| [Vue générale](screens/avant_apres/a_vue_generale.png) | 1920 × 1080, `#vue=3d`, aucune sélection, cadrage « Vue générale » |
-| [Lecteur de badge et barrière](screens/avant_apres/b_badge_barriere.png) | 1920 × 1080, `#vue=3d&sel=BADGE-PARKING&zone=parking`, cadrage « Parking et IoT » |
-| [Parcours Caisse au projecteur](screens/avant_apres/c_caisse_1280.png) | 1280 × 720, `#vue=3d&parcours=caisse&etape=1`, sélection POS-A |

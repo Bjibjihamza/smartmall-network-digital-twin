@@ -12,7 +12,7 @@ section 6 doit être validée, puis notée dans [`DECISIONS.md`](DECISIONS.md).
 | Maquette Packet Tracer `Centre_Commercial_v3_Working.pkt` | Packet Tracer 9.0.1 | fichier local hors dépôt, décodé en lecture seule | Équipements, câbles, VLAN, trunks, STP, SVI, HSRP, routes, NAT, état des services |
 | Compte rendu de suivi Cisco | 3 décembre 2026 | hors dépôt | État d'avancement (P1 à P5 faits) et état STP mesuré |
 | Code de l'émulateur | `main` au moment de l'étude | dépôt | `src/smartmall/{topology,emulation,forwarding,l2safety,scenarios,probes,collector,experiment}.py` |
-| Environnement de production | VMware `smartmallVX` | dépôt | [`LINUX_ENVIRONMENT_VALIDATION.md`](../environment/LINUX_ENVIRONMENT_VALIDATION.md) : Mininet 2.3.0, Open vSwitch 3.7.1, iproute2, iputils, iperf3 3.22.1 |
+| Environnement de production | VMware `smartmallVX` | dépôt | [`LINUX_ENVIRONMENT_VALIDATION.md`](https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/docs/environment/LINUX_ENVIRONMENT_VALIDATION.md) : Mininet 2.3.0, Open vSwitch 3.7.1, iproute2, iputils, iperf3 3.22.1 |
 
 **Règle de confidentialité.** Ce dépôt est public. On ne reprend de la maquette que des éléments de
 conception, déjà présents dans le CDC (topologie, plan VLAN et IP, rôles). On ne reprend jamais :

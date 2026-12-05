@@ -1,4 +1,0 @@
-2026-11-30T16:59:59Z timesyncd: enabled=disabled active=inactive
-2026-11-30T17:30:00Z observe_30min exit=1 FAIL ['6 realtime step(s) > 0.005s (max 0.02s)', 'a 4.0-s window off by 0.376% vs host']
-2026-11-30T17:35:02Z gate_final_1 exit=0 PASS []
-2026-11-30T17:40:04Z gate_final_2 exit=0 PASS []

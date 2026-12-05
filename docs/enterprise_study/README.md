@@ -19,7 +19,13 @@ LARGE est notre point de départ :
 Il reste **gelé** : ses données et ses résultats ne changent pas, et il sert de référence de
 comparaison.
 
-Sa revue, [`../large/LARGE_DATASET_REVIEW.md`](../large/LARGE_DATASET_REVIEW.md), liste 9 axes à
+**Depuis le nettoyage du 5 décembre 2026**, LARGE, SMALL, leurs données, scripts et rapports, ainsi que
+les travaux P4 à P8, ne sont plus sur `main`. Ils sont intacts dans le tag Git
+`archive/pre-enterprise-cleanup` ([`ENTERPRISE_CHECKPOINT.md`](../ENTERPRISE_CHECKPOINT.md)). Les liens de
+ce dossier y renvoient, et les chemins cités sans lien (`scripts/build_large_dataset_review.py`,
+`data/processed/…`, `data/eval_meta/…`) s'y trouvent aussi.
+
+Sa revue, [`../large/LARGE_DATASET_REVIEW.md`](https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/docs/large/LARGE_DATASET_REVIEW.md), liste 9 axes à
 corriger. Chaque chiffre y est recalculé par `scripts/build_large_dataset_review.py`. Les trois axes
 principaux :
 - seulement 22 composants sur 78 sont mis en panne ;
@@ -28,8 +34,8 @@ principaux :
 
 Autres sources internes :
 - conception de la campagne LARGE :
-  [`../large/LARGE_PHASE4_DATASET_DESIGN.md`](../large/LARGE_PHASE4_DATASET_DESIGN.md) ;
-- évaluation finale : [`../graph_ai/P8_FINAL_REPORT.md`](../graph_ai/P8_FINAL_REPORT.md).
+  [`../large/LARGE_PHASE4_DATASET_DESIGN.md`](https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/docs/large/LARGE_PHASE4_DATASET_DESIGN.md) ;
+- évaluation finale : [`../graph_ai/P8_FINAL_REPORT.md`](https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/docs/graph_ai/P8_FINAL_REPORT.md).
 
 ## Réseau de référence : maquette Cisco v3
 
