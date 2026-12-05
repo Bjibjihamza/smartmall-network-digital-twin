@@ -122,7 +122,7 @@ sans root, passés sous Windows et dans la VM.
 
 ## Suite
 
-- Intégrer les transactions enregistrées dans les vues 2D et 3D (jalon suivant).
+- Fait : l'essai 1 se rejoue dans les vues 2D et 3D, hors ligne, avec ses preuves ([`viewer/enterprise/README.md`](../../viewer/enterprise/README.md), « Rejouer le paiement enregistré »).
 - Étendre l'essai aux trois autres caisses, puis aux autres usages de `HEALTHY_OPERATION.md`.
 - Ajouter DSW-2, le trunk et HSRP (ou VRRP), puis vérifier que l'essai reste sain quand on bascule sur le
   secours.

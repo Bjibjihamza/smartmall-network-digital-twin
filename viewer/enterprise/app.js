@@ -101,9 +101,17 @@
     const conn = I.connection(e.id).map((c) =>
       `<li class="c-${c.kind}"><span class="lk" data-goto="${c.link}">${esc(I.LINK_LABEL[c.kind])}</span> vers ${idLink(c.peer)}</li>`).join("");
     box.innerHTML = `<div class="kind">${esc(I.KIND_LABEL[e.kind])}</div><h2>${esc(e.label)}</h2><div class="eid">${esc(e.id)}</div>
-      ${e.id === PAY.POS ? `<div class="opact"><button class="opbtn" data-op="start">▶ Lancer un paiement test</button>
-        <small>Simulation illustrative du trajet prévu vers le service de paiement</small></div>` : ""}
+      ${e.id === PAY.POS ? opButtons() : ""}
       <table>${rows}</table><h3>Raccordement</h3><ul class="conn">${conn}</ul>${navButtons()}`;
+  }
+  function opButtons() {
+    const open = op.sim ? (op.rec ? "rec" : "sim") : "";
+    const tag = (m) => (open === m ? ` <em>· ouvert</em>` : "");
+    return `<div class="opact">
+      ${REC ? `<button class="opbtn rec ${open === "rec" ? "on" : ""}" data-op="rec">▶ Rejouer le paiement enregistré${tag("rec")}</button>
+        <small>Essai réel validé dans la VM le ${esc(REC.date)} (commit ${esc(REC.commit)}), preuves consultables à chaque étape</small>` : ""}
+      <button class="opbtn sim ${open === "sim" ? "on" : ""}" data-op="start">▶ Lancer un paiement test${tag("sim")}</button>
+        <small>Simulation illustrative du trajet prévu, référence fictive</small></div>`;
   }
   function navButtons() {
     return `<div class="navb"><button data-mode="3d" class="${st.mode === "3d" ? "on" : ""}">Où est-il ? (bâtiment)</button>` +
@@ -133,25 +141,40 @@
         <button class="tg ${st.functional ? "on" : ""}" data-tg="functional"><i class="sw-func"></i>Chemin principal prévu</button></div>`;
   }
 
-  // ---------------------------------------------------------------- operation: test payment from POS-A
-  // One shared state (event k, progress t) drives both views, so switching view keeps the same
-  // transaction at the same point. Events are simulated: no latency, no telemetry, no fault.
-  const op = { sim: null, k: 0, t: 0, playing: false, timer: null, last: 0, shownK: -1, shownPlay: null };
-  const OP_VIEW = [13, -10, 86, 14];                // building framing: POS-A to the simulated Internet
+  // ---------------------------------------------------------------- operation: payment from POS-A
+  // Two modes share one controller and one state (event k, progress t), so both views always show the
+  // same transaction at the same point:
+  //   "sim": "Lancer un paiement test", an illustrative simulation of the planned path (fictitious reference);
+  //   "rec": "Rejouer le paiement enregistré", trial 1 of commit 2471f77 replayed from its embedded evidence,
+  //          in four reading steps, each with its proof. Animation pace is a reading choice, never a timing.
+  const REC = window.SMRecordedPayment || null;
+  const op = { mode: "sim", sim: null, rec: null, k: 0, t: 0, playing: false, timer: null, last: 0,
+               pace: "pas", proof: -1, shownKey: "" };
+  const OP_VIEW = [7, -11, 86, 14];                  // building framing: POS-A to the simulated Internet
   const HOP_MS = 1400, DWELL_MS = 2600;
+  const PACES = { pas: { name: "Pas à pas", f: 1, stop: true }, lent: { name: "Lent", f: 1.8, stop: false }, normal: { name: "Continu", f: 1, stop: false } };
   const MILESTONES = [["start", "Demande créée"], ["aller", "Aller"], ["accept", "Acceptée par le service"], ["retour", "Retour"], ["confirm", "Confirmée à la caisse"]];
 
   function opState() { return op.sim ? PAY.stateAt(op.sim, op.k, op.t) : null; }
-  function startPayment() {
+  const recStep = () => (op.rec ? PAY.recordedStepOf(op.rec, op.k) : -1);
+  function startPayment() { openOp("sim"); }
+  function startRecorded() { if (REC) openOp("rec"); }
+  function openOp(mode) {
+    pause();
     st.parcours = null; st.sel = PAY.POS;
-    op.sim = PAY.build(PAY.newRef()); op.k = 0; op.t = 0;
+    op.mode = mode; op.proof = -1;
+    op.rec = mode === "rec" ? PAY.buildRecorded(REC) : null;
+    op.sim = mode === "rec" ? op.rec.sim : PAY.build(PAY.newRef());
+    op.k = 0; op.t = 0;
     if (st.mode !== "2d") M.zoomRect(OP_VIEW, true);
     render(); frame2d(); play();
   }
-  function stopPayment() { pause(); op.sim = null; render(); }
+  function stopPayment() { pause(); op.sim = null; op.rec = null; op.proof = -1; renderProof(); render(); }
   function play() {
     if (!op.sim) return;
-    if (op.k === op.sim.events.length - 1 && op.t >= 1) { op.k = 0; op.t = 0; }
+    const last = op.sim.events.length - 1;
+    if (op.k === last && op.t >= 1) { op.k = 0; op.t = 0; }
+    else if (op.t >= 1) { op.k++; op.t = 0; }      // resume after a pause at the end of an event or step
     op.playing = true; op.last = performance.now();
     clearInterval(op.timer); op.timer = setInterval(tick, 40);
     renderOpPanel(); renderOpViews();
@@ -159,33 +182,56 @@
   function pause() { op.playing = false; clearInterval(op.timer); op.timer = null; if (op.sim) { renderOpPanel(); renderOpViews(); } }
   function tick() {
     const now = performance.now(), dt = now - op.last; op.last = now;
-    const e = op.sim.events[op.k];
-    op.t += dt / (e.kind === "hop" ? HOP_MS : DWELL_MS);
+    const e = op.sim.events[op.k], pace = op.rec ? PACES[op.pace] : PACES.normal;
+    op.t += dt / ((e.kind === "hop" ? HOP_MS : DWELL_MS) * pace.f);
     if (op.t >= 1) {
-      if (op.k < op.sim.events.length - 1) { op.k++; op.t = 0; } else { op.t = 1; pause(); }
+      op.t = 1;
+      const endOfStep = op.rec && op.k === op.rec.steps[recStep()].to;
+      if (op.k === op.sim.events.length - 1 || (endOfStep && pace.stop)) pause();
+      else { op.k++; op.t = 0; }
     }
     renderOpPanel(); renderOpViews();
   }
-  // "Étape suivante": finish the current event, or if it is finished, show the next one finished.
+  // "Étape suivante": simulation, finish the current event or show the next one finished;
+  // recorded replay, show the current reading step finished, then the next one.
   function opNext() {
     pause();
-    if (op.t < 1) op.t = 1;
+    if (op.rec) {
+      const i = recStep(), s = op.rec.steps[i];
+      if (op.k < s.to || op.t < 1) { op.k = s.to; op.t = 1; }
+      else if (i < op.rec.steps.length - 1) { op.k = op.rec.steps[i + 1].to; op.t = 1; }
+    } else if (op.t < 1) op.t = 1;
     else if (op.k < op.sim.events.length - 1) { op.k++; op.t = 1; }
     renderOpPanel(); renderOpViews();
   }
+  function opGoStep(i) { pause(); op.k = op.rec.steps[i].to; op.t = 1; renderOpPanel(); renderOpViews(); }
   function opReplay() { op.k = 0; op.t = 0; play(); }
+  function setPace(p) { if (PACES[p]) { op.pace = p; op.shownKey = ""; renderOpPanel(); } }
 
   function renderOpViews() {
     const v = opState();
     M.renderOp(v); NET.renderOp(v);
     document.body.classList.toggle("operating", !!v);
+    document.body.classList.toggle("op-rec", !!v && !!op.rec);
+    $(".opbanner").innerHTML = op.rec
+      ? `Paiement enregistré · essai réel · commit ${esc(op.rec.rec.commit)}`
+      : "Simulation illustrative · trajet prévu";
   }
   function renderOpPanel() {
     const box = $("#op");
     const v = opState();
-    if (!v) { box.hidden = true; op.shownK = -1; return; }
-    if (op.shownK === op.k && op.shownPlay === op.playing && !box.hidden) return;   // rebuild only on change
-    op.shownK = op.k; op.shownPlay = op.playing; box.hidden = false;
+    if (!v) { box.hidden = true; op.shownKey = ""; return; }
+    const key = [op.mode, op.k, op.t >= 1, op.playing, op.pace].join("|");
+    if (key === op.shownKey && !box.hidden) return;                                // rebuild only on change
+    op.shownKey = key; box.hidden = false;
+    box.classList.toggle("rec", !!op.rec);
+    const finished = v.done && op.t >= 1;
+    const nav = `<div class="onav"><button data-op="toggle" ${finished ? "disabled" : ""}>${op.playing ? "⏸ Pause" : (finished ? "Terminé ✓" : "▶ Lecture")}</button>
+        <button data-op="next" ${finished ? "disabled" : ""}>Étape suivante ⏭</button>
+        <button data-op="replay">↺ Rejouer</button></div>`;
+    const stat = `<div class="ostat"><div class="pos ${v.pos}"><small>Caisse POS-A</small><b>${esc(v.posText)}</b></div>
+        <div class="srv ${v.srv}"><small>Service de paiement</small><b>${esc(v.srvText)}</b></div></div>`;
+    if (op.rec) { box.innerHTML = recPanel(v, nav); return; }   // statuses stay on the map callouts
     const ev = op.sim.events, e = v.event, n = ev.length;
     const phase = e.kind === "hop" ? e.dir : e.kind;
     const ms = MILESTONES.map(([id, name]) => {
@@ -195,22 +241,62 @@
     }).join("");
     box.innerHTML = `<div class="ohead"><b>Paiement test · POS-A</b>
         <button class="close" data-op="close" title="Terminer (Échap)">✕</button></div>
-      <div class="omention">Simulation illustrative · trajet prévu</div>
-      <div class="oref">Référence <code>${esc(op.sim.ref)}</code></div>
+      <div class="omention">Mode ouvert : simulation illustrative · trajet prévu</div>
+      <div class="oref">Référence fictive <code>${esc(op.sim.ref)}</code></div>
       <ol class="oms">${ms}</ol>
       <div class="ostep">Étape ${op.k + 1} / ${n} · ${esc(e.title)}</div>
-      <p class="otext">${esc(e.text)}</p>
-      <div class="ostat"><div class="pos ${v.pos}"><small>Caisse POS-A</small><b>${esc(v.posText)}</b></div>
-        <div class="srv ${v.srv}"><small>Service de paiement</small><b>${esc(v.srvText)}</b></div></div>
-      <div class="onav"><button data-op="toggle" ${v.done && op.t >= 1 ? "disabled" : ""}>${op.playing ? "⏸ Pause" : (v.done && op.t >= 1 ? "Terminé ✓" : "▶ Reprendre")}</button>
-        <button data-op="next" ${v.done && op.t >= 1 ? "disabled" : ""}>Étape suivante ⏭</button>
-        <button data-op="replay">↺ Rejouer</button></div>`;
+      <p class="otext">${esc(e.text)}</p>${stat}${nav}`;
   }
+  function recPanel(v, nav) {
+    const R = op.rec, i = recStep(), s = R.steps[i], e = v.event;
+    const dots = R.steps.map((q, j) => `<li class="${j === i ? "cur" : j < i ? "done" : ""}"><button data-rstep="${j}" title="${esc(q.title)}">${j + 1}</button><span>${esc(q.title)}</span></li>`).join("");
+    const now = e.kind === "hop" ? `Passage ${e.from} → ${e.to} · ${e.capture} observé` : esc(e.title);
+    const paces = Object.entries(PACES).map(([id, p]) => `<button data-pace="${id}" class="${op.pace === id ? "on" : ""}">${p.name}</button>`).join("");
+    return `<div class="ohead"><b>Paiement enregistré · POS-A</b>
+        <button class="close" data-op="close" title="Terminer (Échap)">✕</button></div>
+      <div class="omention">Mode ouvert : rejeu de l'essai réel enregistré</div>
+      <div class="oref">Réf. <code>${esc(R.rec.reference)}</code></div>
+      <ol class="rsteps">${dots}</ol>
+      <div class="ostep">Étape ${i + 1} / ${R.steps.length} · ${esc(s.title)}</div>
+      <p class="otext">${esc(s.text)}</p>
+      <div class="onow"><span>${now}</span>
+        <button class="proofbtn" data-proof="${i}">📄 Voir la preuve</button></div>
+      ${nav}
+      <div class="opace"><span>Rythme de lecture :</span>${paces}</div>
+      <p class="onote">Choix d'affichage, pas la durée réelle de l'essai. Passages observés aux 5 points de capture ;
+        l'acheminement dans chaque équipement est déduit.</p>`;
+  }
+
+  // Proof window: the excerpts of the evidence behind one reading step, embedded in recorded_payment.js.
+  function renderProof() {
+    const box = $("#proof");
+    if (!op.rec || op.proof < 0) { box.hidden = true; return; }
+    const R = op.rec, s = R.steps[op.proof];
+    const marks = [R.rec.reference, "vlan 31", R.privateSource, R.natSource, "seq " + R.seq, "Paiement confirmé", "acceptée", "to:198.51.100.2"];
+    const rx = new RegExp(marks.map((m) => m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "g");
+    const hl = (l) => esc(l).replace(rx, (m) => `<mark>${m}</mark>`);
+    const items = s.proofs.map((p) => `<section><h4>${esc(p.title)}</h4>
+        ${p.why ? `<p>${esc(p.why)}</p>` : ""}
+        <pre>${p.lines.map(hl).join("\n")}</pre>
+        <div class="pfile">Fichier : <code>${esc(p.file)}</code>${p.total ? ` · extrait, ${p.lines.length} ligne${p.lines.length > 1 ? "s" : ""} sur ${p.total}` : ""}</div></section>`).join("");
+    box.innerHTML = `<div class="pcard" role="dialog" aria-modal="true" aria-label="Preuve de l'étape ${op.proof + 1}">
+        <div class="phead"><b>Preuve · étape ${op.proof + 1} / ${R.steps.length} · ${esc(s.title)}</b>
+          <button class="close" data-proof-close title="Fermer (Échap)">✕</button></div>
+        <div class="pmeta">Essai 1 du ${esc(R.rec.date)}, VM ${esc(R.rec.vm)} · commit ${esc(R.rec.commit)} ·
+          extraits recopiés des preuves du dépôt, consultables hors ligne. Compte rendu : <code>${esc(R.rec.report)}</code></div>
+        <div class="pbody">${items}</div>
+        <div class="pnav"><button data-proof="${op.proof - 1}" ${op.proof === 0 ? "disabled" : ""}>◀ Preuve précédente</button>
+          <button data-proof="${op.proof + 1}" ${op.proof === R.steps.length - 1 ? "disabled" : ""}>Preuve suivante ▶</button></div></div>`;
+    box.hidden = false;
+    box.querySelector(".pbody").scrollTop = 0;
+  }
+  function openProof(i) { if (!op.rec) return; pause(); op.proof = Math.max(0, Math.min(op.rec.steps.length - 1, i)); renderProof(); }
+  function closeProof() { op.proof = -1; renderProof(); }
 
   // ---------------------------------------------------------------- actions
   function select(id, opts) {
     opts = opts || {};
-    if (op.sim && id !== PAY.POS) { pause(); op.sim = null; }
+    if (op.sim && id !== PAY.POS) stopPayment();
     st.sel = id;
     if (!opts.keepRoute) st.parcours = null;
     if (id && st.mode !== "2d" && opts.zoom !== false) {
@@ -231,7 +317,7 @@
   function e2node(id) { const e = I.get(id); return e && e.type === "link" ? e.a : id; }
 
   function startRoute(pid) {
-    if (op.sim) { pause(); op.sim = null; }
+    if (op.sim) stopPayment();
     st.parcours = pid; st.physical = true; st.functional = true;
     goStep(0, true);
   }
@@ -246,7 +332,7 @@
     frame2d();
   }
   function goGeneral() {
-    if (op.sim) { pause(); op.sim = null; }
+    if (op.sim) stopPayment();
     st.parcours = null; st.sel = null; st.zoom = "all";
     M.zoomTo("all", true); NET.reset(); render();
   }
@@ -313,17 +399,23 @@
   }
 
   function onClick(ev) {
+    if (ev.target.id === "proof") { closeProof(); return; }            // click on the backdrop
     const t = ev.target.closest("button, [data-goto], [data-step]");
     if (!t) return;
     if (t.dataset.op) {
       const a = t.dataset.op;
       if (a === "start") startPayment();
+      else if (a === "rec") startRecorded();
       else if (a === "close") stopPayment();
       else if (a === "toggle") op.playing ? pause() : play();
       else if (a === "next") opNext();
       else if (a === "replay") opReplay();
       return;
     }
+    if (t.dataset.pace) { setPace(t.dataset.pace); return; }
+    if (t.dataset.rstep) { opGoStep(Number(t.dataset.rstep)); return; }
+    if (t.dataset.proof) { openProof(Number(t.dataset.proof)); return; }
+    if (t.hasAttribute("data-proof-close")) { closeProof(); return; }
     if (t.dataset.goto) { ev.preventDefault(); select(t.dataset.goto); return; }
     if (t.dataset.mode) { setMode(t.dataset.mode); return; }
     if (t.dataset.zoom) { goZone(t.dataset.zoom); return; }
@@ -355,6 +447,7 @@
     });
     document.addEventListener("keydown", (ev) => {
       if (ev.target.tagName === "INPUT") return;
+      if (op.proof >= 0) { if (ev.key === "Escape") closeProof(); return; }
       if (op.sim && ev.key === " ") { ev.preventDefault(); op.playing ? pause() : play(); }
       else if (op.sim && ev.key === "ArrowRight") opNext();
       else if (ev.key === "Escape") goGeneral();
@@ -371,5 +464,5 @@
     render();
   }
   window.addEventListener("DOMContentLoaded", start);
-  window.SMApp = { st, op, select, startRoute, goStep, goGeneral, setMode, startPayment, stopPayment, play, pause, opNext, opReplay, opState };
+  window.SMApp = { st, op, select, startRoute, goStep, goGeneral, setMode, startPayment, startRecorded, stopPayment, play, pause, opNext, opReplay, opGoStep, setPace, openProof, closeProof, opState };
 })();

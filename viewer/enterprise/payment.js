@@ -66,7 +66,7 @@
     const srv = k >= acc ? "accepted" : "idle";
     const posRef = k >= conf ? ev[conf].msg.ref : sim.request.ref;
     let marker = null;
-    if (e.kind === "hop") marker = { dir: e.dir, from: e.from, to: e.to, t, ref: e.msg.ref, type: e.msg.type };
+    if (e.kind === "hop") marker = { dir: e.dir, from: e.from, to: e.to, t, ref: e.msg.ref, type: e.msg.type, note: e.note || null };
     else marker = { dir: e.kind === "start" ? "aller" : "retour", from: e.at, to: e.at, t: 1, ref: e.msg.ref, type: e.msg.type, still: true };
     const travelled = ev.slice(0, k + (e.kind === "hop" && t < 1 ? 0 : 1)).filter((x) => x.kind === "hop").map((x) => ({ dir: x.dir, link: x.link, from: x.from, to: x.to }));
     return { k, t, event: e, pos, posText: POS_STATUS[pos], posRef, srv, srvText: SRV_STATUS[srv],
@@ -139,9 +139,77 @@
     const lab = (m.type === "demande" ? "Demande " : "Réponse ") + m.ref + (m.dir === "aller" ? " →" : " ←");
     out += `<g class="opmark ${m.dir}" ${scr(x, y)}><circle r="11"/>` +
            (m.still ? "" : `<path d="M-4,-6 L6,0 L-4,6 Z" transform="rotate(${a.toFixed(1)})"/>`) + `</g>`;
-    out += pill(x, y, [{ t: lab, mono: true }], "msg " + m.dir, [0, -20, "middle"]);
+    out += pill(x, y, m.note ? [{ t: lab, mono: true }, { t: m.note, c: "obs" }] : [{ t: lab, mono: true }], "msg " + m.dir,
+                m.still && m.from === POS ? [0, 24, "middle"] : [0, -20, "middle"]);   // below the till, clear of its callout
     return out;
   }
 
-  return { POS, SERVICE, PATH, POS_STATUS, SRV_STATUS, newRef, build, stateAt, draw, along };
+  // ------------------------------------------------------------------ recorded payment (trial 1, commit 2471f77)
+  // Same 13 events as the simulation, but carrying what was observed at the five capture points of the
+  // trial, grouped in four reading steps; each step points to the evidence that shows it. `R` is the
+  // data embedded by scripts/build_recorded_payment.py (window.SMRecordedPayment).
+  const CAPTURE_OF = { "POS-A>SW-COM-N": "P1", "SW-COM-N>DSW-1": "P2", "DSW-1>R-EDGE": "P3", "R-EDGE>R-ISP": "P4", "R-ISP>SRV-EXTERNAL": "P5" };
+  const captureOf = (a, b) => CAPTURE_OF[a + ">" + b] || CAPTURE_OF[b + ">" + a];
+  const RX = { syn: /Flags \[S\],/, post: /POST \/paiement/, ok: /200 OK/ };
+
+  function buildRecorded(R) {
+    const sim = build(R.reference);
+    const C = R.captures, find = (p, rx) => C[p].lines.find((l) => rx.test(l));
+    const privSrc = /([\d.]+)\.(\d+) > /.exec(find("P1", RX.syn));          // 10.20.31.10, client port
+    const natSrc = /([\d.]+)\.(\d+) > /.exec(find("P4", RX.syn));           // 198.51.100.2, same port
+    const seq = /seq (\d+)/.exec(find("P1", RX.syn))[1];
+    const svc = R.service.entries[0], sent = R.till.entries[0], got = R.till.entries[1];
+    const hopNote = (from, to, dir) => {
+      const p = captureOf(from, to);
+      const lab = { P1: "sans étiquette VLAN", P2: "802.1Q · vlan 31" }[p] ||
+                  (p === "P3" ? (dir === "aller" ? "source " : "destination ") + privSrc[1]
+                              : (dir === "aller" ? "source " : "destination ") + natSrc[1]);
+      return `${p} observé · ${lab}`;
+    };
+    sim.events.forEach((e) => { if (e.kind === "hop") { e.capture = captureOf(e.from, e.to); e.note = hopNote(e.from, e.to, e.dir); } });
+
+    const json = (o) => JSON.stringify(o, null, 2).split("\n");
+    const capt = (p, rxs, why) => ({ title: `Capture ${p} · ${C[p].where}`, file: C[p].file, kind: "capture",
+      lines: rxs.map((rx) => find(p, rx)), total: C[p].lines.length, why });
+    const steps = [
+      { title: "La caisse envoie la requête", from: 0, to: 1,
+        text: `POS-A envoie POST /paiement avec son identifiant et la référence ${R.reference} (1,00 MAD, transaction de test). ` +
+              `Sur son câble d'accès, la capture P1 voit partir la connexion vers 203.0.113.10, sans étiquette VLAN.`,
+        proofs: [
+          { title: "Journal de la caisse POS-A · demande envoyée", file: R.till.file, kind: "log", lines: json(sent) },
+          capt("P1", [RX.syn, RX.post], "Ouverture de la connexion, puis la requête HTTP. Aucune étiquette VLAN sur le port d'accès."),
+        ] },
+      { title: "Le trunk montre le VLAN 31", from: 2, to: 2,
+        text: `Sur l'uplink SW-COM-N → DSW-1, la capture P2 montre les mêmes trames étiquetées 802.1Q « vlan 31 ». ` +
+              `Le numéro de séquence ${seq} est celui vu en P1 : c'est la même connexion.`,
+        proofs: [
+          capt("P2", [RX.syn, RX.post, RX.ok], "Aller et retour portent l'étiquette vlan 31 sur le trunk."),
+          capt("P1", [RX.syn], "Pour comparaison : la même ouverture en P1, sans étiquette."),
+        ] },
+      { title: "R-EDGE change l'adresse", from: 3, to: 4,
+        text: `Avant R-EDGE (P3), la source est encore ${privSrc[1]}. Après R-EDGE (P4), elle devient ${natSrc[1]}, ` +
+              `même port ${natSrc[2]}, même séquence. Le compteur de la règle NAT du VLAN 31 passe de 0 à 1.`,
+        proofs: [
+          capt("P3", [RX.syn, RX.post], "Côté intérieur : source privée."),
+          capt("P4", [RX.syn, RX.post], "Côté extérieur : source traduite, même port, même séquence."),
+          { title: `Compteur de la règle NAT de R-EDGE (${R.nat.tool}), avant puis après`, file: R.nat.file, kind: "capture",
+            lines: [R.nat.rule_before, R.nat.rule_after], why: "Règle des sources 10.20.31.0/28 (VLAN 31). Première colonne : paquets traduits, 0 avant l'essai, 1 après (l'ouverture de la connexion)." },
+          { title: "Suivi de connexion (conntrack) sur R-EDGE", file: R.nat.file, kind: "capture", lines: [R.nat.conntrack],
+            why: "Aller : source privée ; retour attendu vers l'adresse traduite." },
+        ] },
+      { title: "Le service accepte, la caisse confirme", from: 5, to: sim.events.length - 1,
+        text: `SRV-EXTERNAL journalise la requête reçue de ${svc.source} et répond « ${svc.reponse.resultat} » avec la même référence. ` +
+              `La réponse revient par le même chemin ; POS-A vérifie le résultat, la référence et la caisse : « ${got.etat} ».`,
+        proofs: [
+          { title: "Journal du service SRV-EXTERNAL · requête reçue et réponse", file: R.service.file, kind: "log", lines: json(svc) },
+          capt("P5", [RX.post, RX.ok], "Arrivée au service depuis l'adresse traduite, puis la réponse HTTP 200."),
+          capt("P1", [RX.ok], "La réponse revient sur le câble de la caisse, vers l'adresse privée."),
+          { title: "Journal de la caisse POS-A · réponse reçue et vérifiée", file: R.till.file, kind: "log", lines: json(got) },
+        ] },
+    ];
+    return { sim, steps, rec: R, seq, privateSource: privSrc[1], natSource: natSrc[1], port: natSrc[2] };
+  }
+  function recordedStepOf(rec, k) { return rec.steps.findIndex((s) => k >= s.from && k <= s.to); }
+
+  return { POS, SERVICE, PATH, POS_STATUS, SRV_STATUS, newRef, build, stateAt, draw, along, buildRecorded, recordedStepOf, captureOf };
 });

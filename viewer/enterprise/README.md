@@ -114,6 +114,66 @@ Le modèle, [`payment.js`](payment.js), est sans DOM et testé dans node :
 
 ![Paiement test : clic, aller, acceptation, confirmation](screens/10_paiement_test.webp)
 
+## Opération : rejouer le paiement enregistré
+
+La fiche de **POS-A** porte aussi le bouton « Rejouer le paiement enregistré ». Il rejoue l'essai 1 du
+premier essai de fonctionnement sain, validé dans la VM le 5 décembre 2026 (commit `2471f77`,
+[compte rendu](../../docs/enterprise_study/HEALTHY_OPERATION_TRIAL_POS_A.md)), avec sa vraie référence
+`TX-POSA-20261205T171406-F73AF2`.
+
+**Quel mode est ouvert :**
+- les deux boutons restent sur la fiche, et celui du mode ouvert est marqué « · ouvert » ;
+- en tête du panneau, « Mode ouvert : rejeu de l'essai réel enregistré » (bleu-vert) ou « Mode ouvert :
+  simulation illustrative · trajet prévu » (orange) ;
+- au-dessus des vues, le bandeau « Paiement enregistré · essai réel · commit 2471f77 » ou « Simulation
+  illustrative · trajet prévu ».
+
+**Quatre étapes**, chacune avec sa preuve (bouton « Voir la preuve ») :
+
+| Étape | Ce que montre le rejeu | Preuve ouverte |
+|---|---|---|
+| 1. La caisse envoie la requête | POS-A envoie `POST /paiement` avec son identifiant et la référence | journal de la caisse (`demande_envoyee`) ; capture P1, sans étiquette VLAN |
+| 2. Le trunk montre le VLAN 31 | les mêmes trames sur l'uplink SW-COM-N → DSW-1, étiquetées `vlan 31` | capture P2 (aller et retour) ; P1 pour comparaison, même numéro de séquence |
+| 3. R-EDGE change l'adresse | source 10.20.31.10 avant R-EDGE, 198.51.100.2 après, même port | captures P3 et P4 ; compteur de la règle NAT de 0 à 1 ; entrée `conntrack` |
+| 4. Le service accepte, la caisse confirme | le service journalise la source 198.51.100.2 et répond « acceptée » ; POS-A confirme avec la même référence | journal du service ; capture P5 ; réponse en P1 ; journal de la caisse (`reponse_recue`, vérifications) |
+
+Sur la carte, l'étiquette du message indique pendant chaque passage le point de capture qui l'a observé :
+« P2 observé · 802.1Q · vlan 31 », « P3 observé · source 10.20.31.10 », « P4 observé · source
+198.51.100.2 », etc.
+
+**Rythme de lecture :** « Pas à pas » (arrêt à la fin de chaque étape, par défaut), « Lent » ou
+« Continu ». C'est un choix d'affichage : l'animation ne reproduit pas la durée réelle de l'essai, et
+aucune latence n'est revendiquée. Le panneau rappelle aussi ce qui est observé (les cinq points de
+capture) et ce qui est déduit (l'acheminement à l'intérieur de chaque équipement).
+
+**Hors ligne :** les extraits de preuve sont recopiés dans [`recorded_payment.js`](recorded_payment.js),
+généré par [`scripts/build_recorded_payment.py`](../../scripts/build_recorded_payment.py) depuis
+`data/validation/enterprise_payment_trial/20261205T171406Z/trial1/`. Le rejeu n'a donc besoin ni de la VM
+ni d'un serveur : il fonctionne en ouvrant `index.html` directement. Les lignes de capture sont seulement
+raccourcies (fenêtre TCP et options retirées).
+
+```powershell
+python scripts/build_recorded_payment.py --check
+```
+
+**Vérifications :**
+- [`tests/test_recorded_payment_viewer.py`](../../tests/test_recorded_payment_viewer.py) : fichier embarqué à
+  jour ; même référence côté caisse et côté service ; `vlan 31` en P2 et aucune étiquette en P1 ; source
+  privée en P3, traduite en P4 et P5 ; même numéro de séquence aux cinq points ; extraits identiques aux
+  fichiers de l'essai ; aucune donnée privée ;
+- [`tests/js/enterprise_payment.test.js`](../../tests/js/enterprise_payment.test.js) : regroupement des 13
+  événements en 4 étapes, preuves de chaque étape, notes de carte ;
+- dans le navigateur, à 1280 × 720 : à cinq instants du rejeu en pause, mêmes messages, mêmes états et
+  même nombre de tracés dans les deux vues ;
+- hors ligne : la capture ci-dessous a été enregistrée depuis `file://`, réseau coupé, sans serveur ni
+  VM, avec de vrais clics (bouton, « Voir la preuve », fermeture, « Lecture ») et sans erreur.
+
+![Rejeu du paiement enregistré : quatre étapes et leurs preuves, hors ligne à 1280 × 720](screens/11_paiement_enregistre.webp)
+
+| Étape 3 : changement d'adresse sur R-EDGE | Étape 4 : confirmation | Preuve de l'étape 2 |
+|---|---|---|
+| ![](screens/11_paiement_enregistre_nat.png) | ![](screens/12_paiement_enregistre_confirme.png) | ![](screens/13_preuve_vlan31.png) |
+
 ## Fidélité au périmètre (vérifiée par les tests)
 
 [`tests/js/enterprise_inventory.test.js`](../../tests/js/enterprise_inventory.test.js) vérifie :
@@ -153,7 +213,8 @@ sont nommés par rôle : `ACC-<hôte>`, `UP1-<switch>` et `UP2-<switch>`, `TRUNK
 | [`mall3d.js`](mall3d.js) | Vue 3D isométrique en SVG : bâtiment, mobilier, équipements, câbles, zoom |
 | [`net2d.js`](net2d.js) | Vue réseau 2D en couches |
 | [`app.js`](app.js) | État partagé, fiche, parcours, opération de paiement, URL, clavier |
-| [`payment.js`](payment.js) | Paiement test : événements, états de la caisse et du service, dessin commun aux deux vues |
+| [`payment.js`](payment.js) | Paiement test et rejeu enregistré : événements, étapes de lecture et preuves, états de la caisse et du service, dessin commun aux deux vues |
+| [`recorded_payment.js`](recorded_payment.js) | Extraits des preuves de l'essai 1 (commit `2471f77`), générés, pour le rejeu hors ligne |
 | [`index.html`](index.html), [`style.css`](style.css) | Page et styles, lisibles au projecteur |
 | [`screens/`](screens/) | Captures en 1920×1080 et 1280×720, et comparaisons avant / après dans [`screens/avant_apres/`](screens/avant_apres/) |
 
