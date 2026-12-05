@@ -174,6 +174,63 @@ python scripts/build_recorded_payment.py --check
 |---|---|---|
 | ![](screens/11_paiement_enregistre_nat.png) | ![](screens/12_paiement_enregistre_confirme.png) | ![](screens/13_preuve_vlan31.png) |
 
+## Opération : rejouer l'essai caméra enregistré
+
+La fiche de **CAM-ENTREE** porte le bouton « Rejouer l'essai caméra enregistré ». Il rejoue l'essai 1 du
+premier essai de fonctionnement normal de la caméra d'entrée, validé dans la VM le 5 décembre 2026
+(commit `67fe39d`, [compte rendu](../../docs/enterprise_study/HEALTHY_OPERATION_TRIAL_CAM_ENTREE.md)) :
+l'image 008 sur 8, dernière de la série. Même contrôleur, mêmes rythmes de lecture et même fenêtre de
+preuve que le paiement enregistré ; le bandeau indique « Essai caméra enregistré · essai réel · commit
+67fe39d ».
+
+**Cinq étapes**, chacune avec sa preuve :
+
+| Étape | Ce que montre le rejeu | Preuve ouverte |
+|---|---|---|
+| 1. La caméra envoie l'image 008 | CAM-ENTREE → SW-SEC → DSW-1 → SW-SRV → NVR, dans le VLAN 80 : sans étiquette en P1 et P5, `vlan 80` en P3 et P4 ; source MAC de la caméra et TTL 64 jusqu'au NVR, donc commutée | journal de la caméra (`image_produite`) ; captures P1, P3, P4, P5 |
+| 2. Le NVR l'enregistre et accuse réception | `CAM-ENTREE/000008.png`, 3 ms après la production ; réponse `201 Created` ; accusé comparé par la caméra | journal du NVR (`image_enregistree`) ; réponse en P5 et P1 ; journal de la caméra (`image_envoyee`, `accuse_conforme`) |
+| 3. PC-SEC demande l'image via DSW-1 | `GET /cameras/CAM-ENTREE/latest` : `vlan 81` et TTL 64 avant DSW-1 (P3), `vlan 80`, source MAC de l'interface VLAN 80 de DSW-1 et TTL 63 après (P4) | journal de PC-SEC ; captures P2, P3, P4, P5 |
+| 4. Le NVR renvoie l'image 008 | `200 OK` et les 471 octets du PNG, `vlan 80` puis `vlan 81` après DSW-1 | journal du NVR (`consultation`) ; captures P5, P4, P3, P2 |
+| 5. PC-SEC vérifie l'image reçue | le PNG réellement reçu, son âge à la consultation (1,098 s, seuil de l'essai 5 s) et ses empreintes | l'image et son texte PNG ; tableau des SHA-256 ; journal de PC-SEC (`image_consultee`) |
+
+Sur la carte, trois étiquettes suivent l'état de la caméra, du NVR et de PC-SEC ; l'étiquette du message
+donne le point de capture et ce qu'il a vu, par exemple « P4 observé · 802.1Q vlan 80 · ttl 63 ». Les
+tracés de l'enregistrement pâlissent pendant la consultation. En vue côte à côte, les trois états sont
+regroupés en bas à gauche de la vue 3D.
+
+**Vérification de l'image :** les trois copies de l'image 008 (caméra, NVR, PC-SEC) sont embarquées octet
+pour octet. La visionneuse recalcule leur SHA-256 (implémentation JavaScript, testée contre `crypto` de
+node) et les compare aux empreintes journalisées par la caméra, l'index du NVR et PC-SEC. L'âge est
+recalculé depuis les heures de production et de consultation, sur l'horloge commune de la VM.
+
+**Hors ligne :** [`recorded_camera.js`](recorded_camera.js) est généré par
+[`scripts/build_recorded_camera.py`](../../scripts/build_recorded_camera.py) depuis
+`data/validation/enterprise_camera_trial/20261205T181326Z/trial1/`. Les lignes de capture réunissent les deux
+lignes de `tcpdump -v` d'un paquet (heure, MAC, VLAN, TTL, puis adresses et drapeaux TCP), sans somme de
+contrôle, fenêtre ni options.
+
+```powershell
+python scripts/build_recorded_camera.py --check
+```
+
+**Vérifications :**
+- [`tests/test_recorded_camera_viewer.py`](../../tests/test_recorded_camera_viewer.py) : fichier embarqué à
+  jour ; trois copies identiques aux fichiers et de même SHA-256 que les journaux ; âge et seuil ; VLAN 80
+  et TTL 64 à l'enregistrement ; VLAN 81 puis 80 et TTL 63 à la consultation ; même connexion à chaque
+  point ; extraits identiques aux fichiers de l'essai ; aucune donnée privée ;
+- [`tests/js/enterprise_camera.test.js`](../../tests/js/enterprise_camera.test.js) : SHA-256, ordre des 22
+  événements, notes de carte, 5 étapes et leurs preuves, résultat final, altération d'un octet détectée ;
+- dans le navigateur, à 1280 × 720, en vues 3D, 2D et côte à côte : à la fin de chaque étape et à quatre
+  instants en cours de passage, mêmes messages, mêmes états et même nombre de tracés dans les deux vues ;
+- hors ligne : la capture ci-dessous a été enregistrée depuis `file://`, réseau coupé, sans serveur ni
+  VM, avec de vrais clics et sans erreur.
+
+![Rejeu de l'essai caméra enregistré : cinq étapes et leurs preuves, hors ligne à 1280 × 720](screens/14_camera_enregistree.webp)
+
+| Étape 3 : consultation routée par DSW-1 | Étape 5 : image reçue et vérifiée | Preuve de l'étape 5 |
+|---|---|---|
+| ![](screens/14_camera_enregistree_routage.png) | ![](screens/15_camera_image_recue.png) | ![](screens/16_preuve_empreintes.png) |
+
 ## Fidélité au périmètre (vérifiée par les tests)
 
 [`tests/js/enterprise_inventory.test.js`](../../tests/js/enterprise_inventory.test.js) vérifie :
@@ -215,6 +272,8 @@ sont nommés par rôle : `ACC-<hôte>`, `UP1-<switch>` et `UP2-<switch>`, `TRUNK
 | [`app.js`](app.js) | État partagé, fiche, parcours, opération de paiement, URL, clavier |
 | [`payment.js`](payment.js) | Paiement test et rejeu enregistré : événements, étapes de lecture et preuves, états de la caisse et du service, dessin commun aux deux vues |
 | [`recorded_payment.js`](recorded_payment.js) | Extraits des preuves de l'essai 1 (commit `2471f77`), générés, pour le rejeu hors ligne |
+| [`camera.js`](camera.js) | Rejeu de l'essai caméra : événements, étapes de lecture et preuves, états de la caméra, du NVR et de PC-SEC, SHA-256 des copies |
+| [`recorded_camera.js`](recorded_camera.js) | Extraits des preuves et copies de l'image 008 de l'essai caméra 1 (commit `67fe39d`), générés, pour le rejeu hors ligne |
 | [`index.html`](index.html), [`style.css`](style.css) | Page et styles, lisibles au projecteur |
 | [`screens/`](screens/) | Captures en 1920×1080 et 1280×720, et comparaisons avant / après dans [`screens/avant_apres/`](screens/avant_apres/) |
 

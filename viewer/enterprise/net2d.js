@@ -190,7 +190,14 @@
       const r = this.svg.getBoundingClientRect(), s = this.vb[2] / (r.width || 1600);
       G.callout["POS-A"] = [pos["POS-A"].w / 2 / s + 10, 0, "start"];
       G.callout["SRV-EXTERNAL"] = [-pos["SRV-EXTERNAL"].w / 2 / s - 10, 0, "end"];
-      this.opLayer.innerHTML = window.SMPayment.draw(v, G, s);
+      // Camera replay: PC-SEC and CAM-ENTREE are stacked under SW-SEC, so their callouts go left, one up, one down.
+      if (pos["NVR"]) {
+        G.statuses = document.body.dataset.mode !== "duo";            // side by side: device statuses stay on the 3D pane
+        G.callout["NVR"] = [-pos["NVR"].w / 2 / s - 10, 0, "end"];
+        G.callout["PC-SEC"] = [-pos["PC-SEC"].w / 2 / s - 10, -26, "end"];
+        G.callout["CAM-ENTREE"] = [-pos["CAM-ENTREE"].w / 2 / s - 10, 26, "end"];
+      }
+      this.opLayer.innerHTML = (v.drawWith || window.SMPayment.draw)(v, G, s);
     },
     render(h) {
       for (const g of this.svg.querySelectorAll(".node")) {

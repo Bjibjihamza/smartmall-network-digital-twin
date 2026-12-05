@@ -144,7 +144,7 @@ root, passés sous Windows et dans la VM.
 
 ## Suite
 
-- Rejouer cet essai dans l'interface, comme le paiement de POS-A.
+- Fait : l'essai 1 se rejoue dans les vues 2D et 3D, hors ligne, avec ses preuves, le PNG reçu, son âge et les empreintes recalculées ([`viewer/enterprise/README.md`](../../viewer/enterprise/README.md), « Rejouer l'essai caméra enregistré »).
 - Étendre l'essai à CAM-PARKING et CAM-GALERIE, avec un journal par caméra : cela distingue une caméra
   muette d'une vidéo coupée.
 - Remplacer la série d'images par un flux continu au débit qui sera fixé par T-08. Mesurer alors les

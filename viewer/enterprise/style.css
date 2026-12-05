@@ -288,7 +288,7 @@ body.op-rec .opbanner { background: #e3fafc; border-color: #0b7285; color: #0b55
 #op.rec .omention { color: #0b5563; background: #c5f6fa; }
 #op.rec .ostep { color: #0b5563; }
 #op.rec .onav button:first-child { background: #0b7285; border-color: #0b7285; }
-#op .rsteps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; list-style: none; padding: 0; margin: 8px 0 6px; }
+#op .rsteps { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; list-style: none; padding: 0; margin: 8px 0 6px; }
 #op .rsteps li { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; font-size: 11.5px; font-weight: 600;
                  line-height: 1.15; color: var(--muted); }
 #op .rsteps button { width: 30px; height: 30px; padding: 0; border-radius: 50%; font-weight: 800; font-size: 14px; }
@@ -328,3 +328,33 @@ body.op-rec .opbanner { background: #e3fafc; border-color: #0b7285; color: #0b55
 body.operating .opbanner { left: auto; right: 14px; transform: none; }
 body.operating[data-mode="duo"] .p2d .cap { display: none; }
 @media (max-width: 1500px) { .opbanner { font-size: 15px; padding: 3px 12px; } }
+
+/* ---------------------------------------------------------------- recorded camera trial (commit 67fe39d) */
+.optrail.past { opacity: .28; }
+.oppill.cdev.idle text.big { fill: #868e96; }
+.oppill.cdev.waiting rect { stroke: #f59f00; fill: #fff9db; } .oppill.cdev.waiting text.big { fill: #a35f00; }
+.oppill.cdev.done rect { stroke: #2f9e44; fill: #ebfbee; stroke-width: 3; } .oppill.cdev.done text.big { fill: #2b8a3e; }
+#op .orecv { margin: 4px 0 8px; padding: 8px 10px; border: 2px solid #2f9e44; border-radius: 10px; background: #fff; }
+#op .orecv.ko { border-color: #e03131; }
+#op .orecv figure { margin: 0; display: flex; gap: 10px; align-items: center; }
+#op .orecv img { width: 168px; height: auto; image-rendering: pixelated; border: 1px solid #adb5bd; border-radius: 4px; flex: none; }
+#op .orecv figcaption { font-size: 12.5px; line-height: 1.3; color: var(--muted); font-weight: 600; }
+#op .oage { margin-top: 6px; display: flex; flex-direction: column; }
+#op .oage b { font-size: 16px; color: #2b8a3e; }
+#op .oage span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+#op .osha { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 13px; }
+#op .osha caption { text-align: left; font-size: 12px; font-weight: 700; color: var(--muted); }
+#op .osha th { text-align: left; font-weight: 700; padding: 1px 6px 1px 0; }
+#op .osha code { font: 700 12.5px Consolas, "Cascadia Mono", monospace; }
+#op .osha td.ok, #proof td.ok { color: #2b8a3e; font-weight: 800; } #op .osha td.ko, #proof td.ko { color: #e03131; font-weight: 800; }
+#op .overdict { margin-top: 4px; font-weight: 800; color: #2b8a3e; font-size: 14px; }
+#op .orecv.ko .overdict { color: #e03131; }
+#proof .ppng { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+#proof .ppng img { width: 336px; image-rendering: pixelated; border: 1px solid #adb5bd; border-radius: 4px; }
+#proof .ppng table, #proof .phash { border-collapse: collapse; font-size: 14px; }
+#proof .ppng th, #proof .phash th { text-align: left; padding: 3px 10px 3px 0; vertical-align: top; }
+#proof .ppng td, #proof .phash td { padding: 3px 8px 3px 0; }
+#proof .phash th small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+#proof .phash code { font: 13px Consolas, "Cascadia Mono", monospace; overflow-wrap: anywhere; }
+.oppill.cdev.legend text { font-size: 13.5px; font-weight: 700; }
+.oppill.cdev.legend text.st-idle { fill: #868e96; } .oppill.cdev.legend text.st-waiting { fill: #a35f00; } .oppill.cdev.legend text.st-done { fill: #2b8a3e; }

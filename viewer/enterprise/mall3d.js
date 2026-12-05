@@ -681,10 +681,13 @@
       const G = {
         hop: (a, b, dir) => route(I.get(a), I.get(b), dir === "aller" ? 1.3 : 1.9),
         anchor: (id) => { const t = topOf(I.get(id)); return P(t[0], t[1], t[2]); },
-        callout: { "POS-A": [0, -34, "middle"], "SRV-EXTERNAL": [40, 30, "end"] },
+        callout: { "POS-A": [0, -34, "middle"], "SRV-EXTERNAL": [40, 30, "end"],
+                   "CAM-ENTREE": [0, 30, "middle"], "NVR": [0, 34, "middle"], "PC-SEC": [-40, -62, "start"] },
       };
       const r = this.svg.getBoundingClientRect();
-      this.opLayer.innerHTML = window.SMPayment.draw(v, G, this.vb[2] / (r.width || 1600));
+      // Narrow pane (side by side): the camera replay groups its device statuses in the bottom-left corner.
+      if (document.body.dataset.mode === "duo") { const k = this.vb[2] / (r.width || 1600); G.legend = [this.vb[0] + 12 * k, this.vb[1] + this.vb[3] - 40 * k]; }
+      this.opLayer.innerHTML = (v.drawWith || window.SMPayment.draw)(v, G, this.vb[2] / (r.width || 1600));
     },
     viewForArea(areaId) {
       const map = { admin: "admin", shopA: "nord", closetN: "nord", atriumN: "nord", shopC: "nord", ops: "serveurs", srvroom: "serveurs",

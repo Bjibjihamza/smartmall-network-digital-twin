@@ -211,5 +211,6 @@
   }
   function recordedStepOf(rec, k) { return rec.steps.findIndex((s) => k >= s.from && k <= s.to); }
 
-  return { POS, SERVICE, PATH, POS_STATUS, SRV_STATUS, newRef, build, stateAt, draw, along, buildRecorded, recordedStepOf, captureOf };
+  return { POS, SERVICE, PATH, POS_STATUS, SRV_STATUS, newRef, build, stateAt, draw, along, buildRecorded, recordedStepOf, captureOf,
+           helpers: { esc, pts, ease, scr, along, chevrons, pill } };   // shared with camera.js (same look, same scale rules)
 });
