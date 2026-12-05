@@ -1,0 +1,11 @@
+{"horodatage": "2026-12-05T21:42:27.061+00:00", "evenement": "phase_debut", "cas": 1, "titre": "Badge autorisé, réseau indisponible"}
+{"horodatage": "2026-12-05T21:42:27.574+00:00", "evenement": "reseau_coupe", "cas": 1, "etats": [{"interface": "d1-diot", "operstate": "DOWN", "flags": ["BROADCAST", "MULTICAST"]}, {"interface": "siot-up1", "operstate": "LOWERLAYERDOWN", "flags": ["NO-CARRIER", "BROADCAST", "MULTICAST", "UP", "M-DOWN"]}]}
+{"horodatage": "2026-12-05T21:42:30.822+00:00", "evenement": "badge_presente", "cas": 1, "badge": "BADGE-0042"}
+{"horodatage": "2026-12-05T21:42:39.920+00:00", "evenement": "retablissement_demande", "cas": 1}
+{"horodatage": "2026-12-05T21:42:39.933+00:00", "evenement": "reseau_retabli", "cas": 1, "etats": [{"interface": "d1-diot", "operstate": "UP", "flags": ["BROADCAST", "MULTICAST", "UP", "LOWER_UP"]}, {"interface": "siot-up1", "operstate": "UP", "flags": ["BROADCAST", "MULTICAST", "UP", "LOWER_UP"]}]}
+{"horodatage": "2026-12-05T21:42:40.234+00:00", "evenement": "phase_fin", "cas": 1}
+{"horodatage": "2026-12-05T21:42:44.234+00:00", "evenement": "phase_debut", "cas": 2, "titre": "Badge refusé, barrière fermée"}
+{"horodatage": "2026-12-05T21:42:44.535+00:00", "evenement": "badge_presente", "cas": 2, "badge": "BADGE-9999"}
+{"horodatage": "2026-12-05T21:42:47.836+00:00", "evenement": "phase_fin", "cas": 2}
+{"horodatage": "2026-12-05T21:42:48.336+00:00", "evenement": "phase_debut", "cas": 3, "titre": "Commande distante, réseau disponible"}
+{"horodatage": "2026-12-05T21:42:54.962+00:00", "evenement": "phase_fin", "cas": 3}

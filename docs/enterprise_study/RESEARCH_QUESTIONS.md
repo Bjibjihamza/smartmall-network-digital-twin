@@ -38,7 +38,7 @@ les hypothèses qui doivent être vérifiées.
 | Q-21 | L'enregistreur vidéo doit-il être central (salle serveurs) ou local (switch de sécurité), et avec quel débit par caméra ? | idem E-04 | en partie tranchée : enregistrement central retenu par [D-005](DECISIONS.md) ; débit par caméra ouvert (T-08) |
 | Q-22 | Quelle transaction de test prouve qu'une caisse fonctionne ? (protocole, serveur DNS des caisses, délai maximal, fréquence) | [`HEALTHY_OPERATION.md`](HEALTHY_OPERATION.md) O-01 | ouverte |
 | Q-23 | Quel âge maximal pour qu'une image soit « récente », à la réception par le NVR et à la consultation depuis PC-SEC ? | idem O-02, avec T-08 | ouverte ; seuil de 5 s pris pour le seul essai CAM-ENTREE ([`HEALTHY_OPERATION_TRIAL_CAM_ENTREE.md`](HEALTHY_OPERATION_TRIAL_CAM_ENTREE.md)) |
-| Q-24 | Quels échanges entre PC-SEC et IOT-GW : commande, acquittement, confirmation par le capteur, période du retour de position, délais ? | idem O-03, HC-12 | ouverte |
+| Q-24 | Quels échanges entre PC-SEC et IOT-GW : commande, acquittement, confirmation par le capteur, période du retour de position, délais ? | idem O-03, HC-12 | ouverte ; une forme a été essayée (commande TCP, accusé puis position sur la même connexion, retour toutes les 2 s) dans [`HEALTHY_OPERATION_TRIAL_PARKING.md`](HEALTHY_OPERATION_TRIAL_PARKING.md) |
 | Q-25 | Les preuves applicatives du fonctionnement normal restent-elles des contrôles d'acceptation, ou deviennent-elles des observations du dataset ? | idem O-05, avec Q-04 | ouverte |
 
 ## Hypothèses à vérifier

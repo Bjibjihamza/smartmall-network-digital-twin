@@ -115,6 +115,13 @@ le réseau.
 **Contrôle croisé :** si le badge ouvre la barrière alors que la commande distante échoue, le
 contrôleur et la barrière fonctionnent ; le problème est sur le chemin réseau ou sur PC-SEC.
 
+**Premier essai :** réalisé dans la VM, avec le lecteur, la barrière et le capteur simulés comme objets
+locaux du contrôleur IOT-GW. Les deux essais ont réussi : badge autorisé ouvrant la barrière réseau
+coupé, PC-SEC ne joignant pas IOT-GW pendant la coupure ; badge refusé sans ouverture ; commande
+distante acquittée puis confirmée par le capteur, sous le même numéro et dans cet ordre, routée par
+DSW-1 ; retour périodique toutes les 2 s, position connue de 1,4 s avant la commande. Voir
+[`HEALTHY_OPERATION_TRIAL_PARKING.md`](HEALTHY_OPERATION_TRIAL_PARKING.md).
+
 ## 4. Wi-Fi visiteurs et Wi-Fi personnel
 
 **Représentation :** l'émulateur n'a pas de radio. Les bornes et les clients sont représentés en

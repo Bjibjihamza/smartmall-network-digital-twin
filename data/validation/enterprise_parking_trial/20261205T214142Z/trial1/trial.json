@@ -1,0 +1,198 @@
+{
+  "periode_s": 2.0,
+  "course_s": 1.0,
+  "maintien_ouverte_s": 2.0,
+  "seuil_position_a_jour_s": 2.5,
+  "badges": {
+    "autorise": "BADGE-0042",
+    "inconnu": "BADGE-9999"
+  },
+  "coupure": "d1-diot down (UP1-SW-IOT, côté DSW-1)",
+  "started_utc": "2026-12-05T21:41:42+00:00",
+  "preflight": {
+    "tools": {
+      "ip": "/usr/sbin/ip",
+      "ovs-vsctl": "/usr/bin/ovs-vsctl",
+      "tcpdump": "/usr/bin/tcpdump",
+      "python3": "/usr/bin/python3",
+      "ss": "/usr/bin/ss",
+      "ping": "/usr/bin/ping"
+    },
+    "euid": 0,
+    "ovs": true,
+    "ovs_pid": "1771",
+    "kernel": "7.0.0-44-generic",
+    "missing": [],
+    "ok": true
+  },
+  "clean_before": {
+    "netns": [],
+    "bridges": [],
+    "links": [],
+    "processes": []
+  },
+  "ovs_show": "1a7f3545-f738-4e3d-8764-b771671dfcfe\n    Bridge smp-swsec\n        fail_mode: standalone\n        Port ssec-p2\n            tag: 81\n            Interface ssec-p2\n        Port smp-swsec\n            Interface smp-swsec\n                type: internal\n        Port ssec-up1\n            tag: 999\n            trunks: [80, 81, 999]\n            Interface ssec-up1\n    Bridge smp-dsw1\n        fail_mode: standalone\n        Port d1-diot\n            tag: 999\n            trunks: [70, 999]\n            Interface d1-diot\n        Port d1-svi81b\n            tag: 81\n            Interface d1-svi81b\n        Port smp-dsw1\n            Interface smp-dsw1\n                type: internal\n        Port d1-dsec\n            tag: 999\n            trunks: [80, 81, 999]\n            Interface d1-dsec\n        Port d1-svi70b\n            tag: 70\n            Interface d1-svi70b\n    Bridge smp-swiot\n        fail_mode: standalone\n        Port siot-up1\n            tag: 999\n            trunks: [70, 999]\n            Interface siot-up1\n        Port siot-p1\n            tag: 70\n            Interface siot-p1\n        Port smp-swiot\n            Interface smp-swiot\n                type: internal\n    ovs_version: \"3.7.1\"\n",
+  "cas1_ouverte": true,
+  "cas1_refermee": true,
+  "commande_exit": 0,
+  "cas3_refermee": true,
+  "clean_after": {
+    "netns": [],
+    "bridges": [],
+    "links": [],
+    "processes": []
+  },
+  "ovs_pid_after": "1771",
+  "finished_utc": "2026-12-05T21:42:18+00:00",
+  "result": {
+    "ok": true,
+    "cases": {
+      "cas_1_badge_autorise_reseau_coupe": {
+        "reseau_coupe_pendant_le_badge": true,
+        "badge_accepte_localement": true,
+        "ordre_local_d_ouverture": true,
+        "capteur_confirme_ouverte": true,
+        "barriere_refermee": true,
+        "pc_sec_ne_joint_pas_iot_gw": true,
+        "aucun_paquet_de_pc_sec_au_dela_de_dsw1": true,
+        "aucun_paquet_d_iot_gw_vers_le_reseau_sec": true,
+        "uplink_sw_iot_muet_pendant_la_coupure": true,
+        "aucun_echange_lie_au_badge": true
+      },
+      "cas_2_badge_refuse": {
+        "barriere_fermee_au_depart": true,
+        "badge_refuse": true,
+        "aucun_ordre_barriere": true,
+        "capteur_reste_fermee": true
+      },
+      "cas_3_commande_distante": {
+        "commande_recue_par_iot_gw": true,
+        "accuse_puis_position_sur_pc_sec": true,
+        "meme_numero_de_commande": true,
+        "position_issue_du_capteur": true,
+        "ordre_cote_iot_gw": true,
+        "verification_pc_sec": true,
+        "accuse_avant_position_aux_4_points": true,
+        "meme_connexion_aux_4_points": true,
+        "commande_routee_81_vers_70": true,
+        "position_routee_70_vers_81": true,
+        "acces_non_etiquetes": true
+      },
+      "retour_periodique": {
+        "recue_hors_coupure": true,
+        "aucune_reception_pendant_la_coupure": true,
+        "position_connue_a_jour_avant_la_commande": true,
+        "position_connue_perimee_en_fin_de_coupure": true,
+        "position_connue_a_jour_en_fin_d_essai": true,
+        "transport_routee_70_vers_81": true
+      }
+    },
+    "passages": [
+      {
+        "passage": "PC-SEC → SW-SEC",
+        "point": "P1",
+        "vlan_attendu": null,
+        "commande": true,
+        "accuse_et_position": true,
+        "paquets": 12
+      },
+      {
+        "passage": "SW-SEC → DSW-1",
+        "point": "P2",
+        "vlan_attendu": 81,
+        "commande": true,
+        "accuse_et_position": true,
+        "paquets": 12
+      },
+      {
+        "passage": "DSW-1 → SW-IOT",
+        "point": "P3",
+        "vlan_attendu": 70,
+        "commande": true,
+        "accuse_et_position": true,
+        "paquets": 12
+      },
+      {
+        "passage": "SW-IOT → IOT-GW",
+        "point": "P4",
+        "vlan_attendu": null,
+        "commande": true,
+        "accuse_et_position": true,
+        "paquets": 12
+      }
+    ],
+    "timeline": {
+      "cas_1": {
+        "badge_accepte": "2026-12-05T21:41:54.050+00:00",
+        "ordre": "2026-12-05T21:41:54.050+00:00",
+        "capteur_ouverte": "2026-12-05T21:41:55.058+00:00",
+        "capteur_fermee": "2026-12-05T21:41:58.060+00:00",
+        "ouverture_s": 1.008,
+        "tests_pc_sec": [
+          {
+            "moment": "pendant_coupure_avant_badge",
+            "tcp_etabli": false,
+            "ping_ok": false,
+            "erreur_tcp": "TimeoutError('timed out')"
+          },
+          {
+            "moment": "pendant_coupure_apres_badge",
+            "tcp_etabli": false,
+            "ping_ok": false,
+            "erreur_tcp": "TimeoutError('timed out')"
+          }
+        ],
+        "paquets_pendant_la_coupure": {
+          "P1": 10,
+          "P2": 10,
+          "P3": 0,
+          "P4": 6
+        }
+      },
+      "cas_3": {
+        "commande": "CMD-PCSEC-20261205T214211652",
+        "accuse_s": 0.003,
+        "position_s": 1.019,
+        "capteur_a": "2026-12-05T21:42:12.670+00:00"
+      },
+      "positions_connues": {
+        "initial": {
+          "position": "fermée",
+          "age_s": 0.12,
+          "a_jour": true
+        },
+        "fin_cas_1": {
+          "position": "fermée",
+          "age_s": 12.992,
+          "a_jour": false
+        },
+        "avant_commande": {
+          "position": "fermée",
+          "age_s": 1.448,
+          "a_jour": true
+        },
+        "fin_essai": {
+          "position": "fermée",
+          "age_s": 0.06,
+          "a_jour": true
+        }
+      },
+      "ages_reception_periodique_s": [
+        0.003,
+        0.001,
+        0.0,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.001,
+        0.0
+      ]
+    },
+    "clean_after": true,
+    "ovs_pid_unchanged": true
+  }
+}

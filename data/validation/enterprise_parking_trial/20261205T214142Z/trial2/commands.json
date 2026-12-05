@@ -1,0 +1,1281 @@
+[
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "smp-pcsec"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-pcsec",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-pcsec",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.all.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-pcsec",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.default.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "smp-iotgw"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-iotgw",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-iotgw",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.all.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-iotgw",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.default.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "add",
+   "smp-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-dsw1",
+   "ip",
+   "link",
+   "set",
+   "lo",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-dsw1",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.all.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-dsw1",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.default.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "pcsec-eth0",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "ssec-p2"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "ssec-up1",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "d1-dsec"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "d1-diot",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "siot-up1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "iotgw-eth0",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "siot-p1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "d1-svi81",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "d1-svi81b"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "add",
+   "d1-svi70",
+   "type",
+   "veth",
+   "peer",
+   "name",
+   "d1-svi70b"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.ssec-p2.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.ssec-up1.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.d1-dsec.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.d1-diot.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.siot-up1.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.siot-p1.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.d1-svi81b.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv6.conf.d1-svi70b.disable_ipv6=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "--timeout=10",
+   "add-br",
+   "smp-swsec",
+   "--",
+   "set",
+   "bridge",
+   "smp-swsec",
+   "fail-mode=standalone",
+   "stp_enable=false",
+   "rstp_enable=false",
+   "--",
+   "add-port",
+   "smp-swsec",
+   "ssec-p2",
+   "--",
+   "set",
+   "port",
+   "ssec-p2",
+   "tag=81",
+   "--",
+   "add-port",
+   "smp-swsec",
+   "ssec-up1",
+   "--",
+   "set",
+   "port",
+   "ssec-up1",
+   "vlan_mode=native-untagged",
+   "tag=999",
+   "trunks=999,80,81"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "--timeout=10",
+   "add-br",
+   "smp-dsw1",
+   "--",
+   "set",
+   "bridge",
+   "smp-dsw1",
+   "fail-mode=standalone",
+   "stp_enable=false",
+   "rstp_enable=false",
+   "--",
+   "add-port",
+   "smp-dsw1",
+   "d1-dsec",
+   "--",
+   "set",
+   "port",
+   "d1-dsec",
+   "vlan_mode=native-untagged",
+   "tag=999",
+   "trunks=999,80,81",
+   "--",
+   "add-port",
+   "smp-dsw1",
+   "d1-diot",
+   "--",
+   "set",
+   "port",
+   "d1-diot",
+   "vlan_mode=native-untagged",
+   "tag=999",
+   "trunks=999,70",
+   "--",
+   "add-port",
+   "smp-dsw1",
+   "d1-svi81b",
+   "--",
+   "set",
+   "port",
+   "d1-svi81b",
+   "tag=81",
+   "--",
+   "add-port",
+   "smp-dsw1",
+   "d1-svi70b",
+   "--",
+   "set",
+   "port",
+   "d1-svi70b",
+   "tag=70"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "--timeout=10",
+   "add-br",
+   "smp-swiot",
+   "--",
+   "set",
+   "bridge",
+   "smp-swiot",
+   "fail-mode=standalone",
+   "stp_enable=false",
+   "rstp_enable=false",
+   "--",
+   "add-port",
+   "smp-swiot",
+   "siot-up1",
+   "--",
+   "set",
+   "port",
+   "siot-up1",
+   "vlan_mode=native-untagged",
+   "tag=999",
+   "trunks=999,70",
+   "--",
+   "add-port",
+   "smp-swiot",
+   "siot-p1",
+   "--",
+   "set",
+   "port",
+   "siot-p1",
+   "tag=70"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "pcsec-eth0",
+   "netns",
+   "smp-pcsec"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-pcsec",
+   "ip",
+   "link",
+   "set",
+   "pcsec-eth0",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "ssec-p2",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "ssec-up1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-dsec",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-diot",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "siot-up1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "iotgw-eth0",
+   "netns",
+   "smp-iotgw"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-iotgw",
+   "ip",
+   "link",
+   "set",
+   "iotgw-eth0",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "siot-p1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi81",
+   "netns",
+   "smp-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-dsw1",
+   "ip",
+   "link",
+   "set",
+   "d1-svi81",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi81b",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi70",
+   "netns",
+   "smp-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-dsw1",
+   "ip",
+   "link",
+   "set",
+   "d1-svi70",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-svi70b",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "smp-swsec",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "smp-dsw1",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "smp-swiot",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-pcsec",
+   "ip",
+   "addr",
+   "add",
+   "10.20.81.10/27",
+   "dev",
+   "pcsec-eth0"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-pcsec",
+   "ip",
+   "route",
+   "add",
+   "default",
+   "via",
+   "10.20.81.1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-iotgw",
+   "ip",
+   "addr",
+   "add",
+   "10.20.70.10/27",
+   "dev",
+   "iotgw-eth0"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-iotgw",
+   "ip",
+   "route",
+   "add",
+   "default",
+   "via",
+   "10.20.70.1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.81.2/27",
+   "dev",
+   "d1-svi81"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.81.1/27",
+   "dev",
+   "d1-svi81"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.70.2/27",
+   "dev",
+   "d1-svi70"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-dsw1",
+   "ip",
+   "addr",
+   "add",
+   "10.20.70.1/27",
+   "dev",
+   "d1-svi70"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-dsw1",
+   "sysctl",
+   "-q",
+   "-w",
+   "net.ipv4.ip_forward=1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "show"
+  ],
+  "rc": 0,
+  "out": "1a7f3545-f738-4e3d-8764-b771671dfcfe\n    Bridge smp-swsec\n        fail_mode: standalone\n        Port ssec-p2\n            tag: 81\n            Interface ssec-p2\n        Port ssec-up1\n            tag: 999\n            trunks: [80, 81, 999]\n            Interface ssec-up1\n        Port smp-swsec\n            Interface smp-swsec\n                type: internal\n    Bridge smp-dsw1\n        fail_mode: standalone\n        Port d1-dsec\n            tag: 999\n            trunks: [80, 81, 999]\n            Interface d1-dsec\n        Port smp-dsw1\n            Interface smp-dsw1\n                type: internal\n        Port d1-svi70b\n            tag: 70\n            Interface d1-svi70b\n        Port d1-diot\n            tag: 999\n            trunks: [70, 999]\n            Interface d1-diot\n        Port d1-svi81b\n            tag: 81\n            Interface d1-svi81b\n    Bridge smp-swiot\n        fail_mode: standalone\n        Port siot-up1\n            tag: 999\n            trunks: [70, 999]\n            Interface siot-up1\n        Port siot-p1\n            tag: 70\n            Interface siot-p1\n        Port smp-swiot\n            Interface smp-swiot\n                type: internal\n    ovs_version: \"3.7.1\"",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-pcsec",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "pcsec-eth0"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":36,\"link_index\":35,\"ifname\":\"pcsec-eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"7e:29:a2:c8:63:db\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-iotgw",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "iotgw-eth0"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":42,\"link_index\":41,\"ifname\":\"iotgw-eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"8e:90:14:ba:97:2c\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-dsw1",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "d1-svi81"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":44,\"link_index\":43,\"ifname\":\"d1-svi81\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"0e:c4:b2:62:a0:7a\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-dsw1",
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "d1-svi70"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":46,\"link_index\":45,\"ifname\":\"d1-svi70\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"56:fc:3f:ec:89:bd\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"link_netnsid\":0}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-pcsec",
+   "/usr/bin/python3",
+   "-B",
+   "/run/smp_parking/smp_parking_known.py",
+   "results/parking_20261205T214142Z/trial2/poste_PC-SEC.jsonl",
+   "/run/smp_parking/pcsec_position.json",
+   "initial",
+   "2.5"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-diot",
+   "down"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "d1-diot"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":40,\"link\":\"siot-up1\",\"ifname\":\"d1-diot\",\"flags\":[\"BROADCAST\",\"MULTICAST\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"master\":\"ovs-system\",\"operstate\":\"DOWN\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"26:f5:76:13:13:cd\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\"}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "siot-up1"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":39,\"link\":\"d1-diot\",\"ifname\":\"siot-up1\",\"flags\":[\"NO-CARRIER\",\"BROADCAST\",\"MULTICAST\",\"UP\",\"M-DOWN\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"master\":\"ovs-system\",\"operstate\":\"LOWERLAYERDOWN\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"96:6d:3f:13:bf:56\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\"}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-pcsec",
+   "/usr/bin/python3",
+   "-B",
+   "/run/smp_parking/smp_parking_probe.py",
+   "results/parking_20261205T214142Z/trial2/poste_PC-SEC.jsonl",
+   "10.20.70.10",
+   "7000",
+   "pendant_coupure_avant_badge"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-pcsec",
+   "/usr/bin/python3",
+   "-B",
+   "/run/smp_parking/smp_parking_probe.py",
+   "results/parking_20261205T214142Z/trial2/poste_PC-SEC.jsonl",
+   "10.20.70.10",
+   "7000",
+   "pendant_coupure_apres_badge"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-pcsec",
+   "/usr/bin/python3",
+   "-B",
+   "/run/smp_parking/smp_parking_known.py",
+   "results/parking_20261205T214142Z/trial2/poste_PC-SEC.jsonl",
+   "/run/smp_parking/pcsec_position.json",
+   "fin_cas_1",
+   "2.5"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "set",
+   "d1-diot",
+   "up"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "d1-diot"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":40,\"link\":\"siot-up1\",\"ifname\":\"d1-diot\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"master\":\"ovs-system\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"26:f5:76:13:13:cd\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\"}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "-j",
+   "link",
+   "show",
+   "siot-up1"
+  ],
+  "rc": 0,
+  "out": "[{\"ifindex\":39,\"link\":\"d1-diot\",\"ifname\":\"siot-up1\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"master\":\"ovs-system\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"96:6d:3f:13:bf:56\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\"}]",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-pcsec",
+   "/usr/bin/python3",
+   "-B",
+   "/run/smp_parking/smp_parking_known.py",
+   "results/parking_20261205T214142Z/trial2/poste_PC-SEC.jsonl",
+   "/run/smp_parking/pcsec_position.json",
+   "avant_commande",
+   "2.5"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-pcsec",
+   "/usr/bin/python3",
+   "-B",
+   "/run/smp_parking/smp_parking_cmd.py",
+   "results/parking_20261205T214142Z/trial2/poste_PC-SEC.jsonl",
+   "10.20.70.10",
+   "7000",
+   "7.0"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "exec",
+   "smp-pcsec",
+   "/usr/bin/python3",
+   "-B",
+   "/run/smp_parking/smp_parking_known.py",
+   "results/parking_20261205T214142Z/trial2/poste_PC-SEC.jsonl",
+   "/run/smp_parking/pcsec_position.json",
+   "fin_essai",
+   "2.5"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ovs-vsctl",
+   "--timeout=10",
+   "--",
+   "--if-exists",
+   "del-br",
+   "smp-swsec",
+   "--",
+   "--if-exists",
+   "del-br",
+   "smp-dsw1",
+   "--",
+   "--if-exists",
+   "del-br",
+   "smp-swiot"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "smp-pcsec"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "smp-iotgw"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "netns",
+   "delete",
+   "smp-dsw1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "pcsec-eth0"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"pcsec-eth0\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "ssec-up1"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "d1-diot"
+  ],
+  "rc": 0,
+  "out": "",
+  "err": ""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "iotgw-eth0"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"iotgw-eth0\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "d1-svi81"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"d1-svi81\""
+ },
+ {
+  "argv": [
+   "ip",
+   "link",
+   "delete",
+   "d1-svi70"
+  ],
+  "rc": 1,
+  "out": "",
+  "err": "Cannot find device \"d1-svi70\""
+ }
+]
