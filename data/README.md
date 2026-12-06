@@ -15,3 +15,6 @@ The tests re-run each trial's analysis on this evidence.
 `data/raw/`, `data/campaigns/`, `data/audits/` and `data/interim/` are git-ignored. They held the local
 measurements of the earlier SMALL and LARGE campaigns; the committed results of that work are in the Git
 tag `archive/pre-enterprise-cleanup`, and its raw evidence in the external archive described there.
+
+`review/archived_campaigns/` holds the phase 4 recount of those campaigns, read from the tag by
+`scripts/review_archived_campaigns.py` (`summary.json`, `sources.json`; `flows_from_raw.json` from local raw data).

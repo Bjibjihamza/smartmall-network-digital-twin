@@ -1,0 +1,1880 @@
+{
+ "tag": "archive/pre-enterprise-cleanup",
+ "tag_commit": "5aa8bf5b3a2ce9106fcbf101bbcca7fca8898f89",
+ "campaigns": {
+  "SMALL": {
+   "topology": "small_v1",
+   "candidate_targets": 13,
+   "candidates_by_kind": {
+    "host": 4,
+    "link": 6,
+    "switch": 3
+   },
+   "candidates_by_role": {
+    "access_link": 4,
+    "access_switch": 2,
+    "distribution_switch": 1,
+    "host": 4,
+    "uplink": 2
+   },
+   "blocked_links_at_start": [],
+   "spanning_tree_root": null,
+   "emulated": true,
+   "designed": {
+    "configs/small_stageB_full.json": {
+     "conditions": 21,
+     "fault_conditions": 18,
+     "repeats": 3
+    },
+    "configs/small_stageC_full.json": {
+     "conditions": 12,
+     "fault_conditions": 12,
+     "repeats": 3
+    },
+    "configs/small_stageD_full.json": {
+     "conditions": 16,
+     "fault_conditions": 16,
+     "repeats": 3
+    }
+   },
+   "dataset": {
+    "accepted_runs": 165,
+    "fault_runs": 156,
+    "control_runs": 9,
+    "conditions": 55,
+    "fault_conditions": 52,
+    "control_conditions": 3,
+    "runs_per_condition": {
+     "3": 55
+    },
+    "repetition_values": {
+     "1": 49,
+     "2": 49,
+     "249a1c#1": 6,
+     "3": 49,
+     "f24de3#1": 6,
+     "f24de3#2": 6
+    },
+    "protocols": {
+     "small_link_v1": 18,
+     "small_scenario_v2": 147
+    },
+    "probe_modes": {
+     "concurrent": 147,
+     "sequential": 18
+    },
+    "loads_mbps": {
+     "0": 75,
+     "40": 24,
+     "5": 66
+    },
+    "windows": 1431,
+    "windows_by_phase": {
+     "failed": 477,
+     "healthy": 477,
+     "recovered": 477
+    },
+    "active_windows": 450,
+    "candidate_targets": 13,
+    "faulted_targets": 13,
+    "faulted_target_ids": [
+     "DSW-1",
+     "L1",
+     "L2",
+     "L3",
+     "L4",
+     "L5",
+     "L6",
+     "PC-ADM",
+     "PC-SHOP",
+     "POS",
+     "SRV-LOCAL",
+     "SW-ADM",
+     "SW-COM"
+    ],
+    "never_faulted": [],
+    "unknown_targets": [],
+    "by_kind": {
+     "host": {
+      "candidates": 4,
+      "faulted": 4,
+      "fault_runs": 12,
+      "active_windows": 36,
+      "targets": [
+       "PC-ADM",
+       "PC-SHOP",
+       "POS",
+       "SRV-LOCAL"
+      ]
+     },
+     "link": {
+      "candidates": 6,
+      "faulted": 6,
+      "fault_runs": 108,
+      "active_windows": 306,
+      "targets": [
+       "L1",
+       "L2",
+       "L3",
+       "L4",
+       "L5",
+       "L6"
+      ]
+     },
+     "switch": {
+      "candidates": 3,
+      "faulted": 3,
+      "fault_runs": 36,
+      "active_windows": 108,
+      "targets": [
+       "DSW-1",
+       "SW-ADM",
+       "SW-COM"
+      ]
+     }
+    },
+    "by_role": {
+     "access_link": {
+      "candidates": 4,
+      "faulted": 4,
+      "fault_runs": 72,
+      "active_windows": 204,
+      "targets": [
+       "L3",
+       "L4",
+       "L5",
+       "L6"
+      ]
+     },
+     "access_switch": {
+      "candidates": 2,
+      "faulted": 2,
+      "fault_runs": 24,
+      "active_windows": 72,
+      "targets": [
+       "SW-ADM",
+       "SW-COM"
+      ]
+     },
+     "distribution_switch": {
+      "candidates": 1,
+      "faulted": 1,
+      "fault_runs": 12,
+      "active_windows": 36,
+      "targets": [
+       "DSW-1"
+      ]
+     },
+     "host": {
+      "candidates": 4,
+      "faulted": 4,
+      "fault_runs": 12,
+      "active_windows": 36,
+      "targets": [
+       "PC-ADM",
+       "PC-SHOP",
+       "POS",
+       "SRV-LOCAL"
+      ]
+     },
+     "uplink": {
+      "candidates": 2,
+      "faulted": 2,
+      "fault_runs": 36,
+      "active_windows": 102,
+      "targets": [
+       "L1",
+       "L2"
+      ]
+     }
+    },
+    "by_zone": {
+     "administration": {
+      "candidates": 2,
+      "faulted": 2,
+      "fault_runs": 15,
+      "active_windows": 42,
+      "targets": [
+       "L3",
+       "PC-ADM"
+      ]
+     },
+     "administration+services": {
+      "candidates": 2,
+      "faulted": 2,
+      "fault_runs": 24,
+      "active_windows": 69,
+      "targets": [
+       "L1",
+       "SW-ADM"
+      ]
+     },
+     "commerce": {
+      "candidates": 2,
+      "faulted": 2,
+      "fault_runs": 39,
+      "active_windows": 114,
+      "targets": [
+       "L5",
+       "PC-SHOP"
+      ]
+     },
+     "commerce+paiement": {
+      "candidates": 2,
+      "faulted": 2,
+      "fault_runs": 36,
+      "active_windows": 105,
+      "targets": [
+       "L2",
+       "SW-COM"
+      ]
+     },
+     "distribution": {
+      "candidates": 1,
+      "faulted": 1,
+      "fault_runs": 12,
+      "active_windows": 36,
+      "targets": [
+       "DSW-1"
+      ]
+     },
+     "paiement": {
+      "candidates": 2,
+      "faulted": 2,
+      "fault_runs": 15,
+      "active_windows": 42,
+      "targets": [
+       "L6",
+       "POS"
+      ]
+     },
+     "services": {
+      "candidates": 2,
+      "faulted": 2,
+      "fault_runs": 15,
+      "active_windows": 42,
+      "targets": [
+       "L4",
+       "SRV-LOCAL"
+      ]
+     }
+    },
+    "by_fault_family": {
+     "LINK_BANDWIDTH": {
+      "fault_runs": 9,
+      "conditions": 3,
+      "targets": [
+       "L5"
+      ],
+      "active_windows": 27
+     },
+     "LINK_DELAY": {
+      "fault_runs": 15,
+      "conditions": 5,
+      "targets": [
+       "L2",
+       "L5"
+      ],
+      "active_windows": 45
+     },
+     "LINK_FAILURE": {
+      "fault_runs": 72,
+      "conditions": 24,
+      "targets": [
+       "L1",
+       "L2",
+       "L3",
+       "L4",
+       "L5",
+       "L6"
+      ],
+      "active_windows": 198
+     },
+     "LINK_LOSS": {
+      "fault_runs": 12,
+      "conditions": 4,
+      "targets": [
+       "L2",
+       "L5"
+      ],
+      "active_windows": 36
+     },
+     "NODE_FAILURE": {
+      "fault_runs": 30,
+      "conditions": 10,
+      "targets": [
+       "DSW-1",
+       "PC-ADM",
+       "PC-SHOP",
+       "POS",
+       "SRV-LOCAL",
+       "SW-ADM",
+       "SW-COM"
+      ],
+      "active_windows": 90
+     },
+     "SWITCH_BLACKHOLE": {
+      "fault_runs": 18,
+      "conditions": 6,
+      "targets": [
+       "DSW-1",
+       "SW-ADM",
+       "SW-COM"
+      ],
+      "active_windows": 54
+     }
+    },
+    "fault_category_windows": {
+     "degradation": 108,
+     "failure": 342
+    },
+    "observability": {
+     "fault_runs_with_eval": 156,
+     "fault_runs_without_eval": [],
+     "predicted_class_G1_runs": {
+      "probe_disruption": 120,
+      "probe_invisible": 6,
+      "probe_visible": 30
+     },
+     "predicted_undetectable_G1_runs": 6,
+     "predicted_undetectable_G1G2_runs": 6,
+     "predicted_undetectable_G1G2_conditions": {
+      "LINK_BANDWIDTH|L5|bw_mbps=10,queue_pkts=100|load=0": 3,
+      "LINK_BANDWIDTH|L5|bw_mbps=10,queue_pkts=100|load=5": 3
+     },
+     "ambiguous_active_windows": {
+      "n_pair_G1": 324,
+      "n_device_G1": 324,
+      "n_device_G1G2": 324,
+      "n_perfect_G1G2": 213
+     },
+     "ambiguous_conditions_device_G1G2": [
+      "LINK_BANDWIDTH|L5|bw_mbps=10,queue_pkts=100|load=0",
+      "LINK_BANDWIDTH|L5|bw_mbps=10,queue_pkts=100|load=5",
+      "LINK_DELAY|L2|added_delay_ms=20|load=0",
+      "LINK_DELAY|L2|added_delay_ms=20|load=5",
+      "LINK_FAILURE|L1||load=0",
+      "LINK_FAILURE|L1||load=40",
+      "LINK_FAILURE|L1||load=5",
+      "LINK_FAILURE|L2||load=0",
+      "LINK_FAILURE|L2||load=40",
+      "LINK_FAILURE|L2||load=5",
+      "LINK_FAILURE|L3||load=0",
+      "LINK_FAILURE|L3||load=40",
+      "LINK_FAILURE|L3||load=5",
+      "LINK_FAILURE|L4||load=0",
+      "LINK_FAILURE|L4||load=40",
+      "LINK_FAILURE|L4||load=5",
+      "LINK_FAILURE|L5||load=0",
+      "LINK_FAILURE|L5||load=40",
+      "LINK_FAILURE|L5||load=5",
+      "LINK_FAILURE|L6||load=0",
+      "LINK_FAILURE|L6||load=40",
+      "LINK_FAILURE|L6||load=5",
+      "LINK_LOSS|L2|loss_pct=5|load=0",
+      "LINK_LOSS|L2|loss_pct=5|load=5",
+      "NODE_FAILURE|DSW-1||load=0",
+      "NODE_FAILURE|DSW-1||load=5",
+      "NODE_FAILURE|PC-ADM||load=5",
+      "NODE_FAILURE|PC-SHOP||load=5",
+      "NODE_FAILURE|POS||load=5",
+      "NODE_FAILURE|SRV-LOCAL||load=5",
+      "SWITCH_BLACKHOLE|DSW-1||load=0",
+      "SWITCH_BLACKHOLE|DSW-1||load=5"
+     ],
+     "structural_set_size_device_G1G2_runs": {
+      "1": 42,
+      "2": 72,
+      "3": 36,
+      "6": 6
+     },
+     "measured_active_windows": 450,
+     "measured_undetected_windows_G1G2": 17,
+     "measured_undetected_with_silenced_interface": 0,
+     "measured_undetected_windows_by_target": {
+      "LINK_BANDWIDTH:L5": 17
+     }
+    }
+   },
+   "per_campaign": {
+    "campaign_20261125T134916Z_249a1c": {
+     "accepted_runs": 6,
+     "fault_runs": 6,
+     "control_runs": 0,
+     "conditions": 6,
+     "fault_conditions": 6,
+     "runs_per_condition": {
+      "1": 6
+     },
+     "protocols": {
+      "small_link_v1": 6
+     },
+     "windows": 36,
+     "active_windows": 12,
+     "faulted_targets": 6,
+     "faulted_target_ids": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6"
+     ],
+     "fault_families": {
+      "LINK_FAILURE": 6
+     }
+    },
+    "campaign_20261125T140815Z_f24de3": {
+     "accepted_runs": 12,
+     "fault_runs": 12,
+     "control_runs": 0,
+     "conditions": 6,
+     "fault_conditions": 6,
+     "runs_per_condition": {
+      "2": 6
+     },
+     "protocols": {
+      "small_link_v1": 12
+     },
+     "windows": 72,
+     "active_windows": 24,
+     "faulted_targets": 6,
+     "faulted_target_ids": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6"
+     ],
+     "fault_families": {
+      "LINK_FAILURE": 12
+     }
+    },
+    "campaign_B_full_20261125T155024Z_bef001": {
+     "accepted_runs": 63,
+     "fault_runs": 54,
+     "control_runs": 9,
+     "conditions": 21,
+     "fault_conditions": 18,
+     "runs_per_condition": {
+      "3": 21
+     },
+     "protocols": {
+      "small_scenario_v2": 63
+     },
+     "windows": 567,
+     "active_windows": 162,
+     "faulted_targets": 6,
+     "faulted_target_ids": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6"
+     ],
+     "fault_families": {
+      "LINK_FAILURE": 54,
+      "NONE": 9
+     }
+    },
+    "campaign_C_full_20261125T165402Z_db0b5f": {
+     "accepted_runs": 36,
+     "fault_runs": 36,
+     "control_runs": 0,
+     "conditions": 12,
+     "fault_conditions": 12,
+     "runs_per_condition": {
+      "3": 12
+     },
+     "protocols": {
+      "small_scenario_v2": 36
+     },
+     "windows": 324,
+     "active_windows": 108,
+     "faulted_targets": 2,
+     "faulted_target_ids": [
+      "L2",
+      "L5"
+     ],
+     "fault_families": {
+      "LINK_BANDWIDTH": 9,
+      "LINK_DELAY": 15,
+      "LINK_LOSS": 12
+     }
+    },
+    "campaign_D_full_20261125T173105Z_35c196": {
+     "accepted_runs": 48,
+     "fault_runs": 48,
+     "control_runs": 0,
+     "conditions": 16,
+     "fault_conditions": 16,
+     "runs_per_condition": {
+      "3": 16
+     },
+     "protocols": {
+      "small_scenario_v2": 48
+     },
+     "windows": 432,
+     "active_windows": 144,
+     "faulted_targets": 7,
+     "faulted_target_ids": [
+      "DSW-1",
+      "PC-ADM",
+      "PC-SHOP",
+      "POS",
+      "SRV-LOCAL",
+      "SW-ADM",
+      "SW-COM"
+     ],
+     "fault_families": {
+      "NODE_FAILURE": 30,
+      "SWITCH_BLACKHOLE": 18
+     }
+    }
+   },
+   "excluded_runs": {
+    "count": 0,
+    "by_reason": {},
+    "by_campaign": {}
+   },
+   "build_manifest_campaigns": [
+    "campaign_B_full_20261125T155024Z_bef001",
+    "campaign_C_full_20261125T165402Z_db0b5f",
+    "campaign_D_full_20261125T173105Z_35c196",
+    "campaign_20261125T134916Z_249a1c",
+    "campaign_20261125T140815Z_f24de3"
+   ],
+   "measures": {
+    "derived_node": {
+     "G1|observation|yes": [
+      "probe_reachable_fraction",
+      "probe_effective_loss_pct",
+      "probe_mean_rtt_ms"
+     ],
+     "G2|observation|yes": [
+      "total_rx_mbps",
+      "total_tx_mbps"
+     ],
+     "G3|mechanism_revealing|restricted": [
+      "probe_route_unreachable_fraction"
+     ]
+    },
+    "experiments": {
+     "none|condition|no": [
+      "protocol_version",
+      "offered_mbps",
+      "repetition",
+      "audit",
+      "n_windows",
+      "window_s_nominal",
+      "probe_mode"
+     ],
+     "none|ground_truth|no": [
+      "scenario_key",
+      "fault_family",
+      "fault_target"
+     ],
+     "none|identifier|no": [
+      "experiment_id",
+      "campaign_id",
+      "run_seed",
+      "raw_relative_path"
+     ],
+     "none|split|no": [
+      "split_fold"
+     ]
+    },
+    "flow_window": {
+     "excluded|observation|no": [
+      "flow_active_fraction",
+      "receiver_mbps",
+      "receiver_lost_packets",
+      "sender_alive_at_window_end"
+     ],
+     "none|condition|conditional": [
+      "offered_mbps"
+     ],
+     "none|identifier|no": [
+      "experiment_id",
+      "window_id"
+     ],
+     "none|quality_flag|no": [
+      "receiver_alignment_reliable"
+     ]
+    },
+    "interface_window": {
+     "G2|observation|yes": [
+      "rx_mbps",
+      "tx_mbps",
+      "rx_pps",
+      "tx_pps",
+      "rx_errors_delta",
+      "tx_errors_delta"
+     ],
+     "G3|mechanism_revealing|restricted": [
+      "tx_dropped_delta",
+      "admin_up",
+      "carrier",
+      "oper_up",
+      "qdisc_drops_delta",
+      "qdisc_backlog_pkts",
+      "qdisc_overlimits_delta"
+     ],
+     "excluded|observation|no": [
+      "rx_dropped_delta"
+     ],
+     "none|graph_key|key": [
+      "link_id",
+      "node_id",
+      "peer_node_id"
+     ],
+     "none|identifier|no": [
+      "experiment_id",
+      "window_id"
+     ],
+     "none|quality_flag|no": [
+      "counter_reset"
+     ],
+     "none|timing_artefact|no": [
+      "duration_s"
+     ]
+    },
+    "pair_window": {
+     "G1|observation|derived": [
+      "packets_received",
+      "loss_pct",
+      "rtt_avg_ms",
+      "reachable"
+     ],
+     "G1|observation|no": [
+      "rtt_mdev_ms"
+     ],
+     "G3|mechanism_revealing|restricted": [
+      "packets_sent",
+      "route_unreachable",
+      "probe_status"
+     ],
+     "none|graph_key|key": [
+      "source_node_id",
+      "target_node_id"
+     ],
+     "none|identifier|no": [
+      "experiment_id",
+      "window_id"
+     ]
+    }
+   },
+   "observation_points": {
+    "probe_pairs": 6,
+    "probe_endpoints": [
+     "PC-ADM",
+     "PC-SHOP",
+     "POS",
+     "SRV-LOCAL"
+    ],
+    "probe_endpoints_by_kind": {
+     "host": 4
+    },
+    "hosts_never_probed": [],
+    "rows_per_window_checks": {
+     "pair_rows_per_window_6": true,
+     "interface_rows_per_window_12": true,
+     "flow_rows_per_window_1": true
+    }
+   },
+   "inventory": {
+    "folders": 204,
+    "by_role": {
+     "design_probe|design_probe|design_evidence|completed|in_dataset=0": 1,
+     "link_failure_experiment|small_link_v1|dataset|completed|in_dataset=1": 18,
+     "link_failure_experiment|small_link_v1|failed_run|failed|in_dataset=0": 1,
+     "link_failure_experiment|small_link_v1|historical_v1_development|completed|in_dataset=0": 8,
+     "load_pilot|load_pilot_v1|historical_pilot|completed|in_dataset=0": 1,
+     "receiver_verification|stage_a|stage_a_failed_attempt|failed|in_dataset=0": 3,
+     "receiver_verification|stage_a|stage_a_verification|completed|in_dataset=0": 3,
+     "scenario_experiment|small_scenario_v2|dataset|completed|in_dataset=1": 147,
+     "scenario_experiment|small_scenario_v2|pilot|completed|in_dataset=0": 21,
+     "scenario_experiment|small_scenario_v2|smoke_test|completed|in_dataset=0": 1
+    }
+   }
+  },
+  "MEDIUM": {
+   "topology": "medium_v1",
+   "candidate_targets": 31,
+   "candidates_by_kind": {
+    "host": 8,
+    "link": 17,
+    "switch": 6
+   },
+   "candidates_by_role": {
+    "access_link": 8,
+    "access_switch": 4,
+    "distribution_switch": 2,
+    "host": 8,
+    "inter_distribution": 1,
+    "uplink": 8
+   },
+   "blocked_links_at_start": [],
+   "spanning_tree_root": null,
+   "emulated": false
+  },
+  "LARGE": {
+   "topology": "large_v1",
+   "candidate_targets": 78,
+   "candidates_by_kind": {
+    "host": 24,
+    "link": 43,
+    "switch": 11
+   },
+   "candidates_by_role": {
+    "access_link": 24,
+    "access_switch": 8,
+    "distribution_switch": 2,
+    "distribution_switch_root": 1,
+    "host": 24,
+    "inter_distribution": 2,
+    "inter_distribution_blocked": 1,
+    "uplink": 8,
+    "uplink_blocked": 8
+   },
+   "blocked_links_at_start": [
+    "L2",
+    "L5",
+    "L10",
+    "L15",
+    "L20",
+    "L25",
+    "L30",
+    "L35",
+    "L40"
+   ],
+   "spanning_tree_root": "DSW-1",
+   "emulated": true,
+   "designed": {
+    "configs/large_phase4_dataset.json": {
+     "conditions": 45,
+     "fault_conditions": 36,
+     "repeats": 5
+    }
+   },
+   "dataset": {
+    "accepted_runs": 225,
+    "fault_runs": 180,
+    "control_runs": 45,
+    "conditions": 39,
+    "fault_conditions": 36,
+    "control_conditions": 3,
+    "runs_per_condition": {
+     "5": 37,
+     "15": 1,
+     "25": 1
+    },
+    "repetition_values": {
+     "1": 45,
+     "2": 45,
+     "3": 45,
+     "4": 45,
+     "5": 45
+    },
+    "protocols": {
+     "scenario_v3": 225
+    },
+    "probe_modes": {
+     "concurrent": 225
+    },
+    "loads_mbps": {
+     "0": 5,
+     "40": 30,
+     "5": 190
+    },
+    "windows": 2025,
+    "windows_by_phase": {
+     "failed": 675,
+     "healthy": 675,
+     "recovered": 675
+    },
+    "active_windows": 540,
+    "candidate_targets": 78,
+    "faulted_targets": 22,
+    "faulted_target_ids": [
+     "DSW-2",
+     "DSW-3",
+     "L1",
+     "L4",
+     "L6",
+     "L8",
+     "L9",
+     "L10",
+     "L11",
+     "L14",
+     "L24",
+     "L28",
+     "L29",
+     "L39",
+     "L40",
+     "L42",
+     "L43",
+     "PC-SHOP-02",
+     "PRINTER-ADM",
+     "SRV-MONITOR",
+     "SW-RETAIL-A",
+     "SW-SECURITY"
+    ],
+    "never_faulted": [
+     "CAMERA-01",
+     "CAMERA-02",
+     "CLIENT-GUEST-01",
+     "CLIENT-GUEST-02",
+     "CLIENT-STAFF-01",
+     "DSW-1",
+     "HVAC-CONTROLLER",
+     "L2",
+     "L3",
+     "L5",
+     "L7",
+     "L12",
+     "L13",
+     "L15",
+     "L16",
+     "L17",
+     "L18",
+     "L19",
+     "L20",
+     "L21",
+     "L22",
+     "L23",
+     "L25",
+     "L26",
+     "L27",
+     "L30",
+     "L31",
+     "L32",
+     "L33",
+     "L34",
+     "L35",
+     "L36",
+     "L37",
+     "L38",
+     "L41",
+     "NVR-01",
+     "PAYMENT-TERMINAL",
+     "PC-ADM-01",
+     "PC-ADM-02",
+     "PC-SHOP-01",
+     "PC-SHOP-03",
+     "PC-SHOP-04",
+     "POS-01",
+     "POS-02",
+     "POS-RETAIL-01",
+     "POS-RETAIL-02",
+     "SENSOR-01",
+     "SENSOR-02",
+     "SRV-DNS",
+     "SRV-WEB",
+     "SW-ADM",
+     "SW-IOT",
+     "SW-PAYMENT",
+     "SW-RETAIL-B",
+     "SW-SERVICES",
+     "SW-WIFI"
+    ],
+    "unknown_targets": [],
+    "by_kind": {
+     "host": {
+      "candidates": 24,
+      "faulted": 3,
+      "fault_runs": 15,
+      "active_windows": 45,
+      "targets": [
+       "PC-SHOP-02",
+       "PRINTER-ADM",
+       "SRV-MONITOR"
+      ]
+     },
+     "link": {
+      "candidates": 43,
+      "faulted": 15,
+      "fault_runs": 130,
+      "active_windows": 390,
+      "targets": [
+       "L1",
+       "L4",
+       "L6",
+       "L8",
+       "L9",
+       "L10",
+       "L11",
+       "L14",
+       "L24",
+       "L28",
+       "L29",
+       "L39",
+       "L40",
+       "L42",
+       "L43"
+      ]
+     },
+     "switch": {
+      "candidates": 11,
+      "faulted": 4,
+      "fault_runs": 35,
+      "active_windows": 105,
+      "targets": [
+       "DSW-2",
+       "DSW-3",
+       "SW-RETAIL-A",
+       "SW-SECURITY"
+      ]
+     }
+    },
+    "by_role": {
+     "access_link": {
+      "candidates": 24,
+      "faulted": 6,
+      "fault_runs": 55,
+      "active_windows": 165,
+      "targets": [
+       "L6",
+       "L8",
+       "L11",
+       "L28",
+       "L42",
+       "L43"
+      ]
+     },
+     "access_switch": {
+      "candidates": 8,
+      "faulted": 2,
+      "fault_runs": 15,
+      "active_windows": 45,
+      "targets": [
+       "SW-RETAIL-A",
+       "SW-SECURITY"
+      ]
+     },
+     "distribution_switch": {
+      "candidates": 2,
+      "faulted": 2,
+      "fault_runs": 20,
+      "active_windows": 60,
+      "targets": [
+       "DSW-2",
+       "DSW-3"
+      ]
+     },
+     "distribution_switch_root": {
+      "candidates": 1,
+      "faulted": 0,
+      "fault_runs": 0,
+      "active_windows": 0,
+      "targets": []
+     },
+     "host": {
+      "candidates": 24,
+      "faulted": 3,
+      "fault_runs": 15,
+      "active_windows": 45,
+      "targets": [
+       "PC-SHOP-02",
+       "PRINTER-ADM",
+       "SRV-MONITOR"
+      ]
+     },
+     "inter_distribution": {
+      "candidates": 2,
+      "faulted": 1,
+      "fault_runs": 10,
+      "active_windows": 30,
+      "targets": [
+       "L1"
+      ]
+     },
+     "inter_distribution_blocked": {
+      "candidates": 1,
+      "faulted": 0,
+      "fault_runs": 0,
+      "active_windows": 0,
+      "targets": []
+     },
+     "uplink": {
+      "candidates": 8,
+      "faulted": 6,
+      "fault_runs": 55,
+      "active_windows": 165,
+      "targets": [
+       "L4",
+       "L9",
+       "L14",
+       "L24",
+       "L29",
+       "L39"
+      ]
+     },
+     "uplink_blocked": {
+      "candidates": 8,
+      "faulted": 2,
+      "fault_runs": 10,
+      "active_windows": 30,
+      "targets": [
+       "L10",
+       "L40"
+      ]
+     }
+    },
+    "by_zone": {
+     "administration": {
+      "candidates": 9,
+      "faulted": 4,
+      "fault_runs": 20,
+      "active_windows": 60,
+      "targets": [
+       "L4",
+       "L6",
+       "L8",
+       "PRINTER-ADM"
+      ]
+     },
+     "distribution": {
+      "candidates": 6,
+      "faulted": 3,
+      "fault_runs": 30,
+      "active_windows": 90,
+      "targets": [
+       "DSW-2",
+       "DSW-3",
+       "L1"
+      ]
+     },
+     "iot": {
+      "candidates": 9,
+      "faulted": 1,
+      "fault_runs": 10,
+      "active_windows": 30,
+      "targets": [
+       "L29"
+      ]
+     },
+     "payment": {
+      "candidates": 9,
+      "faulted": 0,
+      "fault_runs": 0,
+      "active_windows": 0,
+      "targets": []
+     },
+     "retail": {
+      "candidates": 18,
+      "faulted": 6,
+      "fault_runs": 35,
+      "active_windows": 105,
+      "targets": [
+       "L9",
+       "L10",
+       "L11",
+       "L14",
+       "PC-SHOP-02",
+       "SW-RETAIL-A"
+      ]
+     },
+     "security": {
+      "candidates": 9,
+      "faulted": 3,
+      "fault_runs": 35,
+      "active_windows": 105,
+      "targets": [
+       "L24",
+       "L28",
+       "SW-SECURITY"
+      ]
+     },
+     "services": {
+      "candidates": 9,
+      "faulted": 5,
+      "fault_runs": 50,
+      "active_windows": 150,
+      "targets": [
+       "L39",
+       "L40",
+       "L42",
+       "L43",
+       "SRV-MONITOR"
+      ]
+     },
+     "wifi": {
+      "candidates": 9,
+      "faulted": 0,
+      "fault_runs": 0,
+      "active_windows": 0,
+      "targets": []
+     }
+    },
+    "by_fault_family": {
+     "LINK_BANDWIDTH": {
+      "fault_runs": 20,
+      "conditions": 4,
+      "targets": [
+       "L6",
+       "L28",
+       "L42"
+      ],
+      "active_windows": 60
+     },
+     "LINK_DELAY": {
+      "fault_runs": 25,
+      "conditions": 5,
+      "targets": [
+       "L1",
+       "L28",
+       "L29",
+       "L39"
+      ],
+      "active_windows": 75
+     },
+     "LINK_FAILURE": {
+      "fault_runs": 60,
+      "conditions": 12,
+      "targets": [
+       "L1",
+       "L4",
+       "L8",
+       "L9",
+       "L10",
+       "L11",
+       "L14",
+       "L24",
+       "L28",
+       "L39",
+       "L40",
+       "L43"
+      ],
+      "active_windows": 180
+     },
+     "LINK_LOSS": {
+      "fault_runs": 25,
+      "conditions": 5,
+      "targets": [
+       "L14",
+       "L28",
+       "L29",
+       "L39",
+       "L42"
+      ],
+      "active_windows": 75
+     },
+     "NODE_FAILURE": {
+      "fault_runs": 35,
+      "conditions": 7,
+      "targets": [
+       "DSW-2",
+       "DSW-3",
+       "PC-SHOP-02",
+       "PRINTER-ADM",
+       "SRV-MONITOR",
+       "SW-RETAIL-A",
+       "SW-SECURITY"
+      ],
+      "active_windows": 105
+     },
+     "SWITCH_BLACKHOLE": {
+      "fault_runs": 15,
+      "conditions": 3,
+      "targets": [
+       "DSW-2",
+       "DSW-3",
+       "SW-SECURITY"
+      ],
+      "active_windows": 45
+     }
+    },
+    "fault_category_windows": {
+     "degradation": 210,
+     "failure": 330
+    },
+    "by_study_family": {
+     "access_link_failure": {
+      "fault_runs": 20,
+      "conditions": 4,
+      "targets": [
+       "L8",
+       "L11",
+       "L28",
+       "L43"
+      ]
+     },
+     "capacity_not_binding": {
+      "fault_runs": 5,
+      "conditions": 1,
+      "targets": [
+       "L42"
+      ]
+     },
+     "congestion": {
+      "fault_runs": 15,
+      "conditions": 3,
+      "targets": [
+       "L6",
+       "L28",
+       "L42"
+      ]
+     },
+     "host_failure": {
+      "fault_runs": 15,
+      "conditions": 3,
+      "targets": [
+       "PC-SHOP-02",
+       "PRINTER-ADM",
+       "SRV-MONITOR"
+      ]
+     },
+     "latency": {
+      "fault_runs": 25,
+      "conditions": 5,
+      "targets": [
+       "L1",
+       "L28",
+       "L29",
+       "L39"
+      ]
+     },
+     "link_failure_reroute": {
+      "fault_runs": 30,
+      "conditions": 6,
+      "targets": [
+       "L1",
+       "L4",
+       "L9",
+       "L14",
+       "L24",
+       "L39"
+      ]
+     },
+     "link_failure_standby": {
+      "fault_runs": 10,
+      "conditions": 2,
+      "targets": [
+       "L10",
+       "L40"
+      ]
+     },
+     "packet_loss": {
+      "fault_runs": 25,
+      "conditions": 5,
+      "targets": [
+       "L14",
+       "L28",
+       "L29",
+       "L39",
+       "L42"
+      ]
+     },
+     "silent_switch": {
+      "fault_runs": 15,
+      "conditions": 3,
+      "targets": [
+       "DSW-2",
+       "DSW-3",
+       "SW-SECURITY"
+      ]
+     },
+     "switch_failure": {
+      "fault_runs": 20,
+      "conditions": 4,
+      "targets": [
+       "DSW-2",
+       "DSW-3",
+       "SW-RETAIL-A",
+       "SW-SECURITY"
+      ]
+     }
+    },
+    "observability": {
+     "fault_runs_with_eval": 180,
+     "fault_runs_without_eval": [],
+     "predicted_class_G1_runs": {
+      "probe_disruption": 55,
+      "probe_invisible": 35,
+      "probe_marginal": 10,
+      "probe_visible": 80
+     },
+     "predicted_undetectable_G1_runs": 55,
+     "predicted_undetectable_G1G2_runs": 25,
+     "predicted_undetectable_G1G2_conditions": {
+      "LINK_BANDWIDTH|L42|bw_mbps=50,queue_pkts=100|load=5": 5,
+      "LINK_FAILURE|L10||load=5": 5,
+      "LINK_FAILURE|L40||load=5": 5,
+      "NODE_FAILURE|DSW-3||load=5": 5,
+      "SWITCH_BLACKHOLE|DSW-3||load=5": 5
+     },
+     "ambiguous_active_windows": {
+      "n_pair_G1": 210,
+      "n_device_G1": 270,
+      "n_device_G1G2": 255,
+      "n_perfect_G1G2": 120
+     },
+     "ambiguous_conditions_device_G1G2": [
+      "LINK_BANDWIDTH|L42|bw_mbps=50,queue_pkts=100|load=5",
+      "LINK_FAILURE|L10||load=5",
+      "LINK_FAILURE|L11||load=5",
+      "LINK_FAILURE|L14||load=5",
+      "LINK_FAILURE|L1||load=5",
+      "LINK_FAILURE|L28||load=5",
+      "LINK_FAILURE|L39||load=5",
+      "LINK_FAILURE|L40||load=5",
+      "LINK_FAILURE|L43||load=5",
+      "LINK_FAILURE|L4||load=5",
+      "LINK_FAILURE|L8||load=5",
+      "NODE_FAILURE|DSW-2||load=5",
+      "NODE_FAILURE|DSW-3||load=5",
+      "NODE_FAILURE|PC-SHOP-02||load=5",
+      "NODE_FAILURE|PRINTER-ADM||load=5",
+      "NODE_FAILURE|SRV-MONITOR||load=5",
+      "SWITCH_BLACKHOLE|DSW-3||load=5"
+     ],
+     "structural_set_size_device_G1G2_runs": {
+      "1": 95,
+      "2": 40,
+      "3": 20,
+      "16": 20,
+      "43": 5
+     },
+     "measured_active_windows": 540,
+     "measured_undetected_windows_G1G2": 88,
+     "measured_undetected_with_silenced_interface": 88,
+     "measured_undetected_windows_by_target": {
+      "LINK_BANDWIDTH:L42": 15,
+      "LINK_FAILURE:L10": 15,
+      "LINK_FAILURE:L40": 15,
+      "LINK_LOSS:L14": 1,
+      "LINK_LOSS:L28": 5,
+      "LINK_LOSS:L29": 3,
+      "LINK_LOSS:L39": 5,
+      "NODE_FAILURE:DSW-3": 15,
+      "SWITCH_BLACKHOLE:DSW-3": 14
+     }
+    }
+   },
+   "per_campaign": {
+    "campaign_LARGE_phase4_dataset_20261201T191101Z_2aecc9": {
+     "accepted_runs": 45,
+     "fault_runs": 36,
+     "control_runs": 9,
+     "conditions": 39,
+     "fault_conditions": 36,
+     "runs_per_condition": {
+      "1": 37,
+      "3": 1,
+      "5": 1
+     },
+     "protocols": {
+      "scenario_v3": 45
+     },
+     "windows": 405,
+     "active_windows": 108,
+     "faulted_targets": 22,
+     "faulted_target_ids": [
+      "DSW-2",
+      "DSW-3",
+      "L1",
+      "L4",
+      "L6",
+      "L8",
+      "L9",
+      "L10",
+      "L11",
+      "L14",
+      "L24",
+      "L28",
+      "L29",
+      "L39",
+      "L40",
+      "L42",
+      "L43",
+      "PC-SHOP-02",
+      "PRINTER-ADM",
+      "SRV-MONITOR",
+      "SW-RETAIL-A",
+      "SW-SECURITY"
+     ],
+     "fault_families": {
+      "LINK_BANDWIDTH": 4,
+      "LINK_DELAY": 5,
+      "LINK_FAILURE": 12,
+      "LINK_LOSS": 5,
+      "NODE_FAILURE": 7,
+      "NONE": 9,
+      "SWITCH_BLACKHOLE": 3
+     }
+    },
+    "campaign_LARGE_phase4_dataset_20261201T210437Z_1e0481": {
+     "accepted_runs": 44,
+     "fault_runs": 35,
+     "control_runs": 9,
+     "conditions": 38,
+     "fault_conditions": 35,
+     "runs_per_condition": {
+      "1": 36,
+      "3": 1,
+      "5": 1
+     },
+     "protocols": {
+      "scenario_v3": 44
+     },
+     "windows": 396,
+     "active_windows": 105,
+     "faulted_targets": 22,
+     "faulted_target_ids": [
+      "DSW-2",
+      "DSW-3",
+      "L1",
+      "L4",
+      "L6",
+      "L8",
+      "L9",
+      "L10",
+      "L11",
+      "L14",
+      "L24",
+      "L28",
+      "L29",
+      "L39",
+      "L40",
+      "L42",
+      "L43",
+      "PC-SHOP-02",
+      "PRINTER-ADM",
+      "SRV-MONITOR",
+      "SW-RETAIL-A",
+      "SW-SECURITY"
+     ],
+     "fault_families": {
+      "LINK_BANDWIDTH": 4,
+      "LINK_DELAY": 5,
+      "LINK_FAILURE": 12,
+      "LINK_LOSS": 4,
+      "NODE_FAILURE": 7,
+      "NONE": 9,
+      "SWITCH_BLACKHOLE": 3
+     }
+    },
+    "campaign_LARGE_phase4_dataset_20261201T225545Z_11209e": {
+     "accepted_runs": 45,
+     "fault_runs": 36,
+     "control_runs": 9,
+     "conditions": 39,
+     "fault_conditions": 36,
+     "runs_per_condition": {
+      "1": 37,
+      "3": 1,
+      "5": 1
+     },
+     "protocols": {
+      "scenario_v3": 45
+     },
+     "windows": 405,
+     "active_windows": 108,
+     "faulted_targets": 22,
+     "faulted_target_ids": [
+      "DSW-2",
+      "DSW-3",
+      "L1",
+      "L4",
+      "L6",
+      "L8",
+      "L9",
+      "L10",
+      "L11",
+      "L14",
+      "L24",
+      "L28",
+      "L29",
+      "L39",
+      "L40",
+      "L42",
+      "L43",
+      "PC-SHOP-02",
+      "PRINTER-ADM",
+      "SRV-MONITOR",
+      "SW-RETAIL-A",
+      "SW-SECURITY"
+     ],
+     "fault_families": {
+      "LINK_BANDWIDTH": 4,
+      "LINK_DELAY": 5,
+      "LINK_FAILURE": 12,
+      "LINK_LOSS": 5,
+      "NODE_FAILURE": 7,
+      "NONE": 9,
+      "SWITCH_BLACKHOLE": 3
+     }
+    },
+    "campaign_LARGE_phase4_dataset_20261202T004243Z_250ed1": {
+     "accepted_runs": 45,
+     "fault_runs": 36,
+     "control_runs": 9,
+     "conditions": 39,
+     "fault_conditions": 36,
+     "runs_per_condition": {
+      "1": 37,
+      "3": 1,
+      "5": 1
+     },
+     "protocols": {
+      "scenario_v3": 45
+     },
+     "windows": 405,
+     "active_windows": 108,
+     "faulted_targets": 22,
+     "faulted_target_ids": [
+      "DSW-2",
+      "DSW-3",
+      "L1",
+      "L4",
+      "L6",
+      "L8",
+      "L9",
+      "L10",
+      "L11",
+      "L14",
+      "L24",
+      "L28",
+      "L29",
+      "L39",
+      "L40",
+      "L42",
+      "L43",
+      "PC-SHOP-02",
+      "PRINTER-ADM",
+      "SRV-MONITOR",
+      "SW-RETAIL-A",
+      "SW-SECURITY"
+     ],
+     "fault_families": {
+      "LINK_BANDWIDTH": 4,
+      "LINK_DELAY": 5,
+      "LINK_FAILURE": 12,
+      "LINK_LOSS": 5,
+      "NODE_FAILURE": 7,
+      "NONE": 9,
+      "SWITCH_BLACKHOLE": 3
+     }
+    },
+    "campaign_LARGE_phase4_dataset_20261202T024510Z_28bec1": {
+     "accepted_runs": 1,
+     "fault_runs": 1,
+     "control_runs": 0,
+     "conditions": 1,
+     "fault_conditions": 1,
+     "runs_per_condition": {
+      "1": 1
+     },
+     "protocols": {
+      "scenario_v3": 1
+     },
+     "windows": 9,
+     "active_windows": 3,
+     "faulted_targets": 1,
+     "faulted_target_ids": [
+      "SW-SECURITY"
+     ],
+     "fault_families": {
+      "SWITCH_BLACKHOLE": 1
+     }
+    },
+    "campaign_LARGE_phase4_dataset_retry_20261201T224435Z_8fcaf8": {
+     "accepted_runs": 1,
+     "fault_runs": 1,
+     "control_runs": 0,
+     "conditions": 1,
+     "fault_conditions": 1,
+     "runs_per_condition": {
+      "1": 1
+     },
+     "protocols": {
+      "scenario_v3": 1
+     },
+     "windows": 9,
+     "active_windows": 3,
+     "faulted_targets": 1,
+     "faulted_target_ids": [
+      "L39"
+     ],
+     "fault_families": {
+      "LINK_LOSS": 1
+     }
+    },
+    "campaign_LARGE_phase4_dataset_retry_20261202T115427Z_ad4a77": {
+     "accepted_runs": 42,
+     "fault_runs": 33,
+     "control_runs": 9,
+     "conditions": 36,
+     "fault_conditions": 33,
+     "runs_per_condition": {
+      "1": 34,
+      "3": 1,
+      "5": 1
+     },
+     "protocols": {
+      "scenario_v3": 42
+     },
+     "windows": 378,
+     "active_windows": 99,
+     "faulted_targets": 22,
+     "faulted_target_ids": [
+      "DSW-2",
+      "DSW-3",
+      "L1",
+      "L4",
+      "L6",
+      "L8",
+      "L9",
+      "L10",
+      "L11",
+      "L14",
+      "L24",
+      "L28",
+      "L29",
+      "L39",
+      "L40",
+      "L42",
+      "L43",
+      "PC-SHOP-02",
+      "PRINTER-ADM",
+      "SRV-MONITOR",
+      "SW-RETAIL-A",
+      "SW-SECURITY"
+     ],
+     "fault_families": {
+      "LINK_BANDWIDTH": 4,
+      "LINK_DELAY": 5,
+      "LINK_FAILURE": 11,
+      "LINK_LOSS": 4,
+      "NODE_FAILURE": 7,
+      "NONE": 9,
+      "SWITCH_BLACKHOLE": 2
+     }
+    },
+    "campaign_LARGE_phase4_dataset_retry_20261202T135230Z_1f15dd": {
+     "accepted_runs": 2,
+     "fault_runs": 2,
+     "control_runs": 0,
+     "conditions": 2,
+     "fault_conditions": 2,
+     "runs_per_condition": {
+      "1": 2
+     },
+     "protocols": {
+      "scenario_v3": 2
+     },
+     "windows": 18,
+     "active_windows": 6,
+     "faulted_targets": 2,
+     "faulted_target_ids": [
+      "L1",
+      "L28"
+     ],
+     "fault_families": {
+      "LINK_FAILURE": 1,
+      "LINK_LOSS": 1
+     }
+    }
+   },
+   "excluded_runs": {
+    "count": 47,
+    "by_reason": {
+     "audit FAIL: ['clock_integrity']": 44,
+     "audit FAIL: ['connectivity_signature_matches_expectation']": 1,
+     "audit FAIL: ['effect_loss_icmp_observed']": 1,
+     "audit FAIL: ['rtt_recovered_path_delay']": 1
+    },
+    "by_campaign": {
+     "campaign_LARGE_phase4_dataset_20261201T210437Z_1e0481": 1,
+     "campaign_LARGE_phase4_dataset_20261202T024510Z_28bec1": 44,
+     "campaign_LARGE_phase4_dataset_retry_20261202T115427Z_ad4a77": 2
+    }
+   },
+   "build_manifest_campaigns": [
+    "campaign_LARGE_phase4_dataset_20261201T191101Z_2aecc9",
+    "campaign_LARGE_phase4_dataset_20261201T210437Z_1e0481",
+    "campaign_LARGE_phase4_dataset_20261201T225545Z_11209e",
+    "campaign_LARGE_phase4_dataset_20261202T004243Z_250ed1",
+    "campaign_LARGE_phase4_dataset_20261202T024510Z_28bec1",
+    "campaign_LARGE_phase4_dataset_retry_20261201T224435Z_8fcaf8",
+    "campaign_LARGE_phase4_dataset_retry_20261202T115427Z_ad4a77",
+    "campaign_LARGE_phase4_dataset_retry_20261202T135230Z_1f15dd"
+   ],
+   "measures": {
+    "derived_node": {
+     "G1|observation|yes": [
+      "probe_reachable_fraction",
+      "probe_effective_loss_pct",
+      "probe_mean_rtt_ms"
+     ],
+     "G2|observation|yes": [
+      "total_rx_mbps",
+      "total_tx_mbps"
+     ],
+     "G3|mechanism_revealing|restricted": [
+      "probe_route_unreachable_fraction"
+     ]
+    },
+    "experiments": {
+     "none|condition|no": [
+      "protocol_version",
+      "offered_mbps",
+      "repetition",
+      "audit",
+      "n_windows",
+      "window_s_nominal",
+      "probe_mode"
+     ],
+     "none|ground_truth|no": [
+      "scenario_key",
+      "fault_family",
+      "fault_target"
+     ],
+     "none|identifier|no": [
+      "experiment_id",
+      "campaign_id",
+      "run_seed",
+      "raw_relative_path"
+     ],
+     "none|split|no": [
+      "split_fold"
+     ]
+    },
+    "flow_window": {
+     "excluded|observation|no": [
+      "flow_active_fraction",
+      "receiver_mbps",
+      "receiver_lost_packets",
+      "sender_alive_at_window_end"
+     ],
+     "none|condition|conditional": [
+      "offered_mbps"
+     ],
+     "none|identifier|no": [
+      "experiment_id",
+      "window_id"
+     ],
+     "none|quality_flag|no": [
+      "receiver_alignment_reliable"
+     ]
+    },
+    "interface_window": {
+     "G2|observation|yes": [
+      "rx_mbps",
+      "tx_mbps",
+      "rx_pps",
+      "tx_pps",
+      "rx_errors_delta",
+      "tx_errors_delta"
+     ],
+     "G3|mechanism_revealing|restricted": [
+      "tx_dropped_delta",
+      "admin_up",
+      "carrier",
+      "oper_up",
+      "qdisc_drops_delta",
+      "qdisc_backlog_pkts",
+      "qdisc_overlimits_delta"
+     ],
+     "excluded|observation|no": [
+      "rx_dropped_delta"
+     ],
+     "none|graph_key|key": [
+      "link_id",
+      "node_id",
+      "peer_node_id"
+     ],
+     "none|identifier|no": [
+      "experiment_id",
+      "window_id"
+     ],
+     "none|quality_flag|no": [
+      "counter_reset"
+     ],
+     "none|timing_artefact|no": [
+      "duration_s"
+     ]
+    },
+    "pair_window": {
+     "G1|observation|derived": [
+      "packets_received",
+      "loss_pct",
+      "rtt_avg_ms",
+      "reachable"
+     ],
+     "G1|observation|no": [
+      "rtt_mdev_ms"
+     ],
+     "G3|mechanism_revealing|restricted": [
+      "packets_sent",
+      "route_unreachable",
+      "probe_status"
+     ],
+     "none|graph_key|key": [
+      "source_node_id",
+      "target_node_id"
+     ],
+     "none|identifier|no": [
+      "experiment_id",
+      "window_id"
+     ]
+    }
+   },
+   "observation_points": {
+    "probe_pairs": 36,
+    "probe_endpoints": [
+     "CAMERA-01",
+     "CAMERA-02",
+     "CLIENT-GUEST-01",
+     "CLIENT-GUEST-02",
+     "CLIENT-STAFF-01",
+     "HVAC-CONTROLLER",
+     "NVR-01",
+     "PAYMENT-TERMINAL",
+     "PC-ADM-01",
+     "PC-ADM-02",
+     "PC-SHOP-01",
+     "PC-SHOP-02",
+     "PC-SHOP-03",
+     "PC-SHOP-04",
+     "POS-01",
+     "POS-02",
+     "POS-RETAIL-01",
+     "POS-RETAIL-02",
+     "PRINTER-ADM",
+     "SENSOR-01",
+     "SENSOR-02",
+     "SRV-DNS",
+     "SRV-MONITOR",
+     "SRV-WEB"
+    ],
+    "probe_endpoints_by_kind": {
+     "host": 24
+    },
+    "hosts_never_probed": [],
+    "rows_per_window_checks": {
+     "pair_rows_per_window_36": true,
+     "interface_rows_per_window_86": true,
+     "flow_rows_per_window_1": true
+    }
+   },
+   "excluded_campaigns": {
+    "campaign_LARGE_phase4_dataset_20261129T203658Z_22007c": {
+     "status": "aborted_excluded",
+     "recorded_runs": null,
+     "run_folders_hashed": 8,
+     "reason": "LARGE Phase 4C attempt 1: aborted; WSL2 clock skew (realtime steps, mis-rated kernel clock); runs predate clock_integrity records. SHA-256: data/validation/large_phase4c/attempt1_evidence_sha256.json"
+    },
+    "campaign_LARGE_phase4_dataset_20261130T181211Z_03563d": {
+     "status": "stopped_excluded (WSL2 reference only; configs/excluded_campaigns.json)",
+     "recorded_runs": 30,
+     "run_folders_hashed": 30,
+     "reason": "LARGE Phase 4C tranche 1 attempt 2 (WSL2): stopped at 30/45 by decision; 15 valid runs kept only as a WSL2 cross-environment reference, never mixed into the Linux-generated dataset. Analysis: data/validation/large_phase4c/tranche1_attempt2_analysis.json"
+    }
+   }
+  }
+ }
+}

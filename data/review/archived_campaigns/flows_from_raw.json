@@ -1,0 +1,30 @@
+{
+ "runs_read": 225,
+ "runs_missing": 0,
+ "runs_by_flow": {
+  "F1": 90,
+  "F2": 40,
+  "F3": 35,
+  "F4": 30,
+  "F5": 25,
+  "none": 5
+ },
+ "control_keys_by_flow": {
+  "NONE|-||load=0": {
+   "none": 5
+  },
+  "NONE|-||load=40": {
+   "F1": 5,
+   "F3": 5,
+   "F2": 5
+  },
+  "NONE|-||load=5": {
+   "F2": 5,
+   "F1": 5,
+   "F3": 5,
+   "F5": 5,
+   "F4": 5
+  }
+ },
+ "note": "read from local raw data outside Git; not reproducible from the tag alone"
+}

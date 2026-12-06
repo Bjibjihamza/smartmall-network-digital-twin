@@ -1,0 +1,114 @@
+{
+ "tag": "archive/pre-enterprise-cleanup",
+ "tag_commit": "5aa8bf5b3a2ce9106fcbf101bbcca7fca8898f89",
+ "files": {
+  "configs/excluded_campaigns.json": {
+   "git_blob": "52bdf7753a62ee7847b7f41402eec2330c871ee5",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/configs/excluded_campaigns.json"
+  },
+  "configs/large_phase4_dataset.json": {
+   "git_blob": "45937806bd94f24bf20fc4728c012382b1f05d0f",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/configs/large_phase4_dataset.json"
+  },
+  "configs/small_stageB_full.json": {
+   "git_blob": "3d84b6069c41e49a9290c546bd882efb111e9bd2",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/configs/small_stageB_full.json"
+  },
+  "configs/small_stageC_full.json": {
+   "git_blob": "2719f7328a689619fc214e107bacfdbf25b3fe1c",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/configs/small_stageC_full.json"
+  },
+  "configs/small_stageD_full.json": {
+   "git_blob": "cb570d4177d26dbdb7c4545c8bb927fa7da2c69f",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/configs/small_stageD_full.json"
+  },
+  "data/catalog/small_v1_inventory.csv": {
+   "git_blob": "020a35c1adc7b26105a80aca4b1b680dce3daa10",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/data/catalog/small_v1_inventory.csv"
+  },
+  "data/eval_meta/dataset-large-phase4c-final/experiment_eval.csv": {
+   "git_blob": "ac2fc3da9d12d79faf3ff3d85bd6c2d3728a6651",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/data/eval_meta/dataset-large-phase4c-final/experiment_eval.csv"
+  },
+  "data/eval_meta/dataset-large-phase4c-final/sample_eval_G1G2.csv": {
+   "git_blob": "8bd861817fc3dd6f9dee4f7ab3dd48e5264ec26f",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/data/eval_meta/dataset-large-phase4c-final/sample_eval_G1G2.csv"
+  },
+  "data/eval_meta/small_dataset_v2/experiment_eval.csv": {
+   "git_blob": "6d324dc416cdb33a5782a9add2d27280519cf437",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/data/eval_meta/small_dataset_v2/experiment_eval.csv"
+  },
+  "data/eval_meta/small_dataset_v2/sample_eval_G1G2.csv": {
+   "git_blob": "a0c6d4eedc0070114270729eae689e2605d07a8a",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/data/eval_meta/small_dataset_v2/sample_eval_G1G2.csv"
+  },
+  "data/processed/dataset-large-phase4c-final/build_manifest.json": {
+   "git_blob": "b6795ca050a346b9fc2bc4ee851120bbba92f8eb",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/data/processed/dataset-large-phase4c-final/build_manifest.json"
+  },
+  "data/processed/dataset-large-phase4c-final/experiments.csv": {
+   "git_blob": "f4009fc1071adf3862147456bec2e4ac76f0a013",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/data/processed/dataset-large-phase4c-final/experiments.csv"
+  },
+  "data/processed/dataset-large-phase4c-final/feature_dictionary_v3.csv": {
+   "git_blob": "6f1df89ade89ee15f8500914b059d9d1ab8288b0",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/data/processed/dataset-large-phase4c-final/feature_dictionary_v3.csv"
+  },
+  "data/processed/dataset-large-phase4c-final/labels_window.csv": {
+   "git_blob": "dd011cbbce47b56415c6dee257a1ea15e01c7a0e",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/data/processed/dataset-large-phase4c-final/labels_window.csv"
+  },
+  "data/processed/dataset-large-phase4c-final/pair_window.csv": {
+   "git_blob": "ea900fc827c489ceeca1be0a4c8b049d389168de",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/data/processed/dataset-large-phase4c-final/pair_window.csv"
+  },
+  "data/processed/dataset-large-phase4c-final/quality_report.json": {
+   "git_blob": "344a3cacc7eb9677d22ae77a0ea81b0bbe899b11",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/data/processed/dataset-large-phase4c-final/quality_report.json"
+  },
+  "data/processed/small_dataset_v2/build_manifest.json": {
+   "git_blob": "ead6687e490eea4fd732b7e52702557bbafed5b9",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/data/processed/small_dataset_v2/build_manifest.json"
+  },
+  "data/processed/small_dataset_v2/experiments.csv": {
+   "git_blob": "91a7486eb25031f2a679e613e648388e46774328",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/data/processed/small_dataset_v2/experiments.csv"
+  },
+  "data/processed/small_dataset_v2/feature_dictionary_v3.csv": {
+   "git_blob": "6f1df89ade89ee15f8500914b059d9d1ab8288b0",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/data/processed/small_dataset_v2/feature_dictionary_v3.csv"
+  },
+  "data/processed/small_dataset_v2/labels_window.csv": {
+   "git_blob": "317ecc3f9124e4695949b835c21ea6aa10cd0849",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/data/processed/small_dataset_v2/labels_window.csv"
+  },
+  "data/processed/small_dataset_v2/pair_window.csv": {
+   "git_blob": "c70515a287c02b96d4286e3513fcc29806a3d813",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/data/processed/small_dataset_v2/pair_window.csv"
+  },
+  "data/processed/small_dataset_v2/quality_report.json": {
+   "git_blob": "e53d093754ede3c321d684a9ff8cbdbec34b98f3",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/data/processed/small_dataset_v2/quality_report.json"
+  },
+  "data/validation/large_phase4c/attempt1_evidence_sha256.json": {
+   "git_blob": "aa190e92b63998628eda8e207f60a075d8a368aa",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/data/validation/large_phase4c/attempt1_evidence_sha256.json"
+  },
+  "data/validation/large_phase4c/attempt2_evidence_sha256.json": {
+   "git_blob": "9e283c3ee28b6280bbad12082b4db35cd1e1cebd",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/data/validation/large_phase4c/attempt2_evidence_sha256.json"
+  },
+  "topologies/large.json": {
+   "git_blob": "45b1d627c51be440aecab67017bfb15cbe2056c6",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/topologies/large.json"
+  },
+  "topologies/medium.json": {
+   "git_blob": "beb1e862dc06f584da39350bf88e683bb5fda50f",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/topologies/medium.json"
+  },
+  "topologies/small.json": {
+   "git_blob": "ce46afa1fc7f55ab107e1cc53726ac65e7f88271",
+   "permalink": "https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/topologies/small.json"
+  }
+ }
+}
