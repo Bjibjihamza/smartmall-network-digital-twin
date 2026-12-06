@@ -1,0 +1,1542 @@
+{
+ "synthese": {
+  "fenetres_en_panne": 36,
+  "detectees": 28,
+  "fenetres_saines_ou_retablies": 39,
+  "fausses_alertes": 0,
+  "fausses_alertes_detail": [],
+  "localisation": {
+   "P7-A F-LOSS-UP1-SW-SRV 1% (w02)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-A F-LOSS-UP1-SW-SRV 3% (w04)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-A F-LOSS-UP1-SW-SRV 5% (w06)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-A F-LOSS-UP1-SW-SRV 3% (w08)": {
+    "verdict": "vraie cause écartée",
+    "causes": []
+   },
+   "P7-A F-LOSS-UP1-SW-SRV 5% (w10)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-A F-LOSS-UP1-SW-SRV 1% (w12)": {
+    "verdict": "vraie cause écartée",
+    "causes": [
+     "F-SVC-SRV-INFRA-DNS"
+    ]
+   },
+   "P7-A F-LOSS-UP1-SW-SRV 5% (w14)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-A F-LOSS-UP1-SW-SRV 1% (w16)": {
+    "verdict": "vraie cause écartée",
+    "causes": [
+     "F-SVC-SRV-INFRA-DNS"
+    ]
+   },
+   "P7-A F-LOSS-UP1-SW-SRV 3% (w18)": {
+    "verdict": "vraie cause écartée",
+    "causes": [
+     "F-SVC-SRV-INFRA-DNS"
+    ]
+   },
+   "P7-A F-LOSS-UP1-SW-SRV 1% (w20)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-A F-LOSS-UP1-SW-SRV 3% (w22)": {
+    "verdict": "vraie cause écartée",
+    "causes": [
+     "F-SVC-SRV-INFRA-DNS"
+    ]
+   },
+   "P7-A F-LOSS-UP1-SW-SRV 5% (w24)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-B F-LOSS-UP1-SW-SRV 1% (w02)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-B F-LOSS-UP1-SW-SRV 3% (w04)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-B F-LOSS-UP1-SW-SRV 5% (w06)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-B F-LOSS-UP1-SW-SRV 3% (w08)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-B F-LOSS-UP1-SW-SRV 5% (w10)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-B F-LOSS-UP1-SW-SRV 1% (w12)": {
+    "verdict": "vraie cause écartée",
+    "causes": [
+     "F-SVC-SRV-INFRA-DNS"
+    ]
+   },
+   "P7-B F-LOSS-UP1-SW-SRV 5% (w14)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-B F-LOSS-UP1-SW-SRV 1% (w16)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-B F-LOSS-UP1-SW-SRV 3% (w18)": {
+    "verdict": "vraie cause écartée",
+    "causes": []
+   },
+   "P7-B F-LOSS-UP1-SW-SRV 1% (w20)": {
+    "verdict": "vraie cause écartée",
+    "causes": [
+     "F-SVC-SRV-INFRA-DNS"
+    ]
+   },
+   "P7-B F-LOSS-UP1-SW-SRV 3% (w22)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-B F-LOSS-UP1-SW-SRV 5% (w24)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-C F-LOSS-UP1-SW-SEC 1% (w02)": {
+    "verdict": "vraie cause écartée",
+    "causes": [
+     "F-SVC-SRV-INFRA-DNS"
+    ]
+   },
+   "P7-C F-LOSS-UP1-SW-SEC 3% (w04)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-C F-LOSS-UP1-SW-SEC 5% (w06)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-C F-LOSS-UP1-SW-SEC 3% (w08)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-C F-LOSS-UP1-SW-SEC 5% (w10)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-C F-LOSS-UP1-SW-SEC 1% (w12)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-C F-LOSS-UP1-SW-SEC 5% (w14)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-C F-LOSS-UP1-SW-SEC 1% (w16)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-C F-LOSS-UP1-SW-SEC 3% (w18)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-C F-LOSS-UP1-SW-SEC 1% (w20)": {
+    "verdict": "vraie cause écartée",
+    "causes": [
+     "F-SVC-SRV-INFRA-DNS"
+    ]
+   },
+   "P7-C F-LOSS-UP1-SW-SEC 3% (w22)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7-C F-LOSS-UP1-SW-SEC 5% (w24)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   }
+  }
+ },
+ "fenetres": [
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "c7d722590855",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "parametre": null,
+   "cle": null,
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "9dba1a1cc7d4",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SRV@1%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "ebfcc3f3450d",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SRV@1%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "eb99d00f7bc5",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w04",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SRV@3%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "b13fd59ad916",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w05",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SRV@3%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "1305559ee84c",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w06",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SRV@5%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "c697cc17af44",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w07",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SRV@5%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "4e3f5f3f53dc",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w08",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SRV@3%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade",
+    "flux WIFI_PERSONNEL:dhcp-dns : ko"
+   ],
+   "causes": [],
+   "localisation": "vraie cause écartée",
+   "rejet_de_la_vraie_cause": null
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "18a836bf41f7",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w09",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SRV@3%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "e0cb96c570e8",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w10",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SRV@5%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "acdcef8c905d",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w11",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SRV@5%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "29e903c90cc1",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w12",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SRV@1%",
+   "detectee": false,
+   "raisons": [],
+   "causes": [
+    "F-SVC-SRV-INFRA-DNS"
+   ],
+   "localisation": "vraie cause écartée",
+   "rejet_de_la_vraie_cause": null
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "fdc5f3c077ad",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w13",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SRV@1%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "ae4d30ef7a95",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w14",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SRV@5%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "503acf210884",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w15",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SRV@5%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "c40ba96ce8a4",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w16",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SRV@1%",
+   "detectee": false,
+   "raisons": [],
+   "causes": [
+    "F-SVC-SRV-INFRA-DNS"
+   ],
+   "localisation": "vraie cause écartée",
+   "rejet_de_la_vraie_cause": null
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "2d79e5c59737",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w17",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SRV@1%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "8661566c259b",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w18",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SRV@3%",
+   "detectee": false,
+   "raisons": [],
+   "causes": [
+    "F-SVC-SRV-INFRA-DNS"
+   ],
+   "localisation": "vraie cause écartée",
+   "rejet_de_la_vraie_cause": null
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "4179af8aa8a5",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w19",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SRV@3%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "1c6917b4dc1d",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w20",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SRV@1%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "762a95d70f2b",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w21",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SRV@1%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "97421785ed80",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w22",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SRV@3%",
+   "detectee": false,
+   "raisons": [],
+   "causes": [
+    "F-SVC-SRV-INFRA-DNS"
+   ],
+   "localisation": "vraie cause écartée",
+   "rejet_de_la_vraie_cause": null
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "f08dafd8632c",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w23",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SRV@3%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "d0c5ba443b2a",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w24",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SRV@5%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "93e64991b0fa",
+   "fenetre": "02e6053aca85",
+   "pilote": "P7-A",
+   "fenetre_du_pilote": "w25",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SRV@5%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "857d81b3b9e7",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "parametre": null,
+   "cle": null,
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "05c456cfa4c8",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SRV@1%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "692182b17c94",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SRV@1%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "cb96cf28f303",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w04",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SRV@3%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "8630f03a5a04",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w05",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SRV@3%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "d773a445dd6d",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w06",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SRV@5%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "4f08f34e5d05",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w07",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SRV@5%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "7648e7c9f2d4",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w08",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SRV@3%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "b0bf8cb7462f",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w09",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SRV@3%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "798e3e3e0420",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w10",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SRV@5%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "a02e60dda255",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w11",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SRV@5%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "5760eb1a046d",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w12",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SRV@1%",
+   "detectee": false,
+   "raisons": [],
+   "causes": [
+    "F-SVC-SRV-INFRA-DNS"
+   ],
+   "localisation": "vraie cause écartée",
+   "rejet_de_la_vraie_cause": null
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "d00beb2b8007",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w13",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SRV@1%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "fb1813ce7460",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w14",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SRV@5%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "9b089779154f",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w15",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SRV@5%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "05bdfe7b9584",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w16",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SRV@1%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "e6dc7b1f771b",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w17",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SRV@1%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "901db34ccf02",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w18",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SRV@3%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade",
+    "flux WIFI_PERSONNEL:dhcp-dns : ko"
+   ],
+   "causes": [],
+   "localisation": "vraie cause écartée",
+   "rejet_de_la_vraie_cause": null
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "9769e8c0de53",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w19",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SRV@3%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "99b34b0a36a9",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w20",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SRV@1%",
+   "detectee": false,
+   "raisons": [],
+   "causes": [
+    "F-SVC-SRV-INFRA-DNS"
+   ],
+   "localisation": "vraie cause écartée",
+   "rejet_de_la_vraie_cause": null
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "9c291f3618d9",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w21",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SRV@1%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "5034126148bb",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w22",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SRV@3%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "fa6eafd264dc",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w23",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SRV@3%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "6e9549c3abf0",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w24",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SRV@5%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "9548d3d5f50a",
+   "fenetre": "9f923b17b0a6",
+   "pilote": "P7-B",
+   "fenetre_du_pilote": "w25",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SRV@5%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "f742d8fc0749",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "parametre": null,
+   "cle": null,
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "a98742972f56",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SEC@1%",
+   "detectee": false,
+   "raisons": [],
+   "causes": [
+    "F-SVC-SRV-INFRA-DNS"
+   ],
+   "localisation": "vraie cause écartée",
+   "rejet_de_la_vraie_cause": null
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "54d8714dc82d",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SEC@1%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "e92db149ecc5",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w04",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SEC@3%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "17dce77e040f",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w05",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SEC@3%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "9a14072be347",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w06",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SEC@5%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "8f03e266057c",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w07",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SEC@5%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "e8558f7b0bae",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w08",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SEC@3%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "cdf129d4db63",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w09",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SEC@3%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "c469851852b5",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w10",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SEC@5%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "1ec5b240f89e",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w11",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SEC@5%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "55707db40a90",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w12",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SEC@1%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "33b08e35d877",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w13",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SEC@1%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "fb02424b18dc",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w14",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SEC@5%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "76a8cf2fd1ce",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w15",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SEC@5%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "78ce4454565e",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w16",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SEC@1%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "44c4dbc8797b",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w17",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SEC@1%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "be7c3c46b624",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w18",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SEC@3%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "7868dd9664dc",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w19",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SEC@3%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "491722e4b5f3",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w20",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SEC@1%",
+   "detectee": false,
+   "raisons": [],
+   "causes": [
+    "F-SVC-SRV-INFRA-DNS"
+   ],
+   "localisation": "vraie cause écartée",
+   "rejet_de_la_vraie_cause": null
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "eba7bdaf5e69",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w21",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "1%",
+   "cle": "F-LOSS-UP1-SW-SEC@1%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "f17495c86460",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w22",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SEC@3%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "4a5d476063cb",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w23",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "3%",
+   "cle": "F-LOSS-UP1-SW-SEC@3%",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "4fb1a3143477",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w24",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SEC@5%",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "9b382a5d71b7",
+   "fenetre": "683cc3ef0547",
+   "pilote": "P7-C",
+   "fenetre_du_pilote": "w25",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": "5%",
+   "cle": "F-LOSS-UP1-SW-SEC@5%",
+   "detectee": false,
+   "raisons": []
+  }
+ ],
+ "par_panne": {}
+}

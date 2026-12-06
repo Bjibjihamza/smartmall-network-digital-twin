@@ -1,0 +1,1339 @@
+{
+ "pilote": "P7-C",
+ "titre": "Balayage de perte 1, 3, 5 % sur UP1-SW-SEC, série de validation",
+ "prediction": {
+  "pilote": "P7-C",
+  "titre": "Balayage de perte 1, 3, 5 % sur UP1-SW-SEC, série de validation",
+  "attendu": "à 1 % : peu ou pas d'effet ; à 3 et 5 % : accusés vidéo tardifs (reprises TCP) ; aucun usage interrompu ; les autres flux passent par leurs reprises",
+  "pannes": [
+   {
+    "scenario": "F-LOSS-UP1-SW-SEC",
+    "cle": "F-LOSS-UP1-SW-SEC@1%",
+    "parametre": "1%",
+    "cible": "UP1-SW-SEC",
+    "objet": null,
+    "famille": "PERTE",
+    "flux_touches_prevus": [
+     "VIDEO:CAM-ENTREE"
+    ],
+    "flux_preserves_prevus": [
+     "CONSULTATION:PC-SEC",
+     "PAIEMENT:POS-A",
+     "PARKING:PC-SEC",
+     "WIFI_PERSONNEL:dhcp-dns",
+     "WIFI_PERSONNEL:intranet",
+     "WIFI_PERSONNEL:web",
+     "WIFI_VISITEURS:AP-GUEST-A:dhcp",
+     "WIFI_VISITEURS:AP-GUEST-A:web"
+    ],
+    "confusions_du_catalogue": [
+     "même dégradation sur chacun des liens d'accès actifs de SW-SEC",
+     "dégradation sur un lien commun aux flux (UP1 du switch du serveur, EDGE-1)",
+     "lenteur des serveurs joints"
+    ],
+    "signaux_pilote": [
+     "dans la VM, la coupure de UP1 isole tout le switch : les usages des autres zones restent-ils intacts ?",
+     "avec X-REDOND, durée de reconvergence vue par les rapports de position du parking (période 2 s)"
+    ]
+   },
+   {
+    "scenario": "F-LOSS-UP1-SW-SEC",
+    "cle": "F-LOSS-UP1-SW-SEC@3%",
+    "parametre": "3%",
+    "cible": "UP1-SW-SEC",
+    "objet": null,
+    "famille": "PERTE",
+    "flux_touches_prevus": [
+     "VIDEO:CAM-ENTREE"
+    ],
+    "flux_preserves_prevus": [
+     "CONSULTATION:PC-SEC",
+     "PAIEMENT:POS-A",
+     "PARKING:PC-SEC",
+     "WIFI_PERSONNEL:dhcp-dns",
+     "WIFI_PERSONNEL:intranet",
+     "WIFI_PERSONNEL:web",
+     "WIFI_VISITEURS:AP-GUEST-A:dhcp",
+     "WIFI_VISITEURS:AP-GUEST-A:web"
+    ],
+    "confusions_du_catalogue": [
+     "même dégradation sur chacun des liens d'accès actifs de SW-SEC",
+     "dégradation sur un lien commun aux flux (UP1 du switch du serveur, EDGE-1)",
+     "lenteur des serveurs joints"
+    ],
+    "signaux_pilote": [
+     "dans la VM, la coupure de UP1 isole tout le switch : les usages des autres zones restent-ils intacts ?",
+     "avec X-REDOND, durée de reconvergence vue par les rapports de position du parking (période 2 s)"
+    ]
+   },
+   {
+    "scenario": "F-LOSS-UP1-SW-SEC",
+    "cle": "F-LOSS-UP1-SW-SEC@5%",
+    "parametre": "5%",
+    "cible": "UP1-SW-SEC",
+    "objet": null,
+    "famille": "PERTE",
+    "flux_touches_prevus": [
+     "VIDEO:CAM-ENTREE"
+    ],
+    "flux_preserves_prevus": [
+     "CONSULTATION:PC-SEC",
+     "PAIEMENT:POS-A",
+     "PARKING:PC-SEC",
+     "WIFI_PERSONNEL:dhcp-dns",
+     "WIFI_PERSONNEL:intranet",
+     "WIFI_PERSONNEL:web",
+     "WIFI_VISITEURS:AP-GUEST-A:dhcp",
+     "WIFI_VISITEURS:AP-GUEST-A:web"
+    ],
+    "confusions_du_catalogue": [
+     "même dégradation sur chacun des liens d'accès actifs de SW-SEC",
+     "dégradation sur un lien commun aux flux (UP1 du switch du serveur, EDGE-1)",
+     "lenteur des serveurs joints"
+    ],
+    "signaux_pilote": [
+     "dans la VM, la coupure de UP1 isole tout le switch : les usages des autres zones restent-ils intacts ?",
+     "avec X-REDOND, durée de reconvergence vue par les rapports de position du parking (période 2 s)"
+    ]
+   }
+  ]
+ },
+ "prediction_ecrite_a": "2026-12-06T02:11:48.037+00:00",
+ "fenetres": [
+  {
+   "label": "sain",
+   "scenario": null,
+   "fenetre": "w01",
+   "t_debut": 1796523116.4956837,
+   "t_fin": 1796523133.0143547
+  },
+  {
+   "label": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@1%",
+   "parametre": "1%",
+   "fenetre": "w02",
+   "eteints": [],
+   "t_debut": 1796523134.5232878,
+   "t_fin": 1796523150.6844118
+  },
+  {
+   "label": "retabli",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@1%",
+   "parametre": "1%",
+   "fenetre": "w03",
+   "configuration_retablie": true,
+   "t_debut": 1796523152.4116132,
+   "t_fin": 1796523168.577881
+  },
+  {
+   "label": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@3%",
+   "parametre": "3%",
+   "fenetre": "w04",
+   "eteints": [],
+   "t_debut": 1796523170.0885909,
+   "t_fin": 1796523186.2578363
+  },
+  {
+   "label": "retabli",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@3%",
+   "parametre": "3%",
+   "fenetre": "w05",
+   "configuration_retablie": true,
+   "t_debut": 1796523187.9510224,
+   "t_fin": 1796523204.1054642
+  },
+  {
+   "label": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@5%",
+   "parametre": "5%",
+   "fenetre": "w06",
+   "eteints": [],
+   "t_debut": 1796523205.6173432,
+   "t_fin": 1796523221.7749999
+  },
+  {
+   "label": "retabli",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@5%",
+   "parametre": "5%",
+   "fenetre": "w07",
+   "configuration_retablie": true,
+   "t_debut": 1796523223.4757884,
+   "t_fin": 1796523239.64638
+  },
+  {
+   "label": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@3%",
+   "parametre": "3%",
+   "fenetre": "w08",
+   "eteints": [],
+   "t_debut": 1796523241.1555486,
+   "t_fin": 1796523257.3118098
+  },
+  {
+   "label": "retabli",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@3%",
+   "parametre": "3%",
+   "fenetre": "w09",
+   "configuration_retablie": true,
+   "t_debut": 1796523258.9969437,
+   "t_fin": 1796523275.1456726
+  },
+  {
+   "label": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@5%",
+   "parametre": "5%",
+   "fenetre": "w10",
+   "eteints": [],
+   "t_debut": 1796523276.6561623,
+   "t_fin": 1796523292.811744
+  },
+  {
+   "label": "retabli",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@5%",
+   "parametre": "5%",
+   "fenetre": "w11",
+   "configuration_retablie": true,
+   "t_debut": 1796523294.5308576,
+   "t_fin": 1796523310.697125
+  },
+  {
+   "label": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@1%",
+   "parametre": "1%",
+   "fenetre": "w12",
+   "eteints": [],
+   "t_debut": 1796523312.2078001,
+   "t_fin": 1796523328.362289
+  },
+  {
+   "label": "retabli",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@1%",
+   "parametre": "1%",
+   "fenetre": "w13",
+   "configuration_retablie": true,
+   "t_debut": 1796523330.049619,
+   "t_fin": 1796523346.2182539
+  },
+  {
+   "label": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@5%",
+   "parametre": "5%",
+   "fenetre": "w14",
+   "eteints": [],
+   "t_debut": 1796523347.7306237,
+   "t_fin": 1796523363.8935776
+  },
+  {
+   "label": "retabli",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@5%",
+   "parametre": "5%",
+   "fenetre": "w15",
+   "configuration_retablie": true,
+   "t_debut": 1796523365.618441,
+   "t_fin": 1796523381.8003428
+  },
+  {
+   "label": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@1%",
+   "parametre": "1%",
+   "fenetre": "w16",
+   "eteints": [],
+   "t_debut": 1796523383.3137186,
+   "t_fin": 1796523399.479529
+  },
+  {
+   "label": "retabli",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@1%",
+   "parametre": "1%",
+   "fenetre": "w17",
+   "configuration_retablie": true,
+   "t_debut": 1796523401.1676793,
+   "t_fin": 1796523417.3191414
+  },
+  {
+   "label": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@3%",
+   "parametre": "3%",
+   "fenetre": "w18",
+   "eteints": [],
+   "t_debut": 1796523418.8296478,
+   "t_fin": 1796523434.9893641
+  },
+  {
+   "label": "retabli",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@3%",
+   "parametre": "3%",
+   "fenetre": "w19",
+   "configuration_retablie": true,
+   "t_debut": 1796523436.683061,
+   "t_fin": 1796523452.8385663
+  },
+  {
+   "label": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@1%",
+   "parametre": "1%",
+   "fenetre": "w20",
+   "eteints": [],
+   "t_debut": 1796523454.3486366,
+   "t_fin": 1796523470.498701
+  },
+  {
+   "label": "retabli",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@1%",
+   "parametre": "1%",
+   "fenetre": "w21",
+   "configuration_retablie": true,
+   "t_debut": 1796523472.1914566,
+   "t_fin": 1796523488.3545718
+  },
+  {
+   "label": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@3%",
+   "parametre": "3%",
+   "fenetre": "w22",
+   "eteints": [],
+   "t_debut": 1796523489.8654473,
+   "t_fin": 1796523506.0246305
+  },
+  {
+   "label": "retabli",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@3%",
+   "parametre": "3%",
+   "fenetre": "w23",
+   "configuration_retablie": true,
+   "t_debut": 1796523507.7157657,
+   "t_fin": 1796523523.8709586
+  },
+  {
+   "label": "panne",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@5%",
+   "parametre": "5%",
+   "fenetre": "w24",
+   "eteints": [],
+   "t_debut": 1796523525.381789,
+   "t_fin": 1796523541.539558
+  },
+  {
+   "label": "retabli",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "cle": "F-LOSS-UP1-SW-SEC@5%",
+   "parametre": "5%",
+   "fenetre": "w25",
+   "configuration_retablie": true,
+   "t_debut": 1796523543.247243,
+   "t_fin": 1796523559.4251945
+  }
+ ],
+ "injections": [
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523133.0145166,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "d1-dsec",
+    "root",
+    "netem",
+    "loss",
+    "1%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523133.0186737,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "ssec-up1",
+    "root",
+    "netem",
+    "loss",
+    "1%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523150.684571,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "d1-dsec",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523150.6896563,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "ssec-up1",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523168.5782647,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "d1-dsec",
+    "root",
+    "netem",
+    "loss",
+    "3%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523168.5833898,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "ssec-up1",
+    "root",
+    "netem",
+    "loss",
+    "3%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523186.2581925,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "d1-dsec",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523186.2632143,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "ssec-up1",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523204.1058455,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "d1-dsec",
+    "root",
+    "netem",
+    "loss",
+    "5%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523204.1118412,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "ssec-up1",
+    "root",
+    "netem",
+    "loss",
+    "5%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523221.7753065,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "d1-dsec",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523221.7802193,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "ssec-up1",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523239.646757,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "d1-dsec",
+    "root",
+    "netem",
+    "loss",
+    "3%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523239.6507308,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "ssec-up1",
+    "root",
+    "netem",
+    "loss",
+    "3%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523257.3120122,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "d1-dsec",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523257.3173983,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "ssec-up1",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523275.1458855,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "d1-dsec",
+    "root",
+    "netem",
+    "loss",
+    "5%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523275.1504605,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "ssec-up1",
+    "root",
+    "netem",
+    "loss",
+    "5%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523292.8119931,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "d1-dsec",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523292.816416,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "ssec-up1",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523310.6974242,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "d1-dsec",
+    "root",
+    "netem",
+    "loss",
+    "1%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523310.7030063,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "ssec-up1",
+    "root",
+    "netem",
+    "loss",
+    "1%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523328.3625226,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "d1-dsec",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523328.3675778,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "ssec-up1",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523346.2187035,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "d1-dsec",
+    "root",
+    "netem",
+    "loss",
+    "5%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523346.2244532,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "ssec-up1",
+    "root",
+    "netem",
+    "loss",
+    "5%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523363.8938534,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "d1-dsec",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523363.8988302,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "ssec-up1",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523381.8006535,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "d1-dsec",
+    "root",
+    "netem",
+    "loss",
+    "1%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523381.807491,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "ssec-up1",
+    "root",
+    "netem",
+    "loss",
+    "1%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523399.479834,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "d1-dsec",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523399.484068,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "ssec-up1",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523417.319416,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "d1-dsec",
+    "root",
+    "netem",
+    "loss",
+    "3%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523417.3245122,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "ssec-up1",
+    "root",
+    "netem",
+    "loss",
+    "3%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523434.9898725,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "d1-dsec",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523434.9952545,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "ssec-up1",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523452.8388534,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "d1-dsec",
+    "root",
+    "netem",
+    "loss",
+    "1%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523452.843589,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "ssec-up1",
+    "root",
+    "netem",
+    "loss",
+    "1%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523470.498978,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "d1-dsec",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523470.5038059,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "ssec-up1",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523488.3548656,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "d1-dsec",
+    "root",
+    "netem",
+    "loss",
+    "3%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523488.360682,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "ssec-up1",
+    "root",
+    "netem",
+    "loss",
+    "3%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523506.0249808,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "d1-dsec",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523506.0299668,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "ssec-up1",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523523.8715632,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "d1-dsec",
+    "root",
+    "netem",
+    "loss",
+    "5%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "injection",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523523.876767,
+   "commande": [
+    "tc",
+    "qdisc",
+    "add",
+    "dev",
+    "ssec-up1",
+    "root",
+    "netem",
+    "loss",
+    "5%"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523541.5401244,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "d1-dsec",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "t": 1796523541.544961,
+   "commande": [
+    "tc",
+    "qdisc",
+    "del",
+    "dev",
+    "ssec-up1",
+    "root"
+   ],
+   "rc": 0,
+   "err": ""
+  }
+ ],
+ "preflight": {
+  "tools": {
+   "ip": "/usr/sbin/ip",
+   "ovs-vsctl": "/usr/bin/ovs-vsctl",
+   "tcpdump": "/usr/bin/tcpdump",
+   "python3": "/usr/bin/python3",
+   "ss": "/usr/bin/ss",
+   "ping": "/usr/bin/ping",
+   "iptables": "/usr/sbin/iptables",
+   "dnsmasq": "/usr/sbin/dnsmasq",
+   "busybox": "/usr/bin/busybox",
+   "dig": "/usr/bin/dig"
+  },
+  "euid": 0,
+  "ovs_pid": "1771",
+  "kernel": "7.0.0-44-generic",
+  "ovs": true,
+  "udhcpc": true,
+  "missing": [],
+  "ok": true
+ },
+ "propre_avant": {
+  "netns": [],
+  "bridges": [],
+  "links": [],
+  "processes": [],
+  "etc_netns": []
+ },
+ "services_prets": {
+  "nvr": true,
+  "ext": true,
+  "app": true,
+  "infra": true,
+  "relais": true,
+  "gw": true,
+  "pcsec": true,
+  "dns_ext": true
+ },
+ "configuration_reference": {
+  "ovs_ports": {
+   "*": "{\"data\":[[\"d1-svi81b\",81,[\"set\",[]],[\"set\",[]]],[\"smi-swwifi\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"sadm-up1\",999,[\"set\",[55,999]],\"native-untagged\"],[\"apga-p1\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"smi-dsw1\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"siot-p1\",70,[\"set\",[]],[\"set\",[]]],[\"ssrv-p2\",60,[\"set\",[]],[\"set\",[]]],[\"d1-svi80b\",80,[\"set\",[]],[\"set\",[]]],[\"ssrv-up1\",999,[\"set\",[60,80,999]],\"native-untagged\"],[\"d1-dadm\",999,[\"set\",[55,999]],\"native-untagged\"],[\"swn-p1\",31,[\"set\",[]],[\"set\",[]]],[\"ssec-up1\",999,[\"set\",[80,81,999]],\"native-untagged\"],[\"d1-dn1\",999,[\"set\",[31,999]],\"native-untagged\"],[\"smi-apga\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"d1-svi70b\",70,[\"set\",[]],[\"set\",[]]],[\"d1-svi60b\",60,[\"set\",[]],[\"set\",[]]],[\"ssrv-p3\",80,[\"set\",[]],[\"set\",[]]],[\"d1-dsec\",999,[\"set\",[80,81,999]],\"native-untagged\"],[\"swwf-p1\",50,[\"set\",[]],[\"set\",[]]],[\"ssec-p2\",81,[\"set\",[]],[\"set\",[]]],[\"apst-up\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"apst-p1\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"smi-swcomn\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"d1-svi31b\",31,[\"set\",[]],[\"set\",[]]],[\"siot-up1\",999,[\"set\",[70,999]],\"native-untagged\"],[\"ssrv-p1\",60,[\"set\",[]],[\"set\",[]]],[\"apga-up\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"smi-swsec\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"smi-swsrv\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"d1-svi55b\",55,[\"set\",[]],[\"set\",[]]],[\"d1-dsrv\",999,[\"set\",[60,80,999]],\"native-untagged\"],[\"swwf-up1\",999,[\"set\",[50,999]],\"native-untagged\"],[\"d1-svi50b\",50,[\"set\",[]],[\"set\",[]]],[\"smi-swiot\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"ssec-p1\",80,[\"set\",[]],[\"set\",[]]],[\"smi-apst\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"sadm-p1\",55,[\"set\",[]],[\"set\",[]]],[\"d1-diot\",999,[\"set\",[70,999]],\"native-untagged\"],[\"swn-up1\",999,[\"set\",[31,999]],\"native-untagged\"],[\"d1-dwifi\",999,[\"set\",[50,999]],\"native-untagged\"],[\"smi-swadm\",[\"set\",[]],[\"set\",[]],[\"set\",[]]]],\"headings\":[\"name\",\"tag\",\"trunks\",\"vlan_mode\"]}\n"
+  },
+  "ovs_flows": {
+   "smi-swcomn": [
+    "priority=0 actions=NORMAL"
+   ],
+   "smi-swsec": [
+    "priority=0 actions=NORMAL"
+   ],
+   "smi-swiot": [
+    "priority=0 actions=NORMAL"
+   ],
+   "smi-swsrv": [
+    "priority=0 actions=NORMAL"
+   ],
+   "smi-swwifi": [
+    "priority=0 actions=NORMAL"
+   ],
+   "smi-swadm": [
+    "priority=0 actions=NORMAL"
+   ],
+   "smi-apga": [
+    "priority=0 actions=NORMAL"
+   ],
+   "smi-apst": [
+    "priority=0 actions=NORMAL"
+   ],
+   "smi-dsw1": [
+    "priority=0 actions=NORMAL"
+   ]
+  },
+  "liens_actifs": [
+   "apga-p1",
+   "apga-up",
+   "apst-p1",
+   "apst-up",
+   "d1-dadm",
+   "d1-diot",
+   "d1-dn1",
+   "d1-dsec",
+   "d1-dsrv",
+   "d1-dwifi",
+   "d1-svi31b",
+   "d1-svi50b",
+   "d1-svi55b",
+   "d1-svi60b",
+   "d1-svi70b",
+   "d1-svi80b",
+   "d1-svi81b",
+   "sadm-p1",
+   "sadm-up1",
+   "siot-p1",
+   "siot-up1",
+   "ssec-p1",
+   "ssec-p2",
+   "ssec-up1",
+   "ssrv-p1",
+   "ssrv-p2",
+   "ssrv-p3",
+   "ssrv-up1",
+   "swn-p1",
+   "swn-up1",
+   "swwf-p1",
+   "swwf-up1"
+  ],
+  "liens_actifs_ns": {
+   "POS-A": [
+    "lo",
+    "posa-eth0"
+   ],
+   "CAM-ENTREE": [
+    "cam-eth0",
+    "lo"
+   ],
+   "PC-SEC": [
+    "lo",
+    "pcsec-eth0"
+   ],
+   "NVR": [
+    "lo",
+    "nvr-eth0"
+   ],
+   "IOT-GW": [
+    "iotgw-eth0",
+    "lo"
+   ],
+   "GUEST-1": [
+    "guest1-eth0",
+    "lo"
+   ],
+   "STAFF-1": [
+    "lo",
+    "staff1-eth0"
+   ],
+   "SRV-INFRA": [
+    "infra-eth0",
+    "lo"
+   ],
+   "SRV-APP": [
+    "app-eth0",
+    "lo"
+   ],
+   "DSW-1": [
+    "d1-gi01",
+    "d1-svi31",
+    "d1-svi50",
+    "d1-svi55",
+    "d1-svi60",
+    "d1-svi70",
+    "d1-svi80",
+    "d1-svi81",
+    "lo"
+   ],
+   "R-EDGE": [
+    "lo",
+    "re-gi01",
+    "re-wan"
+   ],
+   "R-ISP": [
+    "isp-cust",
+    "isp-srv",
+    "lo"
+   ],
+   "SRV-EXTERNAL": [
+    "lo",
+    "srv-eth0"
+   ]
+  },
+  "routes": {
+   "POS-A": "default via 10.20.31.1 dev posa-eth0 \n10.20.31.0/28 dev posa-eth0 proto kernel scope link src 10.20.31.10 \n",
+   "CAM-ENTREE": "default via 10.20.80.1 dev cam-eth0 \n10.20.80.0/27 dev cam-eth0 proto kernel scope link src 10.20.80.10 \n",
+   "PC-SEC": "default via 10.20.81.1 dev pcsec-eth0 \n10.20.81.0/27 dev pcsec-eth0 proto kernel scope link src 10.20.81.10 \n",
+   "NVR": "default via 10.20.80.1 dev nvr-eth0 \n10.20.80.0/27 dev nvr-eth0 proto kernel scope link src 10.20.80.20 \n",
+   "IOT-GW": "default via 10.20.70.1 dev iotgw-eth0 \n10.20.70.0/27 dev iotgw-eth0 proto kernel scope link src 10.20.70.10 \n",
+   "SRV-INFRA": "default via 10.20.60.1 dev infra-eth0 \n10.20.60.0/27 dev infra-eth0 proto kernel scope link src 10.20.60.11 \n",
+   "SRV-APP": "default via 10.20.60.1 dev app-eth0 \n10.20.60.0/27 dev app-eth0 proto kernel scope link src 10.20.60.10 \n",
+   "DSW-1": "default via 10.255.0.1 dev d1-gi01 \n10.20.31.0/28 dev d1-svi31 proto kernel scope link src 10.20.31.2 \n10.20.50.0/24 dev d1-svi50 proto kernel scope link src 10.20.50.2 \n10.20.55.0/27 dev d1-svi55 proto kernel scope link src 10.20.55.2 \n10.20.60.0/27 dev d1-svi60 proto kernel scope link src 10.20.60.2 \n10.20.70.0/27 dev d1-svi70 proto kernel scope link src 10.20.70.2 \n10.20.80.0/27 dev d1-svi80 proto kernel scope link src 10.20.80.2 \n10.20.81.0/27 dev d1-svi81 proto kernel scope link src 10.20.81.2 \n10.255.0.0/30 dev d1-gi01 proto kernel scope link src 10.255.0.2 \n",
+   "R-EDGE": "default via 198.51.100.1 dev re-wan \n10.20.0.0/16 via 10.255.0.2 dev re-gi01 \n10.255.0.0/30 dev re-gi01 proto kernel scope link src 10.255.0.1 \n198.51.100.0/30 dev re-wan proto kernel scope link src 198.51.100.2 \n",
+   "R-ISP": "198.51.100.0/30 dev isp-cust proto kernel scope link src 198.51.100.1 \n203.0.113.0/24 dev isp-srv proto kernel scope link src 203.0.113.1 \n",
+   "SRV-EXTERNAL": "default via 203.0.113.1 dev srv-eth0 \n203.0.113.0/24 dev srv-eth0 proto kernel scope link src 203.0.113.10 \n"
+  },
+  "iptables_dsw1": "*filter\n-A FORWARD -i d1-svi50 -j ACL_GUEST_IN\n-A FORWARD -i d1-svi55 -j ACL_STAFF_IN\n-A ACL_GUEST_IN -d 10.20.60.11/32 -p udp -m udp --dport 67 -m comment --comment GUEST-05-permit-dhcp-srv-infra -j ACCEPT\n-A ACL_GUEST_IN -d 10.0.0.0/8 -m comment --comment GUEST-10-deny-reseaux-internes -j REJECT --reject-with icmp-admin-prohibited\n-A ACL_GUEST_IN -m comment --comment GUEST-20-permit-exterieur -j ACCEPT\n-A ACL_STAFF_IN -d 10.20.60.11/32 -p udp -m udp --dport 67 -m comment --comment STAFF-05-permit-dhcp-srv-infra -j ACCEPT\n-A ACL_STAFF_IN -d 10.20.60.11/32 -p udp -m udp --dport 53 -m comment --comment STAFF-10-permit-dns-srv-infra-udp -j ACCEPT\n-A ACL_STAFF_IN -d 10.20.60.11/32 -p tcp -m tcp --dport 53 -m comment --comment STAFF-11-permit-dns-srv-infra-tcp -j ACCEPT\n-A ACL_STAFF_IN -d 10.20.60.10/32 -p tcp -m tcp --dport 80 -m comment --comment STAFF-20-permit-intranet-srv-app -j ACCEPT\n-A ACL_STAFF_IN -d 10.0.0.0/8 -m comment --comment STAFF-30-deny-autres-internes -j REJECT --reject-with icmp-admin-prohibited\n-A ACL_STAFF_IN -m comment --comment STAFF-40-permit-web-exterieur -j ACCEPT\nCOMMIT",
+  "nat_r_edge": "*nat\n-A POSTROUTING -s 10.20.31.0/28 -o re-wan -j SNAT --to-source 198.51.100.2\n-A POSTROUTING -s 10.20.32.0/28 -o re-wan -j SNAT --to-source 198.51.100.2\n-A POSTROUTING -s 10.20.50.0/24 -o re-wan -j SNAT --to-source 198.51.100.2\n-A POSTROUTING -s 10.20.55.0/27 -o re-wan -j SNAT --to-source 198.51.100.2\n-A POSTROUTING -s 10.20.60.11/32 -o re-wan -j SNAT --to-source 198.51.100.2\nCOMMIT",
+  "tc": 0
+ },
+ "erreurs": [],
+ "propre_apres": {
+  "netns": [],
+  "bridges": [],
+  "links": [],
+  "processes": [],
+  "etc_netns": []
+ },
+ "commandes": 838
+}

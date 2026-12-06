@@ -1,0 +1,2946 @@
+{
+ "version": "phase 4.4",
+ "parametres": {
+  "essais_par_scenario": 6,
+  "essais_de_test_par_scenario": 2,
+  "essais_sains": 60,
+  "fenetres_par_essai": 3,
+  "duree_essai_s": 75
+ },
+ "profils_de_trafic": {
+  "T1": "profil des pilotes 4.3 : dans chaque fenêtre, une transaction de POS-A, le flux vidéo continu (2 images/s), une consultation, une commande de barrière, les rapports de position (toutes les 2 s), un badge local, un visiteur qui arrive sans adresse, un membre du personnel qui garde son bail et tente un renouvellement",
+  "T2": "T1 avec des transactions répétées (paiement, DNS, HTTP toutes les 2 s) : extension X-CHARGE, à construire"
+ },
+ "vm_actuelle": {
+  "cibles_testables": 34,
+  "scenarios_testables": 97
+ },
+ "premiere_campagne": {
+  "profil": "T1",
+  "cibles": 34,
+  "scenarios": 77,
+  "par_famille": {
+   "ACL": 4,
+   "COUPURE": 17,
+   "EXTINCTION": 17,
+   "NAT": 4,
+   "PERTE": 4,
+   "ROUTE": 2,
+   "SERVICE": 7,
+   "SVI": 7,
+   "TROU_NOIR": 7,
+   "VLAN_TRUNK": 8
+  },
+  "reportes": {
+   "DELAI": {
+    "scenarios": 17,
+    "raison": "aucun pilote : intensité à fixer par un balayage comme pour la perte (P7)"
+   },
+   "DEBIT": {
+    "scenarios": 3,
+    "raison": "aucun pilote ; le débit réel des flux n'est pas encore mesuré (T-08)"
+   }
+  },
+  "essais_en_panne": 462,
+  "essais_sains": 60,
+  "essais": 522,
+  "fenetres": 1566,
+  "heures": 10.9,
+  "partage": {
+   "entrainement": 319,
+   "test_A": 155,
+   "test_B": 48
+  },
+  "cibles_reservees_au_test": [
+   "ACC-AP-GUEST-A",
+   "AP-GUEST-A",
+   "SRV-APP",
+   "SW-SRV",
+   "UP1-SW-ADM"
+  ],
+  "localisation_attendue": {
+   "exacte": 37,
+   "groupes": 40
+  }
+ },
+ "groupes_ambigus_attendus": {
+  "F-CUT-WAN": [
+   "F-CUT-WAN",
+   "F-RTE-DSW-1-route_par_défaut",
+   "F-RTE-R-EDGE-route_de_retour"
+  ],
+  "F-CUT-EDGE-1": [
+   "F-CUT-EDGE-1",
+   "F-RTE-DSW-1-route_par_défaut",
+   "F-RTE-R-EDGE-route_de_retour"
+  ],
+  "F-CUT-UP1-SW-ADM": [
+   "F-CUT-UP1-SW-ADM",
+   "F-VLAN-UP1-SW-ADM-VLAN_55"
+  ],
+  "F-CUT-UP1-SW-COM-N": [
+   "F-CUT-UP1-SW-COM-N",
+   "F-VLAN-UP1-SW-COM-N-VLAN_31"
+  ],
+  "F-CUT-UP1-SW-WIFI": [
+   "F-CUT-UP1-SW-WIFI",
+   "F-VLAN-UP1-SW-WIFI-VLAN_50"
+  ],
+  "F-CUT-UP1-SW-IOT": [
+   "F-CUT-UP1-SW-IOT",
+   "F-VLAN-UP1-SW-IOT-VLAN_70"
+  ],
+  "F-LOSS-UP1-SW-SRV": [
+   "F-LOSS-ACC-CAM-ENTREE",
+   "F-LOSS-ACC-NVR",
+   "F-LOSS-UP1-SW-SEC",
+   "F-LOSS-UP1-SW-SRV",
+   "F-RATE-ACC-CAM-ENTREE"
+  ],
+  "F-LOSS-UP1-SW-SEC": [
+   "F-LOSS-ACC-CAM-ENTREE",
+   "F-LOSS-ACC-NVR",
+   "F-LOSS-UP1-SW-SEC",
+   "F-LOSS-UP1-SW-SRV",
+   "F-RATE-ACC-CAM-ENTREE"
+  ],
+  "F-CUT-ACC-POS-A": [
+   "F-CUT-ACC-POS-A",
+   "F-OFF-POS-A"
+  ],
+  "F-CUT-ACC-SRV-APP": [
+   "F-CUT-ACC-SRV-APP",
+   "F-OFF-SRV-APP"
+  ],
+  "F-CUT-ACC-SRV-INFRA": [
+   "F-CUT-ACC-SRV-INFRA",
+   "F-OFF-SRV-INFRA"
+  ],
+  "F-CUT-ACC-NVR": [
+   "F-CUT-ACC-NVR",
+   "F-OFF-NVR"
+  ],
+  "F-CUT-ACC-PC-SEC": [
+   "F-CUT-ACC-PC-SEC",
+   "F-OFF-PC-SEC"
+  ],
+  "F-CUT-ACC-CAM-ENTREE": [
+   "F-CUT-ACC-CAM-ENTREE",
+   "F-OFF-CAM-ENTREE"
+  ],
+  "F-CUT-ACC-IOT-GW": [
+   "F-CUT-ACC-IOT-GW",
+   "F-OFF-IOT-GW"
+  ],
+  "F-LOSS-ACC-NVR": [
+   "F-LOSS-ACC-CAM-ENTREE",
+   "F-LOSS-ACC-NVR",
+   "F-LOSS-UP1-SW-SEC",
+   "F-LOSS-UP1-SW-SRV",
+   "F-RATE-ACC-CAM-ENTREE"
+  ],
+  "F-LOSS-ACC-CAM-ENTREE": [
+   "F-LOSS-ACC-CAM-ENTREE",
+   "F-LOSS-ACC-NVR",
+   "F-LOSS-UP1-SW-SEC",
+   "F-LOSS-UP1-SW-SRV",
+   "F-RATE-ACC-CAM-ENTREE"
+  ],
+  "F-NAT-R-EDGE-NAT_VLAN_55": [
+   "F-NAT-R-EDGE-NAT_SRV-INFRA",
+   "F-NAT-R-EDGE-NAT_VLAN_55"
+  ],
+  "F-RTE-R-EDGE-route_de_retour": [
+   "F-RTE-DSW-1-route_par_défaut",
+   "F-RTE-R-EDGE-route_de_retour"
+  ],
+  "F-SVI-DSW-1-SVI_31": [
+   "F-SVI-DSW-1-SVI_31",
+   "F-VLAN-UP1-SW-COM-N-VLAN_31"
+  ],
+  "F-SVI-DSW-1-SVI_50": [
+   "F-SVI-DSW-1-SVI_50",
+   "F-VLAN-UP1-SW-WIFI-VLAN_50"
+  ],
+  "F-SVI-DSW-1-SVI_55": [
+   "F-SVI-DSW-1-SVI_55",
+   "F-VLAN-UP1-SW-ADM-VLAN_55"
+  ],
+  "F-SVI-DSW-1-SVI_70": [
+   "F-SVI-DSW-1-SVI_70",
+   "F-VLAN-UP1-SW-IOT-VLAN_70"
+  ],
+  "F-SVI-DSW-1-SVI_80": [
+   "F-SVI-DSW-1-SVI_80",
+   "F-VLAN-UP1-SW-SRV-VLAN_80"
+  ],
+  "F-SVI-DSW-1-SVI_81": [
+   "F-SVI-DSW-1-SVI_81",
+   "F-VLAN-UP1-SW-SEC-VLAN_81"
+  ],
+  "F-RTE-DSW-1-route_par_défaut": [
+   "F-RTE-DSW-1-route_par_défaut",
+   "F-RTE-R-EDGE-route_de_retour"
+  ],
+  "F-ACL-DSW-1-ACL_personnel_intranet": [
+   "F-ACL-DSW-1-ACL_personnel_intranet",
+   "F-SVC-SRV-APP-Web"
+  ],
+  "F-ACL-DSW-1-ACL_visiteurs_DHCP": [
+   "F-ACL-DSW-1-ACL_visiteurs_DHCP",
+   "F-VLAN-UP1-SW-WIFI-VLAN_50"
+  ],
+  "F-BH-SW-ADM": [
+   "F-BH-SW-ADM",
+   "F-VLAN-UP1-SW-ADM-VLAN_55"
+  ],
+  "F-BH-SW-COM-N": [
+   "F-BH-SW-COM-N",
+   "F-VLAN-UP1-SW-COM-N-VLAN_31"
+  ],
+  "F-BH-SW-WIFI": [
+   "F-BH-SW-WIFI",
+   "F-VLAN-UP1-SW-WIFI-VLAN_50"
+  ],
+  "F-BH-SW-IOT": [
+   "F-BH-SW-IOT",
+   "F-VLAN-UP1-SW-IOT-VLAN_70"
+  ],
+  "F-OFF-POS-A": [
+   "F-CUT-ACC-POS-A",
+   "F-OFF-POS-A"
+  ],
+  "F-OFF-SRV-APP": [
+   "F-CUT-ACC-SRV-APP",
+   "F-OFF-SRV-APP"
+  ],
+  "F-OFF-SRV-INFRA": [
+   "F-CUT-ACC-SRV-INFRA",
+   "F-OFF-SRV-INFRA"
+  ],
+  "F-OFF-NVR": [
+   "F-CUT-ACC-NVR",
+   "F-OFF-NVR"
+  ],
+  "F-OFF-PC-SEC": [
+   "F-CUT-ACC-PC-SEC",
+   "F-OFF-PC-SEC"
+  ],
+  "F-OFF-CAM-ENTREE": [
+   "F-CUT-ACC-CAM-ENTREE",
+   "F-OFF-CAM-ENTREE"
+  ],
+  "F-OFF-IOT-GW": [
+   "F-CUT-ACC-IOT-GW",
+   "F-OFF-IOT-GW"
+  ],
+  "F-SVC-SRV-APP-Web": [
+   "F-ACL-DSW-1-ACL_personnel_intranet",
+   "F-SVC-SRV-APP-Web"
+  ]
+ },
+ "extensions": {
+  "X-REDOND": {
+   "description": "DSW-2, trunk, 8 uplinks de secours, EDGE-2 et la bascule (arbre couvrant, passerelle HSRP ou VRRP) dans la VM (T-01b)",
+   "scenarios_debloques_seule": 11,
+   "cibles_nouvelles_seule": 11,
+   "scenarios_mieux_observes": 0,
+   "scenarios_sans_usage_touche_observes": 0,
+   "essais_en_plus": 66,
+   "heures_en_plus": 1.4
+  },
+  "X-HOTES": {
+   "description": "les hôtes et switches non construits : SW-COM-S, SW-OPS, caisses B à D, PC, PC-IT, PRN-OPS, CAM-PARKING, CAM-GALERIE, AP-GUEST-B",
+   "scenarios_debloques_seule": 81,
+   "cibles_nouvelles_seule": 31,
+   "scenarios_mieux_observes": 0,
+   "scenarios_sans_usage_touche_observes": 0,
+   "essais_en_plus": 486,
+   "heures_en_plus": 10.1
+  },
+  "X-SUP": {
+   "description": "VLAN 90 de gestion, PC-IT et ses sondes (E-05, HC-05)",
+   "scenarios_debloques_seule": 1,
+   "cibles_nouvelles_seule": 1,
+   "scenarios_mieux_observes": 204,
+   "scenarios_sans_usage_touche_observes": 6,
+   "essais_en_plus": 6,
+   "heures_en_plus": 0.1
+  },
+  "X-SONDE-BORD": {
+   "description": "sondes vers les adresses de bordure (HC-10)",
+   "scenarios_debloques_seule": 0,
+   "cibles_nouvelles_seule": 0,
+   "scenarios_mieux_observes": 17,
+   "scenarios_sans_usage_touche_observes": 1,
+   "essais_en_plus": 0,
+   "heures_en_plus": 0.0
+  },
+  "X-SONDE-2": {
+   "description": "seconde source de sondes hors exploitation (HC-11)",
+   "scenarios_debloques_seule": 0,
+   "cibles_nouvelles_seule": 0,
+   "scenarios_mieux_observes": 10,
+   "scenarios_sans_usage_touche_observes": 0,
+   "essais_en_plus": 0,
+   "heures_en_plus": 0.0
+  },
+  "X-CTRL": {
+   "description": "collecte du trafic de contrôle par port (BPDU, passerelle)",
+   "scenarios_debloques_seule": 0,
+   "cibles_nouvelles_seule": 0,
+   "scenarios_mieux_observes": 36,
+   "scenarios_sans_usage_touche_observes": 10,
+   "essais_en_plus": 0,
+   "heures_en_plus": 0.0
+  },
+  "X-FLUX": {
+   "description": "flux des postes d'administration et des boutiques, impression (T-08)",
+   "scenarios_debloques_seule": 0,
+   "cibles_nouvelles_seule": 0,
+   "scenarios_mieux_observes": 68,
+   "scenarios_sans_usage_touche_observes": 0,
+   "essais_en_plus": 0,
+   "heures_en_plus": 0.0
+  },
+  "X-CHARGE": {
+   "description": "trafic soutenu sur les flux transactionnels de la VM (paiements, DNS, HTTP répétés) : une perte de 3 % n'y laisse aucun symptôme à une requête par fenêtre (pilote P7)",
+   "scenarios_debloques_seule": 13,
+   "cibles_nouvelles_seule": 0,
+   "scenarios_mieux_observes": 0,
+   "scenarios_sans_usage_touche_observes": 0,
+   "essais_en_plus": 78,
+   "heures_en_plus": 1.6
+  },
+  "X-SVI": {
+   "description": "SVI des VLAN non routés dans l'essai intégré (10, 21 à 24, 32 à 34, 40, 90)",
+   "scenarios_debloques_seule": 10,
+   "cibles_nouvelles_seule": 0,
+   "scenarios_mieux_observes": 0,
+   "scenarios_sans_usage_touche_observes": 0,
+   "essais_en_plus": 60,
+   "heures_en_plus": 1.2
+  }
+ },
+ "x_redond_change_la_semantique_de": [
+  "F-CUT-UP1-SW-ADM",
+  "F-CUT-UP1-SW-COM-N",
+  "F-CUT-UP1-SW-SRV",
+  "F-CUT-UP1-SW-WIFI",
+  "F-CUT-UP1-SW-SEC",
+  "F-CUT-UP1-SW-IOT",
+  "F-OFF-DSW-1"
+ ],
+ "essais": [
+  {
+   "essai": "F-CUT-WAN#1",
+   "scenario": "F-CUT-WAN",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-WAN#2",
+   "scenario": "F-CUT-WAN",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-WAN#3",
+   "scenario": "F-CUT-WAN",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-WAN#6",
+   "scenario": "F-CUT-WAN",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-WAN#5",
+   "scenario": "F-CUT-WAN",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-WAN#4",
+   "scenario": "F-CUT-WAN",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-EDGE-1#3",
+   "scenario": "F-CUT-EDGE-1",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-EDGE-1#1",
+   "scenario": "F-CUT-EDGE-1",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-EDGE-1#2",
+   "scenario": "F-CUT-EDGE-1",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-EDGE-1#6",
+   "scenario": "F-CUT-EDGE-1",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-EDGE-1#4",
+   "scenario": "F-CUT-EDGE-1",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-EDGE-1#5",
+   "scenario": "F-CUT-EDGE-1",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-ADM#6",
+   "scenario": "F-CUT-UP1-SW-ADM",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-ADM#4",
+   "scenario": "F-CUT-UP1-SW-ADM",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-ADM#2",
+   "scenario": "F-CUT-UP1-SW-ADM",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-ADM#1",
+   "scenario": "F-CUT-UP1-SW-ADM",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-ADM#3",
+   "scenario": "F-CUT-UP1-SW-ADM",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-ADM#5",
+   "scenario": "F-CUT-UP1-SW-ADM",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-COM-N#4",
+   "scenario": "F-CUT-UP1-SW-COM-N",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-COM-N#5",
+   "scenario": "F-CUT-UP1-SW-COM-N",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-COM-N#6",
+   "scenario": "F-CUT-UP1-SW-COM-N",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-COM-N#3",
+   "scenario": "F-CUT-UP1-SW-COM-N",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-COM-N#1",
+   "scenario": "F-CUT-UP1-SW-COM-N",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-COM-N#2",
+   "scenario": "F-CUT-UP1-SW-COM-N",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-SRV#3",
+   "scenario": "F-CUT-UP1-SW-SRV",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-SRV#1",
+   "scenario": "F-CUT-UP1-SW-SRV",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-SRV#5",
+   "scenario": "F-CUT-UP1-SW-SRV",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-SRV#4",
+   "scenario": "F-CUT-UP1-SW-SRV",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-SRV#6",
+   "scenario": "F-CUT-UP1-SW-SRV",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-SRV#2",
+   "scenario": "F-CUT-UP1-SW-SRV",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-WIFI#2",
+   "scenario": "F-CUT-UP1-SW-WIFI",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-WIFI#1",
+   "scenario": "F-CUT-UP1-SW-WIFI",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-WIFI#6",
+   "scenario": "F-CUT-UP1-SW-WIFI",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-WIFI#3",
+   "scenario": "F-CUT-UP1-SW-WIFI",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-WIFI#5",
+   "scenario": "F-CUT-UP1-SW-WIFI",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-WIFI#4",
+   "scenario": "F-CUT-UP1-SW-WIFI",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-SEC#2",
+   "scenario": "F-CUT-UP1-SW-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-SEC#5",
+   "scenario": "F-CUT-UP1-SW-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-SEC#4",
+   "scenario": "F-CUT-UP1-SW-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-SEC#3",
+   "scenario": "F-CUT-UP1-SW-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-SEC#6",
+   "scenario": "F-CUT-UP1-SW-SEC",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-SEC#1",
+   "scenario": "F-CUT-UP1-SW-SEC",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-IOT#3",
+   "scenario": "F-CUT-UP1-SW-IOT",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-IOT#2",
+   "scenario": "F-CUT-UP1-SW-IOT",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-IOT#5",
+   "scenario": "F-CUT-UP1-SW-IOT",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-IOT#6",
+   "scenario": "F-CUT-UP1-SW-IOT",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-IOT#4",
+   "scenario": "F-CUT-UP1-SW-IOT",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-UP1-SW-IOT#1",
+   "scenario": "F-CUT-UP1-SW-IOT",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-LOSS-UP1-SW-SRV#1",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-LOSS-UP1-SW-SRV#6",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-LOSS-UP1-SW-SRV#2",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-LOSS-UP1-SW-SRV#4",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-LOSS-UP1-SW-SRV#5",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-LOSS-UP1-SW-SRV#3",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-LOSS-UP1-SW-SEC#6",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-LOSS-UP1-SW-SEC#4",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-LOSS-UP1-SW-SEC#1",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-LOSS-UP1-SW-SEC#3",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-LOSS-UP1-SW-SEC#2",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-LOSS-UP1-SW-SEC#5",
+   "scenario": "F-LOSS-UP1-SW-SEC",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-ADM-VLAN_55#4",
+   "scenario": "F-VLAN-UP1-SW-ADM-VLAN_55",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-ADM-VLAN_55#5",
+   "scenario": "F-VLAN-UP1-SW-ADM-VLAN_55",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-ADM-VLAN_55#3",
+   "scenario": "F-VLAN-UP1-SW-ADM-VLAN_55",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-ADM-VLAN_55#6",
+   "scenario": "F-VLAN-UP1-SW-ADM-VLAN_55",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-ADM-VLAN_55#1",
+   "scenario": "F-VLAN-UP1-SW-ADM-VLAN_55",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-ADM-VLAN_55#2",
+   "scenario": "F-VLAN-UP1-SW-ADM-VLAN_55",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-COM-N-VLAN_31#4",
+   "scenario": "F-VLAN-UP1-SW-COM-N-VLAN_31",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-COM-N-VLAN_31#1",
+   "scenario": "F-VLAN-UP1-SW-COM-N-VLAN_31",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-COM-N-VLAN_31#3",
+   "scenario": "F-VLAN-UP1-SW-COM-N-VLAN_31",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-COM-N-VLAN_31#2",
+   "scenario": "F-VLAN-UP1-SW-COM-N-VLAN_31",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-COM-N-VLAN_31#6",
+   "scenario": "F-VLAN-UP1-SW-COM-N-VLAN_31",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-COM-N-VLAN_31#5",
+   "scenario": "F-VLAN-UP1-SW-COM-N-VLAN_31",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SRV-VLAN_60#6",
+   "scenario": "F-VLAN-UP1-SW-SRV-VLAN_60",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SRV-VLAN_60#2",
+   "scenario": "F-VLAN-UP1-SW-SRV-VLAN_60",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SRV-VLAN_60#4",
+   "scenario": "F-VLAN-UP1-SW-SRV-VLAN_60",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SRV-VLAN_60#1",
+   "scenario": "F-VLAN-UP1-SW-SRV-VLAN_60",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SRV-VLAN_60#3",
+   "scenario": "F-VLAN-UP1-SW-SRV-VLAN_60",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SRV-VLAN_60#5",
+   "scenario": "F-VLAN-UP1-SW-SRV-VLAN_60",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SRV-VLAN_80#4",
+   "scenario": "F-VLAN-UP1-SW-SRV-VLAN_80",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SRV-VLAN_80#3",
+   "scenario": "F-VLAN-UP1-SW-SRV-VLAN_80",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SRV-VLAN_80#2",
+   "scenario": "F-VLAN-UP1-SW-SRV-VLAN_80",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SRV-VLAN_80#1",
+   "scenario": "F-VLAN-UP1-SW-SRV-VLAN_80",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SRV-VLAN_80#6",
+   "scenario": "F-VLAN-UP1-SW-SRV-VLAN_80",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SRV-VLAN_80#5",
+   "scenario": "F-VLAN-UP1-SW-SRV-VLAN_80",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-WIFI-VLAN_50#4",
+   "scenario": "F-VLAN-UP1-SW-WIFI-VLAN_50",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-WIFI-VLAN_50#3",
+   "scenario": "F-VLAN-UP1-SW-WIFI-VLAN_50",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-WIFI-VLAN_50#2",
+   "scenario": "F-VLAN-UP1-SW-WIFI-VLAN_50",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-WIFI-VLAN_50#6",
+   "scenario": "F-VLAN-UP1-SW-WIFI-VLAN_50",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-WIFI-VLAN_50#5",
+   "scenario": "F-VLAN-UP1-SW-WIFI-VLAN_50",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-WIFI-VLAN_50#1",
+   "scenario": "F-VLAN-UP1-SW-WIFI-VLAN_50",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SEC-VLAN_80#5",
+   "scenario": "F-VLAN-UP1-SW-SEC-VLAN_80",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SEC-VLAN_80#3",
+   "scenario": "F-VLAN-UP1-SW-SEC-VLAN_80",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SEC-VLAN_80#1",
+   "scenario": "F-VLAN-UP1-SW-SEC-VLAN_80",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SEC-VLAN_80#2",
+   "scenario": "F-VLAN-UP1-SW-SEC-VLAN_80",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SEC-VLAN_80#4",
+   "scenario": "F-VLAN-UP1-SW-SEC-VLAN_80",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SEC-VLAN_80#6",
+   "scenario": "F-VLAN-UP1-SW-SEC-VLAN_80",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SEC-VLAN_81#3",
+   "scenario": "F-VLAN-UP1-SW-SEC-VLAN_81",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SEC-VLAN_81#2",
+   "scenario": "F-VLAN-UP1-SW-SEC-VLAN_81",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SEC-VLAN_81#4",
+   "scenario": "F-VLAN-UP1-SW-SEC-VLAN_81",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SEC-VLAN_81#6",
+   "scenario": "F-VLAN-UP1-SW-SEC-VLAN_81",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SEC-VLAN_81#1",
+   "scenario": "F-VLAN-UP1-SW-SEC-VLAN_81",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-SEC-VLAN_81#5",
+   "scenario": "F-VLAN-UP1-SW-SEC-VLAN_81",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-IOT-VLAN_70#1",
+   "scenario": "F-VLAN-UP1-SW-IOT-VLAN_70",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-IOT-VLAN_70#4",
+   "scenario": "F-VLAN-UP1-SW-IOT-VLAN_70",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-IOT-VLAN_70#5",
+   "scenario": "F-VLAN-UP1-SW-IOT-VLAN_70",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-IOT-VLAN_70#6",
+   "scenario": "F-VLAN-UP1-SW-IOT-VLAN_70",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-IOT-VLAN_70#3",
+   "scenario": "F-VLAN-UP1-SW-IOT-VLAN_70",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-VLAN-UP1-SW-IOT-VLAN_70#2",
+   "scenario": "F-VLAN-UP1-SW-IOT-VLAN_70",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-ACC-AP-STAFF#4",
+   "scenario": "F-CUT-ACC-AP-STAFF",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-AP-STAFF#6",
+   "scenario": "F-CUT-ACC-AP-STAFF",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-AP-STAFF#2",
+   "scenario": "F-CUT-ACC-AP-STAFF",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-AP-STAFF#5",
+   "scenario": "F-CUT-ACC-AP-STAFF",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-AP-STAFF#3",
+   "scenario": "F-CUT-ACC-AP-STAFF",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-ACC-AP-STAFF#1",
+   "scenario": "F-CUT-ACC-AP-STAFF",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-ACC-POS-A#1",
+   "scenario": "F-CUT-ACC-POS-A",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-POS-A#6",
+   "scenario": "F-CUT-ACC-POS-A",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-POS-A#4",
+   "scenario": "F-CUT-ACC-POS-A",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-POS-A#3",
+   "scenario": "F-CUT-ACC-POS-A",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-POS-A#2",
+   "scenario": "F-CUT-ACC-POS-A",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-ACC-POS-A#5",
+   "scenario": "F-CUT-ACC-POS-A",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-ACC-SRV-APP#1",
+   "scenario": "F-CUT-ACC-SRV-APP",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-SRV-APP#3",
+   "scenario": "F-CUT-ACC-SRV-APP",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-SRV-APP#5",
+   "scenario": "F-CUT-ACC-SRV-APP",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-SRV-APP#6",
+   "scenario": "F-CUT-ACC-SRV-APP",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-SRV-APP#4",
+   "scenario": "F-CUT-ACC-SRV-APP",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-ACC-SRV-APP#2",
+   "scenario": "F-CUT-ACC-SRV-APP",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-ACC-SRV-INFRA#4",
+   "scenario": "F-CUT-ACC-SRV-INFRA",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-SRV-INFRA#5",
+   "scenario": "F-CUT-ACC-SRV-INFRA",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-SRV-INFRA#6",
+   "scenario": "F-CUT-ACC-SRV-INFRA",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-SRV-INFRA#2",
+   "scenario": "F-CUT-ACC-SRV-INFRA",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-SRV-INFRA#3",
+   "scenario": "F-CUT-ACC-SRV-INFRA",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-ACC-SRV-INFRA#1",
+   "scenario": "F-CUT-ACC-SRV-INFRA",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-ACC-NVR#3",
+   "scenario": "F-CUT-ACC-NVR",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-NVR#4",
+   "scenario": "F-CUT-ACC-NVR",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-NVR#6",
+   "scenario": "F-CUT-ACC-NVR",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-NVR#2",
+   "scenario": "F-CUT-ACC-NVR",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-NVR#5",
+   "scenario": "F-CUT-ACC-NVR",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-ACC-NVR#1",
+   "scenario": "F-CUT-ACC-NVR",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-ACC-AP-GUEST-A#1",
+   "scenario": "F-CUT-ACC-AP-GUEST-A",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-CUT-ACC-AP-GUEST-A#5",
+   "scenario": "F-CUT-ACC-AP-GUEST-A",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-CUT-ACC-AP-GUEST-A#6",
+   "scenario": "F-CUT-ACC-AP-GUEST-A",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-CUT-ACC-AP-GUEST-A#4",
+   "scenario": "F-CUT-ACC-AP-GUEST-A",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-CUT-ACC-AP-GUEST-A#2",
+   "scenario": "F-CUT-ACC-AP-GUEST-A",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-CUT-ACC-AP-GUEST-A#3",
+   "scenario": "F-CUT-ACC-AP-GUEST-A",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-CUT-ACC-PC-SEC#6",
+   "scenario": "F-CUT-ACC-PC-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-PC-SEC#4",
+   "scenario": "F-CUT-ACC-PC-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-PC-SEC#3",
+   "scenario": "F-CUT-ACC-PC-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-PC-SEC#1",
+   "scenario": "F-CUT-ACC-PC-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-PC-SEC#5",
+   "scenario": "F-CUT-ACC-PC-SEC",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-ACC-PC-SEC#2",
+   "scenario": "F-CUT-ACC-PC-SEC",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-ACC-CAM-ENTREE#2",
+   "scenario": "F-CUT-ACC-CAM-ENTREE",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-CAM-ENTREE#3",
+   "scenario": "F-CUT-ACC-CAM-ENTREE",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-CAM-ENTREE#6",
+   "scenario": "F-CUT-ACC-CAM-ENTREE",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-CAM-ENTREE#5",
+   "scenario": "F-CUT-ACC-CAM-ENTREE",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-CAM-ENTREE#4",
+   "scenario": "F-CUT-ACC-CAM-ENTREE",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-ACC-CAM-ENTREE#1",
+   "scenario": "F-CUT-ACC-CAM-ENTREE",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-ACC-IOT-GW#3",
+   "scenario": "F-CUT-ACC-IOT-GW",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-IOT-GW#6",
+   "scenario": "F-CUT-ACC-IOT-GW",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-IOT-GW#1",
+   "scenario": "F-CUT-ACC-IOT-GW",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-IOT-GW#2",
+   "scenario": "F-CUT-ACC-IOT-GW",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-CUT-ACC-IOT-GW#4",
+   "scenario": "F-CUT-ACC-IOT-GW",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-CUT-ACC-IOT-GW#5",
+   "scenario": "F-CUT-ACC-IOT-GW",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-LOSS-ACC-NVR#1",
+   "scenario": "F-LOSS-ACC-NVR",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-LOSS-ACC-NVR#5",
+   "scenario": "F-LOSS-ACC-NVR",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-LOSS-ACC-NVR#2",
+   "scenario": "F-LOSS-ACC-NVR",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-LOSS-ACC-NVR#3",
+   "scenario": "F-LOSS-ACC-NVR",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-LOSS-ACC-NVR#4",
+   "scenario": "F-LOSS-ACC-NVR",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-LOSS-ACC-NVR#6",
+   "scenario": "F-LOSS-ACC-NVR",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-LOSS-ACC-CAM-ENTREE#5",
+   "scenario": "F-LOSS-ACC-CAM-ENTREE",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-LOSS-ACC-CAM-ENTREE#4",
+   "scenario": "F-LOSS-ACC-CAM-ENTREE",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-LOSS-ACC-CAM-ENTREE#6",
+   "scenario": "F-LOSS-ACC-CAM-ENTREE",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-LOSS-ACC-CAM-ENTREE#3",
+   "scenario": "F-LOSS-ACC-CAM-ENTREE",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-LOSS-ACC-CAM-ENTREE#2",
+   "scenario": "F-LOSS-ACC-CAM-ENTREE",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-LOSS-ACC-CAM-ENTREE#1",
+   "scenario": "F-LOSS-ACC-CAM-ENTREE",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-R-EDGE#3",
+   "scenario": "F-OFF-R-EDGE",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-R-EDGE#4",
+   "scenario": "F-OFF-R-EDGE",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-R-EDGE#6",
+   "scenario": "F-OFF-R-EDGE",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-R-EDGE#2",
+   "scenario": "F-OFF-R-EDGE",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-R-EDGE#5",
+   "scenario": "F-OFF-R-EDGE",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-R-EDGE#1",
+   "scenario": "F-OFF-R-EDGE",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_VLAN_31#6",
+   "scenario": "F-NAT-R-EDGE-NAT_VLAN_31",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_VLAN_31#1",
+   "scenario": "F-NAT-R-EDGE-NAT_VLAN_31",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_VLAN_31#5",
+   "scenario": "F-NAT-R-EDGE-NAT_VLAN_31",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_VLAN_31#3",
+   "scenario": "F-NAT-R-EDGE-NAT_VLAN_31",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_VLAN_31#2",
+   "scenario": "F-NAT-R-EDGE-NAT_VLAN_31",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_VLAN_31#4",
+   "scenario": "F-NAT-R-EDGE-NAT_VLAN_31",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_VLAN_50#2",
+   "scenario": "F-NAT-R-EDGE-NAT_VLAN_50",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_VLAN_50#4",
+   "scenario": "F-NAT-R-EDGE-NAT_VLAN_50",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_VLAN_50#3",
+   "scenario": "F-NAT-R-EDGE-NAT_VLAN_50",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_VLAN_50#6",
+   "scenario": "F-NAT-R-EDGE-NAT_VLAN_50",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_VLAN_50#1",
+   "scenario": "F-NAT-R-EDGE-NAT_VLAN_50",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_VLAN_50#5",
+   "scenario": "F-NAT-R-EDGE-NAT_VLAN_50",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_VLAN_55#4",
+   "scenario": "F-NAT-R-EDGE-NAT_VLAN_55",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_VLAN_55#3",
+   "scenario": "F-NAT-R-EDGE-NAT_VLAN_55",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_VLAN_55#2",
+   "scenario": "F-NAT-R-EDGE-NAT_VLAN_55",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_VLAN_55#5",
+   "scenario": "F-NAT-R-EDGE-NAT_VLAN_55",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_VLAN_55#1",
+   "scenario": "F-NAT-R-EDGE-NAT_VLAN_55",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_VLAN_55#6",
+   "scenario": "F-NAT-R-EDGE-NAT_VLAN_55",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_SRV-INFRA#6",
+   "scenario": "F-NAT-R-EDGE-NAT_SRV-INFRA",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_SRV-INFRA#2",
+   "scenario": "F-NAT-R-EDGE-NAT_SRV-INFRA",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_SRV-INFRA#5",
+   "scenario": "F-NAT-R-EDGE-NAT_SRV-INFRA",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_SRV-INFRA#3",
+   "scenario": "F-NAT-R-EDGE-NAT_SRV-INFRA",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_SRV-INFRA#4",
+   "scenario": "F-NAT-R-EDGE-NAT_SRV-INFRA",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-NAT-R-EDGE-NAT_SRV-INFRA#1",
+   "scenario": "F-NAT-R-EDGE-NAT_SRV-INFRA",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-RTE-R-EDGE-route_de_retour#1",
+   "scenario": "F-RTE-R-EDGE-route_de_retour",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-RTE-R-EDGE-route_de_retour#4",
+   "scenario": "F-RTE-R-EDGE-route_de_retour",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-RTE-R-EDGE-route_de_retour#3",
+   "scenario": "F-RTE-R-EDGE-route_de_retour",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-RTE-R-EDGE-route_de_retour#6",
+   "scenario": "F-RTE-R-EDGE-route_de_retour",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-RTE-R-EDGE-route_de_retour#5",
+   "scenario": "F-RTE-R-EDGE-route_de_retour",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-RTE-R-EDGE-route_de_retour#2",
+   "scenario": "F-RTE-R-EDGE-route_de_retour",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-DSW-1#2",
+   "scenario": "F-OFF-DSW-1",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-DSW-1#4",
+   "scenario": "F-OFF-DSW-1",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-DSW-1#6",
+   "scenario": "F-OFF-DSW-1",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-DSW-1#3",
+   "scenario": "F-OFF-DSW-1",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-DSW-1#1",
+   "scenario": "F-OFF-DSW-1",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-DSW-1#5",
+   "scenario": "F-OFF-DSW-1",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-BH-DSW-1#1",
+   "scenario": "F-BH-DSW-1",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-DSW-1#2",
+   "scenario": "F-BH-DSW-1",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-DSW-1#3",
+   "scenario": "F-BH-DSW-1",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-DSW-1#5",
+   "scenario": "F-BH-DSW-1",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-DSW-1#4",
+   "scenario": "F-BH-DSW-1",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-BH-DSW-1#6",
+   "scenario": "F-BH-DSW-1",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_31#5",
+   "scenario": "F-SVI-DSW-1-SVI_31",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_31#6",
+   "scenario": "F-SVI-DSW-1-SVI_31",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_31#2",
+   "scenario": "F-SVI-DSW-1-SVI_31",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_31#3",
+   "scenario": "F-SVI-DSW-1-SVI_31",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_31#4",
+   "scenario": "F-SVI-DSW-1-SVI_31",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_31#1",
+   "scenario": "F-SVI-DSW-1-SVI_31",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_50#1",
+   "scenario": "F-SVI-DSW-1-SVI_50",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_50#2",
+   "scenario": "F-SVI-DSW-1-SVI_50",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_50#3",
+   "scenario": "F-SVI-DSW-1-SVI_50",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_50#6",
+   "scenario": "F-SVI-DSW-1-SVI_50",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_50#5",
+   "scenario": "F-SVI-DSW-1-SVI_50",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_50#4",
+   "scenario": "F-SVI-DSW-1-SVI_50",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_55#1",
+   "scenario": "F-SVI-DSW-1-SVI_55",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_55#2",
+   "scenario": "F-SVI-DSW-1-SVI_55",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_55#6",
+   "scenario": "F-SVI-DSW-1-SVI_55",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_55#3",
+   "scenario": "F-SVI-DSW-1-SVI_55",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_55#5",
+   "scenario": "F-SVI-DSW-1-SVI_55",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_55#4",
+   "scenario": "F-SVI-DSW-1-SVI_55",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_60#3",
+   "scenario": "F-SVI-DSW-1-SVI_60",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_60#1",
+   "scenario": "F-SVI-DSW-1-SVI_60",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_60#5",
+   "scenario": "F-SVI-DSW-1-SVI_60",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_60#2",
+   "scenario": "F-SVI-DSW-1-SVI_60",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_60#4",
+   "scenario": "F-SVI-DSW-1-SVI_60",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_60#6",
+   "scenario": "F-SVI-DSW-1-SVI_60",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_70#2",
+   "scenario": "F-SVI-DSW-1-SVI_70",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_70#1",
+   "scenario": "F-SVI-DSW-1-SVI_70",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_70#6",
+   "scenario": "F-SVI-DSW-1-SVI_70",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_70#5",
+   "scenario": "F-SVI-DSW-1-SVI_70",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_70#3",
+   "scenario": "F-SVI-DSW-1-SVI_70",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_70#4",
+   "scenario": "F-SVI-DSW-1-SVI_70",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_80#3",
+   "scenario": "F-SVI-DSW-1-SVI_80",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_80#1",
+   "scenario": "F-SVI-DSW-1-SVI_80",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_80#5",
+   "scenario": "F-SVI-DSW-1-SVI_80",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_80#2",
+   "scenario": "F-SVI-DSW-1-SVI_80",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_80#4",
+   "scenario": "F-SVI-DSW-1-SVI_80",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_80#6",
+   "scenario": "F-SVI-DSW-1-SVI_80",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_81#3",
+   "scenario": "F-SVI-DSW-1-SVI_81",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_81#1",
+   "scenario": "F-SVI-DSW-1-SVI_81",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_81#5",
+   "scenario": "F-SVI-DSW-1-SVI_81",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_81#4",
+   "scenario": "F-SVI-DSW-1-SVI_81",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_81#6",
+   "scenario": "F-SVI-DSW-1-SVI_81",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVI-DSW-1-SVI_81#2",
+   "scenario": "F-SVI-DSW-1-SVI_81",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-RTE-DSW-1-route_par_défaut#2",
+   "scenario": "F-RTE-DSW-1-route_par_défaut",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-RTE-DSW-1-route_par_défaut#3",
+   "scenario": "F-RTE-DSW-1-route_par_défaut",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-RTE-DSW-1-route_par_défaut#5",
+   "scenario": "F-RTE-DSW-1-route_par_défaut",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-RTE-DSW-1-route_par_défaut#4",
+   "scenario": "F-RTE-DSW-1-route_par_défaut",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-RTE-DSW-1-route_par_défaut#6",
+   "scenario": "F-RTE-DSW-1-route_par_défaut",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-RTE-DSW-1-route_par_défaut#1",
+   "scenario": "F-RTE-DSW-1-route_par_défaut",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVC-DSW-1-relais_DHCP#6",
+   "scenario": "F-SVC-DSW-1-relais_DHCP",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-DSW-1-relais_DHCP#3",
+   "scenario": "F-SVC-DSW-1-relais_DHCP",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-DSW-1-relais_DHCP#4",
+   "scenario": "F-SVC-DSW-1-relais_DHCP",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-DSW-1-relais_DHCP#2",
+   "scenario": "F-SVC-DSW-1-relais_DHCP",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-DSW-1-relais_DHCP#1",
+   "scenario": "F-SVC-DSW-1-relais_DHCP",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVC-DSW-1-relais_DHCP#5",
+   "scenario": "F-SVC-DSW-1-relais_DHCP",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_81_vers_80#2",
+   "scenario": "F-ACL-DSW-1-ACL_81_vers_80",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_81_vers_80#1",
+   "scenario": "F-ACL-DSW-1-ACL_81_vers_80",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_81_vers_80#6",
+   "scenario": "F-ACL-DSW-1-ACL_81_vers_80",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_81_vers_80#4",
+   "scenario": "F-ACL-DSW-1-ACL_81_vers_80",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_81_vers_80#5",
+   "scenario": "F-ACL-DSW-1-ACL_81_vers_80",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_81_vers_80#3",
+   "scenario": "F-ACL-DSW-1-ACL_81_vers_80",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_81_vers_70#5",
+   "scenario": "F-ACL-DSW-1-ACL_81_vers_70",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_81_vers_70#3",
+   "scenario": "F-ACL-DSW-1-ACL_81_vers_70",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_81_vers_70#4",
+   "scenario": "F-ACL-DSW-1-ACL_81_vers_70",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_81_vers_70#2",
+   "scenario": "F-ACL-DSW-1-ACL_81_vers_70",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_81_vers_70#6",
+   "scenario": "F-ACL-DSW-1-ACL_81_vers_70",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_81_vers_70#1",
+   "scenario": "F-ACL-DSW-1-ACL_81_vers_70",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_personnel_intranet#5",
+   "scenario": "F-ACL-DSW-1-ACL_personnel_intranet",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_personnel_intranet#2",
+   "scenario": "F-ACL-DSW-1-ACL_personnel_intranet",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_personnel_intranet#4",
+   "scenario": "F-ACL-DSW-1-ACL_personnel_intranet",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_personnel_intranet#3",
+   "scenario": "F-ACL-DSW-1-ACL_personnel_intranet",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_personnel_intranet#1",
+   "scenario": "F-ACL-DSW-1-ACL_personnel_intranet",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_personnel_intranet#6",
+   "scenario": "F-ACL-DSW-1-ACL_personnel_intranet",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_visiteurs_DHCP#6",
+   "scenario": "F-ACL-DSW-1-ACL_visiteurs_DHCP",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_visiteurs_DHCP#1",
+   "scenario": "F-ACL-DSW-1-ACL_visiteurs_DHCP",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_visiteurs_DHCP#5",
+   "scenario": "F-ACL-DSW-1-ACL_visiteurs_DHCP",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_visiteurs_DHCP#2",
+   "scenario": "F-ACL-DSW-1-ACL_visiteurs_DHCP",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_visiteurs_DHCP#4",
+   "scenario": "F-ACL-DSW-1-ACL_visiteurs_DHCP",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-ACL-DSW-1-ACL_visiteurs_DHCP#3",
+   "scenario": "F-ACL-DSW-1-ACL_visiteurs_DHCP",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-SW-ADM#1",
+   "scenario": "F-OFF-SW-ADM",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SW-ADM#5",
+   "scenario": "F-OFF-SW-ADM",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SW-ADM#3",
+   "scenario": "F-OFF-SW-ADM",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SW-ADM#6",
+   "scenario": "F-OFF-SW-ADM",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SW-ADM#4",
+   "scenario": "F-OFF-SW-ADM",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-SW-ADM#2",
+   "scenario": "F-OFF-SW-ADM",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-SW-COM-N#3",
+   "scenario": "F-OFF-SW-COM-N",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SW-COM-N#2",
+   "scenario": "F-OFF-SW-COM-N",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SW-COM-N#1",
+   "scenario": "F-OFF-SW-COM-N",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SW-COM-N#5",
+   "scenario": "F-OFF-SW-COM-N",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SW-COM-N#6",
+   "scenario": "F-OFF-SW-COM-N",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-SW-COM-N#4",
+   "scenario": "F-OFF-SW-COM-N",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-SW-SRV#6",
+   "scenario": "F-OFF-SW-SRV",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-OFF-SW-SRV#3",
+   "scenario": "F-OFF-SW-SRV",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-OFF-SW-SRV#4",
+   "scenario": "F-OFF-SW-SRV",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-OFF-SW-SRV#5",
+   "scenario": "F-OFF-SW-SRV",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-OFF-SW-SRV#2",
+   "scenario": "F-OFF-SW-SRV",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-OFF-SW-SRV#1",
+   "scenario": "F-OFF-SW-SRV",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-OFF-SW-WIFI#3",
+   "scenario": "F-OFF-SW-WIFI",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SW-WIFI#5",
+   "scenario": "F-OFF-SW-WIFI",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SW-WIFI#4",
+   "scenario": "F-OFF-SW-WIFI",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SW-WIFI#6",
+   "scenario": "F-OFF-SW-WIFI",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SW-WIFI#2",
+   "scenario": "F-OFF-SW-WIFI",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-SW-WIFI#1",
+   "scenario": "F-OFF-SW-WIFI",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-SW-SEC#3",
+   "scenario": "F-OFF-SW-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SW-SEC#4",
+   "scenario": "F-OFF-SW-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SW-SEC#6",
+   "scenario": "F-OFF-SW-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SW-SEC#1",
+   "scenario": "F-OFF-SW-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SW-SEC#2",
+   "scenario": "F-OFF-SW-SEC",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-SW-SEC#5",
+   "scenario": "F-OFF-SW-SEC",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-SW-IOT#2",
+   "scenario": "F-OFF-SW-IOT",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SW-IOT#5",
+   "scenario": "F-OFF-SW-IOT",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SW-IOT#6",
+   "scenario": "F-OFF-SW-IOT",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SW-IOT#3",
+   "scenario": "F-OFF-SW-IOT",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SW-IOT#4",
+   "scenario": "F-OFF-SW-IOT",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-SW-IOT#1",
+   "scenario": "F-OFF-SW-IOT",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-BH-SW-ADM#2",
+   "scenario": "F-BH-SW-ADM",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-SW-ADM#6",
+   "scenario": "F-BH-SW-ADM",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-SW-ADM#1",
+   "scenario": "F-BH-SW-ADM",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-SW-ADM#4",
+   "scenario": "F-BH-SW-ADM",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-SW-ADM#3",
+   "scenario": "F-BH-SW-ADM",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-BH-SW-ADM#5",
+   "scenario": "F-BH-SW-ADM",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-BH-SW-COM-N#3",
+   "scenario": "F-BH-SW-COM-N",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-SW-COM-N#6",
+   "scenario": "F-BH-SW-COM-N",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-SW-COM-N#1",
+   "scenario": "F-BH-SW-COM-N",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-SW-COM-N#2",
+   "scenario": "F-BH-SW-COM-N",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-SW-COM-N#4",
+   "scenario": "F-BH-SW-COM-N",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-BH-SW-COM-N#5",
+   "scenario": "F-BH-SW-COM-N",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-BH-SW-SRV#4",
+   "scenario": "F-BH-SW-SRV",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-BH-SW-SRV#5",
+   "scenario": "F-BH-SW-SRV",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-BH-SW-SRV#3",
+   "scenario": "F-BH-SW-SRV",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-BH-SW-SRV#2",
+   "scenario": "F-BH-SW-SRV",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-BH-SW-SRV#1",
+   "scenario": "F-BH-SW-SRV",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-BH-SW-SRV#6",
+   "scenario": "F-BH-SW-SRV",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-BH-SW-WIFI#5",
+   "scenario": "F-BH-SW-WIFI",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-SW-WIFI#6",
+   "scenario": "F-BH-SW-WIFI",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-SW-WIFI#2",
+   "scenario": "F-BH-SW-WIFI",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-SW-WIFI#4",
+   "scenario": "F-BH-SW-WIFI",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-SW-WIFI#1",
+   "scenario": "F-BH-SW-WIFI",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-BH-SW-WIFI#3",
+   "scenario": "F-BH-SW-WIFI",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-BH-SW-SEC#4",
+   "scenario": "F-BH-SW-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-SW-SEC#3",
+   "scenario": "F-BH-SW-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-SW-SEC#1",
+   "scenario": "F-BH-SW-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-SW-SEC#2",
+   "scenario": "F-BH-SW-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-SW-SEC#5",
+   "scenario": "F-BH-SW-SEC",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-BH-SW-SEC#6",
+   "scenario": "F-BH-SW-SEC",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-BH-SW-IOT#4",
+   "scenario": "F-BH-SW-IOT",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-SW-IOT#6",
+   "scenario": "F-BH-SW-IOT",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-SW-IOT#2",
+   "scenario": "F-BH-SW-IOT",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-SW-IOT#1",
+   "scenario": "F-BH-SW-IOT",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-BH-SW-IOT#3",
+   "scenario": "F-BH-SW-IOT",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-BH-SW-IOT#5",
+   "scenario": "F-BH-SW-IOT",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-AP-STAFF#2",
+   "scenario": "F-OFF-AP-STAFF",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-AP-STAFF#6",
+   "scenario": "F-OFF-AP-STAFF",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-AP-STAFF#3",
+   "scenario": "F-OFF-AP-STAFF",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-AP-STAFF#4",
+   "scenario": "F-OFF-AP-STAFF",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-AP-STAFF#1",
+   "scenario": "F-OFF-AP-STAFF",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-AP-STAFF#5",
+   "scenario": "F-OFF-AP-STAFF",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-POS-A#3",
+   "scenario": "F-OFF-POS-A",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-POS-A#5",
+   "scenario": "F-OFF-POS-A",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-POS-A#2",
+   "scenario": "F-OFF-POS-A",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-POS-A#4",
+   "scenario": "F-OFF-POS-A",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-POS-A#1",
+   "scenario": "F-OFF-POS-A",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-POS-A#6",
+   "scenario": "F-OFF-POS-A",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-SRV-APP#1",
+   "scenario": "F-OFF-SRV-APP",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-OFF-SRV-APP#6",
+   "scenario": "F-OFF-SRV-APP",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-OFF-SRV-APP#5",
+   "scenario": "F-OFF-SRV-APP",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-OFF-SRV-APP#3",
+   "scenario": "F-OFF-SRV-APP",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-OFF-SRV-APP#2",
+   "scenario": "F-OFF-SRV-APP",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-OFF-SRV-APP#4",
+   "scenario": "F-OFF-SRV-APP",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-OFF-SRV-INFRA#1",
+   "scenario": "F-OFF-SRV-INFRA",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SRV-INFRA#5",
+   "scenario": "F-OFF-SRV-INFRA",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SRV-INFRA#4",
+   "scenario": "F-OFF-SRV-INFRA",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SRV-INFRA#3",
+   "scenario": "F-OFF-SRV-INFRA",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-SRV-INFRA#2",
+   "scenario": "F-OFF-SRV-INFRA",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-SRV-INFRA#6",
+   "scenario": "F-OFF-SRV-INFRA",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-NVR#5",
+   "scenario": "F-OFF-NVR",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-NVR#6",
+   "scenario": "F-OFF-NVR",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-NVR#1",
+   "scenario": "F-OFF-NVR",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-NVR#4",
+   "scenario": "F-OFF-NVR",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-NVR#2",
+   "scenario": "F-OFF-NVR",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-NVR#3",
+   "scenario": "F-OFF-NVR",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-AP-GUEST-A#6",
+   "scenario": "F-OFF-AP-GUEST-A",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-OFF-AP-GUEST-A#2",
+   "scenario": "F-OFF-AP-GUEST-A",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-OFF-AP-GUEST-A#4",
+   "scenario": "F-OFF-AP-GUEST-A",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-OFF-AP-GUEST-A#1",
+   "scenario": "F-OFF-AP-GUEST-A",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-OFF-AP-GUEST-A#5",
+   "scenario": "F-OFF-AP-GUEST-A",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-OFF-AP-GUEST-A#3",
+   "scenario": "F-OFF-AP-GUEST-A",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-OFF-PC-SEC#2",
+   "scenario": "F-OFF-PC-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-PC-SEC#1",
+   "scenario": "F-OFF-PC-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-PC-SEC#4",
+   "scenario": "F-OFF-PC-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-PC-SEC#5",
+   "scenario": "F-OFF-PC-SEC",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-PC-SEC#6",
+   "scenario": "F-OFF-PC-SEC",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-PC-SEC#3",
+   "scenario": "F-OFF-PC-SEC",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-CAM-ENTREE#6",
+   "scenario": "F-OFF-CAM-ENTREE",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-CAM-ENTREE#5",
+   "scenario": "F-OFF-CAM-ENTREE",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-CAM-ENTREE#2",
+   "scenario": "F-OFF-CAM-ENTREE",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-CAM-ENTREE#3",
+   "scenario": "F-OFF-CAM-ENTREE",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-CAM-ENTREE#1",
+   "scenario": "F-OFF-CAM-ENTREE",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-CAM-ENTREE#4",
+   "scenario": "F-OFF-CAM-ENTREE",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-IOT-GW#1",
+   "scenario": "F-OFF-IOT-GW",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-IOT-GW#6",
+   "scenario": "F-OFF-IOT-GW",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-IOT-GW#4",
+   "scenario": "F-OFF-IOT-GW",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-IOT-GW#2",
+   "scenario": "F-OFF-IOT-GW",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-OFF-IOT-GW#5",
+   "scenario": "F-OFF-IOT-GW",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-OFF-IOT-GW#3",
+   "scenario": "F-OFF-IOT-GW",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVC-SRV-INFRA-DHCP#4",
+   "scenario": "F-SVC-SRV-INFRA-DHCP",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-SRV-INFRA-DHCP#5",
+   "scenario": "F-SVC-SRV-INFRA-DHCP",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-SRV-INFRA-DHCP#6",
+   "scenario": "F-SVC-SRV-INFRA-DHCP",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-SRV-INFRA-DHCP#3",
+   "scenario": "F-SVC-SRV-INFRA-DHCP",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-SRV-INFRA-DHCP#2",
+   "scenario": "F-SVC-SRV-INFRA-DHCP",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVC-SRV-INFRA-DHCP#1",
+   "scenario": "F-SVC-SRV-INFRA-DHCP",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVC-SRV-INFRA-DNS#2",
+   "scenario": "F-SVC-SRV-INFRA-DNS",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-SRV-INFRA-DNS#3",
+   "scenario": "F-SVC-SRV-INFRA-DNS",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-SRV-INFRA-DNS#5",
+   "scenario": "F-SVC-SRV-INFRA-DNS",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-SRV-INFRA-DNS#6",
+   "scenario": "F-SVC-SRV-INFRA-DNS",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-SRV-INFRA-DNS#4",
+   "scenario": "F-SVC-SRV-INFRA-DNS",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVC-SRV-INFRA-DNS#1",
+   "scenario": "F-SVC-SRV-INFRA-DNS",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVC-SRV-APP-Web#4",
+   "scenario": "F-SVC-SRV-APP-Web",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-SVC-SRV-APP-Web#1",
+   "scenario": "F-SVC-SRV-APP-Web",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-SVC-SRV-APP-Web#5",
+   "scenario": "F-SVC-SRV-APP-Web",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-SVC-SRV-APP-Web#2",
+   "scenario": "F-SVC-SRV-APP-Web",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-SVC-SRV-APP-Web#3",
+   "scenario": "F-SVC-SRV-APP-Web",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-SVC-SRV-APP-Web#6",
+   "scenario": "F-SVC-SRV-APP-Web",
+   "partie": "test_B"
+  },
+  {
+   "essai": "F-SVC-NVR-service_d'enregistrement#6",
+   "scenario": "F-SVC-NVR-service_d'enregistrement",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-NVR-service_d'enregistrement#5",
+   "scenario": "F-SVC-NVR-service_d'enregistrement",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-NVR-service_d'enregistrement#2",
+   "scenario": "F-SVC-NVR-service_d'enregistrement",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-NVR-service_d'enregistrement#1",
+   "scenario": "F-SVC-NVR-service_d'enregistrement",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-NVR-service_d'enregistrement#4",
+   "scenario": "F-SVC-NVR-service_d'enregistrement",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVC-NVR-service_d'enregistrement#3",
+   "scenario": "F-SVC-NVR-service_d'enregistrement",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVC-IOT-GW-application_du_contrôleur#6",
+   "scenario": "F-SVC-IOT-GW-application_du_contrôleur",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-IOT-GW-application_du_contrôleur#3",
+   "scenario": "F-SVC-IOT-GW-application_du_contrôleur",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-IOT-GW-application_du_contrôleur#4",
+   "scenario": "F-SVC-IOT-GW-application_du_contrôleur",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-IOT-GW-application_du_contrôleur#2",
+   "scenario": "F-SVC-IOT-GW-application_du_contrôleur",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-IOT-GW-application_du_contrôleur#1",
+   "scenario": "F-SVC-IOT-GW-application_du_contrôleur",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVC-IOT-GW-application_du_contrôleur#5",
+   "scenario": "F-SVC-IOT-GW-application_du_contrôleur",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVC-CAM-ENTREE-flux_vidéo#4",
+   "scenario": "F-SVC-CAM-ENTREE-flux_vidéo",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-CAM-ENTREE-flux_vidéo#5",
+   "scenario": "F-SVC-CAM-ENTREE-flux_vidéo",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-CAM-ENTREE-flux_vidéo#2",
+   "scenario": "F-SVC-CAM-ENTREE-flux_vidéo",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-CAM-ENTREE-flux_vidéo#1",
+   "scenario": "F-SVC-CAM-ENTREE-flux_vidéo",
+   "partie": "entrainement"
+  },
+  {
+   "essai": "F-SVC-CAM-ENTREE-flux_vidéo#6",
+   "scenario": "F-SVC-CAM-ENTREE-flux_vidéo",
+   "partie": "test_A"
+  },
+  {
+   "essai": "F-SVC-CAM-ENTREE-flux_vidéo#3",
+   "scenario": "F-SVC-CAM-ENTREE-flux_vidéo",
+   "partie": "test_A"
+  },
+  {
+   "essai": "SAIN#1",
+   "scenario": null,
+   "partie": "test_A"
+  },
+  {
+   "essai": "SAIN#2",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#3",
+   "scenario": null,
+   "partie": "test_A"
+  },
+  {
+   "essai": "SAIN#4",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#5",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#6",
+   "scenario": null,
+   "partie": "test_A"
+  },
+  {
+   "essai": "SAIN#7",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#8",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#9",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#10",
+   "scenario": null,
+   "partie": "test_A"
+  },
+  {
+   "essai": "SAIN#11",
+   "scenario": null,
+   "partie": "test_A"
+  },
+  {
+   "essai": "SAIN#12",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#13",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#14",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#15",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#16",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#17",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#18",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#19",
+   "scenario": null,
+   "partie": "test_A"
+  },
+  {
+   "essai": "SAIN#20",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#21",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#22",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#23",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#24",
+   "scenario": null,
+   "partie": "test_A"
+  },
+  {
+   "essai": "SAIN#25",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#26",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#27",
+   "scenario": null,
+   "partie": "test_A"
+  },
+  {
+   "essai": "SAIN#28",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#29",
+   "scenario": null,
+   "partie": "test_A"
+  },
+  {
+   "essai": "SAIN#30",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#31",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#32",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#33",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#34",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#35",
+   "scenario": null,
+   "partie": "test_A"
+  },
+  {
+   "essai": "SAIN#36",
+   "scenario": null,
+   "partie": "test_A"
+  },
+  {
+   "essai": "SAIN#37",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#38",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#39",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#40",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#41",
+   "scenario": null,
+   "partie": "test_A"
+  },
+  {
+   "essai": "SAIN#42",
+   "scenario": null,
+   "partie": "test_A"
+  },
+  {
+   "essai": "SAIN#43",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#44",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#45",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#46",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#47",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#48",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#49",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#50",
+   "scenario": null,
+   "partie": "test_A"
+  },
+  {
+   "essai": "SAIN#51",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#52",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#53",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#54",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#55",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#56",
+   "scenario": null,
+   "partie": "test_A"
+  },
+  {
+   "essai": "SAIN#57",
+   "scenario": null,
+   "partie": "test_A"
+  },
+  {
+   "essai": "SAIN#58",
+   "scenario": null,
+   "partie": "test_A"
+  },
+  {
+   "essai": "SAIN#59",
+   "scenario": null,
+   "partie": "entrainement"
+  },
+  {
+   "essai": "SAIN#60",
+   "scenario": null,
+   "partie": "entrainement"
+  }
+ ]
+}

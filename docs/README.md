@@ -15,6 +15,7 @@ docs/
 | [`enterprise_study/HEALTHY_OPERATION_TRIAL_INTEGRATED.md`](enterprise_study/HEALTHY_OPERATION_TRIAL_INTEGRATED.md) | The four usages at once on one topology: divergences, verdict per usage, common chronology, emulated scope |
 | [`enterprise_study/PHASE4_CAMPAIGN_REVIEW.md`](enterprise_study/PHASE4_CAMPAIGN_REVIEW.md) | Phase 4: recount of the archived SMALL, MEDIUM and LARGE campaigns, and the questions they raise for the Enterprise catalogue |
 | [`enterprise_study/FAULT_CATALOG.md`](enterprise_study/FAULT_CATALOG.md) | Fault catalogue: scenarios on the 77 targets, ground truth kept apart from diagnostic measures, coverage matrix zone × role × family, VM scope, extensions, pilots for phase 4.3 |
+| [`enterprise_study/FAULT_PROTOCOL_4_4.md`](enterprise_study/FAULT_PROTOCOL_4_4.md) | Phase 4.4: diagnostic inputs and their availability, verdicts from inputs only, loss sweep, costed phase 5 plan and train/test split |
 | [`enterprise_study/FAULT_PILOTS_4_3.md`](enterprise_study/FAULT_PILOTS_4_3.md) | Phase 4.3: the eight fault pilots on the integrated topology, detection then localisation per pilot, catalogue corrections, scenarios ready for the campaign |
 | [`../viewer/enterprise/README.md`](../viewer/enterprise/README.md) | The interactive viewer and its offline replays |
 

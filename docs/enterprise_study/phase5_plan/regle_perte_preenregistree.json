@@ -1,0 +1,9 @@
+{
+ "ecrite_a": "2026-12-06T02:04:14Z",
+ "avant": "les séries de validation P7-B (UP1-SW-SRV) et P7-C (UP1-SW-SEC)",
+ "regle": "une fenêtre est anormale pour la vidéo si au moins un accusé d'image du NVR arrive plus de 0,5 s après la production de l'image (U-VID.accuses_au_dela_0_5_s >= 1)",
+ "origine": "proposée à la fin du pilote 4.3 (FAULT_PILOTS_4_3.md, §5), avant toute donnée de balayage",
+ "calibration_P7-A": {"fausses_alertes": "0 sur 13 fenêtres saines ou rétablies", "detection_1_pour_cent": "2 sur 4", "detection_3_pour_cent": "2 sur 4", "detection_5_pour_cent": "4 sur 4"},
+ "ajustement": "aucun : la calibration ne montre aucune fausse alerte, et aucun seuil plus bas ne détecte davantage (les accusés tardifs sont tous des reprises TCP vers 1 s)",
+ "criteres_de_validation": "sur P7-B et P7-C : fausses alertes sur les fenêtres saines et rétablies ; taux de détection par intensité, avec l'intervalle de Wilson à 95 %"
+}

@@ -129,12 +129,46 @@ PILOTS = {
 }
 
 
+# ---- phase 4.4: loss sweeps (1, 3, 5 %) against healthy windows of the same length under the same load.
+# Each fault has a key (scenario@intensity); the order rotates from one cycle to the next (no fixed order effect).
+def _loss(scenario: str, ifaces: tuple, pct: int) -> dict:
+    return {"scenario": scenario, "cle": f"{scenario}@{pct}%", "parametre": f"{pct}%",
+            "inject": [cmd("tc", "qdisc", "add", "dev", d, "root", "netem", "loss", f"{pct}%") for d in ifaces],
+            "restore": [cmd("tc", "qdisc", "del", "dev", d, "root") for d in ifaces]}
+
+
+def _sweep(title: str, scenario: str, ifaces: tuple, use: str) -> dict:
+    faults = [_loss(scenario, ifaces, x) for x in (1, 3, 5)]
+    k = [f["cle"] for f in faults]
+    return {"titre": title, "faults": faults, "usage_de_la_serie": use,
+            "ordre": k + k[1:] + k[:1] + k[2:] + k[:2] + k,        # 4 cycles: 1 3 5 | 3 5 1 | 5 1 3 | 1 3 5
+            "attendu": "à 1 % : peu ou pas d'effet ; à 3 et 5 % : accusés vidéo tardifs (reprises TCP) ; "
+                       "aucun usage interrompu ; les autres flux passent par leurs reprises"}
+
+
+SRV_LINK, SEC_LINK = ("d1-dsrv", "ssrv-up1"), ("d1-dsec", "ssec-up1")
+SWEEPS = {
+    "P7-A": _sweep("Balayage de perte 1, 3, 5 % sur UP1-SW-SRV, série de calibration", "F-LOSS-UP1-SW-SRV", SRV_LINK, "calibration"),
+    "P7-B": _sweep("Balayage de perte 1, 3, 5 % sur UP1-SW-SRV, série de validation", "F-LOSS-UP1-SW-SRV", SRV_LINK, "validation"),
+    "P7-C": _sweep("Balayage de perte 1, 3, 5 % sur UP1-SW-SEC, série de validation", "F-LOSS-UP1-SW-SEC", SEC_LINK, "validation"),
+}
+
+
+def spec(pid: str) -> dict:
+    return PILOTS.get(pid) or SWEEPS[pid]
+
+
 def windows_of(pilot: dict) -> list[dict]:
     """The window plan of one pilot: label and fault of each window (ground truth)."""
     w = [{"label": "sain", "scenario": None}]
-    for _ in range(pilot.get("cycles", 1)):
-        for f in pilot["faults"]:
-            w += [{"label": "panne", "scenario": f["scenario"]}, {"label": "retabli", "scenario": f["scenario"]}]
+    by = {f.get("cle", f["scenario"]): f for f in pilot["faults"]}
+    order = pilot.get("ordre") or [f.get("cle", f["scenario"]) for _ in range(pilot.get("cycles", 1)) for f in pilot["faults"]]
+    for key in order:
+        f = by[key]
+        x = {"scenario": f["scenario"]}
+        if "cle" in f:
+            x.update(cle=key, parametre=f["parametre"])
+        w += [{"label": "panne", **x}, {"label": "retabli", **x}]
     for i, x in enumerate(w, 1):
         x["fenetre"] = f"w{i:02d}"
     return w
@@ -152,11 +186,12 @@ def prediction(pid: str, cat: dict | None = None) -> dict:
     """What the catalogue predicts for each fault of the pilot, written before the fault is applied."""
     cat = cat or catalog()
     by = {s["id"]: s for s in cat["scenarios"]}
-    out = {"pilote": pid, "titre": PILOTS[pid]["titre"], "attendu": PILOTS[pid]["attendu"], "pannes": []}
-    for f in PILOTS[pid]["faults"]:
+    P = spec(pid)
+    out = {"pilote": pid, "titre": P["titre"], "attendu": P["attendu"], "pannes": []}
+    for f in P["faults"]:
         s = by[f["scenario"]]
         touched = flows_of(s["usages_touches"]["vm"])
-        out["pannes"].append({"scenario": s["id"], "cible": s["verite_terrain"]["cible"], "objet": s["verite_terrain"]["objet"],
+        out["pannes"].append({"scenario": s["id"], **({"cle": f["cle"], "parametre": f["parametre"]} if "cle" in f else {}), "cible": s["verite_terrain"]["cible"], "objet": s["verite_terrain"]["objet"],
                               "famille": s["verite_terrain"]["famille"], "flux_touches_prevus": sorted(touched),
                               "flux_preserves_prevus": sorted(set(SERIES_FLOWS) - touched),
                               "confusions_du_catalogue": s["confusions"], "signaux_pilote": s["signaux_pilote"]})
@@ -227,7 +262,7 @@ def config_snapshot() -> dict:
 
 
 def pilot(pid: str, out: Path) -> int:
-    P = PILOTS[pid]
+    P = spec(pid)
     out.mkdir(parents=True, exist_ok=True)
     M = out / "mesures"
     shutil.rmtree(M, ignore_errors=True)
@@ -476,10 +511,10 @@ def pilot(pid: str, out: Path) -> int:
                             IT.IMAGE_INTERVAL_S, RUN / "camera_images"))
         time.sleep(1.0)
         gt["configuration_reference"] = config_snapshot()
-        faults = {f["scenario"]: f for f in P["faults"]}
+        faults = {f.get("cle", f["scenario"]): f for f in P["faults"]}
         errors = []
         for w in windows_of(P):
-            f = faults.get(w["scenario"])
+            f = faults.get(w.get("cle", w["scenario"]))
             if w["label"] == "panne":
                 apply(f["inject"], "injection", f["scenario"])
                 w["eteints"] = f.get("off", [])
@@ -664,8 +699,9 @@ def analyze(out: Path, cat: dict | None = None) -> dict:
     for k, v in views.items():
         res["fenetres"][k] = {"etiquette": label[k]["label"], "scenario": label[k]["scenario"], "flux": status[k], "mesures": v,
                               "interfaces_muettes": silent_interfaces(v, healthy) if healthy and k != "w01" else []}
-    for scen in [f["scenario"] for f in PILOTS[gt["pilote"]]["faults"]]:
-        ws = [w for w in gt["fenetres"] if w["scenario"] == scen]
+    for f0 in spec(gt["pilote"])["faults"]:
+        scen, key = f0["scenario"], f0.get("cle", f0["scenario"])
+        ws = [w for w in gt["fenetres"] if w.get("cle", w["scenario"]) == key]
         pairs = [(a["fenetre"], b["fenetre"]) for a, b in zip(ws, ws[1:]) if a["label"] == "panne" and b["label"] == "retabli"]
         per = []
         for pw, rw in pairs:
@@ -681,7 +717,7 @@ def analyze(out: Path, cat: dict | None = None) -> dict:
         touched = set(per[0]["flux_touches"]) if per else set()
         degraded_only = bool(per) and set(per[0]["flux_degrades"]) == touched and touched
         comp = compatible(touched, cat, degraded=bool(degraded_only)) if touched else []
-        res["pannes"].append({"scenario": scen, "fenetres": per, "prevu_touches": p["flux_touches_prevus"],
+        res["pannes"].append({"scenario": key, "fenetres": per, "prevu_touches": p["flux_touches_prevus"],
                               "observe_touches": sorted(touched), "conforme_au_catalogue": sorted(touched) == p["flux_touches_prevus"],
                               "causes_compatibles_par_les_usages": comp, "nombre_causes_compatibles": len(comp)})
     res["synthese"] = {p["scenario"]: {"observe": p["observe_touches"], "prevu": p["prevu_touches"],

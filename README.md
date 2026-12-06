@@ -20,6 +20,7 @@ Where the project stands, what was cleaned up and where the earlier work lives:
 | Review of the archived SMALL / LARGE campaigns (phase 4.1) | done | [`PHASE4_CAMPAIGN_REVIEW.md`](docs/enterprise_study/PHASE4_CAMPAIGN_REVIEW.md) |
 | Fault catalogue and coverage matrix (phase 4.2): 213 scenarios on the 77 targets, 97 testable in the VM today (corrected by the pilots) | done | [`FAULT_CATALOG.md`](docs/enterprise_study/FAULT_CATALOG.md) |
 | Fault pilots P1–P8 on the integrated topology (phase 4.3): 10 faults on 9 targets, prediction before each run, ground truth apart from measures, return to normal checked | **done**: 10/10 detected, 6 located to one cause; 9 scenarios ready for the campaign, 3% loss not yet | [`FAULT_PILOTS_4_3.md`](docs/enterprise_study/FAULT_PILOTS_4_3.md) |
+| Collection protocol (phase 4.4): model inputs and their availability, 4.3 verdicts recomputed from inputs only, 1/3/5 % loss sweep with a pre-registered rule, costed phase 5 plan with essai-level train/test split | **done**: 12/12 detected, 0/20 false alarms, 6/12 located exactly; loss 5 % 12/12, 3 % 10/12, 1 % 6/12, 0/39 false alarms; first campaign 77 scenarios on 34 targets, 522 essais, about 11 h | [`FAULT_PROTOCOL_4_4.md`](docs/enterprise_study/FAULT_PROTOCOL_4_4.md) |
 | Fault campaign, dataset (phase 5), Graph AI on Enterprise | not started | — |
 
 The earlier SMALL, MEDIUM and LARGE campaigns, their datasets and the P4–P8 Graph AI work are no longer on

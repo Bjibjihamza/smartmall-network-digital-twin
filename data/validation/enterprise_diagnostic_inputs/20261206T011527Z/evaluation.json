@@ -1,0 +1,599 @@
+{
+ "synthese": {
+  "fenetres_en_panne": 12,
+  "detectees": 12,
+  "fenetres_saines_ou_retablies": 20,
+  "fausses_alertes": 0,
+  "fausses_alertes_detail": [],
+  "localisation": {
+   "P1 F-CUT-UP1-SW-IOT (w02)": {
+    "verdict": "2 causes, dont la vraie",
+    "causes": [
+     "F-CUT-UP1-SW-IOT",
+     "F-VLAN-UP1-SW-IOT-VLAN_70"
+    ]
+   },
+   "P2 F-CUT-ACC-POS-A (w02)": {
+    "verdict": "groupe accepté",
+    "causes": [
+     "F-CUT-ACC-POS-A",
+     "F-OFF-POS-A"
+    ]
+   },
+   "P2 F-OFF-POS-A (w04)": {
+    "verdict": "groupe accepté",
+    "causes": [
+     "F-CUT-ACC-POS-A",
+     "F-OFF-POS-A"
+    ]
+   },
+   "P3 F-OFF-SW-SEC (w02)": {
+    "verdict": "exacte",
+    "causes": [
+     "F-OFF-SW-SEC"
+    ]
+   },
+   "P3 F-BH-SW-SEC (w04)": {
+    "verdict": "exacte",
+    "causes": [
+     "F-BH-SW-SEC"
+    ]
+   },
+   "P4 F-VLAN-UP1-SW-SEC-VLAN_81 (w02)": {
+    "verdict": "exacte",
+    "causes": [
+     "F-VLAN-UP1-SW-SEC-VLAN_81"
+    ]
+   },
+   "P5 F-SVC-SRV-INFRA-DHCP (w02)": {
+    "verdict": "exacte",
+    "causes": [
+     "F-SVC-SRV-INFRA-DHCP"
+    ]
+   },
+   "P6 F-NAT-R-EDGE-NAT_VLAN_31 (w02)": {
+    "verdict": "exacte",
+    "causes": [
+     "F-NAT-R-EDGE-NAT_VLAN_31"
+    ]
+   },
+   "P7 F-LOSS-UP1-SW-SRV (w02)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7 F-LOSS-UP1-SW-SRV (w04)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P7 F-LOSS-UP1-SW-SRV (w06)": {
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "P8 F-ACL-DSW-1-ACL_81_vers_70 (w02)": {
+    "verdict": "exacte",
+    "causes": [
+     "F-ACL-DSW-1-ACL_81_vers_70"
+    ]
+   }
+  }
+ },
+ "fenetres": [
+  {
+   "essai": "aa15d4d45016",
+   "fenetre": "eb167c0f34f8",
+   "pilote": "P1",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "parametre": null,
+   "cle": null,
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "aa15d4d45016",
+   "fenetre": "f587b2590475",
+   "pilote": "P1",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-CUT-UP1-SW-IOT",
+   "parametre": null,
+   "cle": "F-CUT-UP1-SW-IOT",
+   "detectee": true,
+   "raisons": [
+    "flux PARKING:commande : ko",
+    "flux PARKING:rapports : ko",
+    "source indisponible : S-IOTGW",
+    "lien muet : UP1-SW-IOT",
+    "entrées sans sortie : SW-IOT"
+   ],
+   "causes": [
+    "F-CUT-UP1-SW-IOT",
+    "F-VLAN-UP1-SW-IOT-VLAN_70"
+   ],
+   "localisation": "2 causes, dont la vraie"
+  },
+  {
+   "essai": "aa15d4d45016",
+   "fenetre": "e19cd5aaed81",
+   "pilote": "P1",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": null,
+   "cle": "F-CUT-UP1-SW-IOT",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "10d4203fa686",
+   "fenetre": "9456a10baf47",
+   "pilote": "P2",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "parametre": null,
+   "cle": null,
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "10d4203fa686",
+   "fenetre": "d0043a604122",
+   "pilote": "P2",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-CUT-ACC-POS-A",
+   "parametre": null,
+   "cle": "F-CUT-ACC-POS-A",
+   "detectee": true,
+   "raisons": [
+    "source indisponible : U-PAY",
+    "lien muet : ACC-POS-A",
+    "lien muet : SVI 31",
+    "lien muet : UP1-SW-COM-N"
+   ],
+   "causes": [
+    "F-CUT-ACC-POS-A",
+    "F-OFF-POS-A"
+   ],
+   "localisation": "groupe accepté"
+  },
+  {
+   "essai": "10d4203fa686",
+   "fenetre": "5b8a2f218534",
+   "pilote": "P2",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": null,
+   "cle": "F-CUT-ACC-POS-A",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "10d4203fa686",
+   "fenetre": "12cb150694cc",
+   "pilote": "P2",
+   "fenetre_du_pilote": "w04",
+   "etiquette": "panne",
+   "scenario": "F-OFF-POS-A",
+   "parametre": null,
+   "cle": "F-OFF-POS-A",
+   "detectee": true,
+   "raisons": [
+    "source indisponible : U-PAY",
+    "lien muet : ACC-POS-A",
+    "lien muet : SVI 31",
+    "lien muet : UP1-SW-COM-N"
+   ],
+   "causes": [
+    "F-CUT-ACC-POS-A",
+    "F-OFF-POS-A"
+   ],
+   "localisation": "groupe accepté"
+  },
+  {
+   "essai": "10d4203fa686",
+   "fenetre": "4fffc54bbec0",
+   "pilote": "P2",
+   "fenetre_du_pilote": "w05",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": null,
+   "cle": "F-OFF-POS-A",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "64c0a4270edf",
+   "fenetre": "e6a54da93062",
+   "pilote": "P3",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "parametre": null,
+   "cle": null,
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "64c0a4270edf",
+   "fenetre": "5dfa6b81f499",
+   "pilote": "P3",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-OFF-SW-SEC",
+   "parametre": null,
+   "cle": "F-OFF-SW-SEC",
+   "detectee": true,
+   "raisons": [
+    "source indisponible : U-CONS",
+    "source indisponible : U-PARK-CMD",
+    "source indisponible : U-PARK-RAP",
+    "source indisponible : U-VID",
+    "équipement sans réponse : SW-SEC",
+    "lien muet : ACC-NVR",
+    "lien muet : SVI 80",
+    "lien muet : UP1-SW-SEC"
+   ],
+   "causes": [
+    "F-OFF-SW-SEC"
+   ],
+   "localisation": "exacte"
+  },
+  {
+   "essai": "64c0a4270edf",
+   "fenetre": "8c4203ce9785",
+   "pilote": "P3",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": null,
+   "cle": "F-OFF-SW-SEC",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "64c0a4270edf",
+   "fenetre": "f84c61c2af65",
+   "pilote": "P3",
+   "fenetre_du_pilote": "w04",
+   "etiquette": "panne",
+   "scenario": "F-BH-SW-SEC",
+   "parametre": null,
+   "cle": "F-BH-SW-SEC",
+   "detectee": true,
+   "raisons": [
+    "source indisponible : U-CONS",
+    "source indisponible : U-PARK-CMD",
+    "source indisponible : U-PARK-RAP",
+    "source indisponible : U-VID",
+    "lien muet : ACC-NVR",
+    "lien muet : SVI 80",
+    "entrées sans sortie : SW-SEC"
+   ],
+   "causes": [
+    "F-BH-SW-SEC"
+   ],
+   "localisation": "exacte"
+  },
+  {
+   "essai": "64c0a4270edf",
+   "fenetre": "14440d7bd72d",
+   "pilote": "P3",
+   "fenetre_du_pilote": "w05",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": null,
+   "cle": "F-BH-SW-SEC",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "e711f3757d1e",
+   "fenetre": "bdda796ed540",
+   "pilote": "P4",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "parametre": null,
+   "cle": null,
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "e711f3757d1e",
+   "fenetre": "8eb95f3754cd",
+   "pilote": "P4",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-VLAN-UP1-SW-SEC-VLAN_81",
+   "parametre": null,
+   "cle": "F-VLAN-UP1-SW-SEC-VLAN_81",
+   "detectee": true,
+   "raisons": [
+    "source indisponible : U-CONS",
+    "source indisponible : U-PARK-CMD",
+    "source indisponible : U-PARK-RAP",
+    "lien muet : SVI 80"
+   ],
+   "causes": [
+    "F-VLAN-UP1-SW-SEC-VLAN_81"
+   ],
+   "localisation": "exacte"
+  },
+  {
+   "essai": "e711f3757d1e",
+   "fenetre": "55d40384f872",
+   "pilote": "P4",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": null,
+   "cle": "F-VLAN-UP1-SW-SEC-VLAN_81",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "e14e0aa1445f",
+   "fenetre": "530c87ad9598",
+   "pilote": "P5",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "parametre": null,
+   "cle": null,
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "e14e0aa1445f",
+   "fenetre": "54dc4a0dd956",
+   "pilote": "P5",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-SVC-SRV-INFRA-DHCP",
+   "parametre": null,
+   "cle": "F-SVC-SRV-INFRA-DHCP",
+   "detectee": true,
+   "raisons": [
+    "source indisponible : U-WIFI-V",
+    "DHCP relayé sans réponse"
+   ],
+   "causes": [
+    "F-SVC-SRV-INFRA-DHCP"
+   ],
+   "localisation": "exacte"
+  },
+  {
+   "essai": "e14e0aa1445f",
+   "fenetre": "9c071da80164",
+   "pilote": "P5",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": null,
+   "cle": "F-SVC-SRV-INFRA-DHCP",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9a0c760fe3af",
+   "fenetre": "b3d1feef66f6",
+   "pilote": "P6",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "parametre": null,
+   "cle": null,
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "9a0c760fe3af",
+   "fenetre": "cc2ca8096c1f",
+   "pilote": "P6",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-NAT-R-EDGE-NAT_VLAN_31",
+   "parametre": null,
+   "cle": "F-NAT-R-EDGE-NAT_VLAN_31",
+   "detectee": true,
+   "raisons": [
+    "flux PAIEMENT:POS-A : ko"
+   ],
+   "causes": [
+    "F-NAT-R-EDGE-NAT_VLAN_31"
+   ],
+   "localisation": "exacte"
+  },
+  {
+   "essai": "9a0c760fe3af",
+   "fenetre": "70452882fa60",
+   "pilote": "P6",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": null,
+   "cle": "F-NAT-R-EDGE-NAT_VLAN_31",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "b95abfbe7d32",
+   "fenetre": "7e6cdf7242da",
+   "pilote": "P7",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "parametre": null,
+   "cle": null,
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "b95abfbe7d32",
+   "fenetre": "f7c8bc234ff5",
+   "pilote": "P7",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": null,
+   "cle": "F-LOSS-UP1-SW-SRV",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "b95abfbe7d32",
+   "fenetre": "d9a48119e762",
+   "pilote": "P7",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": null,
+   "cle": "F-LOSS-UP1-SW-SRV",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "b95abfbe7d32",
+   "fenetre": "5dbf89ac60e3",
+   "pilote": "P7",
+   "fenetre_du_pilote": "w04",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": null,
+   "cle": "F-LOSS-UP1-SW-SRV",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "b95abfbe7d32",
+   "fenetre": "1bf36558d009",
+   "pilote": "P7",
+   "fenetre_du_pilote": "w05",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": null,
+   "cle": "F-LOSS-UP1-SW-SRV",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "b95abfbe7d32",
+   "fenetre": "2ee26905b2b5",
+   "pilote": "P7",
+   "fenetre_du_pilote": "w06",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "parametre": null,
+   "cle": "F-LOSS-UP1-SW-SRV",
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "b95abfbe7d32",
+   "fenetre": "0315b880ff0e",
+   "pilote": "P7",
+   "fenetre_du_pilote": "w07",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": null,
+   "cle": "F-LOSS-UP1-SW-SRV",
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "d8a11aec7cdb",
+   "fenetre": "15fdb61f0ad3",
+   "pilote": "P8",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "parametre": null,
+   "cle": null,
+   "detectee": false,
+   "raisons": []
+  },
+  {
+   "essai": "d8a11aec7cdb",
+   "fenetre": "1adec2b39064",
+   "pilote": "P8",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-ACL-DSW-1-ACL_81_vers_70",
+   "parametre": null,
+   "cle": "F-ACL-DSW-1-ACL_81_vers_70",
+   "detectee": true,
+   "raisons": [
+    "flux PARKING:commande : ko"
+   ],
+   "causes": [
+    "F-ACL-DSW-1-ACL_81_vers_70"
+   ],
+   "localisation": "exacte"
+  },
+  {
+   "essai": "d8a11aec7cdb",
+   "fenetre": "691f93b5283f",
+   "pilote": "P8",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "parametre": null,
+   "cle": "F-ACL-DSW-1-ACL_81_vers_70",
+   "detectee": false,
+   "raisons": []
+  }
+ ],
+ "par_panne": {}
+}

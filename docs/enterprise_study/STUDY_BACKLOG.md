@@ -24,8 +24,8 @@ d'exécution de la campagne, qui viendra après l'étude.
 | T-08 | Proposer un modèle de trafic de centre commercial : flux, charges, trafic de fond, services | Q-07, H-04 | P2 | à faire |
 | T-09 | Étudier la variation des arbres couvrants et la validation de la panne de la racine | Q-08 | P2 | à faire |
 | T-10 | Tester par sous-échantillonnage de LARGE l'effet « plus de cibles, moins de répétitions » | Q-03, H-02 | P2 | à faire |
-| T-11 | Estimer le volume de données nécessaire et la durée de génération | Q-13 | P2 | à faire |
-| T-12 | Fixer le protocole d'évaluation (classes d'observabilité, groupe trouvé, cibles et topologies inédites) avant toute campagne | Q-14 | P2 | à faire |
+| T-11 | Estimer le volume de données nécessaire et la durée de génération | Q-13 | P2 | **fait pour la première campagne** : [`FAULT_PROTOCOL_4_4.md`](FAULT_PROTOCOL_4_4.md) §4 (522 essais, environ 11 h) |
+| T-12 | Fixer le protocole d'évaluation (classes d'observabilité, groupe trouvé, cibles et topologies inédites) avant toute campagne | Q-14 | P2 | **fait en partie** : partage par essai, test A et test B (cibles inédites), groupes acceptés, dans [`FAULT_PROTOCOL_4_4.md`](FAULT_PROTOCOL_4_4.md) §4.3 ; topologies inédites encore ouvertes |
 | T-13 | Confirmer ou réviser les 8 critères d'acceptation proposés dans la revue de LARGE | Q-15 | P2 | à faire |
 | T-14 | Définir comment démontrer la crédibilité des données (références réelles, relecture externe) | Q-16 | P3 | à faire |
 | T-15 | Préparer le test de transfert de LARGE vers une topologie de type Cisco | H-05 | P3 | à faire |
