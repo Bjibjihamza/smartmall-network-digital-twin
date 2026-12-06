@@ -1,0 +1,370 @@
+{
+ "essai": "27-F-OFF-SRV-INFRA-bas",
+ "scenario": "F-OFF-SRV-INFRA",
+ "profil": "bas",
+ "injection": {
+  "scenario": "F-OFF-SRV-INFRA",
+  "famille": "EXTINCTION",
+  "cible": "SRV-INFRA",
+  "objet": null,
+  "inject": [
+   {
+    "stop": "infra"
+   },
+   {
+    "fwd_stop": "SRV-INFRA"
+   },
+   {
+    "cmd": [
+     "ip",
+     "-n",
+     "smi-infra",
+     "link",
+     "set",
+     "infra-eth0",
+     "down"
+    ]
+   }
+  ],
+  "restore": [
+   {
+    "cmd": [
+     "ip",
+     "-n",
+     "smi-infra",
+     "link",
+     "set",
+     "infra-eth0",
+     "up"
+    ]
+   },
+   {
+    "routes": true
+   },
+   {
+    "start": "infra"
+   },
+   {
+    "fwd_start": "SRV-INFRA"
+   }
+  ],
+  "off": [
+   "SRV-INFRA"
+  ]
+ },
+ "fenetres": [
+  {
+   "fenetre": "w01",
+   "label": "sain",
+   "scenario": null,
+   "t_debut": 1796569830.04164,
+   "t_debut_mono": 8331.6595857,
+   "t_fin": 1796569846.0429988,
+   "t_fin_mono": 8347.660945499
+  },
+  {
+   "fenetre": "w02",
+   "label": "panne",
+   "scenario": "F-OFF-SRV-INFRA",
+   "t_debut": 1796569847.5822985,
+   "t_debut_mono": 8349.200247382,
+   "t_fin": 1796569863.7770362,
+   "t_fin_mono": 8365.394983236
+  },
+  {
+   "fenetre": "w03",
+   "label": "retabli",
+   "scenario": "F-OFF-SRV-INFRA",
+   "configuration_retablie": true,
+   "t_debut": 1796569865.5514617,
+   "t_debut_mono": 8367.16940796,
+   "t_fin": 1796569881.551724,
+   "t_fin_mono": 8383.169670823
+  }
+ ],
+ "injections": [
+  {
+   "etape": "injection",
+   "t": 1796569846.0460503,
+   "t_mono": 8347.66399738,
+   "pas": {
+    "stop": "infra"
+   }
+  },
+  {
+   "etape": "injection",
+   "t": 1796569846.0642211,
+   "t_mono": 8347.682167777,
+   "pas": {
+    "fwd_stop": "SRV-INFRA"
+   }
+  },
+  {
+   "etape": "injection",
+   "t": 1796569846.0683298,
+   "t_mono": 8347.686276626,
+   "pas": {
+    "cmd": [
+     "ip",
+     "-n",
+     "smi-infra",
+     "link",
+     "set",
+     "infra-eth0",
+     "down"
+    ]
+   },
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "t": 1796569863.7774498,
+   "t_mono": 8365.395395624,
+   "pas": {
+    "cmd": [
+     "ip",
+     "-n",
+     "smi-infra",
+     "link",
+     "set",
+     "infra-eth0",
+     "up"
+    ]
+   },
+   "rc": 0,
+   "err": ""
+  },
+  {
+   "etape": "retablissement",
+   "t": 1796569863.7822645,
+   "t_mono": 8365.40021033,
+   "pas": {
+    "routes": true
+   }
+  },
+  {
+   "etape": "retablissement",
+   "t": 1796569863.8401105,
+   "t_mono": 8365.458056501,
+   "pas": {
+    "start": "infra"
+   }
+  },
+  {
+   "etape": "retablissement",
+   "t": 1796569863.8408468,
+   "t_mono": 8365.458792746,
+   "pas": {
+    "fwd_start": "SRV-INFRA"
+   }
+  }
+ ],
+ "preflight": {
+  "tools": {
+   "ip": "/usr/sbin/ip",
+   "ovs-vsctl": "/usr/bin/ovs-vsctl",
+   "tcpdump": "/usr/bin/tcpdump",
+   "python3": "/usr/bin/python3",
+   "ss": "/usr/bin/ss",
+   "ping": "/usr/bin/ping",
+   "iptables": "/usr/sbin/iptables",
+   "dnsmasq": "/usr/sbin/dnsmasq",
+   "busybox": "/usr/bin/busybox",
+   "dig": "/usr/bin/dig"
+  },
+  "euid": 0,
+  "ovs_pid": "1592",
+  "kernel": "7.0.0-44-generic",
+  "ovs": true,
+  "udhcpc": true,
+  "missing": [],
+  "ok": true
+ },
+ "chronometre": {
+  "mise_en_place_s": 12.5,
+  "demontage_s": 1.0,
+  "essai_s": 66.5,
+  "horloge": "time.monotonic (durées) ; time.time (horodatages communs aux processus)"
+ },
+ "propre_avant": {
+  "netns": [],
+  "bridges": [],
+  "links": [],
+  "processes": [],
+  "etc_netns": [],
+  "collecteur": [],
+  "gestion": [],
+  "liens_gestion": []
+ },
+ "services_prets": {
+  "collecteur": true,
+  "nvr": true,
+  "ext": true,
+  "app": true,
+  "infra": true,
+  "relais": true,
+  "gw": true,
+  "pcsec": true,
+  "dns_ext": true
+ },
+ "bail_personnel_initial": true,
+ "configuration_reference": {
+  "ovs_ports": {
+   "*": "{\"data\":[[\"ssrv-up1\",999,[\"set\",[60,80,999]],\"native-untagged\"],[\"d1-dadm\",999,[\"set\",[55,999]],\"native-untagged\"],[\"d1-svi60b\",60,[\"set\",[]],[\"set\",[]]],[\"smi-swcomn\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"d1-svi50b\",50,[\"set\",[]],[\"set\",[]]],[\"smi-swiot\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"smi-swwifi\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"d1-svi31b\",31,[\"set\",[]],[\"set\",[]]],[\"ssec-p1\",80,[\"set\",[]],[\"set\",[]]],[\"smi-apst\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"sadm-p1\",55,[\"set\",[]],[\"set\",[]]],[\"smi-mgmt\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"smi-swsec\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"d1-svi80b\",80,[\"set\",[]],[\"set\",[]]],[\"d1-diot\",999,[\"set\",[70,999]],\"native-untagged\"],[\"d1-dwifi\",999,[\"set\",[50,999]],\"native-untagged\"],[\"mgmt-rootp\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"d1-dn1\",999,[\"set\",[31,999]],\"native-untagged\"],[\"ssrv-p3\",80,[\"set\",[]],[\"set\",[]]],[\"smi-swadm\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"apst-up\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"d1-svi70b\",70,[\"set\",[]],[\"set\",[]]],[\"swn-up1\",999,[\"set\",[31,999]],\"native-untagged\"],[\"smi-swsrv\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"swn-p1\",31,[\"set\",[]],[\"set\",[]]],[\"d1-svi81b\",81,[\"set\",[]],[\"set\",[]]],[\"ssec-up1\",999,[\"set\",[80,81,999]],\"native-untagged\"],[\"swwf-up1\",999,[\"set\",[50,999]],\"native-untagged\"],[\"d1-dsrv\",999,[\"set\",[60,80,999]],\"native-untagged\"],[\"ssec-p2\",81,[\"set\",[]],[\"set\",[]]],[\"apst-p1\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"coll-mgmtp\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"ssrv-p4\",60,[\"set\",[]],[\"set\",[]]],[\"swwf-p1\",50,[\"set\",[]],[\"set\",[]]],[\"apga-p1\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"d1-dsec\",999,[\"set\",[80,81,999]],\"native-untagged\"],[\"ssrv-p2\",60,[\"set\",[]],[\"set\",[]]],[\"siot-p1\",70,[\"set\",[]],[\"set\",[]]],[\"ssrv-p1\",60,[\"set\",[]],[\"set\",[]]],[\"smi-apga\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"d1-svi55b\",55,[\"set\",[]],[\"set\",[]]],[\"smi-dsw1\",[\"set\",[]],[\"set\",[]],[\"set\",[]]],[\"siot-up1\",999,[\"set\",[70,999]],\"native-untagged\"],[\"sadm-up1\",999,[\"set\",[55,999]],\"native-untagged\"],[\"apga-up\",[\"set\",[]],[\"set\",[]],[\"set\",[]]]],\"headings\":[\"name\",\"tag\",\"trunks\",\"vlan_mode\"]}\n"
+  },
+  "ovs_flows": {
+   "smi-swcomn": [
+    "priority=0 actions=NORMAL"
+   ],
+   "smi-swsec": [
+    "priority=0 actions=NORMAL"
+   ],
+   "smi-swiot": [
+    "priority=0 actions=NORMAL"
+   ],
+   "smi-swsrv": [
+    "priority=0 actions=NORMAL"
+   ],
+   "smi-swwifi": [
+    "priority=0 actions=NORMAL"
+   ],
+   "smi-swadm": [
+    "priority=0 actions=NORMAL"
+   ],
+   "smi-apga": [
+    "priority=0 actions=NORMAL"
+   ],
+   "smi-apst": [
+    "priority=0 actions=NORMAL"
+   ],
+   "smi-dsw1": [
+    "priority=0 actions=NORMAL"
+   ]
+  },
+  "liens_actifs": [
+   "apga-p1",
+   "apga-up",
+   "apst-p1",
+   "apst-up",
+   "d1-dadm",
+   "d1-diot",
+   "d1-dn1",
+   "d1-dsec",
+   "d1-dsrv",
+   "d1-dwifi",
+   "d1-svi31b",
+   "d1-svi50b",
+   "d1-svi55b",
+   "d1-svi60b",
+   "d1-svi70b",
+   "d1-svi80b",
+   "d1-svi81b",
+   "sadm-p1",
+   "sadm-up1",
+   "siot-p1",
+   "siot-up1",
+   "ssec-p1",
+   "ssec-p2",
+   "ssec-up1",
+   "ssrv-p1",
+   "ssrv-p2",
+   "ssrv-p3",
+   "ssrv-up1",
+   "swn-p1",
+   "swn-up1",
+   "swwf-p1",
+   "swwf-up1"
+  ],
+  "liens_actifs_ns": {
+   "POS-A": [
+    "lo",
+    "posa-eth0"
+   ],
+   "CAM-ENTREE": [
+    "cam-eth0",
+    "lo"
+   ],
+   "PC-SEC": [
+    "lo",
+    "pcsec-eth0"
+   ],
+   "NVR": [
+    "lo",
+    "nvr-eth0"
+   ],
+   "IOT-GW": [
+    "iotgw-eth0",
+    "lo"
+   ],
+   "GUEST-1": [
+    "guest1-eth0",
+    "lo"
+   ],
+   "STAFF-1": [
+    "lo",
+    "staff1-eth0"
+   ],
+   "SRV-INFRA": [
+    "infra-eth0",
+    "lo"
+   ],
+   "SRV-APP": [
+    "app-eth0",
+    "lo"
+   ],
+   "DSW-1": [
+    "d1-gi01",
+    "d1-svi31",
+    "d1-svi50",
+    "d1-svi55",
+    "d1-svi60",
+    "d1-svi70",
+    "d1-svi80",
+    "d1-svi81",
+    "lo"
+   ],
+   "R-EDGE": [
+    "lo",
+    "re-gi01",
+    "re-wan"
+   ],
+   "R-ISP": [
+    "isp-cust",
+    "isp-srv",
+    "lo"
+   ],
+   "SRV-EXTERNAL": [
+    "lo",
+    "srv-eth0"
+   ]
+  },
+  "routes": {
+   "POS-A": "default via 10.20.31.1 dev posa-eth0 \n10.20.31.0/28 dev posa-eth0 proto kernel scope link src 10.20.31.10 \n",
+   "CAM-ENTREE": "default via 10.20.80.1 dev cam-eth0 \n10.20.80.0/27 dev cam-eth0 proto kernel scope link src 10.20.80.10 \n",
+   "PC-SEC": "default via 10.20.81.1 dev pcsec-eth0 \n10.20.81.0/27 dev pcsec-eth0 proto kernel scope link src 10.20.81.10 \n",
+   "NVR": "default via 10.20.80.1 dev nvr-eth0 \n10.20.80.0/27 dev nvr-eth0 proto kernel scope link src 10.20.80.20 \n",
+   "IOT-GW": "default via 10.20.70.1 dev iotgw-eth0 \n10.20.70.0/27 dev iotgw-eth0 proto kernel scope link src 10.20.70.10 \n",
+   "SRV-INFRA": "default via 10.20.60.1 dev infra-eth0 \n10.20.60.0/27 dev infra-eth0 proto kernel scope link src 10.20.60.11 \n",
+   "SRV-APP": "default via 10.20.60.1 dev app-eth0 \n10.20.60.0/27 dev app-eth0 proto kernel scope link src 10.20.60.10 \n",
+   "DSW-1": "default via 10.255.0.1 dev d1-gi01 \n10.20.31.0/28 dev d1-svi31 proto kernel scope link src 10.20.31.2 \n10.20.50.0/24 dev d1-svi50 proto kernel scope link src 10.20.50.2 \n10.20.55.0/27 dev d1-svi55 proto kernel scope link src 10.20.55.2 \n10.20.60.0/27 dev d1-svi60 proto kernel scope link src 10.20.60.2 \n10.20.70.0/27 dev d1-svi70 proto kernel scope link src 10.20.70.2 \n10.20.80.0/27 dev d1-svi80 proto kernel scope link src 10.20.80.2 \n10.20.81.0/27 dev d1-svi81 proto kernel scope link src 10.20.81.2 \n10.255.0.0/30 dev d1-gi01 proto kernel scope link src 10.255.0.2 \n",
+   "R-EDGE": "default via 198.51.100.1 dev re-wan \n10.20.0.0/16 via 10.255.0.2 dev re-gi01 \n10.255.0.0/30 dev re-gi01 proto kernel scope link src 10.255.0.1 \n198.51.100.0/30 dev re-wan proto kernel scope link src 198.51.100.2 \n",
+   "R-ISP": "198.51.100.0/30 dev isp-cust proto kernel scope link src 198.51.100.1 \n203.0.113.0/24 dev isp-srv proto kernel scope link src 203.0.113.1 \n",
+   "SRV-EXTERNAL": "default via 203.0.113.1 dev srv-eth0 \n203.0.113.0/24 dev srv-eth0 proto kernel scope link src 203.0.113.10 \n"
+  },
+  "iptables_dsw1": "*filter\n-A FORWARD -i d1-svi50 -j ACL_GUEST_IN\n-A FORWARD -i d1-svi55 -j ACL_STAFF_IN\n-A ACL_GUEST_IN -d 10.20.60.20/32 -p tcp -m tcp --dport 5140 -m comment --comment SUP-01-permit-collecteur -j ACCEPT\n-A ACL_GUEST_IN -d 10.20.60.11/32 -p udp -m udp --dport 67 -m comment --comment GUEST-05-permit-dhcp-srv-infra -j ACCEPT\n-A ACL_GUEST_IN -d 10.0.0.0/8 -m comment --comment GUEST-10-deny-reseaux-internes -j REJECT --reject-with icmp-admin-prohibited\n-A ACL_GUEST_IN -m comment --comment GUEST-20-permit-exterieur -j ACCEPT\n-A ACL_STAFF_IN -d 10.20.60.20/32 -p tcp -m tcp --dport 5140 -m comment --comment SUP-01-permit-collecteur -j ACCEPT\n-A ACL_STAFF_IN -d 10.20.60.11/32 -p udp -m udp --dport 67 -m comment --comment STAFF-05-permit-dhcp-srv-infra -j ACCEPT\n-A ACL_STAFF_IN -d 10.20.60.11/32 -p udp -m udp --dport 53 -m comment --comment STAFF-10-permit-dns-srv-infra-udp -j ACCEPT\n-A ACL_STAFF_IN -d 10.20.60.11/32 -p tcp -m tcp --dport 53 -m comment --comment STAFF-11-permit-dns-srv-infra-tcp -j ACCEPT\n-A ACL_STAFF_IN -d 10.20.60.10/32 -p tcp -m tcp --dport 80 -m comment --comment STAFF-20-permit-intranet-srv-app -j ACCEPT\n-A ACL_STAFF_IN -d 10.0.0.0/8 -m comment --comment STAFF-30-deny-autres-internes -j REJECT --reject-with icmp-admin-prohibited\n-A ACL_STAFF_IN -m comment --comment STAFF-40-permit-web-exterieur -j ACCEPT\nCOMMIT",
+  "nat_r_edge": "*nat\n-A POSTROUTING -s 10.20.31.0/28 -o re-wan -j SNAT --to-source 198.51.100.2\n-A POSTROUTING -s 10.20.32.0/28 -o re-wan -j SNAT --to-source 198.51.100.2\n-A POSTROUTING -s 10.20.50.0/24 -o re-wan -j SNAT --to-source 198.51.100.2\n-A POSTROUTING -s 10.20.55.0/27 -o re-wan -j SNAT --to-source 198.51.100.2\n-A POSTROUTING -s 10.20.60.11/32 -o re-wan -j SNAT --to-source 198.51.100.2\nCOMMIT",
+  "tc": 0
+ },
+ "erreurs": [],
+ "propre_apres": {
+  "netns": [],
+  "bridges": [],
+  "links": [],
+  "processes": [],
+  "etc_netns": [],
+  "collecteur": [],
+  "gestion": [],
+  "liens_gestion": []
+ }
+}

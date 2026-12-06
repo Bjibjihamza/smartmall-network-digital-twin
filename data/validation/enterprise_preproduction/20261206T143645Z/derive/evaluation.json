@@ -1,0 +1,3543 @@
+{
+ "synthese": {
+  "fenetres_en_panne": 33,
+  "detectees": 33,
+  "fenetres_saines_ou_retablies": 78,
+  "fausses_alertes": 0,
+  "fausses_alertes_detail": [],
+  "fenetres_avec_chaines_interdites": 0,
+  "ecarts_disponibilite": {},
+  "localisation": {
+   "03-F-CUT-ACC-POS-A-bas": {
+    "scenario": "F-CUT-ACC-POS-A",
+    "verdict": "groupe accepté",
+    "causes": [
+     "F-CUT-ACC-POS-A",
+     "F-OFF-POS-A"
+    ]
+   },
+   "04-F-CUT-ACC-POS-A-haut": {
+    "scenario": "F-CUT-ACC-POS-A",
+    "verdict": "groupe accepté",
+    "causes": [
+     "F-CUT-ACC-POS-A",
+     "F-OFF-POS-A"
+    ]
+   },
+   "05-F-OFF-POS-A-bas": {
+    "scenario": "F-OFF-POS-A",
+    "verdict": "groupe accepté",
+    "causes": [
+     "F-CUT-ACC-POS-A",
+     "F-OFF-POS-A"
+    ]
+   },
+   "06-F-OFF-POS-A-haut": {
+    "scenario": "F-OFF-POS-A",
+    "verdict": "groupe accepté",
+    "causes": [
+     "F-CUT-ACC-POS-A",
+     "F-OFF-POS-A"
+    ]
+   },
+   "07-F-OFF-SW-SEC-bas": {
+    "scenario": "F-OFF-SW-SEC",
+    "verdict": "exacte",
+    "causes": [
+     "F-OFF-SW-SEC"
+    ]
+   },
+   "08-F-OFF-SW-SEC-haut": {
+    "scenario": "F-OFF-SW-SEC",
+    "verdict": "exacte",
+    "causes": [
+     "F-OFF-SW-SEC"
+    ]
+   },
+   "09-F-BH-SW-SEC-bas": {
+    "scenario": "F-BH-SW-SEC",
+    "verdict": "exacte",
+    "causes": [
+     "F-BH-SW-SEC"
+    ]
+   },
+   "10-F-BH-SW-SEC-haut": {
+    "scenario": "F-BH-SW-SEC",
+    "verdict": "exacte",
+    "causes": [
+     "F-BH-SW-SEC"
+    ]
+   },
+   "11-F-LOSS-UP1-SW-SRV-bas": {
+    "scenario": "F-LOSS-UP1-SW-SRV",
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "12-F-LOSS-UP1-SW-SRV-haut": {
+    "scenario": "F-LOSS-UP1-SW-SRV",
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "13-F-SVI-DSW-1-SVI_81-bas": {
+    "scenario": "F-SVI-DSW-1-SVI_81",
+    "verdict": "2 causes, dont la vraie",
+    "causes": [
+     "F-SVI-DSW-1-SVI_81",
+     "F-VLAN-UP1-SW-SEC-VLAN_81"
+    ]
+   },
+   "14-F-RTE-DSW-1-route_par_defaut-haut": {
+    "scenario": "F-RTE-DSW-1-route_par_défaut",
+    "verdict": "vraie cause écartée",
+    "causes": []
+   },
+   "15-F-RTE-R-EDGE-route_de_retour-bas": {
+    "scenario": "F-RTE-R-EDGE-route_de_retour",
+    "verdict": "vraie cause écartée",
+    "causes": []
+   },
+   "16-F-ACL-DSW-1-ACL_81_vers_80-haut": {
+    "scenario": "F-ACL-DSW-1-ACL_81_vers_80",
+    "verdict": "exacte",
+    "causes": [
+     "F-ACL-DSW-1-ACL_81_vers_80"
+    ]
+   },
+   "17-F-ACL-DSW-1-ACL_personnel_intranet-bas": {
+    "scenario": "F-ACL-DSW-1-ACL_personnel_intranet",
+    "verdict": "2 causes, dont la vraie",
+    "causes": [
+     "F-ACL-DSW-1-ACL_personnel_intranet",
+     "F-SVC-SRV-APP-Web"
+    ]
+   },
+   "18-F-ACL-DSW-1-ACL_visiteurs_DHCP-haut": {
+    "scenario": "F-ACL-DSW-1-ACL_visiteurs_DHCP",
+    "verdict": "vraie cause écartée",
+    "causes": [
+     "F-VLAN-UP1-SW-WIFI-VLAN_50"
+    ]
+   },
+   "19-F-SVC-SRV-INFRA-DNS-bas": {
+    "scenario": "F-SVC-SRV-INFRA-DNS",
+    "verdict": "exacte",
+    "causes": [
+     "F-SVC-SRV-INFRA-DNS"
+    ]
+   },
+   "20-F-SVC-SRV-APP-Web-haut": {
+    "scenario": "F-SVC-SRV-APP-Web",
+    "verdict": "2 causes, dont la vraie",
+    "causes": [
+     "F-ACL-DSW-1-ACL_personnel_intranet",
+     "F-SVC-SRV-APP-Web"
+    ]
+   },
+   "21-F-SVC-NVR-service_denregistrement-bas": {
+    "scenario": "F-SVC-NVR-service_d'enregistrement",
+    "verdict": "vraie cause écartée",
+    "causes": []
+   },
+   "22-F-SVC-IOT-GW-application_du_controleur-haut": {
+    "scenario": "F-SVC-IOT-GW-application_du_contrôleur",
+    "verdict": "vraie cause écartée",
+    "causes": []
+   },
+   "23-F-SVC-DSW-1-relais_DHCP-bas": {
+    "scenario": "F-SVC-DSW-1-relais_DHCP",
+    "verdict": "vraie cause écartée",
+    "causes": []
+   },
+   "24-F-SVC-CAM-ENTREE-flux_video-haut": {
+    "scenario": "F-SVC-CAM-ENTREE-flux_vidéo",
+    "verdict": "vraie cause écartée",
+    "causes": []
+   },
+   "25-F-OFF-R-EDGE-bas": {
+    "scenario": "F-OFF-R-EDGE",
+    "verdict": "vraie cause écartée",
+    "causes": []
+   },
+   "26-F-OFF-DSW-1-haut": {
+    "scenario": "F-OFF-DSW-1",
+    "verdict": "vraie cause écartée",
+    "causes": []
+   },
+   "27-F-OFF-SRV-INFRA-bas": {
+    "scenario": "F-OFF-SRV-INFRA",
+    "verdict": "vraie cause écartée",
+    "causes": []
+   },
+   "28-F-OFF-AP-GUEST-A-haut": {
+    "scenario": "F-OFF-AP-GUEST-A",
+    "verdict": "exacte",
+    "causes": [
+     "F-OFF-AP-GUEST-A"
+    ]
+   },
+   "29-F-OFF-IOT-GW-bas": {
+    "scenario": "F-OFF-IOT-GW",
+    "verdict": "vraie cause écartée",
+    "causes": []
+   },
+   "30-F-BH-DSW-1-haut": {
+    "scenario": "F-BH-DSW-1",
+    "verdict": "exacte",
+    "causes": [
+     "F-BH-DSW-1"
+    ]
+   },
+   "31-F-CUT-EDGE-1-bas": {
+    "scenario": "F-CUT-EDGE-1",
+    "verdict": "vraie cause écartée",
+    "causes": []
+   },
+   "32-F-CUT-WAN-haut": {
+    "scenario": "F-CUT-WAN",
+    "verdict": "vraie cause écartée",
+    "causes": []
+   },
+   "33-F-LOSS-ACC-CAM-ENTREE-bas": {
+    "scenario": "F-LOSS-ACC-CAM-ENTREE",
+    "verdict": "5 causes, dont la vraie",
+    "causes": [
+     "F-LOSS-ACC-CAM-ENTREE",
+     "F-LOSS-ACC-NVR",
+     "F-LOSS-UP1-SW-SEC",
+     "F-LOSS-UP1-SW-SRV",
+     "F-RATE-ACC-CAM-ENTREE"
+    ]
+   },
+   "34-F-VLAN-UP1-SW-IOT-VLAN_70-haut": {
+    "scenario": "F-VLAN-UP1-SW-IOT-VLAN_70",
+    "verdict": "exacte",
+    "causes": [
+     "F-VLAN-UP1-SW-IOT-VLAN_70"
+    ]
+   },
+   "35-F-NAT-R-EDGE-NAT_VLAN_50-bas": {
+    "scenario": "F-NAT-R-EDGE-NAT_VLAN_50",
+    "verdict": "exacte",
+    "causes": [
+     "F-NAT-R-EDGE-NAT_VLAN_50"
+    ]
+   }
+  },
+  "attribution_totale": {
+   "a_cheval_sur_un_bord": 4,
+   "dans_une_fenetre": 27288,
+   "en_retard_et_reclasses": 0,
+   "evenements": 32493,
+   "hors_fenetre": 5201,
+   "livres_en_retard": 150,
+   "mal_classes": 0,
+   "sondages": 22942,
+   "sondages_a_cheval": 27,
+   "sondages_utilises": 17640
+  },
+  "ordre_ecarts": {},
+  "ordre_non_verifiable": [],
+  "derive_horloge_max_s": 0.0,
+  "chronometrage": {
+   "mesure": "avec_controle_s",
+   "par_essai": [
+    {
+     "essai": "01-SAIN-bas",
+     "profil": "bas",
+     "famille": "SAIN",
+     "mise_en_place_s": 18.2,
+     "demontage_s": 1.5,
+     "essai_s": 69.4,
+     "avec_controle_s": 70.3
+    },
+    {
+     "essai": "02-SAIN-haut",
+     "profil": "haut",
+     "famille": "SAIN",
+     "mise_en_place_s": 14.6,
+     "demontage_s": 1.2,
+     "essai_s": 65.4,
+     "avec_controle_s": 66.1
+    },
+    {
+     "essai": "03-F-CUT-ACC-POS-A-bas",
+     "profil": "bas",
+     "famille": "COUPURE",
+     "mise_en_place_s": 18.6,
+     "demontage_s": 1.3,
+     "essai_s": 72.8,
+     "avec_controle_s": 73.5
+    },
+    {
+     "essai": "04-F-CUT-ACC-POS-A-haut",
+     "profil": "haut",
+     "famille": "COUPURE",
+     "mise_en_place_s": 13.9,
+     "demontage_s": 3.5,
+     "essai_s": 70.8,
+     "avec_controle_s": 72.2
+    },
+    {
+     "essai": "05-F-OFF-POS-A-bas",
+     "profil": "bas",
+     "famille": "EXTINCTION",
+     "mise_en_place_s": 18.8,
+     "demontage_s": 3.5,
+     "essai_s": 75.8,
+     "avec_controle_s": 79.1
+    },
+    {
+     "essai": "06-F-OFF-POS-A-haut",
+     "profil": "haut",
+     "famille": "EXTINCTION",
+     "mise_en_place_s": 28.0,
+     "demontage_s": 6.9,
+     "essai_s": 89.0,
+     "avec_controle_s": 91.4
+    },
+    {
+     "essai": "07-F-OFF-SW-SEC-bas",
+     "profil": "bas",
+     "famille": "EXTINCTION",
+     "mise_en_place_s": 35.5,
+     "demontage_s": 2.5,
+     "essai_s": 91.4,
+     "avec_controle_s": 93.8
+    },
+    {
+     "essai": "08-F-OFF-SW-SEC-haut",
+     "profil": "haut",
+     "famille": "EXTINCTION",
+     "mise_en_place_s": 16.5,
+     "demontage_s": 1.6,
+     "essai_s": 71.7,
+     "avec_controle_s": 73.0
+    },
+    {
+     "essai": "09-F-BH-SW-SEC-bas",
+     "profil": "bas",
+     "famille": "TROU_NOIR",
+     "mise_en_place_s": 23.0,
+     "demontage_s": 2.0,
+     "essai_s": 78.0,
+     "avec_controle_s": 79.6
+    },
+    {
+     "essai": "10-F-BH-SW-SEC-haut",
+     "profil": "haut",
+     "famille": "TROU_NOIR",
+     "mise_en_place_s": 29.7,
+     "demontage_s": 1.2,
+     "essai_s": 83.8,
+     "avec_controle_s": 84.7
+    },
+    {
+     "essai": "11-F-LOSS-UP1-SW-SRV-bas",
+     "profil": "bas",
+     "famille": "PERTE",
+     "mise_en_place_s": 19.7,
+     "demontage_s": 1.6,
+     "essai_s": 74.2,
+     "avec_controle_s": 75.8
+    },
+    {
+     "essai": "12-F-LOSS-UP1-SW-SRV-haut",
+     "profil": "haut",
+     "famille": "PERTE",
+     "mise_en_place_s": 17.1,
+     "demontage_s": 2.0,
+     "essai_s": 72.0,
+     "avec_controle_s": 73.0
+    },
+    {
+     "essai": "13-F-SVI-DSW-1-SVI_81-bas",
+     "profil": "bas",
+     "famille": "SVI",
+     "mise_en_place_s": 12.4,
+     "demontage_s": 1.2,
+     "essai_s": 66.5,
+     "avec_controle_s": 67.3
+    },
+    {
+     "essai": "14-F-RTE-DSW-1-route_par_defaut-haut",
+     "profil": "haut",
+     "famille": "ROUTE",
+     "mise_en_place_s": 13.7,
+     "demontage_s": 1.1,
+     "essai_s": 67.7,
+     "avec_controle_s": 68.5
+    },
+    {
+     "essai": "15-F-RTE-R-EDGE-route_de_retour-bas",
+     "profil": "bas",
+     "famille": "ROUTE",
+     "mise_en_place_s": 25.1,
+     "demontage_s": 0.9,
+     "essai_s": 79.0,
+     "avec_controle_s": 79.7
+    },
+    {
+     "essai": "16-F-ACL-DSW-1-ACL_81_vers_80-haut",
+     "profil": "haut",
+     "famille": "ACL",
+     "mise_en_place_s": 12.8,
+     "demontage_s": 0.9,
+     "essai_s": 66.6,
+     "avec_controle_s": 67.3
+    },
+    {
+     "essai": "17-F-ACL-DSW-1-ACL_personnel_intranet-bas",
+     "profil": "bas",
+     "famille": "ACL",
+     "mise_en_place_s": 12.4,
+     "demontage_s": 1.1,
+     "essai_s": 66.4,
+     "avec_controle_s": 67.1
+    },
+    {
+     "essai": "18-F-ACL-DSW-1-ACL_visiteurs_DHCP-haut",
+     "profil": "haut",
+     "famille": "ACL",
+     "mise_en_place_s": 12.0,
+     "demontage_s": 0.9,
+     "essai_s": 65.7,
+     "avec_controle_s": 66.4
+    },
+    {
+     "essai": "19-F-SVC-SRV-INFRA-DNS-bas",
+     "profil": "bas",
+     "famille": "SERVICE",
+     "mise_en_place_s": 14.0,
+     "demontage_s": 1.1,
+     "essai_s": 68.6,
+     "avec_controle_s": 69.5
+    },
+    {
+     "essai": "20-F-SVC-SRV-APP-Web-haut",
+     "profil": "haut",
+     "famille": "SERVICE",
+     "mise_en_place_s": 14.6,
+     "demontage_s": 1.4,
+     "essai_s": 68.9,
+     "avec_controle_s": 69.7
+    },
+    {
+     "essai": "21-F-SVC-NVR-service_denregistrement-bas",
+     "profil": "bas",
+     "famille": "SERVICE",
+     "mise_en_place_s": 13.4,
+     "demontage_s": 1.0,
+     "essai_s": 67.3,
+     "avec_controle_s": 68.1
+    },
+    {
+     "essai": "22-F-SVC-IOT-GW-application_du_controleur-haut",
+     "profil": "haut",
+     "famille": "SERVICE",
+     "mise_en_place_s": 16.0,
+     "demontage_s": 1.5,
+     "essai_s": 70.3,
+     "avec_controle_s": 71.3
+    },
+    {
+     "essai": "23-F-SVC-DSW-1-relais_DHCP-bas",
+     "profil": "bas",
+     "famille": "SERVICE",
+     "mise_en_place_s": 18.2,
+     "demontage_s": 0.9,
+     "essai_s": 72.5,
+     "avec_controle_s": 73.4
+    },
+    {
+     "essai": "24-F-SVC-CAM-ENTREE-flux_video-haut",
+     "profil": "haut",
+     "famille": "SERVICE",
+     "mise_en_place_s": 12.6,
+     "demontage_s": 1.0,
+     "essai_s": 66.3,
+     "avec_controle_s": 66.9
+    },
+    {
+     "essai": "25-F-OFF-R-EDGE-bas",
+     "profil": "bas",
+     "famille": "EXTINCTION",
+     "mise_en_place_s": 19.5,
+     "demontage_s": 1.2,
+     "essai_s": 73.7,
+     "avec_controle_s": 74.5
+    },
+    {
+     "essai": "26-F-OFF-DSW-1-haut",
+     "profil": "haut",
+     "famille": "EXTINCTION",
+     "mise_en_place_s": 14.4,
+     "demontage_s": 1.3,
+     "essai_s": 69.0,
+     "avec_controle_s": 69.7
+    },
+    {
+     "essai": "27-F-OFF-SRV-INFRA-bas",
+     "profil": "bas",
+     "famille": "EXTINCTION",
+     "mise_en_place_s": 12.5,
+     "demontage_s": 1.0,
+     "essai_s": 66.5,
+     "avec_controle_s": 67.3
+    },
+    {
+     "essai": "28-F-OFF-AP-GUEST-A-haut",
+     "profil": "haut",
+     "famille": "EXTINCTION",
+     "mise_en_place_s": 13.1,
+     "demontage_s": 1.0,
+     "essai_s": 67.0,
+     "avec_controle_s": 67.8
+    },
+    {
+     "essai": "29-F-OFF-IOT-GW-bas",
+     "profil": "bas",
+     "famille": "EXTINCTION",
+     "mise_en_place_s": 12.6,
+     "demontage_s": 1.3,
+     "essai_s": 66.7,
+     "avec_controle_s": 67.5
+    },
+    {
+     "essai": "30-F-BH-DSW-1-haut",
+     "profil": "haut",
+     "famille": "TROU_NOIR",
+     "mise_en_place_s": 13.2,
+     "demontage_s": 1.3,
+     "essai_s": 67.4,
+     "avec_controle_s": 68.2
+    },
+    {
+     "essai": "31-F-CUT-EDGE-1-bas",
+     "profil": "bas",
+     "famille": "COUPURE",
+     "mise_en_place_s": 16.3,
+     "demontage_s": 1.1,
+     "essai_s": 70.3,
+     "avec_controle_s": 71.0
+    },
+    {
+     "essai": "32-F-CUT-WAN-haut",
+     "profil": "haut",
+     "famille": "COUPURE",
+     "mise_en_place_s": 12.3,
+     "demontage_s": 1.0,
+     "essai_s": 66.1,
+     "avec_controle_s": 66.9
+    },
+    {
+     "essai": "33-F-LOSS-ACC-CAM-ENTREE-bas",
+     "profil": "bas",
+     "famille": "PERTE",
+     "mise_en_place_s": 17.4,
+     "demontage_s": 1.1,
+     "essai_s": 71.3,
+     "avec_controle_s": 72.1
+    },
+    {
+     "essai": "34-F-VLAN-UP1-SW-IOT-VLAN_70-haut",
+     "profil": "haut",
+     "famille": "VLAN_TRUNK",
+     "mise_en_place_s": 11.3,
+     "demontage_s": 0.8,
+     "essai_s": 64.9,
+     "avec_controle_s": 65.5
+    },
+    {
+     "essai": "35-F-NAT-R-EDGE-NAT_VLAN_50-bas",
+     "profil": "bas",
+     "famille": "NAT",
+     "mise_en_place_s": 11.7,
+     "demontage_s": 0.9,
+     "essai_s": 65.5,
+     "avec_controle_s": 66.1
+    },
+    {
+     "essai": "36-SAIN-bas",
+     "profil": "bas",
+     "famille": "SAIN",
+     "mise_en_place_s": 11.8,
+     "demontage_s": 1.0,
+     "essai_s": 62.3,
+     "avec_controle_s": 62.9
+    },
+    {
+     "essai": "37-SAIN-haut",
+     "profil": "haut",
+     "famille": "SAIN",
+     "mise_en_place_s": 10.9,
+     "demontage_s": 0.9,
+     "essai_s": 61.3,
+     "avec_controle_s": 62.0
+    }
+   ],
+   "global": {
+    "n": 37,
+    "moyenne_s": 71.6,
+    "min_s": 62.0,
+    "max_s": 93.8
+   },
+   "mise_en_place": {
+    "n": 37,
+    "moyenne_s": 16.4,
+    "min_s": 10.9,
+    "max_s": 35.5
+   },
+   "demontage": {
+    "n": 37,
+    "moyenne_s": 1.5,
+    "min_s": 0.8,
+    "max_s": 6.9
+   },
+   "par_profil": {
+    "bas": {
+     "n": 19,
+     "moyenne_s": 72.6,
+     "min_s": 62.9,
+     "max_s": 93.8
+    },
+    "haut": {
+     "n": 18,
+     "moyenne_s": 70.6,
+     "min_s": 62.0,
+     "max_s": 91.4
+    }
+   },
+   "par_famille": {
+    "ACL": {
+     "n": 3,
+     "moyenne_s": 66.9,
+     "min_s": 66.4,
+     "max_s": 67.3
+    },
+    "COUPURE": {
+     "n": 4,
+     "moyenne_s": 70.9,
+     "min_s": 66.9,
+     "max_s": 73.5
+    },
+    "EXTINCTION": {
+     "n": 9,
+     "moyenne_s": 76.0,
+     "min_s": 67.3,
+     "max_s": 93.8
+    },
+    "NAT": {
+     "n": 1,
+     "moyenne_s": 66.1,
+     "min_s": 66.1,
+     "max_s": 66.1
+    },
+    "PERTE": {
+     "n": 3,
+     "moyenne_s": 73.6,
+     "min_s": 72.1,
+     "max_s": 75.8
+    },
+    "ROUTE": {
+     "n": 2,
+     "moyenne_s": 74.1,
+     "min_s": 68.5,
+     "max_s": 79.7
+    },
+    "SAIN": {
+     "n": 4,
+     "moyenne_s": 65.3,
+     "min_s": 62.0,
+     "max_s": 70.3
+    },
+    "SERVICE": {
+     "n": 6,
+     "moyenne_s": 69.8,
+     "min_s": 66.9,
+     "max_s": 73.4
+    },
+    "SVI": {
+     "n": 1,
+     "moyenne_s": 67.3,
+     "min_s": 67.3,
+     "max_s": 67.3
+    },
+    "TROU_NOIR": {
+     "n": 3,
+     "moyenne_s": 77.5,
+     "min_s": 68.2,
+     "max_s": 84.7
+    },
+    "VLAN_TRUNK": {
+     "n": 1,
+     "moyenne_s": 65.5,
+     "min_s": 65.5,
+     "max_s": 65.5
+    }
+   },
+   "total_lot_s": 2649.2
+  }
+ },
+ "marqueurs_bruts": {
+  "01-SAIN-bas": {},
+  "02-SAIN-haut": {},
+  "03-F-CUT-ACC-POS-A-bas": {},
+  "04-F-CUT-ACC-POS-A-haut": {},
+  "05-F-OFF-POS-A-bas": {},
+  "06-F-OFF-POS-A-haut": {},
+  "07-F-OFF-SW-SEC-bas": {},
+  "08-F-OFF-SW-SEC-haut": {},
+  "09-F-BH-SW-SEC-bas": {},
+  "10-F-BH-SW-SEC-haut": {},
+  "11-F-LOSS-UP1-SW-SRV-bas": {},
+  "12-F-LOSS-UP1-SW-SRV-haut": {},
+  "13-F-SVI-DSW-1-SVI_81-bas": {},
+  "14-F-RTE-DSW-1-route_par_defaut-haut": {},
+  "15-F-RTE-R-EDGE-route_de_retour-bas": {},
+  "16-F-ACL-DSW-1-ACL_81_vers_80-haut": {},
+  "17-F-ACL-DSW-1-ACL_personnel_intranet-bas": {},
+  "18-F-ACL-DSW-1-ACL_visiteurs_DHCP-haut": {},
+  "19-F-SVC-SRV-INFRA-DNS-bas": {},
+  "20-F-SVC-SRV-APP-Web-haut": {},
+  "21-F-SVC-NVR-service_denregistrement-bas": {},
+  "22-F-SVC-IOT-GW-application_du_controleur-haut": {},
+  "23-F-SVC-DSW-1-relais_DHCP-bas": {},
+  "24-F-SVC-CAM-ENTREE-flux_video-haut": {},
+  "25-F-OFF-R-EDGE-bas": {},
+  "26-F-OFF-DSW-1-haut": {},
+  "27-F-OFF-SRV-INFRA-bas": {},
+  "28-F-OFF-AP-GUEST-A-haut": {},
+  "29-F-OFF-IOT-GW-bas": {},
+  "30-F-BH-DSW-1-haut": {},
+  "31-F-CUT-EDGE-1-bas": {},
+  "32-F-CUT-WAN-haut": {},
+  "33-F-LOSS-ACC-CAM-ENTREE-bas": {},
+  "34-F-VLAN-UP1-SW-IOT-VLAN_70-haut": {},
+  "35-F-NAT-R-EDGE-NAT_VLAN_50-bas": {},
+  "36-SAIN-bas": {},
+  "37-SAIN-haut": {}
+ },
+ "attribution": {
+  "01-SAIN-bas": {
+   "dans_une_fenetre": 738,
+   "en_retard_et_reclasses": 0,
+   "evenements": 874,
+   "hors_fenetre": 136,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 616,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 477,
+   "exemples": []
+  },
+  "02-SAIN-haut": {
+   "dans_une_fenetre": 810,
+   "en_retard_et_reclasses": 0,
+   "evenements": 929,
+   "hors_fenetre": 119,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 589,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 480,
+   "exemples": []
+  },
+  "03-F-CUT-ACC-POS-A-bas": {
+   "dans_une_fenetre": 741,
+   "en_retard_et_reclasses": 0,
+   "evenements": 880,
+   "hors_fenetre": 139,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 620,
+   "sondages_a_cheval": 1,
+   "sondages_utilises": 475,
+   "exemples": []
+  },
+  "04-F-CUT-ACC-POS-A-haut": {
+   "dans_une_fenetre": 813,
+   "en_retard_et_reclasses": 0,
+   "evenements": 960,
+   "hors_fenetre": 147,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 637,
+   "sondages_a_cheval": 3,
+   "sondages_utilises": 474,
+   "exemples": []
+  },
+  "05-F-OFF-POS-A-bas": {
+   "dans_une_fenetre": 741,
+   "en_retard_et_reclasses": 0,
+   "evenements": 885,
+   "hors_fenetre": 144,
+   "livres_en_retard": 2,
+   "mal_classes": 0,
+   "sondages": 633,
+   "sondages_a_cheval": 1,
+   "sondages_utilises": 480,
+   "exemples": []
+  },
+  "06-F-OFF-POS-A-haut": {
+   "dans_une_fenetre": 810,
+   "en_retard_et_reclasses": 0,
+   "evenements": 975,
+   "hors_fenetre": 165,
+   "livres_en_retard": 8,
+   "mal_classes": 0,
+   "sondages": 660,
+   "sondages_a_cheval": 2,
+   "sondages_utilises": 480,
+   "exemples": []
+  },
+  "07-F-OFF-SW-SEC-bas": {
+   "dans_une_fenetre": 634,
+   "en_retard_et_reclasses": 0,
+   "evenements": 803,
+   "hors_fenetre": 169,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 639,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 463,
+   "exemples": []
+  },
+  "08-F-OFF-SW-SEC-haut": {
+   "dans_une_fenetre": 704,
+   "en_retard_et_reclasses": 0,
+   "evenements": 848,
+   "hors_fenetre": 144,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 627,
+   "sondages_a_cheval": 2,
+   "sondages_utilises": 460,
+   "exemples": []
+  },
+  "09-F-BH-SW-SEC-bas": {
+   "dans_une_fenetre": 629,
+   "en_retard_et_reclasses": 0,
+   "evenements": 772,
+   "hors_fenetre": 143,
+   "livres_en_retard": 2,
+   "mal_classes": 0,
+   "sondages": 648,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 480,
+   "exemples": []
+  },
+  "10-F-BH-SW-SEC-haut": {
+   "dans_une_fenetre": 697,
+   "en_retard_et_reclasses": 0,
+   "evenements": 831,
+   "hors_fenetre": 134,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 635,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 480,
+   "exemples": []
+  },
+  "11-F-LOSS-UP1-SW-SRV-bas": {
+   "dans_une_fenetre": 726,
+   "en_retard_et_reclasses": 0,
+   "evenements": 862,
+   "hors_fenetre": 136,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 616,
+   "sondages_a_cheval": 2,
+   "sondages_utilises": 478,
+   "exemples": []
+  },
+  "12-F-LOSS-UP1-SW-SRV-haut": {
+   "dans_une_fenetre": 821,
+   "en_retard_et_reclasses": 0,
+   "evenements": 960,
+   "hors_fenetre": 139,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 626,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 480,
+   "exemples": []
+  },
+  "13-F-SVI-DSW-1-SVI_81-bas": {
+   "dans_une_fenetre": 719,
+   "en_retard_et_reclasses": 0,
+   "evenements": 856,
+   "hors_fenetre": 137,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 622,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 480,
+   "exemples": []
+  },
+  "14-F-RTE-DSW-1-route_par_defaut-haut": {
+   "dans_une_fenetre": 810,
+   "en_retard_et_reclasses": 0,
+   "evenements": 949,
+   "hors_fenetre": 139,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 622,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 480,
+   "exemples": []
+  },
+  "15-F-RTE-R-EDGE-route_de_retour-bas": {
+   "dans_une_fenetre": 739,
+   "en_retard_et_reclasses": 0,
+   "evenements": 883,
+   "hors_fenetre": 144,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 630,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 480,
+   "exemples": []
+  },
+  "16-F-ACL-DSW-1-ACL_81_vers_80-haut": {
+   "dans_une_fenetre": 810,
+   "en_retard_et_reclasses": 0,
+   "evenements": 945,
+   "hors_fenetre": 135,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 617,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 480,
+   "exemples": []
+  },
+  "17-F-ACL-DSW-1-ACL_personnel_intranet-bas": {
+   "dans_une_fenetre": 740,
+   "en_retard_et_reclasses": 0,
+   "evenements": 878,
+   "hors_fenetre": 138,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 610,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 480,
+   "exemples": []
+  },
+  "18-F-ACL-DSW-1-ACL_visiteurs_DHCP-haut": {
+   "dans_une_fenetre": 755,
+   "en_retard_et_reclasses": 0,
+   "evenements": 891,
+   "hors_fenetre": 136,
+   "livres_en_retard": 1,
+   "mal_classes": 0,
+   "sondages": 616,
+   "sondages_a_cheval": 5,
+   "sondages_utilises": 477,
+   "exemples": []
+  },
+  "19-F-SVC-SRV-INFRA-DNS-bas": {
+   "dans_une_fenetre": 736,
+   "en_retard_et_reclasses": 0,
+   "evenements": 885,
+   "hors_fenetre": 149,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 636,
+   "sondages_a_cheval": 2,
+   "sondages_utilises": 472,
+   "exemples": []
+  },
+  "20-F-SVC-SRV-APP-Web-haut": {
+   "dans_une_fenetre": 810,
+   "en_retard_et_reclasses": 0,
+   "evenements": 954,
+   "hors_fenetre": 144,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 622,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 480,
+   "exemples": []
+  },
+  "21-F-SVC-NVR-service_denregistrement-bas": {
+   "dans_une_fenetre": 708,
+   "en_retard_et_reclasses": 0,
+   "evenements": 849,
+   "hors_fenetre": 141,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 622,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 480,
+   "exemples": []
+  },
+  "22-F-SVC-IOT-GW-application_du_controleur-haut": {
+   "dans_une_fenetre": 778,
+   "en_retard_et_reclasses": 0,
+   "evenements": 915,
+   "hors_fenetre": 137,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 613,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 480,
+   "exemples": []
+  },
+  "23-F-SVC-DSW-1-relais_DHCP-bas": {
+   "a_cheval_sur_un_bord": 2,
+   "dans_une_fenetre": 633,
+   "en_retard_et_reclasses": 0,
+   "evenements": 781,
+   "hors_fenetre": 146,
+   "livres_en_retard": 1,
+   "mal_classes": 0,
+   "sondages": 635,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 480,
+   "exemples": []
+  },
+  "24-F-SVC-CAM-ENTREE-flux_video-haut": {
+   "dans_une_fenetre": 717,
+   "en_retard_et_reclasses": 0,
+   "evenements": 847,
+   "hors_fenetre": 130,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 612,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 480,
+   "exemples": []
+  },
+  "25-F-OFF-R-EDGE-bas": {
+   "dans_une_fenetre": 740,
+   "en_retard_et_reclasses": 0,
+   "evenements": 879,
+   "hors_fenetre": 139,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 603,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 464,
+   "exemples": []
+  },
+  "26-F-OFF-DSW-1-haut": {
+   "a_cheval_sur_un_bord": 2,
+   "dans_une_fenetre": 573,
+   "en_retard_et_reclasses": 0,
+   "evenements": 716,
+   "hors_fenetre": 141,
+   "livres_en_retard": 9,
+   "mal_classes": 0,
+   "sondages": 619,
+   "sondages_a_cheval": 3,
+   "sondages_utilises": 462,
+   "exemples": []
+  },
+  "27-F-OFF-SRV-INFRA-bas": {
+   "dans_une_fenetre": 745,
+   "en_retard_et_reclasses": 0,
+   "evenements": 939,
+   "hors_fenetre": 194,
+   "livres_en_retard": 100,
+   "mal_classes": 0,
+   "sondages": 623,
+   "sondages_a_cheval": 3,
+   "sondages_utilises": 477,
+   "exemples": []
+  },
+  "28-F-OFF-AP-GUEST-A-haut": {
+   "dans_une_fenetre": 755,
+   "en_retard_et_reclasses": 0,
+   "evenements": 893,
+   "hors_fenetre": 138,
+   "livres_en_retard": 1,
+   "mal_classes": 0,
+   "sondages": 602,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 464,
+   "exemples": []
+  },
+  "29-F-OFF-IOT-GW-bas": {
+   "dans_une_fenetre": 728,
+   "en_retard_et_reclasses": 0,
+   "evenements": 879,
+   "hors_fenetre": 151,
+   "livres_en_retard": 25,
+   "mal_classes": 0,
+   "sondages": 622,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 480,
+   "exemples": []
+  },
+  "30-F-BH-DSW-1-haut": {
+   "dans_une_fenetre": 568,
+   "en_retard_et_reclasses": 0,
+   "evenements": 699,
+   "hors_fenetre": 131,
+   "livres_en_retard": 1,
+   "mal_classes": 0,
+   "sondages": 622,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 480,
+   "exemples": []
+  },
+  "31-F-CUT-EDGE-1-bas": {
+   "dans_une_fenetre": 740,
+   "en_retard_et_reclasses": 0,
+   "evenements": 880,
+   "hors_fenetre": 140,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 625,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 480,
+   "exemples": []
+  },
+  "32-F-CUT-WAN-haut": {
+   "dans_une_fenetre": 810,
+   "en_retard_et_reclasses": 0,
+   "evenements": 947,
+   "hors_fenetre": 137,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 617,
+   "sondages_a_cheval": 2,
+   "sondages_utilises": 478,
+   "exemples": []
+  },
+  "33-F-LOSS-ACC-CAM-ENTREE-bas": {
+   "dans_une_fenetre": 729,
+   "en_retard_et_reclasses": 0,
+   "evenements": 871,
+   "hors_fenetre": 142,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 618,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 480,
+   "exemples": []
+  },
+  "34-F-VLAN-UP1-SW-IOT-VLAN_70-haut": {
+   "dans_une_fenetre": 786,
+   "en_retard_et_reclasses": 0,
+   "evenements": 922,
+   "hors_fenetre": 136,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 618,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 480,
+   "exemples": []
+  },
+  "35-F-NAT-R-EDGE-NAT_VLAN_50-bas": {
+   "dans_une_fenetre": 741,
+   "en_retard_et_reclasses": 0,
+   "evenements": 877,
+   "hors_fenetre": 136,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 614,
+   "sondages_a_cheval": 1,
+   "sondages_utilises": 479,
+   "exemples": []
+  },
+  "36-SAIN-bas": {
+   "dans_une_fenetre": 741,
+   "en_retard_et_reclasses": 0,
+   "evenements": 856,
+   "hors_fenetre": 115,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 584,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 480,
+   "exemples": []
+  },
+  "37-SAIN-haut": {
+   "dans_une_fenetre": 813,
+   "en_retard_et_reclasses": 0,
+   "evenements": 923,
+   "hors_fenetre": 110,
+   "livres_en_retard": 0,
+   "mal_classes": 0,
+   "sondages": 572,
+   "sondages_a_cheval": 0,
+   "sondages_utilises": 480,
+   "exemples": []
+  }
+ },
+ "ordre": {
+  "01-SAIN-bas": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": -0.0,
+    "w03": 0.0
+   }
+  },
+  "02-SAIN-haut": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": -0.0,
+    "w03": -0.0
+   }
+  },
+  "03-F-CUT-ACC-POS-A-bas": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": -0.0
+   }
+  },
+  "04-F-CUT-ACC-POS-A-haut": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": 0.0
+   }
+  },
+  "05-F-OFF-POS-A-bas": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": 0.0
+   }
+  },
+  "06-F-OFF-POS-A-haut": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": -0.0
+   }
+  },
+  "07-F-OFF-SW-SEC-bas": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": -0.0
+   }
+  },
+  "08-F-OFF-SW-SEC-haut": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": -0.0
+   }
+  },
+  "09-F-BH-SW-SEC-bas": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": 0.0
+   }
+  },
+  "10-F-BH-SW-SEC-haut": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": -0.0
+   }
+  },
+  "11-F-LOSS-UP1-SW-SRV-bas": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": -0.0
+   }
+  },
+  "12-F-LOSS-UP1-SW-SRV-haut": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": 0.0,
+    "w02": 0.0,
+    "w03": -0.0
+   }
+  },
+  "13-F-SVI-DSW-1-SVI_81-bas": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": 0.0,
+    "w02": 0.0,
+    "w03": 0.0
+   }
+  },
+  "14-F-RTE-DSW-1-route_par_defaut-haut": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": -0.0
+   }
+  },
+  "15-F-RTE-R-EDGE-route_de_retour-bas": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": 0.0
+   }
+  },
+  "16-F-ACL-DSW-1-ACL_81_vers_80-haut": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": 0.0,
+    "w02": 0.0,
+    "w03": 0.0
+   }
+  },
+  "17-F-ACL-DSW-1-ACL_personnel_intranet-bas": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": -0.0
+   }
+  },
+  "18-F-ACL-DSW-1-ACL_visiteurs_DHCP-haut": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": 0.0
+   }
+  },
+  "19-F-SVC-SRV-INFRA-DNS-bas": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": -0.0
+   }
+  },
+  "20-F-SVC-SRV-APP-Web-haut": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": 0.0,
+    "w02": 0.0,
+    "w03": 0.0
+   }
+  },
+  "21-F-SVC-NVR-service_denregistrement-bas": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": -0.0
+   }
+  },
+  "22-F-SVC-IOT-GW-application_du_controleur-haut": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": -0.0
+   }
+  },
+  "23-F-SVC-DSW-1-relais_DHCP-bas": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": -0.0
+   }
+  },
+  "24-F-SVC-CAM-ENTREE-flux_video-haut": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": -0.0
+   }
+  },
+  "25-F-OFF-R-EDGE-bas": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": -0.0
+   }
+  },
+  "26-F-OFF-DSW-1-haut": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": -0.0
+   }
+  },
+  "27-F-OFF-SRV-INFRA-bas": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": -0.0
+   }
+  },
+  "28-F-OFF-AP-GUEST-A-haut": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": -0.0
+   }
+  },
+  "29-F-OFF-IOT-GW-bas": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": -0.0
+   }
+  },
+  "30-F-BH-DSW-1-haut": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": -0.0,
+    "w03": -0.0
+   }
+  },
+  "31-F-CUT-EDGE-1-bas": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": -0.0
+   }
+  },
+  "32-F-CUT-WAN-haut": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": -0.0,
+    "w03": -0.0
+   }
+  },
+  "33-F-LOSS-ACC-CAM-ENTREE-bas": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": -0.0
+   }
+  },
+  "34-F-VLAN-UP1-SW-IOT-VLAN_70-haut": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": -0.0
+   }
+  },
+  "35-F-NAT-R-EDGE-NAT_VLAN_50-bas": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": 0.0,
+    "w03": -0.0
+   }
+  },
+  "36-SAIN-bas": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": -0.0,
+    "w03": -0.0
+   }
+  },
+  "37-SAIN-haut": {
+   "verifiable": true,
+   "ecarts": [],
+   "derive_horloge_s": {
+    "w01": -0.0,
+    "w02": -0.0,
+    "w03": -0.0
+   }
+  }
+ },
+ "fenetres": [
+  {
+   "essai": "cebe7df56ea2",
+   "fenetre": "0f4b7c5c19dd",
+   "pilote": "01-SAIN-bas",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "cebe7df56ea2",
+   "fenetre": "bada6a14c38d",
+   "pilote": "01-SAIN-bas",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "cebe7df56ea2",
+   "fenetre": "c58b99ba4f25",
+   "pilote": "01-SAIN-bas",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "f3e04fba9370",
+   "fenetre": "f74c91fd51fd",
+   "pilote": "02-SAIN-haut",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "f3e04fba9370",
+   "fenetre": "ca0287b2902c",
+   "pilote": "02-SAIN-haut",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "f3e04fba9370",
+   "fenetre": "9f8b1f2e42a5",
+   "pilote": "02-SAIN-haut",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "c312a534ead0",
+   "fenetre": "feac23f0fbf0",
+   "pilote": "03-F-CUT-ACC-POS-A-bas",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "c312a534ead0",
+   "fenetre": "f0989bdb1bb4",
+   "pilote": "03-F-CUT-ACC-POS-A-bas",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-CUT-ACC-POS-A",
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-CUT-ACC-POS-A",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "source indisponible : U-PAY",
+    "lien muet : ACC-POS-A",
+    "lien muet : SVI 31",
+    "lien muet : UP1-SW-COM-N"
+   ],
+   "chaines_interdites": [],
+   "causes": [
+    "F-CUT-ACC-POS-A",
+    "F-OFF-POS-A"
+   ],
+   "localisation": "groupe accepté"
+  },
+  {
+   "essai": "c312a534ead0",
+   "fenetre": "c48909c1c7dc",
+   "pilote": "03-F-CUT-ACC-POS-A-bas",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-CUT-ACC-POS-A",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "3e360a95b655",
+   "fenetre": "9c80b0c3aaf4",
+   "pilote": "04-F-CUT-ACC-POS-A-haut",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "3e360a95b655",
+   "fenetre": "d526bcc0428c",
+   "pilote": "04-F-CUT-ACC-POS-A-haut",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-CUT-ACC-POS-A",
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-CUT-ACC-POS-A",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "source indisponible : U-PAY",
+    "lien muet : ACC-POS-A",
+    "lien muet : SVI 31",
+    "lien muet : UP1-SW-COM-N"
+   ],
+   "chaines_interdites": [],
+   "causes": [
+    "F-CUT-ACC-POS-A",
+    "F-OFF-POS-A"
+   ],
+   "localisation": "groupe accepté"
+  },
+  {
+   "essai": "3e360a95b655",
+   "fenetre": "a38b834c2b53",
+   "pilote": "04-F-CUT-ACC-POS-A-haut",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-CUT-ACC-POS-A",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "c9e24bba245a",
+   "fenetre": "2f22a798d0a7",
+   "pilote": "05-F-OFF-POS-A-bas",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "c9e24bba245a",
+   "fenetre": "a38d3fd03967",
+   "pilote": "05-F-OFF-POS-A-bas",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-OFF-POS-A",
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-OFF-POS-A",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "source indisponible : U-PAY",
+    "lien muet : ACC-POS-A",
+    "lien muet : SVI 31",
+    "lien muet : UP1-SW-COM-N"
+   ],
+   "chaines_interdites": [],
+   "causes": [
+    "F-CUT-ACC-POS-A",
+    "F-OFF-POS-A"
+   ],
+   "localisation": "groupe accepté"
+  },
+  {
+   "essai": "c9e24bba245a",
+   "fenetre": "4de1a0e8aa74",
+   "pilote": "05-F-OFF-POS-A-bas",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-OFF-POS-A",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "aae8fa4b55ea",
+   "fenetre": "205fdec2cb3e",
+   "pilote": "06-F-OFF-POS-A-haut",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "aae8fa4b55ea",
+   "fenetre": "3175cbbc0a39",
+   "pilote": "06-F-OFF-POS-A-haut",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-OFF-POS-A",
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-OFF-POS-A",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "source indisponible : U-PAY",
+    "lien muet : ACC-POS-A",
+    "lien muet : SVI 31",
+    "lien muet : UP1-SW-COM-N"
+   ],
+   "chaines_interdites": [],
+   "causes": [
+    "F-CUT-ACC-POS-A",
+    "F-OFF-POS-A"
+   ],
+   "localisation": "groupe accepté"
+  },
+  {
+   "essai": "aae8fa4b55ea",
+   "fenetre": "293d3656e13c",
+   "pilote": "06-F-OFF-POS-A-haut",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-OFF-POS-A",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "9e4b318a55df",
+   "fenetre": "aae27e97ac23",
+   "pilote": "07-F-OFF-SW-SEC-bas",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "9e4b318a55df",
+   "fenetre": "b624934e74d2",
+   "pilote": "07-F-OFF-SW-SEC-bas",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-OFF-SW-SEC",
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-OFF-SW-SEC",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "source indisponible : U-CONS",
+    "source indisponible : U-PARK-CMD",
+    "source indisponible : U-PARK-RAP",
+    "source indisponible : U-VID",
+    "équipement sans réponse : SW-SEC",
+    "lien muet : UP1-SW-SEC"
+   ],
+   "chaines_interdites": [],
+   "causes": [
+    "F-OFF-SW-SEC"
+   ],
+   "localisation": "exacte"
+  },
+  {
+   "essai": "9e4b318a55df",
+   "fenetre": "0f350f322bbb",
+   "pilote": "07-F-OFF-SW-SEC-bas",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-OFF-SW-SEC",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "282e9c8d6a5f",
+   "fenetre": "e6dd3a151f08",
+   "pilote": "08-F-OFF-SW-SEC-haut",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "282e9c8d6a5f",
+   "fenetre": "1559730301e0",
+   "pilote": "08-F-OFF-SW-SEC-haut",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-OFF-SW-SEC",
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-OFF-SW-SEC",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "source indisponible : U-CONS",
+    "source indisponible : U-PARK-CMD",
+    "source indisponible : U-PARK-RAP",
+    "source indisponible : U-VID",
+    "équipement sans réponse : SW-SEC",
+    "lien muet : UP1-SW-SEC"
+   ],
+   "chaines_interdites": [],
+   "causes": [
+    "F-OFF-SW-SEC"
+   ],
+   "localisation": "exacte"
+  },
+  {
+   "essai": "282e9c8d6a5f",
+   "fenetre": "1433e7c3c035",
+   "pilote": "08-F-OFF-SW-SEC-haut",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-OFF-SW-SEC",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "54707167adf8",
+   "fenetre": "938155703f8d",
+   "pilote": "09-F-BH-SW-SEC-bas",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "54707167adf8",
+   "fenetre": "ddcfee4b9e45",
+   "pilote": "09-F-BH-SW-SEC-bas",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-BH-SW-SEC",
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-BH-SW-SEC",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "source indisponible : U-CONS",
+    "source indisponible : U-PARK-CMD",
+    "source indisponible : U-PARK-RAP",
+    "source indisponible : U-VID",
+    "entrées sans sortie : SW-SEC"
+   ],
+   "chaines_interdites": [],
+   "causes": [
+    "F-BH-SW-SEC"
+   ],
+   "localisation": "exacte"
+  },
+  {
+   "essai": "54707167adf8",
+   "fenetre": "2a11f59d344e",
+   "pilote": "09-F-BH-SW-SEC-bas",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-BH-SW-SEC",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "36624ea93b80",
+   "fenetre": "1b43f44507ae",
+   "pilote": "10-F-BH-SW-SEC-haut",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "36624ea93b80",
+   "fenetre": "b001b8d86121",
+   "pilote": "10-F-BH-SW-SEC-haut",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-BH-SW-SEC",
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-BH-SW-SEC",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "source indisponible : U-CONS",
+    "source indisponible : U-PARK-CMD",
+    "source indisponible : U-PARK-RAP",
+    "source indisponible : U-VID",
+    "entrées sans sortie : SW-SEC"
+   ],
+   "chaines_interdites": [],
+   "causes": [
+    "F-BH-SW-SEC"
+   ],
+   "localisation": "exacte"
+  },
+  {
+   "essai": "36624ea93b80",
+   "fenetre": "81d380db4de3",
+   "pilote": "10-F-BH-SW-SEC-haut",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-BH-SW-SEC",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "ad9c426e2bd4",
+   "fenetre": "3d3da16563cf",
+   "pilote": "11-F-LOSS-UP1-SW-SRV-bas",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "ad9c426e2bd4",
+   "fenetre": "467e5ea7ab48",
+   "pilote": "11-F-LOSS-UP1-SW-SRV-bas",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-LOSS-UP1-SW-SRV",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "chaines_interdites": [],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "ad9c426e2bd4",
+   "fenetre": "588374aad77d",
+   "pilote": "11-F-LOSS-UP1-SW-SRV-bas",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-LOSS-UP1-SW-SRV",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "d637ae3235bd",
+   "fenetre": "bf6765dea7b2",
+   "pilote": "12-F-LOSS-UP1-SW-SRV-haut",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "d637ae3235bd",
+   "fenetre": "668bcbf3b01d",
+   "pilote": "12-F-LOSS-UP1-SW-SRV-haut",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-UP1-SW-SRV",
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-LOSS-UP1-SW-SRV",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "chaines_interdites": [],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "d637ae3235bd",
+   "fenetre": "de2ffad85a65",
+   "pilote": "12-F-LOSS-UP1-SW-SRV-haut",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-LOSS-UP1-SW-SRV",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "483e0073bce9",
+   "fenetre": "c6d5e625e57b",
+   "pilote": "13-F-SVI-DSW-1-SVI_81-bas",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "483e0073bce9",
+   "fenetre": "4979d4fa8d65",
+   "pilote": "13-F-SVI-DSW-1-SVI_81-bas",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-SVI-DSW-1-SVI_81",
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-SVI-DSW-1-SVI_81",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "source indisponible : U-CONS",
+    "source indisponible : U-PARK-CMD",
+    "source indisponible : U-PARK-RAP",
+    "lien muet : SVI 81"
+   ],
+   "chaines_interdites": [],
+   "causes": [
+    "F-SVI-DSW-1-SVI_81",
+    "F-VLAN-UP1-SW-SEC-VLAN_81"
+   ],
+   "localisation": "2 causes, dont la vraie"
+  },
+  {
+   "essai": "483e0073bce9",
+   "fenetre": "859ade011513",
+   "pilote": "13-F-SVI-DSW-1-SVI_81-bas",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-SVI-DSW-1-SVI_81",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "0b8899bd2baf",
+   "fenetre": "4d21be6fdda1",
+   "pilote": "14-F-RTE-DSW-1-route_par_defaut-haut",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "0b8899bd2baf",
+   "fenetre": "f1a80f8b3cde",
+   "pilote": "14-F-RTE-DSW-1-route_par_defaut-haut",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-RTE-DSW-1-route_par_défaut",
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-RTE-DSW-1-route_par_défaut",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "flux PAIEMENT:POS-A : ko",
+    "flux WIFI_VISITEURS:AP-GUEST-A:web : ko",
+    "flux WIFI_PERSONNEL:dhcp-dns : ko",
+    "flux WIFI_PERSONNEL:web : ko",
+    "lien muet : EDGE-1",
+    "lien muet : WAN"
+   ],
+   "chaines_interdites": [],
+   "causes": [],
+   "localisation": "vraie cause écartée",
+   "rejet_de_la_vraie_cause": [
+    "flux WIFI_PERSONNEL:dhcp-dns",
+    "refus immédiat inexpliqué"
+   ]
+  },
+  {
+   "essai": "0b8899bd2baf",
+   "fenetre": "ed6f9a71f2ad",
+   "pilote": "14-F-RTE-DSW-1-route_par_defaut-haut",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-RTE-DSW-1-route_par_défaut",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "ba2fbbf3c8ab",
+   "fenetre": "5670118ea53a",
+   "pilote": "15-F-RTE-R-EDGE-route_de_retour-bas",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "ba2fbbf3c8ab",
+   "fenetre": "b621399dfbff",
+   "pilote": "15-F-RTE-R-EDGE-route_de_retour-bas",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-RTE-R-EDGE-route_de_retour",
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-RTE-R-EDGE-route_de_retour",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "flux PAIEMENT:POS-A : ko",
+    "flux WIFI_VISITEURS:AP-GUEST-A:web : ko",
+    "flux WIFI_PERSONNEL:dhcp-dns : ko",
+    "flux WIFI_PERSONNEL:intranet : ko",
+    "flux WIFI_PERSONNEL:web : ko"
+   ],
+   "chaines_interdites": [],
+   "causes": [],
+   "localisation": "vraie cause écartée",
+   "rejet_de_la_vraie_cause": [
+    "flux WIFI_PERSONNEL:dhcp-dns",
+    "flux WIFI_PERSONNEL:intranet"
+   ]
+  },
+  {
+   "essai": "ba2fbbf3c8ab",
+   "fenetre": "0027b27cfd5d",
+   "pilote": "15-F-RTE-R-EDGE-route_de_retour-bas",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-RTE-R-EDGE-route_de_retour",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "7eaf7860a155",
+   "fenetre": "e6f4d8b89439",
+   "pilote": "16-F-ACL-DSW-1-ACL_81_vers_80-haut",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "7eaf7860a155",
+   "fenetre": "0adc5356a020",
+   "pilote": "16-F-ACL-DSW-1-ACL_81_vers_80-haut",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-ACL-DSW-1-ACL_81_vers_80",
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-ACL-DSW-1-ACL_81_vers_80",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "flux CONSULTATION:PC-SEC : ko"
+   ],
+   "chaines_interdites": [],
+   "causes": [
+    "F-ACL-DSW-1-ACL_81_vers_80"
+   ],
+   "localisation": "exacte"
+  },
+  {
+   "essai": "7eaf7860a155",
+   "fenetre": "a81f2679a365",
+   "pilote": "16-F-ACL-DSW-1-ACL_81_vers_80-haut",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-ACL-DSW-1-ACL_81_vers_80",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "87cfc283144a",
+   "fenetre": "3a9abf3cc738",
+   "pilote": "17-F-ACL-DSW-1-ACL_personnel_intranet-bas",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "87cfc283144a",
+   "fenetre": "6abf1ec01fee",
+   "pilote": "17-F-ACL-DSW-1-ACL_personnel_intranet-bas",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-ACL-DSW-1-ACL_personnel_intranet",
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-ACL-DSW-1-ACL_personnel_intranet",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "flux WIFI_PERSONNEL:intranet : ko"
+   ],
+   "chaines_interdites": [],
+   "causes": [
+    "F-ACL-DSW-1-ACL_personnel_intranet",
+    "F-SVC-SRV-APP-Web"
+   ],
+   "localisation": "2 causes, dont la vraie"
+  },
+  {
+   "essai": "87cfc283144a",
+   "fenetre": "f0d9e99d20ed",
+   "pilote": "17-F-ACL-DSW-1-ACL_personnel_intranet-bas",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-ACL-DSW-1-ACL_personnel_intranet",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "468d35f43a8c",
+   "fenetre": "62181d4bc308",
+   "pilote": "18-F-ACL-DSW-1-ACL_visiteurs_DHCP-haut",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "468d35f43a8c",
+   "fenetre": "19d2bd176b66",
+   "pilote": "18-F-ACL-DSW-1-ACL_visiteurs_DHCP-haut",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-ACL-DSW-1-ACL_visiteurs_DHCP",
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-ACL-DSW-1-ACL_visiteurs_DHCP",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "source indisponible : U-WIFI-V"
+   ],
+   "chaines_interdites": [],
+   "causes": [
+    "F-VLAN-UP1-SW-WIFI-VLAN_50"
+   ],
+   "localisation": "vraie cause écartée",
+   "rejet_de_la_vraie_cause": [
+    "relais"
+   ]
+  },
+  {
+   "essai": "468d35f43a8c",
+   "fenetre": "a6ebd4b08768",
+   "pilote": "18-F-ACL-DSW-1-ACL_visiteurs_DHCP-haut",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-ACL-DSW-1-ACL_visiteurs_DHCP",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "3eb8260f40eb",
+   "fenetre": "73e126481d10",
+   "pilote": "19-F-SVC-SRV-INFRA-DNS-bas",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "3eb8260f40eb",
+   "fenetre": "cac2701694c9",
+   "pilote": "19-F-SVC-SRV-INFRA-DNS-bas",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-SVC-SRV-INFRA-DNS",
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-SVC-SRV-INFRA-DNS",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "flux WIFI_PERSONNEL:dhcp-dns : ko"
+   ],
+   "chaines_interdites": [],
+   "causes": [
+    "F-SVC-SRV-INFRA-DNS"
+   ],
+   "localisation": "exacte"
+  },
+  {
+   "essai": "3eb8260f40eb",
+   "fenetre": "6b2869c9545f",
+   "pilote": "19-F-SVC-SRV-INFRA-DNS-bas",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-SVC-SRV-INFRA-DNS",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "f04cb14934ce",
+   "fenetre": "45f65676f168",
+   "pilote": "20-F-SVC-SRV-APP-Web-haut",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "f04cb14934ce",
+   "fenetre": "6ab617353b51",
+   "pilote": "20-F-SVC-SRV-APP-Web-haut",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-SVC-SRV-APP-Web",
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-SVC-SRV-APP-Web",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "flux WIFI_PERSONNEL:intranet : ko"
+   ],
+   "chaines_interdites": [],
+   "causes": [
+    "F-ACL-DSW-1-ACL_personnel_intranet",
+    "F-SVC-SRV-APP-Web"
+   ],
+   "localisation": "2 causes, dont la vraie"
+  },
+  {
+   "essai": "f04cb14934ce",
+   "fenetre": "adba97bec0e3",
+   "pilote": "20-F-SVC-SRV-APP-Web-haut",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-SVC-SRV-APP-Web",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "bc54051e8126",
+   "fenetre": "26965153a267",
+   "pilote": "21-F-SVC-NVR-service_denregistrement-bas",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "bc54051e8126",
+   "fenetre": "10f05fd7e0c7",
+   "pilote": "21-F-SVC-NVR-service_denregistrement-bas",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-SVC-NVR-service_d'enregistrement",
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-SVC-NVR-service_d'enregistrement",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : ko",
+    "flux CONSULTATION:PC-SEC : ko"
+   ],
+   "chaines_interdites": [],
+   "causes": [],
+   "localisation": "vraie cause écartée",
+   "rejet_de_la_vraie_cause": [
+    "refus immédiat inexpliqué"
+   ]
+  },
+  {
+   "essai": "bc54051e8126",
+   "fenetre": "1e8639d5cdb9",
+   "pilote": "21-F-SVC-NVR-service_denregistrement-bas",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-SVC-NVR-service_d'enregistrement",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "09005768ee58",
+   "fenetre": "5b88a3af2554",
+   "pilote": "22-F-SVC-IOT-GW-application_du_controleur-haut",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "09005768ee58",
+   "fenetre": "831b4ddba06f",
+   "pilote": "22-F-SVC-IOT-GW-application_du_controleur-haut",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-SVC-IOT-GW-application_du_contrôleur",
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-SVC-IOT-GW-application_du_contrôleur",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "flux PARKING:commande : ko",
+    "flux PARKING:rapports : ko"
+   ],
+   "chaines_interdites": [],
+   "causes": [],
+   "localisation": "vraie cause écartée",
+   "rejet_de_la_vraie_cause": [
+    "refus immédiat inexpliqué"
+   ]
+  },
+  {
+   "essai": "09005768ee58",
+   "fenetre": "0f4e90ad3213",
+   "pilote": "22-F-SVC-IOT-GW-application_du_controleur-haut",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-SVC-IOT-GW-application_du_contrôleur",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "fdebd1901478",
+   "fenetre": "4d3e42a7ccc3",
+   "pilote": "23-F-SVC-DSW-1-relais_DHCP-bas",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "fdebd1901478",
+   "fenetre": "c0a98a05bdb9",
+   "pilote": "23-F-SVC-DSW-1-relais_DHCP-bas",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-SVC-DSW-1-relais_DHCP",
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-SVC-DSW-1-relais_DHCP",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "flux WIFI_PERSONNEL:dhcp-dns : ko",
+    "flux WIFI_PERSONNEL:intranet : ko",
+    "flux WIFI_PERSONNEL:web : ko",
+    "source indisponible : U-WIFI-V"
+   ],
+   "chaines_interdites": [],
+   "causes": [],
+   "localisation": "vraie cause écartée",
+   "rejet_de_la_vraie_cause": [
+    "flux WIFI_PERSONNEL:intranet",
+    "flux WIFI_PERSONNEL:web"
+   ]
+  },
+  {
+   "essai": "fdebd1901478",
+   "fenetre": "a2cfdc03343b",
+   "pilote": "23-F-SVC-DSW-1-relais_DHCP-bas",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-SVC-DSW-1-relais_DHCP",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "33843a6a5ab3",
+   "fenetre": "d08f57085e8d",
+   "pilote": "24-F-SVC-CAM-ENTREE-flux_video-haut",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "33843a6a5ab3",
+   "fenetre": "5a7af81e1bd6",
+   "pilote": "24-F-SVC-CAM-ENTREE-flux_video-haut",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-SVC-CAM-ENTREE-flux_vidéo",
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-SVC-CAM-ENTREE-flux_vidéo",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "flux CONSULTATION:PC-SEC : ko"
+   ],
+   "chaines_interdites": [],
+   "causes": [],
+   "localisation": "vraie cause écartée",
+   "rejet_de_la_vraie_cause": [
+    "flux VIDEO:CAM-ENTREE",
+    "flux CONSULTATION:PC-SEC"
+   ]
+  },
+  {
+   "essai": "33843a6a5ab3",
+   "fenetre": "6f699c2b5e84",
+   "pilote": "24-F-SVC-CAM-ENTREE-flux_video-haut",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-SVC-CAM-ENTREE-flux_vidéo",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "483ef7c6f945",
+   "fenetre": "8a7d953f28b8",
+   "pilote": "25-F-OFF-R-EDGE-bas",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "483ef7c6f945",
+   "fenetre": "8288bb1fdd7f",
+   "pilote": "25-F-OFF-R-EDGE-bas",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-OFF-R-EDGE",
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-OFF-R-EDGE",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "flux PAIEMENT:POS-A : ko",
+    "flux WIFI_VISITEURS:AP-GUEST-A:web : ko",
+    "flux WIFI_PERSONNEL:dhcp-dns : ko",
+    "flux WIFI_PERSONNEL:web : ko",
+    "source indisponible : CNT-NAT",
+    "équipement sans réponse : R-EDGE",
+    "lien muet : EDGE-1"
+   ],
+   "chaines_interdites": [],
+   "causes": [],
+   "localisation": "vraie cause écartée",
+   "rejet_de_la_vraie_cause": [
+    "flux WIFI_PERSONNEL:dhcp-dns",
+    "lien muet en amont de la panne"
+   ]
+  },
+  {
+   "essai": "483ef7c6f945",
+   "fenetre": "06eaaad42377",
+   "pilote": "25-F-OFF-R-EDGE-bas",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-OFF-R-EDGE",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "7ed54350f845",
+   "fenetre": "e8d1a661ec37",
+   "pilote": "26-F-OFF-DSW-1-haut",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "7ed54350f845",
+   "fenetre": "36655aff0f51",
+   "pilote": "26-F-OFF-DSW-1-haut",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-OFF-DSW-1",
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-OFF-DSW-1",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "source indisponible : CNT-ACL",
+    "source indisponible : S-IOTGW",
+    "source indisponible : S-NVR",
+    "source indisponible : S-RELAIS",
+    "source indisponible : U-CONS",
+    "source indisponible : U-PARK-CMD",
+    "source indisponible : U-PARK-RAP",
+    "source indisponible : U-PAY",
+    "source indisponible : U-VID",
+    "source indisponible : U-WIFI-P",
+    "source indisponible : U-WIFI-V",
+    "équipement sans réponse : DSW-1",
+    "lien muet : EDGE-1",
+    "lien muet : UP1-SW-ADM",
+    "lien muet : UP1-SW-COM-N",
+    "lien muet : UP1-SW-IOT",
+    "lien muet : UP1-SW-SEC",
+    "lien muet : UP1-SW-SRV",
+    "lien muet : UP1-SW-WIFI",
+    "lien muet : WAN",
+    "entrées sans sortie : SW-ADM",
+    "entrées sans sortie : SW-COM-N",
+    "entrées sans sortie : SW-IOT",
+    "entrées sans sortie : SW-SEC",
+    "entrées sans sortie : SW-WIFI"
+   ],
+   "chaines_interdites": [],
+   "causes": [],
+   "localisation": "vraie cause écartée",
+   "rejet_de_la_vraie_cause": [
+    "entrées sans sortie"
+   ]
+  },
+  {
+   "essai": "7ed54350f845",
+   "fenetre": "16fff3aff069",
+   "pilote": "26-F-OFF-DSW-1-haut",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-OFF-DSW-1",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "016c9f99817a",
+   "fenetre": "0f1127771792",
+   "pilote": "27-F-OFF-SRV-INFRA-bas",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "016c9f99817a",
+   "fenetre": "48a1b896bde2",
+   "pilote": "27-F-OFF-SRV-INFRA-bas",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-OFF-SRV-INFRA",
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-OFF-SRV-INFRA",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "flux WIFI_PERSONNEL:dhcp-dns : ko",
+    "flux WIFI_PERSONNEL:intranet : ko",
+    "flux WIFI_PERSONNEL:web : ko",
+    "source indisponible : S-DHCP",
+    "source indisponible : U-WIFI-V",
+    "lien muet : ACC-SRV-INFRA"
+   ],
+   "chaines_interdites": [],
+   "causes": [],
+   "localisation": "vraie cause écartée",
+   "rejet_de_la_vraie_cause": [
+    "flux WIFI_PERSONNEL:intranet",
+    "flux WIFI_PERSONNEL:web"
+   ]
+  },
+  {
+   "essai": "016c9f99817a",
+   "fenetre": "13f37f7c6a5a",
+   "pilote": "27-F-OFF-SRV-INFRA-bas",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-OFF-SRV-INFRA",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "8915c7dec371",
+   "fenetre": "0c0eece7bfc8",
+   "pilote": "28-F-OFF-AP-GUEST-A-haut",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "8915c7dec371",
+   "fenetre": "dd1dc6da8bec",
+   "pilote": "28-F-OFF-AP-GUEST-A-haut",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-OFF-AP-GUEST-A",
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-OFF-AP-GUEST-A",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "source indisponible : U-WIFI-V",
+    "équipement sans réponse : AP-GUEST-A",
+    "lien muet : ACC-AP-GUEST-A",
+    "lien muet : SVI 50",
+    "lien muet : UP1-SW-WIFI"
+   ],
+   "chaines_interdites": [],
+   "causes": [
+    "F-OFF-AP-GUEST-A"
+   ],
+   "localisation": "exacte"
+  },
+  {
+   "essai": "8915c7dec371",
+   "fenetre": "786aa173b636",
+   "pilote": "28-F-OFF-AP-GUEST-A-haut",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-OFF-AP-GUEST-A",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "8babaab39c33",
+   "fenetre": "4c65a776b0fc",
+   "pilote": "29-F-OFF-IOT-GW-bas",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "8babaab39c33",
+   "fenetre": "a53b558d3612",
+   "pilote": "29-F-OFF-IOT-GW-bas",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-OFF-IOT-GW",
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-OFF-IOT-GW",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "flux PARKING:commande : ko",
+    "flux PARKING:rapports : ko",
+    "source indisponible : S-IOTGW",
+    "lien muet : ACC-IOT-GW",
+    "entrées sans sortie : SW-IOT"
+   ],
+   "chaines_interdites": [],
+   "causes": [],
+   "localisation": "vraie cause écartée",
+   "rejet_de_la_vraie_cause": [
+    "entrées sans sortie"
+   ]
+  },
+  {
+   "essai": "8babaab39c33",
+   "fenetre": "40914b173c0f",
+   "pilote": "29-F-OFF-IOT-GW-bas",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-OFF-IOT-GW",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "9623b57e5979",
+   "fenetre": "415ca2440755",
+   "pilote": "30-F-BH-DSW-1-haut",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "9623b57e5979",
+   "fenetre": "df73d0a0fd03",
+   "pilote": "30-F-BH-DSW-1-haut",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-BH-DSW-1",
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-BH-DSW-1",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "source indisponible : S-IOTGW",
+    "source indisponible : S-NVR",
+    "source indisponible : U-CONS",
+    "source indisponible : U-PARK-CMD",
+    "source indisponible : U-PARK-RAP",
+    "source indisponible : U-PAY",
+    "source indisponible : U-VID",
+    "source indisponible : U-WIFI-P",
+    "source indisponible : U-WIFI-V",
+    "lien muet : EDGE-1",
+    "lien muet : SVI 31",
+    "lien muet : SVI 50",
+    "lien muet : SVI 55",
+    "lien muet : SVI 60",
+    "lien muet : SVI 70",
+    "lien muet : SVI 80",
+    "lien muet : SVI 81",
+    "lien muet : WAN",
+    "entrées sans sortie : DSW-1"
+   ],
+   "chaines_interdites": [],
+   "causes": [
+    "F-BH-DSW-1"
+   ],
+   "localisation": "exacte"
+  },
+  {
+   "essai": "9623b57e5979",
+   "fenetre": "c308e29dfe0a",
+   "pilote": "30-F-BH-DSW-1-haut",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-BH-DSW-1",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "b67ac185b094",
+   "fenetre": "d998beea0618",
+   "pilote": "31-F-CUT-EDGE-1-bas",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "b67ac185b094",
+   "fenetre": "c41effe17d2d",
+   "pilote": "31-F-CUT-EDGE-1-bas",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-CUT-EDGE-1",
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-CUT-EDGE-1",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "flux PAIEMENT:POS-A : ko",
+    "flux WIFI_VISITEURS:AP-GUEST-A:web : ko",
+    "flux WIFI_PERSONNEL:dhcp-dns : ko",
+    "flux WIFI_PERSONNEL:web : ko",
+    "lien muet : EDGE-1",
+    "lien muet : WAN"
+   ],
+   "chaines_interdites": [],
+   "causes": [],
+   "localisation": "vraie cause écartée",
+   "rejet_de_la_vraie_cause": [
+    "flux WIFI_PERSONNEL:dhcp-dns",
+    "le trafic arrive à la SVI 31 et n'est pas traduit",
+    "refus immédiat inexpliqué"
+   ]
+  },
+  {
+   "essai": "b67ac185b094",
+   "fenetre": "c2bbdd2a99d6",
+   "pilote": "31-F-CUT-EDGE-1-bas",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-CUT-EDGE-1",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "55d60d6b5f03",
+   "fenetre": "5d6d2918fed3",
+   "pilote": "32-F-CUT-WAN-haut",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "55d60d6b5f03",
+   "fenetre": "cc8de19a6e66",
+   "pilote": "32-F-CUT-WAN-haut",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-CUT-WAN",
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-CUT-WAN",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "flux PAIEMENT:POS-A : ko",
+    "flux WIFI_VISITEURS:AP-GUEST-A:web : ko",
+    "flux WIFI_PERSONNEL:dhcp-dns : ko",
+    "flux WIFI_PERSONNEL:web : ko",
+    "lien muet : WAN"
+   ],
+   "chaines_interdites": [],
+   "causes": [],
+   "localisation": "vraie cause écartée",
+   "rejet_de_la_vraie_cause": [
+    "flux WIFI_PERSONNEL:dhcp-dns",
+    "le trafic arrive à la SVI 31 et n'est pas traduit",
+    "refus immédiat inexpliqué"
+   ]
+  },
+  {
+   "essai": "55d60d6b5f03",
+   "fenetre": "c2459e50973e",
+   "pilote": "32-F-CUT-WAN-haut",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-CUT-WAN",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "93807bcb96ac",
+   "fenetre": "6af06d2caf2e",
+   "pilote": "33-F-LOSS-ACC-CAM-ENTREE-bas",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "93807bcb96ac",
+   "fenetre": "fe8ba60036f6",
+   "pilote": "33-F-LOSS-ACC-CAM-ENTREE-bas",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-LOSS-ACC-CAM-ENTREE",
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-LOSS-ACC-CAM-ENTREE",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "flux VIDEO:CAM-ENTREE : degrade"
+   ],
+   "chaines_interdites": [],
+   "causes": [
+    "F-LOSS-ACC-CAM-ENTREE",
+    "F-LOSS-ACC-NVR",
+    "F-LOSS-UP1-SW-SEC",
+    "F-LOSS-UP1-SW-SRV",
+    "F-RATE-ACC-CAM-ENTREE"
+   ],
+   "localisation": "5 causes, dont la vraie"
+  },
+  {
+   "essai": "93807bcb96ac",
+   "fenetre": "b1acbe7c641b",
+   "pilote": "33-F-LOSS-ACC-CAM-ENTREE-bas",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-LOSS-ACC-CAM-ENTREE",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "aea5fd44b7df",
+   "fenetre": "832332644a1f",
+   "pilote": "34-F-VLAN-UP1-SW-IOT-VLAN_70-haut",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "aea5fd44b7df",
+   "fenetre": "b7ca72dc5d81",
+   "pilote": "34-F-VLAN-UP1-SW-IOT-VLAN_70-haut",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-VLAN-UP1-SW-IOT-VLAN_70",
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-VLAN-UP1-SW-IOT-VLAN_70",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "flux PARKING:commande : ko",
+    "flux PARKING:rapports : ko",
+    "source indisponible : S-IOTGW"
+   ],
+   "chaines_interdites": [],
+   "causes": [
+    "F-VLAN-UP1-SW-IOT-VLAN_70"
+   ],
+   "localisation": "exacte"
+  },
+  {
+   "essai": "aea5fd44b7df",
+   "fenetre": "bf5c6651b0bd",
+   "pilote": "34-F-VLAN-UP1-SW-IOT-VLAN_70-haut",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": "F-VLAN-UP1-SW-IOT-VLAN_70",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "d2b2cce739f7",
+   "fenetre": "a62af582d971",
+   "pilote": "35-F-NAT-R-EDGE-NAT_VLAN_50-bas",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "d2b2cce739f7",
+   "fenetre": "8537d71e2ef4",
+   "pilote": "35-F-NAT-R-EDGE-NAT_VLAN_50-bas",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "panne",
+   "scenario": "F-NAT-R-EDGE-NAT_VLAN_50",
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-NAT-R-EDGE-NAT_VLAN_50",
+   "ecarts_disponibilite": [],
+   "detectee": true,
+   "raisons": [
+    "flux WIFI_VISITEURS:AP-GUEST-A:web : ko"
+   ],
+   "chaines_interdites": [],
+   "causes": [
+    "F-NAT-R-EDGE-NAT_VLAN_50"
+   ],
+   "localisation": "exacte"
+  },
+  {
+   "essai": "d2b2cce739f7",
+   "fenetre": "0005b2ab2e98",
+   "pilote": "35-F-NAT-R-EDGE-NAT_VLAN_50-bas",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "retabli",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": "F-NAT-R-EDGE-NAT_VLAN_50",
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "f4b6ac4da029",
+   "fenetre": "990a8cd89665",
+   "pilote": "36-SAIN-bas",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "f4b6ac4da029",
+   "fenetre": "41bc81371fe2",
+   "pilote": "36-SAIN-bas",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "f4b6ac4da029",
+   "fenetre": "f036bd63f0d1",
+   "pilote": "36-SAIN-bas",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "bas",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "cc1eab2b66db",
+   "fenetre": "094fe626e4b6",
+   "pilote": "37-SAIN-haut",
+   "fenetre_du_pilote": "w01",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "cc1eab2b66db",
+   "fenetre": "b2c09d8f651f",
+   "pilote": "37-SAIN-haut",
+   "fenetre_du_pilote": "w02",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  },
+  {
+   "essai": "cc1eab2b66db",
+   "fenetre": "b4c839ed8c75",
+   "pilote": "37-SAIN-haut",
+   "fenetre_du_pilote": "w03",
+   "etiquette": "sain",
+   "scenario": null,
+   "profil": "haut",
+   "parametre": null,
+   "cle": null,
+   "ecarts_disponibilite": [],
+   "detectee": false,
+   "raisons": [],
+   "chaines_interdites": []
+  }
+ ]
+}

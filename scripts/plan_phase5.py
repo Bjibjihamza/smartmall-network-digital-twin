@@ -31,17 +31,21 @@ REPS_PER_SCENARIO = 6          # essais per scenario: 4 for training, 2 for test
 TEST_REPS = 2
 HEALTHY_ESSAIS = 60            # essais with three healthy windows only (false alarms, baseline)
 WINDOWS_PER_ESSAI = 3          # healthy, fault, restored
-ESSAI_S = 75                   # measured in 4.3: a three-window pilot took 71 s from setup to teardown
+ESSAI_S = 72                   # measured in 5.1: 71.6 s per essai on average (37 essais), setup, three windows, teardown and check
 # families whose VM mechanism and detection were checked by a pilot (4.3, 4.4) or are a plain link/route action
 FIRST_WAVE = {"COUPURE", "EXTINCTION", "TROU_NOIR", "VLAN_TRUNK", "SVI", "ROUTE", "NAT", "ACL", "SERVICE", "PERTE"}
 LATER = {"DELAI": "aucun pilote : intensité à fixer par un balayage comme pour la perte (P7)",
          "DEBIT": "aucun pilote ; le débit réel des flux n'est pas encore mesuré (T-08)"}
 PROFILES = {
-    "T1": "profil des pilotes 4.3 : dans chaque fenêtre, une transaction de POS-A, le flux vidéo continu (2 images/s), "
-          "une consultation, une commande de barrière, les rapports de position (toutes les 2 s), un badge local, un "
-          "visiteur qui arrive sans adresse, un membre du personnel qui garde son bail et tente un renouvellement",
-    "T2": "T1 avec des transactions répétées (paiement, DNS, HTTP toutes les 2 s) : extension X-CHARGE, à construire",
+    "T1": "niveau bas (scripts/enterprise_campaign.py --profil bas) : dans chaque fenêtre, une transaction de POS-A, le "
+          "flux vidéo continu (2 images/s), une consultation, une commande de barrière, les rapports de position (toutes "
+          "les 2 s), un badge local, un nouveau visiteur (adresse MAC neuve) qui demande un bail, le membre du personnel "
+          "qui renouvelle son bail puis interroge le DNS, l'intranet et le web une fois",
+    "T2": "niveau haut (--profil haut) : T1 avec quatre transactions de POS-A, trois consultations et trois répétitions "
+          "DNS/HTTP du personnel par fenêtre",
 }
+# the six repetitions of a scenario: half at each level, inside every part (train 2+2, test_A 1+1, test_B 3+3)
+LEVELS = ["T1", "T2"]
 
 
 def h(x: str) -> int:
@@ -109,15 +113,20 @@ def split(scenarios: list[dict], vm_targets: dict) -> dict:
     essais = []
     for s in scenarios:
         ids = sorted((f"{s['id']}#{k}" for k in range(1, REPS_PER_SCENARIO + 1)), key=h)
+        seen = collections.Counter()
         for rank, e in enumerate(ids):
             if s["verite_terrain"]["cible"] in held:
                 part = "test_B"
             else:
                 part = "test_A" if rank >= REPS_PER_SCENARIO - TEST_REPS else "entrainement"
-            essais.append({"essai": e, "scenario": s["id"], "partie": part})
+            essais.append({"essai": e, "scenario": s["id"], "partie": part, "profil": LEVELS[seen[part] % 2]})
+            seen[part] += 1
+    seen = collections.Counter()
     for k in range(1, HEALTHY_ESSAIS + 1):
         e = f"SAIN#{k}"
-        essais.append({"essai": e, "scenario": None, "partie": "test_A" if h(e) % 5 == 0 else "entrainement"})
+        part = "test_A" if h(e) % 5 == 0 else "entrainement"
+        essais.append({"essai": e, "scenario": None, "partie": part, "profil": LEVELS[seen[part] % 2]})
+        seen[part] += 1
     return {"cibles_reservees_au_test": held, "essais": essais}
 
 
@@ -129,6 +138,9 @@ def build(cat: dict) -> dict:
     groups = expected_groups(cat)
     sp = split(wave1, targets)
     parts = collections.Counter(e["partie"] for e in sp["essais"])
+    grid = collections.defaultdict(collections.Counter)
+    for e in sp["essais"]:
+        grid[e["profil"]][e["partie"] + ("_sains" if e["scenario"] is None else "_pannes")] += 1
     n_essais = len(sp["essais"])
     fam = collections.Counter(s["verite_terrain"]["famille"] for s in wave1)
     exact = [s["id"] for s in wave1 if groups[s["id"]] == [s["id"]]]
@@ -147,13 +159,14 @@ def build(cat: dict) -> dict:
     redond_changes = [s["id"] for s in vm_s if s["verite_terrain"]["famille"] in ("COUPURE", "EXTINCTION")
                       and (s["verite_terrain"]["cible"].startswith("UP1-") or s["verite_terrain"]["cible"] == "DSW-1")]
     return {
-        "version": "phase 4.4",
+        "version": "phase 5.1",
         "parametres": {"essais_par_scenario": REPS_PER_SCENARIO, "essais_de_test_par_scenario": TEST_REPS,
                        "essais_sains": HEALTHY_ESSAIS, "fenetres_par_essai": WINDOWS_PER_ESSAI, "duree_essai_s": ESSAI_S},
         "profils_de_trafic": PROFILES,
         "vm_actuelle": {"cibles_testables": len({s["verite_terrain"]["cible"] for s in vm_s}), "scenarios_testables": len(vm_s)},
         "premiere_campagne": {
-            "profil": "T1",
+            "profils": LEVELS,
+            "par_profil_et_partie": {p: dict(sorted(c.items())) for p, c in sorted(grid.items())},
             "cibles": len(targets), "scenarios": len(wave1), "par_famille": dict(sorted(fam.items())),
             "reportes": {f: {"scenarios": sum(1 for s in later if s["verite_terrain"]["famille"] == f), "raison": r}
                          for f, r in LATER.items()},

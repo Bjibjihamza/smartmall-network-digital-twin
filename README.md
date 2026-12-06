@@ -21,7 +21,8 @@ Where the project stands, what was cleaned up and where the earlier work lives:
 | Fault catalogue and coverage matrix (phase 4.2): 213 scenarios on the 77 targets, 97 testable in the VM today (corrected by the pilots) | done | [`FAULT_CATALOG.md`](docs/enterprise_study/FAULT_CATALOG.md) |
 | Fault pilots P1–P8 on the integrated topology (phase 4.3): 10 faults on 9 targets, prediction before each run, ground truth apart from measures, return to normal checked | **done**: 10/10 detected, 6 located to one cause; 9 scenarios ready for the campaign, 3% loss not yet | [`FAULT_PILOTS_4_3.md`](docs/enterprise_study/FAULT_PILOTS_4_3.md) |
 | Collection protocol (phase 4.4): model inputs and their availability, 4.3 verdicts recomputed from inputs only, 1/3/5 % loss sweep with a pre-registered rule, costed phase 5 plan with essai-level train/test split | **done**: 12/12 detected, 0/20 false alarms, 6/12 located exactly; loss 5 % 12/12, 3 % 10/12, 1 % 6/12, 0/39 false alarms; first campaign 77 scenarios on 34 targets, 522 essais, about 11 h | [`FAULT_PROTOCOL_4_4.md`](docs/enterprise_study/FAULT_PROTOCOL_4_4.md) |
-| Fault campaign, dataset (phase 5), Graph AI on Enterprise | not started | — |
+| Preproduction of the campaign (phase 5.1): collector and out-of-band management network in the VM, 37 essais at two activity levels, plan audit, event attribution, order and monotonic clock checked | **ready**: 33/33 detected, 0/78 false alarms, 0 misclassified events, 0 availability gaps, 0 injection markers, 14 deviations corrected; 71.6 s per essai, full campaign about 10.4 h | [`PREPRODUCTION_5_1.md`](docs/enterprise_study/PREPRODUCTION_5_1.md) |
+| Full fault campaign (phase 5.2), dataset, Graph AI on Enterprise | not started | — |
 
 The earlier SMALL, MEDIUM and LARGE campaigns, their datasets and the P4–P8 Graph AI work are no longer on
 `main`. They are kept intact under the Git tag **`archive/pre-enterprise-cleanup`**.

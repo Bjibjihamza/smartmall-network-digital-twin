@@ -22,7 +22,9 @@ The verdicts use the inputs, the catalogue and the topology only:
 from __future__ import annotations
 
 import argparse
+import collections
 import datetime as dt
+import gzip
 import hashlib
 import importlib.util
 import json
@@ -183,17 +185,20 @@ def reaches_collector(vm: VM, e: dict, node: str) -> bool:
     """Can a log of this node reach the collector during the window (sources of class B and C)?"""
     if e["famille"] in ("EXTINCTION",) and e["cible"] == node:
         return False
-    if node in ("GUEST-1",) and (e["famille"], e["objet"]) in (("SERVICE", "DHCP"), ("SERVICE", "relais DHCP"),
-                                                             ("ACL", "ACL visiteurs, DHCP")):
-        return False                       # the visitor arrives without an address and gets none
+    if node in ("GUEST-1",) and ((e["famille"], e["objet"]) in (("SERVICE", "DHCP"), ("SERVICE", "relais DHCP"),
+                                                              ("ACL", "ACL visiteurs, DHCP"))
+                                 or (e["famille"], e["cible"]) == ("EXTINCTION", "SRV-INFRA")):
+        return False                       # the visitor arrives without an address and gets none (SRV-INFRA off: 5.1)
     acc = {"GUEST-1": ["GUEST-1", "AP-GUEST-A", "SW-WIFI"], "STAFF-1": ["STAFF-1", "AP-STAFF", "SW-ADM"]}.get(node)
     if not acc:
         sw = next((b for c, (a, b) in vm.cables.items() if a == node and c.startswith("ACC-")), None)
         acc = [node, sw]
-    path = acc if acc[-1] == COLLECTOR else acc + ["DSW-1", COLLECTOR]
+    # the collector is in VLAN 60: a source of another VLAN goes through DSW-1 even on the collector's switch (NVR, 5.1)
+    local = acc[-1] == COLLECTOR and vm.vlan.get(node) == 60
+    path = acc if local else acc + ["DSW-1", COLLECTOR]
     if broken(vm, e, path) is not None:
         return False
-    if e["famille"] == "SVI" and acc[-1] != COLLECTOR and int(e["objet"].split()[-1]) in (vm.vlan.get(node), 60):
+    if e["famille"] == "SVI" and not local and int(e["objet"].split()[-1]) in (vm.vlan.get(node), 60):
         return False
     return True
 
@@ -251,7 +256,8 @@ def _attempts(events: list, start: str, ok: callable) -> dict:
     return {"tentatives": n, "reussies": good, "echec_forme": fail and fail["forme"], "echec_delai_s": fail and fail["delai_s"]}
 
 
-def window_inputs(run: Path, win: str, vm: VM, avail: dict, m: dict) -> dict:
+def window_inputs(run: Path, win: str, vm: VM, avail: dict, m: dict, text=None, renewal: bool = False,
+                  strict_syslog: bool = False) -> dict:
     """The input record of one window (measures only, plus the availability mask)."""
     a, b = m["fenetres"][win]
     ts = m["ts"]
@@ -289,12 +295,17 @@ def window_inputs(run: Path, win: str, vm: VM, avail: dict, m: dict) -> dict:
                                      "intranet_refuse": w.get("visiteur_intranet_refuse")})
     # the renewal attempt ran in one pilot only (P5): a launcher choice, not a usage of every window. Masked here;
     # phase 5 makes it part of the traffic profile of every window.
-    R["U-WIFI-P"] = nil("U-WIFI-P", {"adresse": bool(w.get("personnel_adresse")), "renouvellement": None,
+    R["U-WIFI-P"] = nil("U-WIFI-P", {"adresse": bool(w.get("personnel_adresse")),
+                                     "renouvellement": w.get("personnel_renouvellement") if renewal else None,
                                      "dns_interne": w.get("personnel_dns_interne"), "dns_externe": w.get("personnel_dns_externe"),
                                      "intranet": w.get("personnel_intranet"), "web": w.get("personnel_web")})
     year = dt.datetime.fromtimestamp(a, dt.timezone.utc).year
-    lines = lambda f: [(t, l) for l in (M / "wifi" / f).read_text(encoding="utf-8", errors="replace").splitlines()
-                       if (t := _syslog_t(l, year)) is not None and a - 1 <= t <= b] if (M / "wifi" / f).exists() else []
+    text = text or (lambda f: (M / "wifi" / f).read_text(encoding="utf-8", errors="replace").splitlines()
+                    if (M / "wifi" / f).exists() else [])
+    if strict_syslog:     # a line stamped to the second counts only if that whole second lies in the window
+        lines = lambda f: [(t, l) for l in text(f) if (t := _syslog_t(l, year)) is not None and a <= t and t + 1 <= b]
+    else:
+        lines = lambda f: [(t, l) for l in text(f) if (t := _syslog_t(l, year)) is not None and a - 1 <= t <= b]
     srv = lines("srv-infra_dnsmasq.log")
     R["S-DHCP"] = nil("S-DHCP", {"dhcp_requetes": sum(bool(re.search(r"DHCP(DISCOVER|REQUEST)\(", l)) for _, l in srv),
                                  "dhcp_reponses": sum(bool(re.search(r"DHCP(OFFER|ACK|NAK)\(", l)) for _, l in srv),
@@ -358,6 +369,311 @@ def build(run: Path, cat: dict, vm: VM | None = None) -> tuple[list, list]:
 
 
 # --------------------------------------------------------------------------------------------------------
+# 4b. Records from what reached the collector (phase 5.1): availability is measured, not modelled.
+GRACE_S = 1.0
+SOURCE_NODE = {k: owner for k, (cls, owner, _) in INPUT_SPEC.items() if cls in "BC"}
+_G_STUB = {"dhcp": {"bail": None, "t_debut": 0, "t_fin": 0}, "dns_externe": {}, "http_externe": {}, "http_intranet": {}}
+_S_STUB = {"situation": None, "adresse": [], "dns_intranet": {}, "dns_externe": {}, "http_intranet": {}, "http_externe": {}}
+
+
+def _jsonl(p: Path) -> list:
+    """JSON lines of p, or of p.gz when only the compressed copy was kept (committed evidence)."""
+    if p.exists():
+        text = p.read_text(encoding="utf-8")
+    elif p.with_name(p.name + ".gz").exists():
+        text = gzip.decompress(p.with_name(p.name + ".gz").read_bytes()).decode("utf-8")
+    else:
+        return []
+    return [json.loads(l) for l in text.splitlines() if l.strip()]
+
+
+def _poll_in(x: dict, a: float, b: float) -> bool:
+    """A poll belongs to a window if it was requested after the window opened and answered before it closed."""
+    return x["ok"] and x.get("t_demande", x["t_recu"]) >= a and x["t_recu"] <= b
+
+
+def _mono_durations(run: Path) -> dict:
+    ev = {}
+    for e in _jsonl(run / "mesures" / "fenetres.jsonl"):
+        if "t_mono" in e:
+            ev.setdefault(e["fenetre"], {})[e["evenement"]] = e["t_mono"]
+    return {w: round(v["fin"] - v["debut"], 2) for w, v in ev.items() if {"debut", "fin"} <= set(v)}
+
+
+def build_collected(run: Path, cat: dict, vm: VM | None = None) -> tuple[list, list]:
+    """(entrees, verite) of one essai of scripts/enterprise_campaign.py, from collecte/ only."""
+    vm = vm or VM()
+    C = run / "collecte"
+    gt = json.loads((run / "verite_terrain.json").read_text(encoding="utf-8"))
+    flux, hb, polls = _jsonl(C / "flux.jsonl"), _jsonl(C / "battements.jsonl"), _jsonl(C / "sondages.jsonl")
+    bounds = {w: v for w, v in FP.load_measures(run)["fenetres"].items()}
+    mono = _mono_durations(run)
+    by = {s["id"]: s for s in cat["scenarios"]}
+    ins, truth = [], []
+    for w in gt["fenetres"]:
+        win = w["fenetre"]
+        if win not in bounds or None in bounds[win]:
+            continue
+        a, b = bounds[win]
+        got = [x for x in flux if x["t_recu"] <= b + GRACE_S]
+        per = {}
+        for x in got:
+            per.setdefault(x["path"], []).append(x["l"])
+        J = lambda rel: [json.loads(l) for l in per.get(rel, []) if l.startswith("{")]
+        alive = {x["src"] for x in hb if a <= x["t_recu"] <= b}
+        ok_polls = {}
+        for x in polls:
+            if _poll_in(x, a, b):     # read inside the window: after the injection, before the restoration
+                ok_polls.setdefault(x["equipement"], []).append(x)
+        avail = {k: (SOURCE_NODE[k] in alive) for k in SOURCE_NODE}
+        # counters are usable only if read near both edges of the window (a stale reading would give a wrong delta)
+        eq_ok = {e: min(x["t_recu"] for x in v) <= a + 2.5 and max(x["t_recu"] for x in v) >= b - 2.5 for e, v in ok_polls.items()}
+        avail.update({"S-RELAIS": eq_ok.get("DSW-1", False), "CNT-NAT": eq_ok.get("R-EDGE", False),
+                      "CNT-ACL": eq_ok.get("DSW-1", False), "CNT-IF": True})
+        for e in vm.network:
+            if not eq_ok.get(e, False):
+                avail[f"EQ:{e}"] = False
+        deb, fin = {"interfaces": {}, "regles": {"nat": {}, "acl": {}}}, {"interfaces": {}, "regles": {"nat": {}, "acl": {}}}
+        for e, v in ok_polls.items():
+            if not eq_ok[e]:
+                continue
+            first, last = min(v, key=lambda x: x["t_recu"]), max(v, key=lambda x: x["t_recu"])
+            deb["interfaces"].update(first["donnees"]["interfaces"]); fin["interfaces"].update(last["donnees"]["interfaces"])
+            for k in ("nat", "acl"):
+                if k in first["donnees"]:
+                    deb["regles"][k].update(first["donnees"][k]); fin["regles"][k].update(last["donnees"][k])
+        vis = next((x for x in J("wifi/visiteur.jsonl") if x.get("fenetre") == win), None)
+        per_ = next((x for x in J("wifi/personnel.jsonl") if x.get("fenetre") == win), None)
+        m = {"fenetres": bounds, "ts": lambda e: _ts(e["horodatage"]), "till": J("paiement/caisse_POS-A.jsonl"), "service": [], "nat": [],
+             "camera": J("camera/camera_CAM-ENTREE.jsonl"), "nvr": J("camera/nvr_NVR.jsonl"), "pcsec_camera": J("camera/poste_PC-SEC.jsonl"),
+             "gw": J("parking/iot-gw_controleur.jsonl"), "pcsec_parking": J("parking/poste_PC-SEC.jsonl"),
+             "app_http": J("wifi/srv-app_http.jsonl"),
+             "wifi": [{"fenetre": win, "visiteur": {**_G_STUB, **(vis or {})}, "personnel": {**_S_STUB, **(per_ or {})}, "acl_avant": {}, "acl_apres": {}}],
+             "compteurs": [{"fenetre": win, "moment": "debut", **deb}, {"fenetre": win, "moment": "fin", **fin}]}
+        rec = window_inputs(run, win, vm, avail, m, text=lambda f: per.get(f"wifi/{f}", []), renewal=True, strict_syslog=True)
+        if win in mono:                                   # durations on the monotonic clock
+            rec["duree_s"] = mono[win]
+        if rec["mesures"]["U-WIFI-V"] is not None and vis and "duree_s" in vis.get("dhcp", {}):
+            rec["mesures"]["U-WIFI-V"]["bail_s"] = round(vis["dhcp"]["duree_s"], 2)
+        P = rec["mesures"]["U-WIFI-P"]
+        if P is not None and per_ and per_.get("repetitions"):
+            ok200 = lambda r: r.get("statut") == 200 and r.get("marqueur")
+            reps = per_["repetitions"]
+            P.update(dns_interne=all(bool(r["dns_intranet"].get("reponses")) for r in reps),
+                     dns_externe=all(bool(r["dns_externe"].get("reponses")) for r in reps),
+                     intranet=all(ok200(r["http_intranet"]) for r in reps), web=all(ok200(r["http_externe"]) for r in reps))
+        # every measured interface is in every record; an equipment that answered no poll in the window reads None
+        cif = rec["mesures"]["CNT-IF"]
+        rec["mesures"]["CNT-IF"] = {i: (cif.get(i) if eq_ok.get(vm.owner[i], False) else None) for i in sorted(vm.measured)}
+        if rec["mesures"]["U-WIFI-V"] is not None and vis is None:
+            rec["mesures"]["U-WIFI-V"] = None                 # heartbeats arrived, the visitor's record did not
+            rec["disponible"]["U-WIFI-V"] = False
+        ins.append(rec)
+        s = by.get(w["scenario"]) if w["label"] == "panne" else None
+        model = availability(vm, _effect(s))
+        truth.append({"essai": rec["essai"], "fenetre": rec["fenetre"], "pilote": gt["essai"], "fenetre_du_pilote": win,
+                      "etiquette": w["label"], "scenario": w["scenario"] if w["label"] == "panne" else None, "profil": gt["profil"],
+                      "parametre": None, "cle": w["scenario"],
+                      "disponibilite_modele": model,
+                      "ecarts_disponibilite": sorted(k for k in model if k in rec["disponible"] and model[k] != rec["disponible"][k])})
+    return ins, truth
+
+
+def evaluate_collected(runs: list[Path], cat: dict) -> dict:
+    vm = VM()
+    F = flows(vm, cat)
+    data = {r: build_collected(r, cat, vm) for r in runs}
+    out = {"fenetres": []}
+    for r, (ins, truth) in data.items():
+        ref = [i for q, (ii, tt) in data.items() if q != r for i, t in zip(ii, tt) if t["etiquette"] == "sain"]
+        base = baseline(ref)
+        med = [i["mesures"]["U-VID"]["accuse_median_s"] for i in ref if i["mesures"]["U-VID"]]
+        hmed = statistics.median([x for x in med if x is not None]) if med else None
+        for rec, t in zip(ins, truth):
+            o = observe(rec, base, vm)
+            d = detect(o)
+            row = {**{k: v for k, v in t.items() if k != "disponibilite_modele"}, "detectee": d["anormale"], "raisons": d["raisons"],
+                   "chaines_interdites": sanitized(rec)}
+            if t["etiquette"] == "panne":
+                loc = localize(o, cat, vm, F, base, hmed)
+                c = set(loc["causes"])
+                row["causes"] = loc["causes"]
+                row["localisation"] = ("exacte" if c == {t["scenario"]} else
+                                       "groupe accepté" if t["scenario"] in c and any(c <= g for g in ACCEPTED_GROUPS) else
+                                       f"{len(c)} causes, dont la vraie" if t["scenario"] in c else "vraie cause écartée")
+                if t["scenario"] not in c:
+                    row["rejet_de_la_vraie_cause"] = loc["rejets"].get(t["scenario"])
+            out["fenetres"].append(row)
+    return out
+
+
+def summary_collected(ev: dict) -> dict:
+    rows = ev["fenetres"]
+    faults = [r for r in rows if r["etiquette"] == "panne"]
+    healthy = [r for r in rows if r["etiquette"] != "panne"]
+    gaps = collections.Counter(k for r in rows for k in r["ecarts_disponibilite"])
+    return {"fenetres_en_panne": len(faults), "detectees": sum(r["detectee"] for r in faults),
+            "fenetres_saines_ou_retablies": len(healthy), "fausses_alertes": sum(r["detectee"] for r in healthy),
+            "fausses_alertes_detail": [(r["pilote"], r["fenetre_du_pilote"], r["raisons"]) for r in healthy if r["detectee"]],
+            "fenetres_avec_chaines_interdites": sum(bool(r["chaines_interdites"]) for r in rows),
+            "ecarts_disponibilite": dict(sorted(gaps.items())),
+            "localisation": {f"{r['pilote']}": {"scenario": r["scenario"], "verdict": r["localisation"], "causes": r["causes"]}
+                             for r in faults}}
+
+
+def raw_markers(run: Path) -> dict:
+    """Forbidden strings in what reached the collector during each window (setup and teardown excluded), outside
+    the routing fields the collector adds itself. The input records never carry raw lines; this checks the stream."""
+    bounds = FP.load_measures(run)["fenetres"]
+    rows = [(x["t_recu"], x.get("l")) for x in _jsonl(run / "collecte" / "flux.jsonl")]
+    rows += [(x["t_recu"], x.get("donnees", x.get("erreur"))) for f in ("battements.jsonl", "sondages.jsonl")
+             for x in _jsonl(run / "collecte" / f)]
+    out = {}
+    for w, (a, b) in bounds.items():
+        if a is None or b is None:
+            continue
+        hits = set()
+        for t, body in rows:
+            if a <= t <= b + GRACE_S:
+                hits |= set(FORBIDDEN.findall(json.dumps(body, ensure_ascii=False)))
+        if hits:
+            out[w] = sorted(hits)
+    return out
+
+
+def _origin(line: str, year: int) -> tuple:
+    """(kind, start, end) of the time an event was produced: an instant, a whole second, or nothing."""
+    if line.startswith("{"):
+        try:
+            d = json.loads(line)
+        except ValueError:
+            return ("sans", None, None)
+        if "horodatage" in d:
+            t = _ts(d["horodatage"])
+            return ("json", t, t)
+        return ("sans", None, None)
+    t = _syslog_t(line, year)
+    return ("syslog", t, t + 1) if t is not None else ("sans", None, None)
+
+
+def attribution(run: Path) -> dict:
+    """Window of origin of every event that reached the collector, against the window the input builder gives it
+    (same rules as build_collected). An event is misclassified if it is counted in a window other than its own."""
+    bounds = {w: v for w, v in FP.load_measures(run)["fenetres"].items() if None not in v}
+    if not bounds:
+        return {}
+    year = dt.datetime.fromtimestamp(min(a for a, _ in bounds.values()), dt.timezone.utc).year
+    n = collections.Counter()
+    exemples = []
+    for x in _jsonl(run / "collecte" / "flux.jsonl"):
+        kind, t0, t1 = _origin(x["l"], year)
+        if kind == "sans":
+            n["sans_horodatage"] += 1
+            continue
+        n["evenements"] += 1
+        inside = [w for w, (a, b) in bounds.items() if a <= t0 and t1 <= b]
+        touches = [w for w, (a, b) in bounds.items() if t0 < b and t1 > a]
+        origin = inside[0] if inside else None
+        if origin is None and touches:
+            n["a_cheval_sur_un_bord"] += 1                 # a second split by a window edge: never counted
+        if origin is None and not touches:
+            n["hors_fenetre"] += 1                         # setup, injection, restoration, teardown
+        counted = []
+        for w, (a, b) in bounds.items():
+            if x["t_recu"] > b + GRACE_S:
+                continue
+            if x["path"] in ("wifi/visiteur.jsonl", "wifi/personnel.jsonl"):
+                ok = json.loads(x["l"]).get("fenetre") == w
+            elif kind == "json":
+                ok = a <= t0 <= b
+            else:
+                ok = a <= t0 and t1 <= b
+            if ok:
+                counted.append(w)
+        if origin is not None:
+            n["dans_une_fenetre"] += 1
+            if x["t_recu"] > bounds[origin][1] + GRACE_S:
+                n["livres_en_retard"] += 1
+                if counted:
+                    n["en_retard_et_reclasses"] += 1
+        if counted and counted != [origin]:
+            n["mal_classes"] += 1
+            if len(exemples) < 5:
+                exemples.append({"chemin": x["path"], "origine": origin, "compte_dans": counted})
+    polls = [x for x in _jsonl(run / "collecte" / "sondages.jsonl") if x["ok"]]
+    n["sondages"] = len(polls)
+    n["sondages_utilises"] = sum(any(_poll_in(x, a, b) for a, b in bounds.values()) for x in polls)
+    n["sondages_a_cheval"] = sum(any(x.get("t_demande", x["t_recu"]) < a <= x["t_recu"] or
+                                     x.get("t_demande", x["t_recu"]) <= b < x["t_recu"] for a, b in bounds.values()) for x in polls)
+    for k in ("mal_classes", "livres_en_retard", "en_retard_et_reclasses"):
+        n.setdefault(k, 0)
+    return {**dict(sorted(n.items())), "exemples": exemples}
+
+
+def chronometrage(runs: list[Path], batch_log: Path | None = None) -> dict:
+    """Time spent per essai (launcher's monotonic chronometer, plus the teardown check of the batch runner when its
+    log is given), by activity level and by family, and the batch total."""
+    lot = {}
+    if batch_log and batch_log.exists():
+        lot = {x["dossier"]: x for x in _jsonl(batch_log)}
+    rows = []
+    for r in runs:
+        gt = json.loads((r / "verite_terrain.json").read_text(encoding="utf-8"))
+        c = gt.get("chronometre", {})
+        fam = (gt.get("injection") or {}).get("famille") or "SAIN"
+        rows.append({"essai": r.name, "profil": gt["profil"], "famille": fam,
+                     "mise_en_place_s": c.get("mise_en_place_s"), "demontage_s": c.get("demontage_s"),
+                     "essai_s": c.get("essai_s"), "avec_controle_s": lot.get(r.name, {}).get("duree_avec_down_s")})
+    def stats(xs):
+        xs = sorted(x for x in xs if x is not None)
+        return {"n": len(xs), "moyenne_s": round(statistics.mean(xs), 1), "min_s": xs[0], "max_s": xs[-1]} if xs else None
+    key = "avec_controle_s" if all(r["avec_controle_s"] is not None for r in rows) else "essai_s"
+    by = lambda f: {k: stats(r[key] for r in rows if r[f] == k) for k in sorted({r[f] for r in rows})}
+    return {"mesure": key, "par_essai": rows, "global": stats(r[key] for r in rows),
+            "mise_en_place": stats(r["mise_en_place_s"] for r in rows), "demontage": stats(r["demontage_s"] for r in rows),
+            "par_profil": by("profil"), "par_famille": by("famille"),
+            "total_lot_s": round(sum(r[key] or 0 for r in rows), 1)}
+
+
+def ordre(run: Path) -> dict:
+    """Order injection -> measures -> restoration, on the monotonic clock of the launcher, and the drift of the
+    wall clock (the one the timestamps shared between processes use) against it in every window."""
+    gt = json.loads((run / "verite_terrain.json").read_text(encoding="utf-8"))
+    W = {w["fenetre"]: w for w in gt["fenetres"]}
+    bad = []
+    if any("t_debut_mono" not in w for w in W.values()):
+        return {"verifiable": False}
+    seq = [W[k] for k in sorted(W)]
+    for u, v in zip(seq, seq[1:]):
+        if not u["t_fin_mono"] < v["t_debut_mono"]:
+            bad.append(f"{u['fenetre']} ne finit pas avant {v['fenetre']}")
+    inj = [x for x in gt["injections"] if x["etape"] == "injection"]
+    res = [x for x in gt["injections"] if x["etape"] == "retablissement"]
+    lab = {w["label"]: w for w in seq}
+    if gt["scenario"] is None:
+        if inj or res:
+            bad.append("essai sain avec des injections")
+    else:
+        P, S, Rw = lab["panne"], lab["sain"], lab["retabli"]
+        for x in inj:
+            if not S["t_fin_mono"] < x["t_mono"] < P["t_debut_mono"]:
+                bad.append("injection hors de l'intervalle sain -> panne")
+        for x in res:
+            if not P["t_fin_mono"] < x["t_mono"] < Rw["t_debut_mono"]:
+                bad.append("rétablissement hors de l'intervalle panne -> rétabli")
+        last_inj = max(x["t"] for x in inj) if inj else None
+        first_res = min(x["t"] for x in res) if res else None
+        a, b = P["t_debut"], P["t_fin"]
+        used = [x for x in _jsonl(run / "collecte" / "sondages.jsonl") if _poll_in(x, a, b)]
+        if last_inj and any(x.get("t_demande", x["t_recu"]) < last_inj for x in used):
+            bad.append("sondage de la fenêtre en panne demandé avant l'injection")
+        if first_res and any(x["t_recu"] > first_res for x in used):
+            bad.append("sondage de la fenêtre en panne reçu après le rétablissement")
+    drift = {w["fenetre"]: round((w["t_fin"] - w["t_debut"]) - (w["t_fin_mono"] - w["t_debut_mono"]), 4) for w in seq}
+    return {"verifiable": True, "ecarts": bad, "derive_horloge_s": drift}
+
+
+# --------------------------------------------------------------------------------------------------------
 # 5. Observed features (inputs only) and detection.
 def baseline(records: list) -> set:
     """Cables active (> 5 packets on a measured end) in every given window: the healthy reference."""
@@ -403,7 +719,8 @@ def observe(rec: dict, base: set, vm: VM, late_s: float = 0.5, late_n: int = 1) 
         n_late = vid["accuses_au_dela_0_5_s"] if late_s == 0.5 else vid["accuses_au_dela_0_15_s"]
         st["VIDEO:CAM-ENTREE"] = "degrade" if n_late >= late_n else "ok"
     cons = R["U-CONS"]
-    st["CONSULTATION:PC-SEC"] = None if cons is None else ("ok" if cons["reussies"] else "ko")
+    st["CONSULTATION:PC-SEC"] = None if cons is None or not cons["tentatives"] else (
+        "ok" if cons["reussies"] >= cons["tentatives"] else "ko")
     cmd, rap = R["U-PARK-CMD"], R["U-PARK-RAP"]
     st["PARKING:commande"] = None if cmd is None else ("ok" if cmd["reussies"] else "ko")
     st["PARKING:rapports"] = None if rap is None else ("ok" if rap["rapports_recus"] >= 3 else "ko")
@@ -644,7 +961,7 @@ def sweep(runs: list[Path], cat: dict, late_s: float = 0.5, late_n: int = 1) -> 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("action", choices=["spec", "evaluate", "export", "sweep"])
+    ap.add_argument("action", choices=["spec", "evaluate", "export", "sweep", "collecte"])
     ap.add_argument("batch", nargs="?", type=Path)
     ap.add_argument("--out", type=Path)
     a = ap.parse_args(argv)
@@ -668,6 +985,31 @@ def main(argv=None) -> int:
         (out / "verite.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in T), encoding="utf-8")
         print(f"{len(E)} windows -> {out}")
         return 0
+    if a.action == "collecte":
+        out = a.out or a.batch / "derive"
+        out.mkdir(parents=True, exist_ok=True)
+        vm = VM()
+        E, T = [], []
+        for r in runs:
+            i, t = build_collected(r, cat, vm)
+            E += i; T += t
+        ev = evaluate_collected(runs, cat)
+        att = {r.name: attribution(r) for r in runs}
+        od = {r.name: ordre(r) for r in runs}
+        tot = collections.Counter()
+        for v in att.values():
+            tot.update({k: x for k, x in v.items() if isinstance(x, int)})
+        syn = {**summary_collected(ev), "attribution_totale": dict(sorted(tot.items())),
+               "ordre_ecarts": {k: v["ecarts"] for k, v in od.items() if v.get("ecarts")},
+               "ordre_non_verifiable": sorted(k for k, v in od.items() if not v.get("verifiable")),
+               "derive_horloge_max_s": max((abs(x) for v in od.values() for x in v.get("derive_horloge_s", {}).values()), default=None)}
+        syn["chronometrage"] = chronometrage(runs, a.batch / "lot.jsonl")
+        res = {"synthese": syn, "marqueurs_bruts": {r.name: raw_markers(r) for r in runs}, "attribution": att, "ordre": od, **ev}
+        (out / "entrees.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in E), encoding="utf-8")
+        (out / "verite.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in T), encoding="utf-8")
+        (out / "evaluation.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(json.dumps(res["synthese"], indent=1, ensure_ascii=False))
+        return 1 if any(sanitized(x) for x in E) else 0
     if a.action == "sweep":
         res = sweep(runs, cat)
         print(json.dumps(res["series"], indent=1, ensure_ascii=False))
