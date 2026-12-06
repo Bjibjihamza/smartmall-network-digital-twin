@@ -58,8 +58,8 @@ VM_NODES = {   # element -> (network namespace, OVS bridge)
     "AP-GUEST-A": (None, "smi-apga"), "AP-STAFF": (None, "smi-apst")}
 VM_TRUNKS = {"UP1-SW-COM-N": [31], "UP1-SW-SEC": [80, 81], "UP1-SW-IOT": [70], "UP1-SW-SRV": [60, 80],
              "UP1-SW-WIFI": [50], "UP1-SW-ADM": [55]}       # VLANs allowed on the built uplinks (native 999)
-SERVICE_PROC = {("SRV-INFRA", "DHCP"): "dnsmasq de SRV-INFRA (DHCP seul : --port=0 au redémarrage)",
-                ("SRV-INFRA", "DNS"): "dnsmasq de SRV-INFRA (DNS seul : sans --dhcp-range au redémarrage)",
+SERVICE_PROC = {("SRV-INFRA", "DHCP"): "DHCP de SRV-INFRA : dnsmasq relancé sans ses options --dhcp-*, DNS gardé",
+                ("SRV-INFRA", "DNS"): "DNS de SRV-INFRA : dnsmasq relancé avec --port=0, DHCP gardé",
                 ("SRV-APP", "Web"): "serveur Web de SRV-APP", ("NVR", "service d'enregistrement"): "serveur du NVR (port 8080)",
                 ("IOT-GW", "application du contrôleur"): "programme réseau du contrôleur (ports 7000 et 7001)",
                 ("CAM-ENTREE", "flux vidéo"): "émetteur d'images de la caméra", ("DSW-1", "relais DHCP"): "dnsmasq relais de DSW-1"}
@@ -85,7 +85,8 @@ USAGES = {
                            _pos("POS-D", "SW-COM-S")]},
     "VIDEO": {"label": "Enregistrement vidéo", "measure": "APP-VID",
               "flows": [{"id": f"VIDEO:{c}", "path": [c, "SW-SEC", "DSW-1", "SW-SRV", "NVR"],
-                         "deps": [("NVR", "service d'enregistrement"), (c, "flux vidéo")], "vm": c == "CAM-ENTREE"}
+                         "deps": [("NVR", "service d'enregistrement"), (c, "flux vidéo")], "vm": c == "CAM-ENTREE",
+                         "continu": True}
                         for c in ("CAM-ENTREE", "CAM-PARKING", "CAM-GALERIE")]},
     "CONSULTATION": {"label": "Consultation vidéo depuis PC-SEC", "measure": "APP-VID",
                      "flows": [{"id": "CONSULTATION:PC-SEC", "path": ["PC-SEC", "SW-SEC", "DSW-1", "SW-SRV", "NVR"],
@@ -96,7 +97,9 @@ USAGES = {
                            "deps": [("DSW-1", "SVI 81"), ("DSW-1", "SVI 70"), ("IOT-GW", "application du contrôleur"),
                                     ("DSW-1", "ACL 81 vers 70")], "vm": True}]},
     "WIFI_VISITEURS": {"label": "Accès Wi-Fi visiteurs", "measure": "APP-WIFI",
-                       "flows": [{"id": f"WIFI_VISITEURS:{a}:{k}", "path": p, "deps": d, "vm": a == "AP-GUEST-A"}
+                       # a visitor arrives without an address: its Web needs a lease first (pilot P5, phase 4.3)
+                       "flows": [{"id": f"WIFI_VISITEURS:{a}:{k}", "path": p, "deps": d, "vm": a == "AP-GUEST-A",
+                                  "requiert": [f"WIFI_VISITEURS:{a}:dhcp"] if k == "web" else []}
                                  for a in ("AP-GUEST-A", "AP-GUEST-B") for k, p, d in (
                                      ("dhcp", [a, "SW-WIFI", "DSW-1", "SW-SRV", "SRV-INFRA"],
                                       [("DSW-1", "SVI 50"), ("DSW-1", "SVI 60"), ("DSW-1", "relais DHCP"),
@@ -140,7 +143,7 @@ MEASURES = {
     "APP-PARK": ("Accusé, confirmation par le capteur, âge des rapports de position", "vm", "oui"),
     "APP-WIFI": ("Bail DHCP, réponse DNS et résultat HTTP des clients Wi-Fi", "vm", "oui"),
     "APP-POSTES": ("Résultats DNS et HTTP des postes d'administration et des boutiques", "extension", "oui"),
-    "CNT-IF": ("Compteurs de paquets et d'octets par interface et par port OVS (G2)", "vm_a_collecter", "oui"),
+    "CNT-IF": ("Compteurs de paquets et d'octets par interface et par port OVS (G2)", "vm", "oui"),
     "CNT-NAT": ("Compteurs des règles NAT de R-EDGE", "vm", "oui"),
     "CNT-ACL": ("Compteurs des règles d'accès des SVI de DSW-1", "vm", "oui"),
     "LOG-SVC": ("Journaux des services : DHCP et DNS de SRV-INFRA, relais de DSW-1, serveurs Web", "vm", "oui"),
@@ -161,6 +164,7 @@ EXTENSIONS = {
     "X-SONDE-2": "seconde source de sondes hors exploitation (HC-11)",
     "X-CTRL": "collecte du trafic de contrôle par port (BPDU, passerelle)",
     "X-FLUX": "flux des postes d'administration et des boutiques, impression (T-08)",
+    "X-CHARGE": "trafic soutenu sur les flux transactionnels de la VM (paiements, DNS, HTTP répétés) : une perte de 3 % n'y laisse aucun symptôme à une requête par fenêtre (pilote P7)",
     "X-SVI": "SVI des VLAN non routés dans l'essai intégré (10, 21 à 24, 32 à 34, 40, 90)",
 }
 
@@ -184,28 +188,28 @@ FAMILIES = {
 # --------------------------------------------------------------------------------------------------------
 # Pilots proposed for phase 4.3: few, VM-testable, each answering a question the catalogue leaves open.
 PILOTS = [
-    {"id": "P1", "scenarios": ["F-CUT-UP1-SW-IOT"],
+    {"id": "P1", "constat_4_3": "Conforme. Seul le parking tombe (commande en délai d'attente, 0 rapport de position au lieu de 8), badge local accepté ; les deux extrémités de UP1-SW-IOT se taisent pendant que siot-p1 reçoit encore : les compteurs localisent la panne sur ce lien (coupure ou VLAN 70 retiré).", "scenarios": ["F-CUT-UP1-SW-IOT"],
      "but": "Panne de référence, déjà vue seule dans l'essai parking : la refaire sur la topologie intégrée",
      "a_verifier": "seul le parking est coupé ; le badge local ouvre toujours ; vidéo, paiement et Wi-Fi restent sains ; délai de détection par les rapports de position (2 s)"},
-    {"id": "P2", "scenarios": ["F-CUT-ACC-POS-A", "F-OFF-POS-A"],
+    {"id": "P2", "constat_4_3": "Conforme pour les deux. Mêmes usages et mêmes interfaces muettes : les compteurs G2 ne séparent pas la coupure de l'extinction. Seul le journal de la caisse diffère (tentative en échec « No route to host » contre aucune tentative).", "scenarios": ["F-CUT-ACC-POS-A", "F-OFF-POS-A"],
      "but": "Groupe ambigu hôte ≡ lien d'accès",
      "a_verifier": "hors G3, les deux signatures sont-elles identiques (paiement, compteurs du port de SW-COM-N) ?"},
-    {"id": "P3", "scenarios": ["F-OFF-SW-SEC", "F-BH-SW-SEC"],
+    {"id": "P3", "constat_4_3": "Conforme pour les deux, et séparés par les compteurs G2 : l'extinction rend muets tous les ports de SW-SEC, le trou noir garde des entrées sans sortie (ssec-p1 18 paquets reçus, 0 émis). Erreurs différentes aussi : « No route to host » contre délai d'attente.", "scenarios": ["F-OFF-SW-SEC", "F-BH-SW-SEC"],
      "but": "Groupe ambigu extinction ≡ trou noir d'un switch d'accès",
      "a_verifier": "avec un trou noir OVS, la porteuse reste active : les compteurs d'entrée montent-ils sans sortie, et suffisent-ils à séparer les deux ?"},
-    {"id": "P4", "scenarios": ["F-VLAN-UP1-SW-SEC-VLAN_81"],
+    {"id": "P4", "constat_4_3": "Conforme : la vidéo (VLAN 80) continue, consultation et commande (VLAN 81) échouent. PC-SEC et la SVI 81 émettent sans rien recevoir : le VLAN est retiré entre eux.", "scenarios": ["F-VLAN-UP1-SW-SEC-VLAN_81"],
      "but": "Panne partielle d'un trunk : un seul VLAN",
      "a_verifier": "l'enregistrement vidéo (VLAN 80) continue pendant que la consultation et la commande de la barrière (VLAN 81) échouent"},
-    {"id": "P5", "scenarios": ["F-SVC-SRV-INFRA-DHCP"],
+    {"id": "P5", "constat_4_3": "Non conforme à la prédiction : le visiteur qui arrive sans adresse perd aussi DNS et Web ; le client qui garde son bail conserve DNS, intranet et Web, seul son renouvellement échoue. Le relais de DSW-1 transmet les requêtes, le serveur ne répond pas. Fiche corrigée : le Web visiteur requiert le bail.", "scenarios": ["F-SVC-SRV-INFRA-DHCP"],
      "but": "Panne de service, équipement allumé",
      "a_verifier": "les baux en cours (600 s) masquent-ils la panne ? un client qui redémarre échoue-t-il, et les journaux du relais le montrent-ils ?"},
-    {"id": "P6", "scenarios": ["F-NAT-R-EDGE-NAT_VLAN_31"],
+    {"id": "P6", "constat_4_3": "Conforme : paiement en délai d'attente, aucune requête au service, compteur NAT du VLAN 31 à 0 pendant que la caisse émet et que la SVI 31 relaie ; Web visiteur et personnel intacts.", "scenarios": ["F-NAT-R-EDGE-NAT_VLAN_31"],
      "but": "Panne de couche 3 limitée à un usage",
      "a_verifier": "le paiement échoue (délai ou refus ?) pendant que le Web des visiteurs passe ; le compteur NAT du VLAN 50 continue à monter"},
-    {"id": "P7", "scenarios": ["F-LOSS-UP1-SW-SRV"],
+    {"id": "P7", "constat_4_3": "Non conforme à la prédiction : seule la vidéo montre la perte (accusés au-delà de 0,15 s dans les 3 cycles, maximum 1 à 2 s, contre 0 dans les 4 fenêtres saines) ; consultation, DHCP, DNS et intranet passent. Fiche corrigée : à une requête par fenêtre, la perte ne touche que le flux continu ; X-CHARGE pour les autres.", "scenarios": ["F-LOSS-UP1-SW-SRV"],
      "but": "Dégradation sur un lien partagé par plusieurs usages",
      "a_verifier": "à 3 % de perte : reprises visibles dans la vidéo, la consultation et le DHCP ; seuil d'intensité utile à balayer (1, 3, 5 %)"},
-    {"id": "P8", "scenarios": ["F-ACL-DSW-1-ACL_81_vers_70"],
+    {"id": "P8", "constat_4_3": "Conforme : commande refusée (« No route to host », ICMP d'interdiction), consultation intacte, compteur de la règle +1 ; les rapports de position 70 vers 81 continuent, ce qui sépare ce refus d'une coupure côté IoT (P1).", "scenarios": ["F-ACL-DSW-1-ACL_81_vers_70"],
      "but": "Erreur de configuration d'accès",
      "a_verifier": "la commande de la barrière est refusée (ICMP code 13 ?), la consultation vidéo depuis le même poste passe ; le compteur de la règle monte"},
 ]
@@ -281,34 +285,47 @@ def usage_impact(topo: Topo, target: str, family: str, obj: str | None) -> dict:
     design, vm = collections.defaultdict(list), collections.defaultdict(list)
     l2_interrupt = family in ("COUPURE", "EXTINCTION", "TROU_NOIR")
     degrade = family in ("DELAI", "PERTE", "DEBIT")
-    for u, spec in USAGES.items():
-        for f in spec["flows"]:
-            hit = None
-            if family in ("COUPURE", "EXTINCTION", "TROU_NOIR", "DELAI", "PERTE", "DEBIT"):
-                if target in topo.flow_elements(f):
-                    # a black hole keeps the control plane alive: no failover, the flow stays cut
-                    if family in ("COUPURE", "EXTINCTION") and target.startswith("UP1-"):
-                        hit = ("conception", REDUNDANT_DESIGN["UP1"])
-                    elif family == "EXTINCTION" and target == "DSW-1":
-                        hit = ("conception", REDUNDANT_DESIGN["DSW-1"])
-                    else:
-                        hit = ("interrompu" if l2_interrupt else "dégradé", None)
-            elif family == "VLAN_TRUNK":
-                vlan = int(obj.split()[-1])
-                hosts = {h for h in topo.hosts_behind(target.removeprefix("UP1-")) if VLAN[h] == vlan}
-                if target in topo.flow_elements(f) and hosts & set(f["path"]):
-                    hit = ("interrompu", None)
-            else:
-                if (target, obj) in f["deps"]:
-                    hit = ("interrompu", None)
-            if hit is None:
-                continue
-            state, note = hit
-            design[u].append(f["id"].split(":", 1)[1] if ":" in f["id"] else f["id"])
-            if f["vm"]:
-                vm[u].append(f["id"].split(":", 1)[1])
-            if state == "conception":
-                design[u + "#note"] = note
+    flows = [(u, f) for u, spec in USAGES.items() for f in spec["flows"]]
+    hits = {}
+    for u, f in flows:
+        hit = None
+        if family in ("COUPURE", "EXTINCTION", "TROU_NOIR", "DELAI", "PERTE", "DEBIT"):
+            if target in topo.flow_elements(f):
+                # a black hole keeps the control plane alive: no failover, the flow stays cut
+                if family in ("COUPURE", "EXTINCTION") and target.startswith("UP1-"):
+                    hit = ("conception", REDUNDANT_DESIGN["UP1"])
+                elif family == "EXTINCTION" and target == "DSW-1":
+                    hit = ("conception", REDUNDANT_DESIGN["DSW-1"])
+                else:
+                    hit = ("interrompu" if l2_interrupt else "dégradé", None)
+        elif family == "VLAN_TRUNK":
+            vlan = int(obj.split()[-1])
+            hosts = {h for h in topo.hosts_behind(target.removeprefix("UP1-")) if VLAN[h] == vlan}
+            if target in topo.flow_elements(f) and hosts & set(f["path"]):
+                hit = ("interrompu", None)
+        else:
+            if (target, obj) in f["deps"]:
+                hit = ("interrompu", None)
+        if hit:
+            hits[f["id"]] = hit
+    # a flow that needs another one first (a visitor's Web needs its lease, pilot P5) fails with it
+    if not degrade:
+        for u, f in flows:
+            if f["id"] not in hits:
+                req = [hits[r] for r in f.get("requiert", ()) if r in hits]
+                if req:
+                    hits[f["id"]] = req[0]
+    for u, f in flows:
+        if f["id"] not in hits:
+            continue
+        state, note = hits[f["id"]]
+        design[u].append(f["id"].split(":", 1)[1] if ":" in f["id"] else f["id"])
+        # pilot P7 (phase 4.3): at 3 % loss the VM's single request per window completes through
+        # retransmissions; only the continuous video stream shows the loss (late acknowledgements)
+        if f["vm"] and not (family == "PERTE" and not f.get("continu")):
+            vm[u].append(f["id"].split(":", 1)[1])
+        if state == "conception":
+            design[u + "#note"] = note
     def fmt(d):
         return {k: sorted(set(v)) if isinstance(v, list) else v for k, v in d.items()}
     return {"conception": fmt(design), "vm": fmt(vm)}
@@ -432,7 +449,9 @@ CONFUSIONS = {
     "R-DSW1": lambda t, s: ["dans la VM, toute panne qui isole DSW-1", "en conception : bascule HSRP réussie (seule la gestion .2 se tait)"],
     "R-DSW2": lambda t, s: ["coupure du trunk (DSW-2 se tait aussi pour les sondes passant par lui ?) [à prédire, T-17]",
                            "aucune panne pour les usages (DSW-2 ne porte rien)"],
-    "R-SW": lambda t, s: ["trou noir ≡ extinction du même switch : distinct seulement par le contrôle (X-CTRL) ou G3",
+    # pilot P3 (phase 4.3): the G2 counters separate them; the usages alone do not
+    "R-SW": lambda t, s: ["trou noir ≡ extinction du même switch pour les usages ; séparés par les compteurs G2 (pilote P3 : "
+                          "le trou noir garde des entrées sans sortie sur ses ports, l'extinction les rend muets)",
                           f"coupure de UP1-{t} (dans la VM, sans secours)",
                           "coupure de tous ses liens d'accès"],
 }
@@ -442,7 +461,7 @@ PILOT_SIGNALS = {
               "à 5 % de perte, combien de reprises applicatives avant échec (paiement, image, commande) ?"],
     "R-ACC-VID": ["débit réel d'une caméra et de l'enregistrement (T-08) avant de fixer le plafond"],
     "R-HOTE": ["l'extinction d'un pont OVS (AP) se distingue-t-elle de la coupure de son lien par les compteurs seuls ?"],
-    "R-SVC": ["les baux DHCP déjà attribués (600 s) masquent-ils l'arrêt du DHCP pendant la fenêtre ?",
+    "R-SVC": [                       # the DHCP question is answered by pilot P5 (phase 4.3)
               "le NVR arrêté renvoie-t-il un refus TCP (visible) ou un silence ?",
               "après l'arrêt du contrôleur IOT-GW, le badge local fonctionne-t-il toujours (attendu : oui) ?"],
     "R-UP1": ["dans la VM, la coupure de UP1 isole tout le switch : les usages des autres zones restent-ils intacts ?",
@@ -460,10 +479,10 @@ PILOT_SIGNALS = {
     "R-SVI": ["une SVI arrêtée renvoie-t-elle un ICMP d'inaccessibilité aux clients, ou rien ?",
               "les échanges commutés dans le même VLAN (vidéo 80) continuent-ils quand la SVI 80 est arrêtée ?"],
     "R-ACL": ["le refus produit-il un ICMP code 13 visible côté client, comme le refus visiteur de l'essai Wi-Fi ?"],
-    "R-RELAIS": ["les clients déjà servis gardent-ils leur bail pendant la fenêtre ?"],
+    "R-RELAIS": [],                  # pilot P5 (phase 4.3): yes, only their renewal fails
     "R-DSW1": ["dans la VM, l'extinction de DSW-1 arrête tout : utile seulement comme contrôle d'extrémité ; la bascule demande X-REDOND"],
     "R-DSW2": ["avec X-SUP, la sonde vers 10.20.90.3 est-elle le seul signal ?"],
-    "R-SW": ["trou noir par règle OVS « drop » : la porteuse reste active ; les compteurs d'entrée montent-ils sans sortie ?"],
+    "R-SW": [],                      # answered by pilot P3 (phase 4.3): yes, inputs without outputs
 }
 
 
@@ -500,6 +519,9 @@ def build(inv: dict) -> dict:
         impact = usage_impact(topo, t, fam, obj)
         design_usages = {k: v for k, v in impact["conception"].items() if not k.endswith("#note")}
         vm_usages = impact["vm"]
+        if fam == "PERTE" and built and not vm_usages and any(
+                f["vm"] for u in design_usages for f in USAGES[u]["flows"]):
+            prereq.append("X-CHARGE")         # emulated flows cross the target, but none carries enough traffic
         # measures
         m = set()
         for u in design_usages:
@@ -761,9 +783,11 @@ def markdown(cat: dict) -> str:
             for (f, why), ts in grouped.items():
                 L.append(f"- `{f}` sur {', '.join(ts)} : {why}.")
         L.append("")
-    L += ["## Pilotes proposés pour la phase 4.3", "", "| Pilote | Scénarios | But | À vérifier |", "|---|---|---|---|"]
+    L += ["## Pilotes de la phase 4.3", "", "Constats : [FAULT_PILOTS_4_3.md](FAULT_PILOTS_4_3.md).", "",
+          "| Pilote | Scénarios | But | À vérifier | Constat |", "|---|---|---|---|---|"]
     for p in cat["pilotes"]:
-        L.append(f"| {p['id']} | " + ", ".join(f"`{x}`" for x in p["scenarios"]) + f" | {p['but']} | {p['a_verifier']} |")
+        L.append(f"| {p['id']} | " + ", ".join(f"`{x}`" for x in p["scenarios"])
+                 + f" | {p['but']} | {p['a_verifier']} | {p['constat_4_3']} |")
     L += ["", "## Signaux à vérifier en pilote, par règle", ""]
     for rule, sig in PILOT_SIGNALS.items():
         if sig:
@@ -781,7 +805,7 @@ def main(argv=None) -> int:
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args(argv)
     cat = build(read_inventory())
-    cat = {"version": "phase 4.2", "familles": {k: {"libelle": v[0], "couche": v[1], "moteur": v[2], "mecanisme_vm": v[3]}
+    cat = {"version": "phase 4.3", "familles": {k: {"libelle": v[0], "couche": v[1], "moteur": v[2], "mecanisme_vm": v[3]}
                                                  for k, v in FAMILIES.items()},
            "mesures": {k: {"libelle": d, "disponibilite": av, "diagnostic": u} for k, (d, av, u) in MEASURES.items()},
            "mesures_exclues": EXCLUDED_MEASURES, "extensions": EXTENSIONS,

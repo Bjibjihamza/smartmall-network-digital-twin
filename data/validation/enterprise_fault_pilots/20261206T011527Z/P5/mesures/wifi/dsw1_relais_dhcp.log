@@ -1,0 +1,24 @@
+Dec  6 01:21:38 dnsmasq[29733]: started, version 2.92 DNS disabled
+Dec  6 01:21:38 dnsmasq[29733]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+Dec  6 01:21:38 dnsmasq-dhcp[29733]: DHCP relay from 10.20.55.2 to 10.20.60.11
+Dec  6 01:21:38 dnsmasq-dhcp[29733]: DHCP relay from 10.20.50.2 to 10.20.60.11
+Dec  6 01:21:45 dnsmasq-dhcp[29733]: DHCP relay at 10.20.50.2 -> 10.20.60.11
+Dec  6 01:21:47 dnsmasq-dhcp[29733]: DHCP relay at 10.20.50.2 -> 10.20.60.11
+Dec  6 01:21:48 dnsmasq-dhcp[29733]: DHCP relay at 10.20.50.2 -> 10.20.60.11
+Dec  6 01:21:49 dnsmasq-dhcp[29733]: DHCP relay at 10.20.55.2 -> 10.20.60.11
+Dec  6 01:21:51 dnsmasq-dhcp[29733]: DHCP relay at 10.20.55.2 -> 10.20.60.11
+Dec  6 01:21:52 dnsmasq-dhcp[29733]: DHCP relay at 10.20.55.2 -> 10.20.60.11
+Dec  6 01:22:05 dnsmasq-dhcp[29733]: DHCP relay at 10.20.50.2 -> 10.20.60.11
+Dec  6 01:22:07 dnsmasq-dhcp[29733]: DHCP relay at 10.20.50.2 -> 10.20.60.11
+Dec  6 01:22:09 dnsmasq-dhcp[29733]: DHCP relay at 10.20.50.2 -> 10.20.60.11
+Dec  6 01:22:11 dnsmasq-dhcp[29733]: DHCP relay at 10.20.50.2 -> 10.20.60.11
+Dec  6 01:22:14 dnsmasq-dhcp[29733]: DHCP relay at 10.20.55.2 -> 10.20.60.11
+Dec  6 01:22:16 dnsmasq-dhcp[29733]: DHCP relay at 10.20.55.2 -> 10.20.60.11
+Dec  6 01:22:18 dnsmasq-dhcp[29733]: DHCP relay at 10.20.55.2 -> 10.20.60.11
+Dec  6 01:22:20 dnsmasq-dhcp[29733]: DHCP relay at 10.20.55.2 -> 10.20.60.11
+Dec  6 01:22:25 dnsmasq-dhcp[29733]: DHCP relay at 10.20.50.2 -> 10.20.60.11
+Dec  6 01:22:27 dnsmasq-dhcp[29733]: DHCP relay at 10.20.50.2 -> 10.20.60.11
+Dec  6 01:22:28 dnsmasq-dhcp[29733]: DHCP relay at 10.20.50.2 -> 10.20.60.11
+Dec  6 01:22:28 dnsmasq-dhcp[29733]: DHCP relay at 10.20.55.2 -> 10.20.60.11
+Dec  6 01:22:28 dnsmasq-dhcp[29733]: DHCP relay at 10.20.55.2 -> 10.20.60.11
+Dec  6 01:22:41 dnsmasq[29733]: exiting on receipt of SIGTERM

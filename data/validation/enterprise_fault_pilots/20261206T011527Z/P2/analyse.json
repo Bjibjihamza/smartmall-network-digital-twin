@@ -1,0 +1,2818 @@
+{
+ "pilote": "P2",
+ "fenetres": {
+  "w01": {
+   "etiquette": "sain",
+   "scenario": null,
+   "flux": {
+    "PAIEMENT:POS-A": "ok",
+    "VIDEO:CAM-ENTREE": "ok",
+    "CONSULTATION:PC-SEC": "ok",
+    "PARKING:PC-SEC": "ok",
+    "WIFI_VISITEURS:AP-GUEST-A:dhcp": "ok",
+    "WIFI_VISITEURS:AP-GUEST-A:web": "ok",
+    "WIFI_PERSONNEL:dhcp-dns": "ok",
+    "WIFI_PERSONNEL:intranet": "ok",
+    "WIFI_PERSONNEL:web": "ok"
+   },
+   "mesures": {
+    "paiement": {
+     "tentatives": 1,
+     "confirmes": 1,
+     "echecs": [],
+     "duree_s": 0.054,
+     "requetes_vues_par_le_service": 1,
+     "nat_pos31": 1
+    },
+    "video": {
+     "images_produites": 33,
+     "images_accusees": 33,
+     "echecs_envoi": 0,
+     "images_enregistrees_nvr": 33,
+     "latence_accuse_s": {
+      "mediane": 0.003,
+      "max": 0.032,
+      "au_dela_0_15_s": 0
+     }
+    },
+    "consultation": {
+     "ok": true,
+     "age_s": 0.352,
+     "echec": null
+    },
+    "parking": {
+     "commande_ok": true,
+     "commande_echec": null,
+     "accuse_s": 0.013,
+     "rapports_periodiques_recus": 8,
+     "plus_long_silence_s": 2.0,
+     "badge_local_accepte": true,
+     "commandes_vues_par_iot_gw": 1
+    },
+    "wifi": {
+     "visiteur_bail": "10.20.50.189",
+     "visiteur_dhcp_s": 3.31,
+     "visiteur_dns_externe": true,
+     "visiteur_web": true,
+     "visiteur_intranet_refuse": true,
+     "personnel_situation": "premier bail",
+     "personnel_adresse": [
+      "10.20.55.27"
+     ],
+     "personnel_renouvellement": null,
+     "personnel_dns_interne": true,
+     "personnel_dns_externe": true,
+     "personnel_intranet": true,
+     "personnel_web": true,
+     "acl": {
+      "GUEST-05-permit-dhcp-srv-infra": 0,
+      "GUEST-10-deny-reseaux-internes": 1,
+      "GUEST-20-permit-exterieur": 7,
+      "STAFF-05-permit-dhcp-srv-infra": 0,
+      "STAFF-10-permit-dns-srv-infra-udp": 2,
+      "STAFF-11-permit-dns-srv-infra-tcp": 0,
+      "STAFF-20-permit-intranet-srv-app": 6,
+      "STAFF-30-deny-autres-internes": 0,
+      "STAFF-40-permit-web-exterieur": 6
+     }
+    },
+    "interfaces": {
+     "swn-p1": {
+      "rx_packets": 9,
+      "rx_bytes": 876,
+      "rx_errors": 0,
+      "tx_packets": 9,
+      "tx_bytes": 855,
+      "tx_errors": 0
+     },
+     "d1-dn1": {
+      "rx_packets": 9,
+      "rx_bytes": 876,
+      "rx_errors": 0,
+      "tx_packets": 9,
+      "tx_bytes": 855,
+      "tx_errors": 0
+     },
+     "swn-up1": {
+      "rx_packets": 9,
+      "rx_bytes": 855,
+      "rx_errors": 0,
+      "tx_packets": 9,
+      "tx_bytes": 876,
+      "tx_errors": 0
+     },
+     "ssec-p1": {
+      "rx_packets": 237,
+      "rx_bytes": 40199,
+      "rx_errors": 0,
+      "tx_packets": 227,
+      "tx_bytes": 28855,
+      "tx_errors": 0
+     },
+     "ssec-p2": {
+      "rx_packets": 13,
+      "rx_bytes": 1099,
+      "rx_errors": 0,
+      "tx_packets": 21,
+      "tx_bytes": 3767,
+      "tx_errors": 0
+     },
+     "d1-dsec": {
+      "rx_packets": 250,
+      "rx_bytes": 41298,
+      "rx_errors": 0,
+      "tx_packets": 248,
+      "tx_bytes": 32622,
+      "tx_errors": 0
+     },
+     "ssec-up1": {
+      "rx_packets": 248,
+      "rx_bytes": 32622,
+      "rx_errors": 0,
+      "tx_packets": 250,
+      "tx_bytes": 41298,
+      "tx_errors": 0
+     },
+     "siot-p1": {
+      "rx_packets": 15,
+      "rx_bytes": 2565,
+      "rx_errors": 0,
+      "tx_packets": 7,
+      "tx_bytes": 550,
+      "tx_errors": 0
+     },
+     "siot-up1": {
+      "rx_packets": 7,
+      "rx_bytes": 550,
+      "rx_errors": 0,
+      "tx_packets": 15,
+      "tx_bytes": 2565,
+      "tx_errors": 0
+     },
+     "d1-diot": {
+      "rx_packets": 15,
+      "rx_bytes": 2565,
+      "rx_errors": 0,
+      "tx_packets": 7,
+      "tx_bytes": 550,
+      "tx_errors": 0
+     },
+     "ssrv-p1": {
+      "rx_packets": 13,
+      "rx_bytes": 2606,
+      "rx_errors": 0,
+      "tx_packets": 13,
+      "tx_bytes": 2533,
+      "tx_errors": 0
+     },
+     "ssrv-p2": {
+      "rx_packets": 8,
+      "rx_bytes": 765,
+      "rx_errors": 0,
+      "tx_packets": 10,
+      "tx_bytes": 685,
+      "tx_errors": 0
+     },
+     "ssrv-p3": {
+      "rx_packets": 233,
+      "rx_bytes": 30057,
+      "rx_errors": 0,
+      "tx_packets": 245,
+      "tx_bytes": 40832,
+      "tx_errors": 0
+     },
+     "d1-dsrv": {
+      "rx_packets": 254,
+      "rx_bytes": 33428,
+      "rx_errors": 0,
+      "tx_packets": 264,
+      "tx_bytes": 43882,
+      "tx_errors": 0
+     },
+     "ssrv-up1": {
+      "rx_packets": 264,
+      "rx_bytes": 43882,
+      "rx_errors": 0,
+      "tx_packets": 254,
+      "tx_bytes": 33428,
+      "tx_errors": 0
+     },
+     "apga-p1": {
+      "rx_packets": 12,
+      "rx_bytes": 1748,
+      "rx_errors": 0,
+      "tx_packets": 16,
+      "tx_bytes": 2151,
+      "tx_errors": 0
+     },
+     "swwf-p1": {
+      "rx_packets": 12,
+      "rx_bytes": 1748,
+      "rx_errors": 0,
+      "tx_packets": 16,
+      "tx_bytes": 2151,
+      "tx_errors": 0
+     },
+     "apga-up": {
+      "rx_packets": 16,
+      "rx_bytes": 2151,
+      "rx_errors": 0,
+      "tx_packets": 12,
+      "tx_bytes": 1748,
+      "tx_errors": 0
+     },
+     "d1-dwifi": {
+      "rx_packets": 12,
+      "rx_bytes": 1748,
+      "rx_errors": 0,
+      "tx_packets": 16,
+      "tx_bytes": 2151,
+      "tx_errors": 0
+     },
+     "swwf-up1": {
+      "rx_packets": 16,
+      "rx_bytes": 2151,
+      "rx_errors": 0,
+      "tx_packets": 12,
+      "tx_bytes": 1748,
+      "tx_errors": 0
+     },
+     "apst-p1": {
+      "rx_packets": 18,
+      "rx_bytes": 2296,
+      "rx_errors": 0,
+      "tx_packets": 22,
+      "tx_bytes": 2868,
+      "tx_errors": 0
+     },
+     "sadm-p1": {
+      "rx_packets": 18,
+      "rx_bytes": 2296,
+      "rx_errors": 0,
+      "tx_packets": 22,
+      "tx_bytes": 2868,
+      "tx_errors": 0
+     },
+     "apst-up": {
+      "rx_packets": 22,
+      "rx_bytes": 2868,
+      "rx_errors": 0,
+      "tx_packets": 18,
+      "tx_bytes": 2296,
+      "tx_errors": 0
+     },
+     "d1-dadm": {
+      "rx_packets": 18,
+      "rx_bytes": 2296,
+      "rx_errors": 0,
+      "tx_packets": 22,
+      "tx_bytes": 2868,
+      "tx_errors": 0
+     },
+     "sadm-up1": {
+      "rx_packets": 22,
+      "rx_bytes": 2868,
+      "rx_errors": 0,
+      "tx_packets": 18,
+      "tx_bytes": 2296,
+      "tx_errors": 0
+     },
+     "d1-svi31b": {
+      "rx_packets": 9,
+      "rx_bytes": 855,
+      "rx_errors": 0,
+      "tx_packets": 9,
+      "tx_bytes": 876,
+      "tx_errors": 0
+     },
+     "d1-svi50b": {
+      "rx_packets": 16,
+      "rx_bytes": 2151,
+      "rx_errors": 0,
+      "tx_packets": 12,
+      "tx_bytes": 1748,
+      "tx_errors": 0
+     },
+     "d1-svi55b": {
+      "rx_packets": 22,
+      "rx_bytes": 2868,
+      "rx_errors": 0,
+      "tx_packets": 18,
+      "tx_bytes": 2296,
+      "tx_errors": 0
+     },
+     "d1-svi60b": {
+      "rx_packets": 19,
+      "rx_bytes": 3050,
+      "rx_errors": 0,
+      "tx_packets": 21,
+      "tx_bytes": 3371,
+      "tx_errors": 0
+     },
+     "d1-svi70b": {
+      "rx_packets": 7,
+      "rx_bytes": 550,
+      "rx_errors": 0,
+      "tx_packets": 15,
+      "tx_bytes": 2565,
+      "tx_errors": 0
+     },
+     "d1-svi80b": {
+      "rx_packets": 8,
+      "rx_bytes": 633,
+      "rx_errors": 0,
+      "tx_packets": 8,
+      "tx_bytes": 1286,
+      "tx_errors": 0
+     },
+     "d1-svi81b": {
+      "rx_packets": 21,
+      "rx_bytes": 3767,
+      "rx_errors": 0,
+      "tx_packets": 13,
+      "tx_bytes": 1099,
+      "tx_errors": 0
+     },
+     "posa-eth0": {
+      "rx_packets": 9,
+      "rx_bytes": 855,
+      "rx_errors": 0,
+      "tx_packets": 9,
+      "tx_bytes": 876,
+      "tx_errors": 0
+     },
+     "cam-eth0": {
+      "rx_packets": 227,
+      "rx_bytes": 28855,
+      "rx_errors": 0,
+      "tx_packets": 237,
+      "tx_bytes": 40199,
+      "tx_errors": 0
+     },
+     "pcsec-eth0": {
+      "rx_packets": 21,
+      "rx_bytes": 3767,
+      "rx_errors": 0,
+      "tx_packets": 13,
+      "tx_bytes": 1099,
+      "tx_errors": 0
+     },
+     "nvr-eth0": {
+      "rx_packets": 245,
+      "rx_bytes": 40832,
+      "rx_errors": 0,
+      "tx_packets": 233,
+      "tx_bytes": 30057,
+      "tx_errors": 0
+     },
+     "iotgw-eth0": {
+      "rx_packets": 7,
+      "rx_bytes": 550,
+      "rx_errors": 0,
+      "tx_packets": 15,
+      "tx_bytes": 2565,
+      "tx_errors": 0
+     },
+     "guest1-eth0": {
+      "rx_packets": 16,
+      "rx_bytes": 2151,
+      "rx_errors": 0,
+      "tx_packets": 12,
+      "tx_bytes": 1748,
+      "tx_errors": 0
+     },
+     "staff1-eth0": {
+      "rx_packets": 22,
+      "rx_bytes": 2868,
+      "rx_errors": 0,
+      "tx_packets": 18,
+      "tx_bytes": 2296,
+      "tx_errors": 0
+     },
+     "infra-eth0": {
+      "rx_packets": 13,
+      "rx_bytes": 2533,
+      "rx_errors": 0,
+      "tx_packets": 13,
+      "tx_bytes": 2606,
+      "tx_errors": 0
+     },
+     "app-eth0": {
+      "rx_packets": 10,
+      "rx_bytes": 685,
+      "rx_errors": 0,
+      "tx_packets": 8,
+      "tx_bytes": 765,
+      "tx_errors": 0
+     },
+     "d1-svi31": {
+      "rx_packets": 9,
+      "rx_bytes": 876,
+      "rx_errors": 0,
+      "tx_packets": 9,
+      "tx_bytes": 855,
+      "tx_errors": 0
+     },
+     "d1-svi50": {
+      "rx_packets": 12,
+      "rx_bytes": 1748,
+      "rx_errors": 0,
+      "tx_packets": 16,
+      "tx_bytes": 2151,
+      "tx_errors": 0
+     },
+     "d1-svi55": {
+      "rx_packets": 18,
+      "rx_bytes": 2296,
+      "rx_errors": 0,
+      "tx_packets": 22,
+      "tx_bytes": 2868,
+      "tx_errors": 0
+     },
+     "d1-svi60": {
+      "rx_packets": 21,
+      "rx_bytes": 3371,
+      "rx_errors": 0,
+      "tx_packets": 19,
+      "tx_bytes": 3050,
+      "tx_errors": 0
+     },
+     "d1-svi70": {
+      "rx_packets": 15,
+      "rx_bytes": 2565,
+      "rx_errors": 0,
+      "tx_packets": 7,
+      "tx_bytes": 550,
+      "tx_errors": 0
+     },
+     "d1-svi80": {
+      "rx_packets": 8,
+      "rx_bytes": 1286,
+      "rx_errors": 0,
+      "tx_packets": 8,
+      "tx_bytes": 633,
+      "tx_errors": 0
+     },
+     "d1-svi81": {
+      "rx_packets": 13,
+      "rx_bytes": 1099,
+      "rx_errors": 0,
+      "tx_packets": 21,
+      "tx_bytes": 3767,
+      "tx_errors": 0
+     },
+     "d1-gi01": {
+      "rx_packets": 22,
+      "rx_bytes": 2397,
+      "rx_errors": 0,
+      "tx_packets": 22,
+      "tx_bytes": 2044,
+      "tx_errors": 0
+     },
+     "re-gi01": {
+      "rx_packets": 22,
+      "rx_bytes": 2044,
+      "rx_errors": 0,
+      "tx_packets": 22,
+      "tx_bytes": 2397,
+      "tx_errors": 0
+     },
+     "re-wan": {
+      "rx_packets": 22,
+      "rx_bytes": 2397,
+      "rx_errors": 0,
+      "tx_packets": 22,
+      "tx_bytes": 2044,
+      "tx_errors": 0
+     },
+     "isp-cust": {
+      "rx_packets": 22,
+      "rx_bytes": 2044,
+      "rx_errors": 0,
+      "tx_packets": 22,
+      "tx_bytes": 2397,
+      "tx_errors": 0
+     },
+     "isp-srv": {
+      "rx_packets": 22,
+      "rx_bytes": 2397,
+      "rx_errors": 0,
+      "tx_packets": 22,
+      "tx_bytes": 2044,
+      "tx_errors": 0
+     },
+     "srv-eth0": {
+      "rx_packets": 22,
+      "rx_bytes": 2044,
+      "rx_errors": 0,
+      "tx_packets": 22,
+      "tx_bytes": 2397,
+      "tx_errors": 0
+     }
+    },
+    "regles": {
+     "nat": {
+      "10.20.31.0/28": 1,
+      "10.20.32.0/28": 0,
+      "10.20.50.0/24": 2,
+      "10.20.55.0/27": 1,
+      "10.20.60.11": 1
+     },
+     "acl": {
+      "GUEST-05-permit-dhcp-srv-infra": 0,
+      "GUEST-10-deny-reseaux-internes": 1,
+      "GUEST-20-permit-exterieur": 7,
+      "STAFF-05-permit-dhcp-srv-infra": 0,
+      "STAFF-10-permit-dns-srv-infra-udp": 2,
+      "STAFF-11-permit-dns-srv-infra-tcp": 0,
+      "STAFF-20-permit-intranet-srv-app": 6,
+      "STAFF-30-deny-autres-internes": 0,
+      "STAFF-40-permit-web-exterieur": 6
+     }
+    },
+    "duree_s": 16.58
+   },
+   "interfaces_muettes": []
+  },
+  "w02": {
+   "etiquette": "panne",
+   "scenario": "F-CUT-ACC-POS-A",
+   "flux": {
+    "PAIEMENT:POS-A": "ko",
+    "VIDEO:CAM-ENTREE": "ok",
+    "CONSULTATION:PC-SEC": "ok",
+    "PARKING:PC-SEC": "ok",
+    "WIFI_VISITEURS:AP-GUEST-A:dhcp": "ok",
+    "WIFI_VISITEURS:AP-GUEST-A:web": "ok",
+    "WIFI_PERSONNEL:dhcp-dns": "ok",
+    "WIFI_PERSONNEL:intranet": "ok",
+    "WIFI_PERSONNEL:web": "ok"
+   },
+   "mesures": {
+    "paiement": {
+     "tentatives": 1,
+     "confirmes": 0,
+     "echecs": [
+      "URLError(OSError(113, 'No route to host'))"
+     ],
+     "duree_s": null,
+     "requetes_vues_par_le_service": 0,
+     "nat_pos31": 0
+    },
+    "video": {
+     "images_produites": 32,
+     "images_accusees": 32,
+     "echecs_envoi": 0,
+     "images_enregistrees_nvr": 32,
+     "latence_accuse_s": {
+      "mediane": 0.002,
+      "max": 0.01,
+      "au_dela_0_15_s": 0
+     }
+    },
+    "consultation": {
+     "ok": true,
+     "age_s": 0.394,
+     "echec": null
+    },
+    "parking": {
+     "commande_ok": true,
+     "commande_echec": null,
+     "accuse_s": 0.003,
+     "rapports_periodiques_recus": 8,
+     "plus_long_silence_s": 2.0,
+     "badge_local_accepte": true,
+     "commandes_vues_par_iot_gw": 1
+    },
+    "wifi": {
+     "visiteur_bail": "10.20.50.190",
+     "visiteur_dhcp_s": 3.12,
+     "visiteur_dns_externe": true,
+     "visiteur_web": true,
+     "visiteur_intranet_refuse": true,
+     "personnel_situation": "garde son bail",
+     "personnel_adresse": [
+      "10.20.55.27"
+     ],
+     "personnel_renouvellement": null,
+     "personnel_dns_interne": true,
+     "personnel_dns_externe": true,
+     "personnel_intranet": true,
+     "personnel_web": true,
+     "acl": {
+      "GUEST-05-permit-dhcp-srv-infra": 0,
+      "GUEST-10-deny-reseaux-internes": 1,
+      "GUEST-20-permit-exterieur": 7,
+      "STAFF-05-permit-dhcp-srv-infra": 0,
+      "STAFF-10-permit-dns-srv-infra-udp": 2,
+      "STAFF-11-permit-dns-srv-infra-tcp": 0,
+      "STAFF-20-permit-intranet-srv-app": 6,
+      "STAFF-30-deny-autres-internes": 0,
+      "STAFF-40-permit-web-exterieur": 6
+     }
+    },
+    "interfaces": {
+     "swn-p1": {
+      "rx_packets": 0,
+      "rx_bytes": 0,
+      "rx_errors": 0,
+      "tx_packets": 0,
+      "tx_bytes": 0,
+      "tx_errors": 0
+     },
+     "d1-dn1": {
+      "rx_packets": 0,
+      "rx_bytes": 0,
+      "rx_errors": 0,
+      "tx_packets": 0,
+      "tx_bytes": 0,
+      "tx_errors": 0
+     },
+     "swn-up1": {
+      "rx_packets": 0,
+      "rx_bytes": 0,
+      "rx_errors": 0,
+      "tx_packets": 0,
+      "tx_bytes": 0,
+      "tx_errors": 0
+     },
+     "ssec-p1": {
+      "rx_packets": 224,
+      "rx_bytes": 38829,
+      "rx_errors": 0,
+      "tx_packets": 224,
+      "tx_bytes": 28288,
+      "tx_errors": 0
+     },
+     "ssec-p2": {
+      "rx_packets": 12,
+      "rx_bytes": 1057,
+      "rx_errors": 0,
+      "tx_packets": 20,
+      "tx_bytes": 3747,
+      "tx_errors": 0
+     },
+     "d1-dsec": {
+      "rx_packets": 236,
+      "rx_bytes": 39886,
+      "rx_errors": 0,
+      "tx_packets": 244,
+      "tx_bytes": 32035,
+      "tx_errors": 0
+     },
+     "ssec-up1": {
+      "rx_packets": 244,
+      "rx_bytes": 32035,
+      "rx_errors": 0,
+      "tx_packets": 236,
+      "tx_bytes": 39886,
+      "tx_errors": 0
+     },
+     "siot-p1": {
+      "rx_packets": 14,
+      "rx_bytes": 2528,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 508,
+      "tx_errors": 0
+     },
+     "siot-up1": {
+      "rx_packets": 6,
+      "rx_bytes": 508,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 2528,
+      "tx_errors": 0
+     },
+     "d1-diot": {
+      "rx_packets": 14,
+      "rx_bytes": 2528,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 508,
+      "tx_errors": 0
+     },
+     "ssrv-p1": {
+      "rx_packets": 8,
+      "rx_bytes": 1446,
+      "rx_errors": 0,
+      "tx_packets": 7,
+      "tx_bytes": 1380,
+      "tx_errors": 0
+     },
+     "ssrv-p2": {
+      "rx_packets": 6,
+      "rx_bytes": 681,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 517,
+      "tx_errors": 0
+     },
+     "ssrv-p3": {
+      "rx_packets": 230,
+      "rx_bytes": 29507,
+      "rx_errors": 0,
+      "tx_packets": 230,
+      "tx_bytes": 39378,
+      "tx_errors": 0
+     },
+     "d1-dsrv": {
+      "rx_packets": 244,
+      "rx_bytes": 31634,
+      "rx_errors": 0,
+      "tx_packets": 243,
+      "tx_bytes": 41275,
+      "tx_errors": 0
+     },
+     "ssrv-up1": {
+      "rx_packets": 243,
+      "rx_bytes": 41275,
+      "rx_errors": 0,
+      "tx_packets": 244,
+      "tx_bytes": 31634,
+      "tx_errors": 0
+     },
+     "apga-p1": {
+      "rx_packets": 13,
+      "rx_bytes": 1790,
+      "rx_errors": 0,
+      "tx_packets": 17,
+      "tx_bytes": 2193,
+      "tx_errors": 0
+     },
+     "swwf-p1": {
+      "rx_packets": 13,
+      "rx_bytes": 1790,
+      "rx_errors": 0,
+      "tx_packets": 17,
+      "tx_bytes": 2193,
+      "tx_errors": 0
+     },
+     "apga-up": {
+      "rx_packets": 17,
+      "rx_bytes": 2193,
+      "rx_errors": 0,
+      "tx_packets": 13,
+      "tx_bytes": 1790,
+      "tx_errors": 0
+     },
+     "d1-dwifi": {
+      "rx_packets": 13,
+      "rx_bytes": 1790,
+      "rx_errors": 0,
+      "tx_packets": 17,
+      "tx_bytes": 2193,
+      "tx_errors": 0
+     },
+     "swwf-up1": {
+      "rx_packets": 17,
+      "rx_bytes": 2193,
+      "rx_errors": 0,
+      "tx_packets": 13,
+      "tx_bytes": 1790,
+      "tx_errors": 0
+     },
+     "apst-p1": {
+      "rx_packets": 14,
+      "rx_bytes": 1227,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1582,
+      "tx_errors": 0
+     },
+     "sadm-p1": {
+      "rx_packets": 14,
+      "rx_bytes": 1227,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1582,
+      "tx_errors": 0
+     },
+     "apst-up": {
+      "rx_packets": 14,
+      "rx_bytes": 1582,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1227,
+      "tx_errors": 0
+     },
+     "d1-dadm": {
+      "rx_packets": 14,
+      "rx_bytes": 1227,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1582,
+      "tx_errors": 0
+     },
+     "sadm-up1": {
+      "rx_packets": 14,
+      "rx_bytes": 1582,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1227,
+      "tx_errors": 0
+     },
+     "d1-svi31b": {
+      "rx_packets": 0,
+      "rx_bytes": 0,
+      "rx_errors": 0,
+      "tx_packets": 0,
+      "tx_bytes": 0,
+      "tx_errors": 0
+     },
+     "d1-svi50b": {
+      "rx_packets": 17,
+      "rx_bytes": 2193,
+      "rx_errors": 0,
+      "tx_packets": 13,
+      "tx_bytes": 1790,
+      "tx_errors": 0
+     },
+     "d1-svi55b": {
+      "rx_packets": 14,
+      "rx_bytes": 1582,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1227,
+      "tx_errors": 0
+     },
+     "d1-svi60b": {
+      "rx_packets": 13,
+      "rx_bytes": 1897,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 2127,
+      "tx_errors": 0
+     },
+     "d1-svi70b": {
+      "rx_packets": 6,
+      "rx_bytes": 508,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 2528,
+      "tx_errors": 0
+     },
+     "d1-svi80b": {
+      "rx_packets": 6,
+      "rx_bytes": 549,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 1219,
+      "tx_errors": 0
+     },
+     "d1-svi81b": {
+      "rx_packets": 20,
+      "rx_bytes": 3747,
+      "rx_errors": 0,
+      "tx_packets": 12,
+      "tx_bytes": 1057,
+      "tx_errors": 0
+     },
+     "posa-eth0": {
+      "rx_packets": 0,
+      "rx_bytes": 0,
+      "rx_errors": 0,
+      "tx_packets": 0,
+      "tx_bytes": 0,
+      "tx_errors": 0
+     },
+     "cam-eth0": {
+      "rx_packets": 224,
+      "rx_bytes": 28288,
+      "rx_errors": 0,
+      "tx_packets": 224,
+      "tx_bytes": 38829,
+      "tx_errors": 0
+     },
+     "pcsec-eth0": {
+      "rx_packets": 20,
+      "rx_bytes": 3747,
+      "rx_errors": 0,
+      "tx_packets": 12,
+      "tx_bytes": 1057,
+      "tx_errors": 0
+     },
+     "nvr-eth0": {
+      "rx_packets": 230,
+      "rx_bytes": 39378,
+      "rx_errors": 0,
+      "tx_packets": 230,
+      "tx_bytes": 29507,
+      "tx_errors": 0
+     },
+     "iotgw-eth0": {
+      "rx_packets": 6,
+      "rx_bytes": 508,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 2528,
+      "tx_errors": 0
+     },
+     "guest1-eth0": {
+      "rx_packets": 17,
+      "rx_bytes": 2193,
+      "rx_errors": 0,
+      "tx_packets": 13,
+      "tx_bytes": 1790,
+      "tx_errors": 0
+     },
+     "staff1-eth0": {
+      "rx_packets": 14,
+      "rx_bytes": 1582,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1227,
+      "tx_errors": 0
+     },
+     "infra-eth0": {
+      "rx_packets": 7,
+      "rx_bytes": 1380,
+      "rx_errors": 0,
+      "tx_packets": 8,
+      "tx_bytes": 1446,
+      "tx_errors": 0
+     },
+     "app-eth0": {
+      "rx_packets": 6,
+      "rx_bytes": 517,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 681,
+      "tx_errors": 0
+     },
+     "d1-svi31": {
+      "rx_packets": 0,
+      "rx_bytes": 0,
+      "rx_errors": 0,
+      "tx_packets": 0,
+      "tx_bytes": 0,
+      "tx_errors": 0
+     },
+     "d1-svi50": {
+      "rx_packets": 13,
+      "rx_bytes": 1790,
+      "rx_errors": 0,
+      "tx_packets": 17,
+      "tx_bytes": 2193,
+      "tx_errors": 0
+     },
+     "d1-svi55": {
+      "rx_packets": 14,
+      "rx_bytes": 1227,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1582,
+      "tx_errors": 0
+     },
+     "d1-svi60": {
+      "rx_packets": 14,
+      "rx_bytes": 2127,
+      "rx_errors": 0,
+      "tx_packets": 13,
+      "tx_bytes": 1897,
+      "tx_errors": 0
+     },
+     "d1-svi70": {
+      "rx_packets": 14,
+      "rx_bytes": 2528,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 508,
+      "tx_errors": 0
+     },
+     "d1-svi80": {
+      "rx_packets": 6,
+      "rx_bytes": 1219,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 549,
+      "tx_errors": 0
+     },
+     "d1-svi81": {
+      "rx_packets": 12,
+      "rx_bytes": 1057,
+      "rx_errors": 0,
+      "tx_packets": 20,
+      "tx_bytes": 3747,
+      "tx_errors": 0
+     },
+     "d1-gi01": {
+      "rx_packets": 14,
+      "rx_bytes": 1584,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1210,
+      "tx_errors": 0
+     },
+     "re-gi01": {
+      "rx_packets": 14,
+      "rx_bytes": 1210,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1584,
+      "tx_errors": 0
+     },
+     "re-wan": {
+      "rx_packets": 14,
+      "rx_bytes": 1584,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1210,
+      "tx_errors": 0
+     },
+     "isp-cust": {
+      "rx_packets": 14,
+      "rx_bytes": 1210,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1584,
+      "tx_errors": 0
+     },
+     "isp-srv": {
+      "rx_packets": 14,
+      "rx_bytes": 1584,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1210,
+      "tx_errors": 0
+     },
+     "srv-eth0": {
+      "rx_packets": 14,
+      "rx_bytes": 1210,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1584,
+      "tx_errors": 0
+     }
+    },
+    "regles": {
+     "nat": {
+      "10.20.31.0/28": 0,
+      "10.20.32.0/28": 0,
+      "10.20.50.0/24": 2,
+      "10.20.55.0/27": 1,
+      "10.20.60.11": 1
+     },
+     "acl": {
+      "GUEST-05-permit-dhcp-srv-infra": 0,
+      "GUEST-10-deny-reseaux-internes": 1,
+      "GUEST-20-permit-exterieur": 7,
+      "STAFF-05-permit-dhcp-srv-infra": 0,
+      "STAFF-10-permit-dns-srv-infra-udp": 2,
+      "STAFF-11-permit-dns-srv-infra-tcp": 0,
+      "STAFF-20-permit-intranet-srv-app": 6,
+      "STAFF-30-deny-autres-internes": 0,
+      "STAFF-40-permit-web-exterieur": 6
+     }
+    },
+    "duree_s": 16.18
+   },
+   "interfaces_muettes": [
+    "d1-dn1",
+    "d1-svi31",
+    "d1-svi31b",
+    "posa-eth0",
+    "swn-p1",
+    "swn-up1"
+   ]
+  },
+  "w03": {
+   "etiquette": "retabli",
+   "scenario": "F-CUT-ACC-POS-A",
+   "flux": {
+    "PAIEMENT:POS-A": "ok",
+    "VIDEO:CAM-ENTREE": "ok",
+    "CONSULTATION:PC-SEC": "ok",
+    "PARKING:PC-SEC": "ok",
+    "WIFI_VISITEURS:AP-GUEST-A:dhcp": "ok",
+    "WIFI_VISITEURS:AP-GUEST-A:web": "ok",
+    "WIFI_PERSONNEL:dhcp-dns": "ok",
+    "WIFI_PERSONNEL:intranet": "ok",
+    "WIFI_PERSONNEL:web": "ok"
+   },
+   "mesures": {
+    "paiement": {
+     "tentatives": 1,
+     "confirmes": 1,
+     "echecs": [],
+     "duree_s": 0.021,
+     "requetes_vues_par_le_service": 1,
+     "nat_pos31": 1
+    },
+    "video": {
+     "images_produites": 32,
+     "images_accusees": 32,
+     "echecs_envoi": 0,
+     "images_enregistrees_nvr": 32,
+     "latence_accuse_s": {
+      "mediane": 0.002,
+      "max": 0.004,
+      "au_dela_0_15_s": 0
+     }
+    },
+    "consultation": {
+     "ok": true,
+     "age_s": 0.416,
+     "echec": null
+    },
+    "parking": {
+     "commande_ok": true,
+     "commande_echec": null,
+     "accuse_s": 0.004,
+     "rapports_periodiques_recus": 8,
+     "plus_long_silence_s": 2.0,
+     "badge_local_accepte": true,
+     "commandes_vues_par_iot_gw": 1
+    },
+    "wifi": {
+     "visiteur_bail": "10.20.50.124",
+     "visiteur_dhcp_s": 3.15,
+     "visiteur_dns_externe": true,
+     "visiteur_web": true,
+     "visiteur_intranet_refuse": true,
+     "personnel_situation": "garde son bail",
+     "personnel_adresse": [
+      "10.20.55.27"
+     ],
+     "personnel_renouvellement": null,
+     "personnel_dns_interne": true,
+     "personnel_dns_externe": true,
+     "personnel_intranet": true,
+     "personnel_web": true,
+     "acl": {
+      "GUEST-05-permit-dhcp-srv-infra": 0,
+      "GUEST-10-deny-reseaux-internes": 1,
+      "GUEST-20-permit-exterieur": 7,
+      "STAFF-05-permit-dhcp-srv-infra": 0,
+      "STAFF-10-permit-dns-srv-infra-udp": 2,
+      "STAFF-11-permit-dns-srv-infra-tcp": 0,
+      "STAFF-20-permit-intranet-srv-app": 6,
+      "STAFF-30-deny-autres-internes": 0,
+      "STAFF-40-permit-web-exterieur": 6
+     }
+    },
+    "interfaces": {
+     "swn-p1": {
+      "rx_packets": 8,
+      "rx_bytes": 834,
+      "rx_errors": 0,
+      "tx_packets": 8,
+      "tx_bytes": 813,
+      "tx_errors": 0
+     },
+     "d1-dn1": {
+      "rx_packets": 8,
+      "rx_bytes": 834,
+      "rx_errors": 0,
+      "tx_packets": 8,
+      "tx_bytes": 813,
+      "tx_errors": 0
+     },
+     "swn-up1": {
+      "rx_packets": 8,
+      "rx_bytes": 813,
+      "rx_errors": 0,
+      "tx_packets": 8,
+      "tx_bytes": 834,
+      "tx_errors": 0
+     },
+     "ssec-p1": {
+      "rx_packets": 225,
+      "rx_bytes": 38923,
+      "rx_errors": 0,
+      "tx_packets": 223,
+      "tx_bytes": 28231,
+      "tx_errors": 0
+     },
+     "ssec-p2": {
+      "rx_packets": 12,
+      "rx_bytes": 1057,
+      "rx_errors": 0,
+      "tx_packets": 20,
+      "tx_bytes": 3745,
+      "tx_errors": 0
+     },
+     "d1-dsec": {
+      "rx_packets": 237,
+      "rx_bytes": 39980,
+      "rx_errors": 0,
+      "tx_packets": 243,
+      "tx_bytes": 31976,
+      "tx_errors": 0
+     },
+     "ssec-up1": {
+      "rx_packets": 243,
+      "rx_bytes": 31976,
+      "rx_errors": 0,
+      "tx_packets": 237,
+      "tx_bytes": 39980,
+      "tx_errors": 0
+     },
+     "siot-p1": {
+      "rx_packets": 14,
+      "rx_bytes": 2528,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 508,
+      "tx_errors": 0
+     },
+     "siot-up1": {
+      "rx_packets": 6,
+      "rx_bytes": 508,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 2528,
+      "tx_errors": 0
+     },
+     "d1-diot": {
+      "rx_packets": 14,
+      "rx_bytes": 2528,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 508,
+      "tx_errors": 0
+     },
+     "ssrv-p1": {
+      "rx_packets": 7,
+      "rx_bytes": 1404,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 1338,
+      "tx_errors": 0
+     },
+     "ssrv-p2": {
+      "rx_packets": 7,
+      "rx_bytes": 723,
+      "rx_errors": 0,
+      "tx_packets": 7,
+      "tx_bytes": 559,
+      "tx_errors": 0
+     },
+     "ssrv-p3": {
+      "rx_packets": 229,
+      "rx_bytes": 29448,
+      "rx_errors": 0,
+      "tx_packets": 231,
+      "tx_bytes": 39472,
+      "tx_errors": 0
+     },
+     "d1-dsrv": {
+      "rx_packets": 243,
+      "rx_bytes": 31575,
+      "rx_errors": 0,
+      "tx_packets": 244,
+      "tx_bytes": 41369,
+      "tx_errors": 0
+     },
+     "ssrv-up1": {
+      "rx_packets": 244,
+      "rx_bytes": 41369,
+      "rx_errors": 0,
+      "tx_packets": 243,
+      "tx_bytes": 31575,
+      "tx_errors": 0
+     },
+     "apga-p1": {
+      "rx_packets": 12,
+      "rx_bytes": 1748,
+      "rx_errors": 0,
+      "tx_packets": 16,
+      "tx_bytes": 2151,
+      "tx_errors": 0
+     },
+     "swwf-p1": {
+      "rx_packets": 12,
+      "rx_bytes": 1748,
+      "rx_errors": 0,
+      "tx_packets": 16,
+      "tx_bytes": 2151,
+      "tx_errors": 0
+     },
+     "apga-up": {
+      "rx_packets": 16,
+      "rx_bytes": 2151,
+      "rx_errors": 0,
+      "tx_packets": 12,
+      "tx_bytes": 1748,
+      "tx_errors": 0
+     },
+     "d1-dwifi": {
+      "rx_packets": 12,
+      "rx_bytes": 1748,
+      "rx_errors": 0,
+      "tx_packets": 16,
+      "tx_bytes": 2151,
+      "tx_errors": 0
+     },
+     "swwf-up1": {
+      "rx_packets": 16,
+      "rx_bytes": 2151,
+      "rx_errors": 0,
+      "tx_packets": 12,
+      "tx_bytes": 1748,
+      "tx_errors": 0
+     },
+     "apst-p1": {
+      "rx_packets": 14,
+      "rx_bytes": 1227,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1582,
+      "tx_errors": 0
+     },
+     "sadm-p1": {
+      "rx_packets": 14,
+      "rx_bytes": 1227,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1582,
+      "tx_errors": 0
+     },
+     "apst-up": {
+      "rx_packets": 14,
+      "rx_bytes": 1582,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1227,
+      "tx_errors": 0
+     },
+     "d1-dadm": {
+      "rx_packets": 14,
+      "rx_bytes": 1227,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1582,
+      "tx_errors": 0
+     },
+     "sadm-up1": {
+      "rx_packets": 14,
+      "rx_bytes": 1582,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1227,
+      "tx_errors": 0
+     },
+     "d1-svi31b": {
+      "rx_packets": 8,
+      "rx_bytes": 813,
+      "rx_errors": 0,
+      "tx_packets": 8,
+      "tx_bytes": 834,
+      "tx_errors": 0
+     },
+     "d1-svi50b": {
+      "rx_packets": 16,
+      "rx_bytes": 2151,
+      "rx_errors": 0,
+      "tx_packets": 12,
+      "tx_bytes": 1748,
+      "tx_errors": 0
+     },
+     "d1-svi55b": {
+      "rx_packets": 14,
+      "rx_bytes": 1582,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1227,
+      "tx_errors": 0
+     },
+     "d1-svi60b": {
+      "rx_packets": 13,
+      "rx_bytes": 1897,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 2127,
+      "tx_errors": 0
+     },
+     "d1-svi70b": {
+      "rx_packets": 6,
+      "rx_bytes": 508,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 2528,
+      "tx_errors": 0
+     },
+     "d1-svi80b": {
+      "rx_packets": 6,
+      "rx_bytes": 549,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 1217,
+      "tx_errors": 0
+     },
+     "d1-svi81b": {
+      "rx_packets": 20,
+      "rx_bytes": 3745,
+      "rx_errors": 0,
+      "tx_packets": 12,
+      "tx_bytes": 1057,
+      "tx_errors": 0
+     },
+     "posa-eth0": {
+      "rx_packets": 8,
+      "rx_bytes": 813,
+      "rx_errors": 0,
+      "tx_packets": 8,
+      "tx_bytes": 834,
+      "tx_errors": 0
+     },
+     "cam-eth0": {
+      "rx_packets": 223,
+      "rx_bytes": 28231,
+      "rx_errors": 0,
+      "tx_packets": 225,
+      "tx_bytes": 38923,
+      "tx_errors": 0
+     },
+     "pcsec-eth0": {
+      "rx_packets": 20,
+      "rx_bytes": 3745,
+      "rx_errors": 0,
+      "tx_packets": 12,
+      "tx_bytes": 1057,
+      "tx_errors": 0
+     },
+     "nvr-eth0": {
+      "rx_packets": 231,
+      "rx_bytes": 39472,
+      "rx_errors": 0,
+      "tx_packets": 229,
+      "tx_bytes": 29448,
+      "tx_errors": 0
+     },
+     "iotgw-eth0": {
+      "rx_packets": 6,
+      "rx_bytes": 508,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 2528,
+      "tx_errors": 0
+     },
+     "guest1-eth0": {
+      "rx_packets": 16,
+      "rx_bytes": 2151,
+      "rx_errors": 0,
+      "tx_packets": 12,
+      "tx_bytes": 1748,
+      "tx_errors": 0
+     },
+     "staff1-eth0": {
+      "rx_packets": 14,
+      "rx_bytes": 1582,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1227,
+      "tx_errors": 0
+     },
+     "infra-eth0": {
+      "rx_packets": 6,
+      "rx_bytes": 1338,
+      "rx_errors": 0,
+      "tx_packets": 7,
+      "tx_bytes": 1404,
+      "tx_errors": 0
+     },
+     "app-eth0": {
+      "rx_packets": 7,
+      "rx_bytes": 559,
+      "rx_errors": 0,
+      "tx_packets": 7,
+      "tx_bytes": 723,
+      "tx_errors": 0
+     },
+     "d1-svi31": {
+      "rx_packets": 8,
+      "rx_bytes": 834,
+      "rx_errors": 0,
+      "tx_packets": 8,
+      "tx_bytes": 813,
+      "tx_errors": 0
+     },
+     "d1-svi50": {
+      "rx_packets": 12,
+      "rx_bytes": 1748,
+      "rx_errors": 0,
+      "tx_packets": 16,
+      "tx_bytes": 2151,
+      "tx_errors": 0
+     },
+     "d1-svi55": {
+      "rx_packets": 14,
+      "rx_bytes": 1227,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1582,
+      "tx_errors": 0
+     },
+     "d1-svi60": {
+      "rx_packets": 14,
+      "rx_bytes": 2127,
+      "rx_errors": 0,
+      "tx_packets": 13,
+      "tx_bytes": 1897,
+      "tx_errors": 0
+     },
+     "d1-svi70": {
+      "rx_packets": 14,
+      "rx_bytes": 2528,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 508,
+      "tx_errors": 0
+     },
+     "d1-svi80": {
+      "rx_packets": 6,
+      "rx_bytes": 1217,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 549,
+      "tx_errors": 0
+     },
+     "d1-svi81": {
+      "rx_packets": 12,
+      "rx_bytes": 1057,
+      "rx_errors": 0,
+      "tx_packets": 20,
+      "tx_bytes": 3745,
+      "tx_errors": 0
+     },
+     "d1-gi01": {
+      "rx_packets": 21,
+      "rx_bytes": 2355,
+      "rx_errors": 0,
+      "tx_packets": 21,
+      "tx_bytes": 2002,
+      "tx_errors": 0
+     },
+     "re-gi01": {
+      "rx_packets": 21,
+      "rx_bytes": 2002,
+      "rx_errors": 0,
+      "tx_packets": 21,
+      "tx_bytes": 2355,
+      "tx_errors": 0
+     },
+     "re-wan": {
+      "rx_packets": 21,
+      "rx_bytes": 2355,
+      "rx_errors": 0,
+      "tx_packets": 21,
+      "tx_bytes": 2002,
+      "tx_errors": 0
+     },
+     "isp-cust": {
+      "rx_packets": 21,
+      "rx_bytes": 2002,
+      "rx_errors": 0,
+      "tx_packets": 21,
+      "tx_bytes": 2355,
+      "tx_errors": 0
+     },
+     "isp-srv": {
+      "rx_packets": 21,
+      "rx_bytes": 2355,
+      "rx_errors": 0,
+      "tx_packets": 21,
+      "tx_bytes": 2002,
+      "tx_errors": 0
+     },
+     "srv-eth0": {
+      "rx_packets": 21,
+      "rx_bytes": 2002,
+      "rx_errors": 0,
+      "tx_packets": 21,
+      "tx_bytes": 2355,
+      "tx_errors": 0
+     }
+    },
+    "regles": {
+     "nat": {
+      "10.20.31.0/28": 1,
+      "10.20.32.0/28": 0,
+      "10.20.50.0/24": 2,
+      "10.20.55.0/27": 1,
+      "10.20.60.11": 1
+     },
+     "acl": {
+      "GUEST-05-permit-dhcp-srv-infra": 0,
+      "GUEST-10-deny-reseaux-internes": 1,
+      "GUEST-20-permit-exterieur": 7,
+      "STAFF-05-permit-dhcp-srv-infra": 0,
+      "STAFF-10-permit-dns-srv-infra-udp": 2,
+      "STAFF-11-permit-dns-srv-infra-tcp": 0,
+      "STAFF-20-permit-intranet-srv-app": 6,
+      "STAFF-30-deny-autres-internes": 0,
+      "STAFF-40-permit-web-exterieur": 6
+     }
+    },
+    "duree_s": 16.26
+   },
+   "interfaces_muettes": []
+  },
+  "w04": {
+   "etiquette": "panne",
+   "scenario": "F-OFF-POS-A",
+   "flux": {
+    "PAIEMENT:POS-A": "ko",
+    "VIDEO:CAM-ENTREE": "ok",
+    "CONSULTATION:PC-SEC": "ok",
+    "PARKING:PC-SEC": "ok",
+    "WIFI_VISITEURS:AP-GUEST-A:dhcp": "ok",
+    "WIFI_VISITEURS:AP-GUEST-A:web": "ok",
+    "WIFI_PERSONNEL:dhcp-dns": "ok",
+    "WIFI_PERSONNEL:intranet": "ok",
+    "WIFI_PERSONNEL:web": "ok"
+   },
+   "mesures": {
+    "paiement": {
+     "tentatives": 0,
+     "confirmes": 0,
+     "echecs": [],
+     "duree_s": null,
+     "requetes_vues_par_le_service": 0,
+     "nat_pos31": null
+    },
+    "video": {
+     "images_produites": 33,
+     "images_accusees": 33,
+     "echecs_envoi": 0,
+     "images_enregistrees_nvr": 33,
+     "latence_accuse_s": {
+      "mediane": 0.002,
+      "max": 0.027,
+      "au_dela_0_15_s": 0
+     }
+    },
+    "consultation": {
+     "ok": true,
+     "age_s": 0.125,
+     "echec": null
+    },
+    "parking": {
+     "commande_ok": true,
+     "commande_echec": null,
+     "accuse_s": 0.006,
+     "rapports_periodiques_recus": 9,
+     "plus_long_silence_s": 2.0,
+     "badge_local_accepte": true,
+     "commandes_vues_par_iot_gw": 1
+    },
+    "wifi": {
+     "visiteur_bail": "10.20.50.122",
+     "visiteur_dhcp_s": 3.15,
+     "visiteur_dns_externe": true,
+     "visiteur_web": true,
+     "visiteur_intranet_refuse": true,
+     "personnel_situation": "garde son bail",
+     "personnel_adresse": [
+      "10.20.55.27"
+     ],
+     "personnel_renouvellement": null,
+     "personnel_dns_interne": true,
+     "personnel_dns_externe": true,
+     "personnel_intranet": true,
+     "personnel_web": true,
+     "acl": {
+      "GUEST-05-permit-dhcp-srv-infra": 0,
+      "GUEST-10-deny-reseaux-internes": 1,
+      "GUEST-20-permit-exterieur": 7,
+      "STAFF-05-permit-dhcp-srv-infra": 0,
+      "STAFF-10-permit-dns-srv-infra-udp": 2,
+      "STAFF-11-permit-dns-srv-infra-tcp": 0,
+      "STAFF-20-permit-intranet-srv-app": 6,
+      "STAFF-30-deny-autres-internes": 0,
+      "STAFF-40-permit-web-exterieur": 6
+     }
+    },
+    "interfaces": {
+     "swn-p1": {
+      "rx_packets": 0,
+      "rx_bytes": 0,
+      "rx_errors": 0,
+      "tx_packets": 0,
+      "tx_bytes": 0,
+      "tx_errors": 0
+     },
+     "d1-dn1": {
+      "rx_packets": 0,
+      "rx_bytes": 0,
+      "rx_errors": 0,
+      "tx_packets": 0,
+      "tx_bytes": 0,
+      "tx_errors": 0
+     },
+     "swn-up1": {
+      "rx_packets": 0,
+      "rx_bytes": 0,
+      "rx_errors": 0,
+      "tx_packets": 0,
+      "tx_bytes": 0,
+      "tx_errors": 0
+     },
+     "ssec-p1": {
+      "rx_packets": 225,
+      "rx_bytes": 39119,
+      "rx_errors": 0,
+      "tx_packets": 223,
+      "tx_bytes": 28254,
+      "tx_errors": 0
+     },
+     "ssec-p2": {
+      "rx_packets": 12,
+      "rx_bytes": 1057,
+      "rx_errors": 0,
+      "tx_packets": 21,
+      "tx_bytes": 3979,
+      "tx_errors": 0
+     },
+     "d1-dsec": {
+      "rx_packets": 237,
+      "rx_bytes": 40176,
+      "rx_errors": 0,
+      "tx_packets": 244,
+      "tx_bytes": 32233,
+      "tx_errors": 0
+     },
+     "ssec-up1": {
+      "rx_packets": 244,
+      "rx_bytes": 32233,
+      "rx_errors": 0,
+      "tx_packets": 237,
+      "tx_bytes": 40176,
+      "tx_errors": 0
+     },
+     "siot-p1": {
+      "rx_packets": 15,
+      "rx_bytes": 2753,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 508,
+      "tx_errors": 0
+     },
+     "siot-up1": {
+      "rx_packets": 6,
+      "rx_bytes": 508,
+      "rx_errors": 0,
+      "tx_packets": 15,
+      "tx_bytes": 2753,
+      "tx_errors": 0
+     },
+     "d1-diot": {
+      "rx_packets": 15,
+      "rx_bytes": 2753,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 508,
+      "tx_errors": 0
+     },
+     "ssrv-p1": {
+      "rx_packets": 9,
+      "rx_bytes": 1488,
+      "rx_errors": 0,
+      "tx_packets": 8,
+      "tx_bytes": 1422,
+      "tx_errors": 0
+     },
+     "ssrv-p2": {
+      "rx_packets": 6,
+      "rx_bytes": 681,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 517,
+      "tx_errors": 0
+     },
+     "ssrv-p3": {
+      "rx_packets": 229,
+      "rx_bytes": 29480,
+      "rx_errors": 0,
+      "tx_packets": 231,
+      "tx_bytes": 39668,
+      "tx_errors": 0
+     },
+     "d1-dsrv": {
+      "rx_packets": 244,
+      "rx_bytes": 31649,
+      "rx_errors": 0,
+      "tx_packets": 245,
+      "tx_bytes": 41607,
+      "tx_errors": 0
+     },
+     "ssrv-up1": {
+      "rx_packets": 245,
+      "rx_bytes": 41607,
+      "rx_errors": 0,
+      "tx_packets": 244,
+      "tx_bytes": 31649,
+      "tx_errors": 0
+     },
+     "apga-p1": {
+      "rx_packets": 13,
+      "rx_bytes": 1790,
+      "rx_errors": 0,
+      "tx_packets": 17,
+      "tx_bytes": 2193,
+      "tx_errors": 0
+     },
+     "swwf-p1": {
+      "rx_packets": 13,
+      "rx_bytes": 1790,
+      "rx_errors": 0,
+      "tx_packets": 17,
+      "tx_bytes": 2193,
+      "tx_errors": 0
+     },
+     "apga-up": {
+      "rx_packets": 17,
+      "rx_bytes": 2193,
+      "rx_errors": 0,
+      "tx_packets": 13,
+      "tx_bytes": 1790,
+      "tx_errors": 0
+     },
+     "d1-dwifi": {
+      "rx_packets": 13,
+      "rx_bytes": 1790,
+      "rx_errors": 0,
+      "tx_packets": 17,
+      "tx_bytes": 2193,
+      "tx_errors": 0
+     },
+     "swwf-up1": {
+      "rx_packets": 17,
+      "rx_bytes": 2193,
+      "rx_errors": 0,
+      "tx_packets": 13,
+      "tx_bytes": 1790,
+      "tx_errors": 0
+     },
+     "apst-p1": {
+      "rx_packets": 14,
+      "rx_bytes": 1227,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1582,
+      "tx_errors": 0
+     },
+     "sadm-p1": {
+      "rx_packets": 14,
+      "rx_bytes": 1227,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1582,
+      "tx_errors": 0
+     },
+     "apst-up": {
+      "rx_packets": 14,
+      "rx_bytes": 1582,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1227,
+      "tx_errors": 0
+     },
+     "d1-dadm": {
+      "rx_packets": 14,
+      "rx_bytes": 1227,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1582,
+      "tx_errors": 0
+     },
+     "sadm-up1": {
+      "rx_packets": 14,
+      "rx_bytes": 1582,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1227,
+      "tx_errors": 0
+     },
+     "d1-svi31b": {
+      "rx_packets": 0,
+      "rx_bytes": 0,
+      "rx_errors": 0,
+      "tx_packets": 0,
+      "tx_bytes": 0,
+      "tx_errors": 0
+     },
+     "d1-svi50b": {
+      "rx_packets": 17,
+      "rx_bytes": 2193,
+      "rx_errors": 0,
+      "tx_packets": 13,
+      "tx_bytes": 1790,
+      "tx_errors": 0
+     },
+     "d1-svi55b": {
+      "rx_packets": 14,
+      "rx_bytes": 1582,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1227,
+      "tx_errors": 0
+     },
+     "d1-svi60b": {
+      "rx_packets": 14,
+      "rx_bytes": 1939,
+      "rx_errors": 0,
+      "tx_packets": 15,
+      "tx_bytes": 2169,
+      "tx_errors": 0
+     },
+     "d1-svi70b": {
+      "rx_packets": 6,
+      "rx_bytes": 508,
+      "rx_errors": 0,
+      "tx_packets": 15,
+      "tx_bytes": 2753,
+      "tx_errors": 0
+     },
+     "d1-svi80b": {
+      "rx_packets": 6,
+      "rx_bytes": 549,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 1226,
+      "tx_errors": 0
+     },
+     "d1-svi81b": {
+      "rx_packets": 21,
+      "rx_bytes": 3979,
+      "rx_errors": 0,
+      "tx_packets": 12,
+      "tx_bytes": 1057,
+      "tx_errors": 0
+     },
+     "posa-eth0": {
+      "rx_packets": 0,
+      "rx_bytes": 0,
+      "rx_errors": 0,
+      "tx_packets": 0,
+      "tx_bytes": 0,
+      "tx_errors": 0
+     },
+     "cam-eth0": {
+      "rx_packets": 223,
+      "rx_bytes": 28254,
+      "rx_errors": 0,
+      "tx_packets": 225,
+      "tx_bytes": 39119,
+      "tx_errors": 0
+     },
+     "pcsec-eth0": {
+      "rx_packets": 21,
+      "rx_bytes": 3979,
+      "rx_errors": 0,
+      "tx_packets": 12,
+      "tx_bytes": 1057,
+      "tx_errors": 0
+     },
+     "nvr-eth0": {
+      "rx_packets": 231,
+      "rx_bytes": 39668,
+      "rx_errors": 0,
+      "tx_packets": 229,
+      "tx_bytes": 29480,
+      "tx_errors": 0
+     },
+     "iotgw-eth0": {
+      "rx_packets": 6,
+      "rx_bytes": 508,
+      "rx_errors": 0,
+      "tx_packets": 15,
+      "tx_bytes": 2753,
+      "tx_errors": 0
+     },
+     "guest1-eth0": {
+      "rx_packets": 17,
+      "rx_bytes": 2193,
+      "rx_errors": 0,
+      "tx_packets": 13,
+      "tx_bytes": 1790,
+      "tx_errors": 0
+     },
+     "staff1-eth0": {
+      "rx_packets": 14,
+      "rx_bytes": 1582,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1227,
+      "tx_errors": 0
+     },
+     "infra-eth0": {
+      "rx_packets": 8,
+      "rx_bytes": 1422,
+      "rx_errors": 0,
+      "tx_packets": 9,
+      "tx_bytes": 1488,
+      "tx_errors": 0
+     },
+     "app-eth0": {
+      "rx_packets": 6,
+      "rx_bytes": 517,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 681,
+      "tx_errors": 0
+     },
+     "d1-svi31": {
+      "rx_packets": 0,
+      "rx_bytes": 0,
+      "rx_errors": 0,
+      "tx_packets": 0,
+      "tx_bytes": 0,
+      "tx_errors": 0
+     },
+     "d1-svi50": {
+      "rx_packets": 13,
+      "rx_bytes": 1790,
+      "rx_errors": 0,
+      "tx_packets": 17,
+      "tx_bytes": 2193,
+      "tx_errors": 0
+     },
+     "d1-svi55": {
+      "rx_packets": 14,
+      "rx_bytes": 1227,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1582,
+      "tx_errors": 0
+     },
+     "d1-svi60": {
+      "rx_packets": 15,
+      "rx_bytes": 2169,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1939,
+      "tx_errors": 0
+     },
+     "d1-svi70": {
+      "rx_packets": 15,
+      "rx_bytes": 2753,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 508,
+      "tx_errors": 0
+     },
+     "d1-svi80": {
+      "rx_packets": 6,
+      "rx_bytes": 1226,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 549,
+      "tx_errors": 0
+     },
+     "d1-svi81": {
+      "rx_packets": 12,
+      "rx_bytes": 1057,
+      "rx_errors": 0,
+      "tx_packets": 21,
+      "tx_bytes": 3979,
+      "tx_errors": 0
+     },
+     "d1-gi01": {
+      "rx_packets": 14,
+      "rx_bytes": 1584,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1210,
+      "tx_errors": 0
+     },
+     "re-gi01": {
+      "rx_packets": 14,
+      "rx_bytes": 1210,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1584,
+      "tx_errors": 0
+     },
+     "re-wan": {
+      "rx_packets": 14,
+      "rx_bytes": 1584,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1210,
+      "tx_errors": 0
+     },
+     "isp-cust": {
+      "rx_packets": 14,
+      "rx_bytes": 1210,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1584,
+      "tx_errors": 0
+     },
+     "isp-srv": {
+      "rx_packets": 14,
+      "rx_bytes": 1584,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1210,
+      "tx_errors": 0
+     },
+     "srv-eth0": {
+      "rx_packets": 14,
+      "rx_bytes": 1210,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1584,
+      "tx_errors": 0
+     }
+    },
+    "regles": {
+     "nat": {
+      "10.20.31.0/28": 0,
+      "10.20.32.0/28": 0,
+      "10.20.50.0/24": 2,
+      "10.20.55.0/27": 1,
+      "10.20.60.11": 1
+     },
+     "acl": {
+      "GUEST-05-permit-dhcp-srv-infra": 0,
+      "GUEST-10-deny-reseaux-internes": 1,
+      "GUEST-20-permit-exterieur": 7,
+      "STAFF-05-permit-dhcp-srv-infra": 0,
+      "STAFF-10-permit-dns-srv-infra-udp": 2,
+      "STAFF-11-permit-dns-srv-infra-tcp": 0,
+      "STAFF-20-permit-intranet-srv-app": 6,
+      "STAFF-30-deny-autres-internes": 0,
+      "STAFF-40-permit-web-exterieur": 6
+     }
+    },
+    "duree_s": 16.21
+   },
+   "interfaces_muettes": [
+    "d1-dn1",
+    "d1-svi31",
+    "d1-svi31b",
+    "posa-eth0",
+    "swn-p1",
+    "swn-up1"
+   ]
+  },
+  "w05": {
+   "etiquette": "retabli",
+   "scenario": "F-OFF-POS-A",
+   "flux": {
+    "PAIEMENT:POS-A": "ok",
+    "VIDEO:CAM-ENTREE": "ok",
+    "CONSULTATION:PC-SEC": "ok",
+    "PARKING:PC-SEC": "ok",
+    "WIFI_VISITEURS:AP-GUEST-A:dhcp": "ok",
+    "WIFI_VISITEURS:AP-GUEST-A:web": "ok",
+    "WIFI_PERSONNEL:dhcp-dns": "ok",
+    "WIFI_PERSONNEL:intranet": "ok",
+    "WIFI_PERSONNEL:web": "ok"
+   },
+   "mesures": {
+    "paiement": {
+     "tentatives": 1,
+     "confirmes": 1,
+     "echecs": [],
+     "duree_s": 0.041,
+     "requetes_vues_par_le_service": 1,
+     "nat_pos31": 1
+    },
+    "video": {
+     "images_produites": 33,
+     "images_accusees": 33,
+     "echecs_envoi": 0,
+     "images_enregistrees_nvr": 33,
+     "latence_accuse_s": {
+      "mediane": 0.003,
+      "max": 0.041,
+      "au_dela_0_15_s": 0
+     }
+    },
+    "consultation": {
+     "ok": true,
+     "age_s": 0.136,
+     "echec": null
+    },
+    "parking": {
+     "commande_ok": true,
+     "commande_echec": null,
+     "accuse_s": 0.003,
+     "rapports_periodiques_recus": 9,
+     "plus_long_silence_s": 2.0,
+     "badge_local_accepte": true,
+     "commandes_vues_par_iot_gw": 1
+    },
+    "wifi": {
+     "visiteur_bail": "10.20.50.125",
+     "visiteur_dhcp_s": 3.14,
+     "visiteur_dns_externe": true,
+     "visiteur_web": true,
+     "visiteur_intranet_refuse": true,
+     "personnel_situation": "garde son bail",
+     "personnel_adresse": [
+      "10.20.55.27"
+     ],
+     "personnel_renouvellement": null,
+     "personnel_dns_interne": true,
+     "personnel_dns_externe": true,
+     "personnel_intranet": true,
+     "personnel_web": true,
+     "acl": {
+      "GUEST-05-permit-dhcp-srv-infra": 0,
+      "GUEST-10-deny-reseaux-internes": 1,
+      "GUEST-20-permit-exterieur": 7,
+      "STAFF-05-permit-dhcp-srv-infra": 0,
+      "STAFF-10-permit-dns-srv-infra-udp": 2,
+      "STAFF-11-permit-dns-srv-infra-tcp": 0,
+      "STAFF-20-permit-intranet-srv-app": 6,
+      "STAFF-30-deny-autres-internes": 0,
+      "STAFF-40-permit-web-exterieur": 6
+     }
+    },
+    "interfaces": {
+     "swn-p1": {
+      "rx_packets": 8,
+      "rx_bytes": 834,
+      "rx_errors": 0,
+      "tx_packets": 9,
+      "tx_bytes": 879,
+      "tx_errors": 0
+     },
+     "d1-dn1": {
+      "rx_packets": 8,
+      "rx_bytes": 834,
+      "rx_errors": 0,
+      "tx_packets": 9,
+      "tx_bytes": 879,
+      "tx_errors": 0
+     },
+     "swn-up1": {
+      "rx_packets": 9,
+      "rx_bytes": 879,
+      "rx_errors": 0,
+      "tx_packets": 8,
+      "tx_bytes": 834,
+      "tx_errors": 0
+     },
+     "ssec-p1": {
+      "rx_packets": 224,
+      "rx_bytes": 38960,
+      "rx_errors": 0,
+      "tx_packets": 224,
+      "tx_bytes": 28320,
+      "tx_errors": 0
+     },
+     "ssec-p2": {
+      "rx_packets": 12,
+      "rx_bytes": 1057,
+      "rx_errors": 0,
+      "tx_packets": 21,
+      "tx_bytes": 3982,
+      "tx_errors": 0
+     },
+     "d1-dsec": {
+      "rx_packets": 236,
+      "rx_bytes": 40017,
+      "rx_errors": 0,
+      "tx_packets": 245,
+      "tx_bytes": 32302,
+      "tx_errors": 0
+     },
+     "ssec-up1": {
+      "rx_packets": 245,
+      "rx_bytes": 32302,
+      "rx_errors": 0,
+      "tx_packets": 236,
+      "tx_bytes": 40017,
+      "tx_errors": 0
+     },
+     "siot-p1": {
+      "rx_packets": 15,
+      "rx_bytes": 2753,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 508,
+      "tx_errors": 0
+     },
+     "siot-up1": {
+      "rx_packets": 6,
+      "rx_bytes": 508,
+      "rx_errors": 0,
+      "tx_packets": 15,
+      "tx_bytes": 2753,
+      "tx_errors": 0
+     },
+     "d1-diot": {
+      "rx_packets": 15,
+      "rx_bytes": 2753,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 508,
+      "tx_errors": 0
+     },
+     "ssrv-p1": {
+      "rx_packets": 7,
+      "rx_bytes": 1404,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 1338,
+      "tx_errors": 0
+     },
+     "ssrv-p2": {
+      "rx_packets": 7,
+      "rx_bytes": 723,
+      "rx_errors": 0,
+      "tx_packets": 7,
+      "tx_bytes": 559,
+      "tx_errors": 0
+     },
+     "ssrv-p3": {
+      "rx_packets": 230,
+      "rx_bytes": 29549,
+      "rx_errors": 0,
+      "tx_packets": 230,
+      "tx_bytes": 39509,
+      "tx_errors": 0
+     },
+     "d1-dsrv": {
+      "rx_packets": 244,
+      "rx_bytes": 31676,
+      "rx_errors": 0,
+      "tx_packets": 243,
+      "tx_bytes": 41406,
+      "tx_errors": 0
+     },
+     "ssrv-up1": {
+      "rx_packets": 243,
+      "rx_bytes": 41406,
+      "rx_errors": 0,
+      "tx_packets": 244,
+      "tx_bytes": 31676,
+      "tx_errors": 0
+     },
+     "apga-p1": {
+      "rx_packets": 12,
+      "rx_bytes": 1748,
+      "rx_errors": 0,
+      "tx_packets": 16,
+      "tx_bytes": 2151,
+      "tx_errors": 0
+     },
+     "swwf-p1": {
+      "rx_packets": 12,
+      "rx_bytes": 1748,
+      "rx_errors": 0,
+      "tx_packets": 16,
+      "tx_bytes": 2151,
+      "tx_errors": 0
+     },
+     "apga-up": {
+      "rx_packets": 16,
+      "rx_bytes": 2151,
+      "rx_errors": 0,
+      "tx_packets": 12,
+      "tx_bytes": 1748,
+      "tx_errors": 0
+     },
+     "d1-dwifi": {
+      "rx_packets": 12,
+      "rx_bytes": 1748,
+      "rx_errors": 0,
+      "tx_packets": 16,
+      "tx_bytes": 2151,
+      "tx_errors": 0
+     },
+     "swwf-up1": {
+      "rx_packets": 16,
+      "rx_bytes": 2151,
+      "rx_errors": 0,
+      "tx_packets": 12,
+      "tx_bytes": 1748,
+      "tx_errors": 0
+     },
+     "apst-p1": {
+      "rx_packets": 14,
+      "rx_bytes": 1227,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1582,
+      "tx_errors": 0
+     },
+     "sadm-p1": {
+      "rx_packets": 14,
+      "rx_bytes": 1227,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1582,
+      "tx_errors": 0
+     },
+     "apst-up": {
+      "rx_packets": 14,
+      "rx_bytes": 1582,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1227,
+      "tx_errors": 0
+     },
+     "d1-dadm": {
+      "rx_packets": 14,
+      "rx_bytes": 1227,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1582,
+      "tx_errors": 0
+     },
+     "sadm-up1": {
+      "rx_packets": 14,
+      "rx_bytes": 1582,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1227,
+      "tx_errors": 0
+     },
+     "d1-svi31b": {
+      "rx_packets": 9,
+      "rx_bytes": 879,
+      "rx_errors": 0,
+      "tx_packets": 8,
+      "tx_bytes": 834,
+      "tx_errors": 0
+     },
+     "d1-svi50b": {
+      "rx_packets": 16,
+      "rx_bytes": 2151,
+      "rx_errors": 0,
+      "tx_packets": 12,
+      "tx_bytes": 1748,
+      "tx_errors": 0
+     },
+     "d1-svi55b": {
+      "rx_packets": 14,
+      "rx_bytes": 1582,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1227,
+      "tx_errors": 0
+     },
+     "d1-svi60b": {
+      "rx_packets": 13,
+      "rx_bytes": 1897,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 2127,
+      "tx_errors": 0
+     },
+     "d1-svi70b": {
+      "rx_packets": 6,
+      "rx_bytes": 508,
+      "rx_errors": 0,
+      "tx_packets": 15,
+      "tx_bytes": 2753,
+      "tx_errors": 0
+     },
+     "d1-svi80b": {
+      "rx_packets": 6,
+      "rx_bytes": 549,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 1229,
+      "tx_errors": 0
+     },
+     "d1-svi81b": {
+      "rx_packets": 21,
+      "rx_bytes": 3982,
+      "rx_errors": 0,
+      "tx_packets": 12,
+      "tx_bytes": 1057,
+      "tx_errors": 0
+     },
+     "posa-eth0": {
+      "rx_packets": 9,
+      "rx_bytes": 879,
+      "rx_errors": 0,
+      "tx_packets": 8,
+      "tx_bytes": 834,
+      "tx_errors": 0
+     },
+     "cam-eth0": {
+      "rx_packets": 231,
+      "rx_bytes": 29205,
+      "rx_errors": 0,
+      "tx_packets": 231,
+      "tx_bytes": 40170,
+      "tx_errors": 0
+     },
+     "pcsec-eth0": {
+      "rx_packets": 20,
+      "rx_bytes": 3757,
+      "rx_errors": 0,
+      "tx_packets": 12,
+      "tx_bytes": 1057,
+      "tx_errors": 0
+     },
+     "nvr-eth0": {
+      "rx_packets": 237,
+      "rx_bytes": 40719,
+      "rx_errors": 0,
+      "tx_packets": 237,
+      "tx_bytes": 30434,
+      "tx_errors": 0
+     },
+     "iotgw-eth0": {
+      "rx_packets": 6,
+      "rx_bytes": 508,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 2528,
+      "tx_errors": 0
+     },
+     "guest1-eth0": {
+      "rx_packets": 16,
+      "rx_bytes": 2151,
+      "rx_errors": 0,
+      "tx_packets": 12,
+      "tx_bytes": 1748,
+      "tx_errors": 0
+     },
+     "staff1-eth0": {
+      "rx_packets": 14,
+      "rx_bytes": 1582,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1227,
+      "tx_errors": 0
+     },
+     "infra-eth0": {
+      "rx_packets": 6,
+      "rx_bytes": 1338,
+      "rx_errors": 0,
+      "tx_packets": 7,
+      "tx_bytes": 1404,
+      "tx_errors": 0
+     },
+     "app-eth0": {
+      "rx_packets": 7,
+      "rx_bytes": 559,
+      "rx_errors": 0,
+      "tx_packets": 7,
+      "tx_bytes": 723,
+      "tx_errors": 0
+     },
+     "d1-svi31": {
+      "rx_packets": 8,
+      "rx_bytes": 834,
+      "rx_errors": 0,
+      "tx_packets": 9,
+      "tx_bytes": 879,
+      "tx_errors": 0
+     },
+     "d1-svi50": {
+      "rx_packets": 12,
+      "rx_bytes": 1748,
+      "rx_errors": 0,
+      "tx_packets": 16,
+      "tx_bytes": 2151,
+      "tx_errors": 0
+     },
+     "d1-svi55": {
+      "rx_packets": 14,
+      "rx_bytes": 1227,
+      "rx_errors": 0,
+      "tx_packets": 14,
+      "tx_bytes": 1582,
+      "tx_errors": 0
+     },
+     "d1-svi60": {
+      "rx_packets": 14,
+      "rx_bytes": 2127,
+      "rx_errors": 0,
+      "tx_packets": 13,
+      "tx_bytes": 1897,
+      "tx_errors": 0
+     },
+     "d1-svi70": {
+      "rx_packets": 14,
+      "rx_bytes": 2528,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 508,
+      "tx_errors": 0
+     },
+     "d1-svi80": {
+      "rx_packets": 6,
+      "rx_bytes": 1229,
+      "rx_errors": 0,
+      "tx_packets": 6,
+      "tx_bytes": 549,
+      "tx_errors": 0
+     },
+     "d1-svi81": {
+      "rx_packets": 12,
+      "rx_bytes": 1057,
+      "rx_errors": 0,
+      "tx_packets": 20,
+      "tx_bytes": 3757,
+      "tx_errors": 0
+     },
+     "d1-gi01": {
+      "rx_packets": 22,
+      "rx_bytes": 2421,
+      "rx_errors": 0,
+      "tx_packets": 21,
+      "tx_bytes": 2002,
+      "tx_errors": 0
+     },
+     "re-gi01": {
+      "rx_packets": 21,
+      "rx_bytes": 2002,
+      "rx_errors": 0,
+      "tx_packets": 22,
+      "tx_bytes": 2421,
+      "tx_errors": 0
+     },
+     "re-wan": {
+      "rx_packets": 22,
+      "rx_bytes": 2421,
+      "rx_errors": 0,
+      "tx_packets": 21,
+      "tx_bytes": 2002,
+      "tx_errors": 0
+     },
+     "isp-cust": {
+      "rx_packets": 21,
+      "rx_bytes": 2002,
+      "rx_errors": 0,
+      "tx_packets": 22,
+      "tx_bytes": 2421,
+      "tx_errors": 0
+     },
+     "isp-srv": {
+      "rx_packets": 22,
+      "rx_bytes": 2421,
+      "rx_errors": 0,
+      "tx_packets": 21,
+      "tx_bytes": 2002,
+      "tx_errors": 0
+     },
+     "srv-eth0": {
+      "rx_packets": 21,
+      "rx_bytes": 2002,
+      "rx_errors": 0,
+      "tx_packets": 22,
+      "tx_bytes": 2421,
+      "tx_errors": 0
+     }
+    },
+    "regles": {
+     "nat": {
+      "10.20.31.0/28": 1,
+      "10.20.32.0/28": 0,
+      "10.20.50.0/24": 2,
+      "10.20.55.0/27": 1,
+      "10.20.60.11": 1
+     },
+     "acl": {
+      "GUEST-05-permit-dhcp-srv-infra": 0,
+      "GUEST-10-deny-reseaux-internes": 1,
+      "GUEST-20-permit-exterieur": 7,
+      "STAFF-05-permit-dhcp-srv-infra": 0,
+      "STAFF-10-permit-dns-srv-infra-udp": 2,
+      "STAFF-11-permit-dns-srv-infra-tcp": 0,
+      "STAFF-20-permit-intranet-srv-app": 6,
+      "STAFF-30-deny-autres-internes": 0,
+      "STAFF-40-permit-web-exterieur": 6
+     }
+    },
+    "duree_s": 16.61
+   },
+   "interfaces_muettes": []
+  }
+ },
+ "pannes": [
+  {
+   "scenario": "F-CUT-ACC-POS-A",
+   "fenetres": [
+    {
+     "panne": "w02",
+     "retabli": "w03",
+     "reference": "w01",
+     "flux_touches": [
+      "PAIEMENT:POS-A"
+     ],
+     "flux_degrades": [],
+     "flux_preserves": [
+      "CONSULTATION:PC-SEC",
+      "PARKING:PC-SEC",
+      "VIDEO:CAM-ENTREE",
+      "WIFI_PERSONNEL:dhcp-dns",
+      "WIFI_PERSONNEL:intranet",
+      "WIFI_PERSONNEL:web",
+      "WIFI_VISITEURS:AP-GUEST-A:dhcp",
+      "WIFI_VISITEURS:AP-GUEST-A:web"
+     ],
+     "retour_normal": true,
+     "configuration_retablie": true,
+     "detectee": true
+    }
+   ],
+   "prevu_touches": [
+    "PAIEMENT:POS-A"
+   ],
+   "observe_touches": [
+    "PAIEMENT:POS-A"
+   ],
+   "conforme_au_catalogue": true,
+   "causes_compatibles_par_les_usages": [
+    "F-BH-SW-COM-N",
+    "F-CUT-ACC-POS-A",
+    "F-CUT-UP1-SW-COM-N",
+    "F-NAT-R-EDGE-NAT_VLAN_31",
+    "F-OFF-POS-A",
+    "F-OFF-SW-COM-N",
+    "F-SVI-DSW-1-SVI_31",
+    "F-VLAN-UP1-SW-COM-N-VLAN_31"
+   ],
+   "nombre_causes_compatibles": 8
+  },
+  {
+   "scenario": "F-OFF-POS-A",
+   "fenetres": [
+    {
+     "panne": "w04",
+     "retabli": "w05",
+     "reference": "w03",
+     "flux_touches": [
+      "PAIEMENT:POS-A"
+     ],
+     "flux_degrades": [],
+     "flux_preserves": [
+      "CONSULTATION:PC-SEC",
+      "PARKING:PC-SEC",
+      "VIDEO:CAM-ENTREE",
+      "WIFI_PERSONNEL:dhcp-dns",
+      "WIFI_PERSONNEL:intranet",
+      "WIFI_PERSONNEL:web",
+      "WIFI_VISITEURS:AP-GUEST-A:dhcp",
+      "WIFI_VISITEURS:AP-GUEST-A:web"
+     ],
+     "retour_normal": true,
+     "configuration_retablie": true,
+     "detectee": true
+    }
+   ],
+   "prevu_touches": [
+    "PAIEMENT:POS-A"
+   ],
+   "observe_touches": [
+    "PAIEMENT:POS-A"
+   ],
+   "conforme_au_catalogue": true,
+   "causes_compatibles_par_les_usages": [
+    "F-BH-SW-COM-N",
+    "F-CUT-ACC-POS-A",
+    "F-CUT-UP1-SW-COM-N",
+    "F-NAT-R-EDGE-NAT_VLAN_31",
+    "F-OFF-POS-A",
+    "F-OFF-SW-COM-N",
+    "F-SVI-DSW-1-SVI_31",
+    "F-VLAN-UP1-SW-COM-N-VLAN_31"
+   ],
+   "nombre_causes_compatibles": 8
+  }
+ ],
+ "synthese": {
+  "F-CUT-ACC-POS-A": {
+   "observe": [
+    "PAIEMENT:POS-A"
+   ],
+   "prevu": [
+    "PAIEMENT:POS-A"
+   ],
+   "conforme": true,
+   "detectee": true,
+   "retour_normal": true,
+   "configuration_retablie": true,
+   "causes_compatibles": 8
+  },
+  "F-OFF-POS-A": {
+   "observe": [
+    "PAIEMENT:POS-A"
+   ],
+   "prevu": [
+    "PAIEMENT:POS-A"
+   ],
+   "conforme": true,
+   "detectee": true,
+   "retour_normal": true,
+   "configuration_retablie": true,
+   "causes_compatibles": 8
+  },
+  "sain_w01": {
+   "PAIEMENT:POS-A": "ok",
+   "VIDEO:CAM-ENTREE": "ok",
+   "CONSULTATION:PC-SEC": "ok",
+   "PARKING:PC-SEC": "ok",
+   "WIFI_VISITEURS:AP-GUEST-A:dhcp": "ok",
+   "WIFI_VISITEURS:AP-GUEST-A:web": "ok",
+   "WIFI_PERSONNEL:dhcp-dns": "ok",
+   "WIFI_PERSONNEL:intranet": "ok",
+   "WIFI_PERSONNEL:web": "ok"
+  },
+  "propre_apres": true
+ }
+}

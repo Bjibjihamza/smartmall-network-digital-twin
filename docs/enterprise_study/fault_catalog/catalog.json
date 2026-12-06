@@ -1,5 +1,5 @@
 {
- "version": "phase 4.2",
+ "version": "phase 4.3",
  "familles": {
   "COUPURE": {
    "libelle": "Coupure de lien",
@@ -102,7 +102,7 @@
   },
   "CNT-IF": {
    "libelle": "Compteurs de paquets et d'octets par interface et par port OVS (G2)",
-   "disponibilite": "vm_a_collecter",
+   "disponibilite": "vm",
    "diagnostic": "oui"
   },
   "CNT-NAT": {
@@ -155,6 +155,7 @@
   "X-SONDE-2": "seconde source de sondes hors exploitation (HC-11)",
   "X-CTRL": "collecte du trafic de contrôle par port (BPDU, passerelle)",
   "X-FLUX": "flux des postes d'administration et des boutiques, impression (T-08)",
+  "X-CHARGE": "trafic soutenu sur les flux transactionnels de la VM (paiements, DNS, HTTP répétés) : une perte de 3 % n'y laisse aucun symptôme à une requête par fenêtre (pilote P7)",
   "X-SVI": "SVI des VLAN non routés dans l'essai intégré (10, 21 à 24, 32 à 34, 40, 90)"
  },
  "usages": {
@@ -1073,7 +1074,7 @@
     "famille": "PERTE",
     "mode": "perte aléatoire",
     "parametre": "5 %",
-    "mecanisme_vm": "tc qdisc add dev re-wan root netem loss 5 % (dans l'espace ou sur l'hôte qui porte re-wan)",
+    "mecanisme_vm": "à construire d'abord : X-CHARGE",
     "phases": "fenêtres saines, en panne, de récupération (découpage à fixer au pilote, Q-13)"
    },
    "usages_touches": {
@@ -1092,17 +1093,7 @@
       "web"
      ]
     },
-    "vm": {
-     "PAIEMENT": [
-      "POS-A"
-     ],
-     "WIFI_VISITEURS": [
-      "AP-GUEST-A:web"
-     ],
-     "WIFI_PERSONNEL": [
-      "web"
-     ]
-    }
+    "vm": {}
    },
    "diagnostic": {
     "mesures": [
@@ -1125,8 +1116,10 @@
     "même dégradation sur EDGE-1",
     "dégradation chez le fournisseur ou lenteur du service externe (hors candidats)"
    ],
-   "prerequis": [],
-   "testable_vm": true,
+   "prerequis": [
+    "X-CHARGE"
+   ],
+   "testable_vm": false,
    "observabilite": "usages",
    "invisible_par_conception": false,
    "signaux_pilote": [
@@ -1369,7 +1362,7 @@
     "famille": "PERTE",
     "mode": "perte aléatoire",
     "parametre": "5 %",
-    "mecanisme_vm": "tc qdisc add dev d1-gi01 root netem loss 5 % (dans l'espace ou sur l'hôte qui porte d1-gi01)",
+    "mecanisme_vm": "à construire d'abord : X-CHARGE",
     "phases": "fenêtres saines, en panne, de récupération (découpage à fixer au pilote, Q-13)"
    },
    "usages_touches": {
@@ -1388,17 +1381,7 @@
       "web"
      ]
     },
-    "vm": {
-     "PAIEMENT": [
-      "POS-A"
-     ],
-     "WIFI_VISITEURS": [
-      "AP-GUEST-A:web"
-     ],
-     "WIFI_PERSONNEL": [
-      "web"
-     ]
-    }
+    "vm": {}
    },
    "diagnostic": {
     "mesures": [
@@ -1420,8 +1403,10 @@
    "confusions": [
     "même dégradation sur le WAN (signature identique vue de l'intérieur)"
    ],
-   "prerequis": [],
-   "testable_vm": true,
+   "prerequis": [
+    "X-CHARGE"
+   ],
+   "testable_vm": false,
    "observabilite": "usages",
    "invisible_par_conception": false,
    "signaux_pilote": [
@@ -2105,7 +2090,9 @@
      "CONSULTATION#note": "interruption limitée à la reconvergence par l'uplink de secours, DSW-2 et le trunk [D, T-17]",
      "WIFI_VISITEURS": [
       "AP-GUEST-A:dhcp",
-      "AP-GUEST-B:dhcp"
+      "AP-GUEST-A:web",
+      "AP-GUEST-B:dhcp",
+      "AP-GUEST-B:web"
      ],
      "WIFI_VISITEURS#note": "interruption limitée à la reconvergence par l'uplink de secours, DSW-2 et le trunk [D, T-17]",
      "WIFI_PERSONNEL": [
@@ -2134,7 +2121,8 @@
       "PC-SEC"
      ],
      "WIFI_VISITEURS": [
-      "AP-GUEST-A:dhcp"
+      "AP-GUEST-A:dhcp",
+      "AP-GUEST-A:web"
      ],
      "WIFI_PERSONNEL": [
       "dhcp-dns",
@@ -2891,7 +2879,7 @@
     "famille": "PERTE",
     "mode": "perte aléatoire",
     "parametre": "3 %",
-    "mecanisme_vm": "tc qdisc add dev d1-dadm root netem loss 3 % (dans l'espace ou sur l'hôte qui porte d1-dadm)",
+    "mecanisme_vm": "à construire d'abord : X-CHARGE",
     "phases": "fenêtres saines, en panne, de récupération (découpage à fixer au pilote, Q-13)"
    },
    "usages_touches": {
@@ -2906,13 +2894,7 @@
       "PC-ADM2"
      ]
     },
-    "vm": {
-     "WIFI_PERSONNEL": [
-      "dhcp-dns",
-      "intranet",
-      "web"
-     ]
-    }
+    "vm": {}
    },
    "diagnostic": {
     "mesures": [
@@ -2932,8 +2914,10 @@
     "dégradation sur un lien commun aux flux (UP1 du switch du serveur, EDGE-1)",
     "lenteur des serveurs joints"
    ],
-   "prerequis": [],
-   "testable_vm": true,
+   "prerequis": [
+    "X-CHARGE"
+   ],
+   "testable_vm": false,
    "observabilite": "usages",
    "invisible_par_conception": false,
    "signaux_pilote": [
@@ -2955,7 +2939,7 @@
     "famille": "PERTE",
     "mode": "perte aléatoire",
     "parametre": "3 %",
-    "mecanisme_vm": "tc qdisc add dev d1-dn1 root netem loss 3 % (dans l'espace ou sur l'hôte qui porte d1-dn1)",
+    "mecanisme_vm": "à construire d'abord : X-CHARGE",
     "phases": "fenêtres saines, en panne, de récupération (découpage à fixer au pilote, Q-13)"
    },
    "usages_touches": {
@@ -2969,11 +2953,7 @@
       "PC-SHOP-C"
      ]
     },
-    "vm": {
-     "PAIEMENT": [
-      "POS-A"
-     ]
-    }
+    "vm": {}
    },
    "diagnostic": {
     "mesures": [
@@ -2993,8 +2973,10 @@
     "dégradation sur un lien commun aux flux (UP1 du switch du serveur, EDGE-1)",
     "lenteur des serveurs joints"
    ],
-   "prerequis": [],
-   "testable_vm": true,
+   "prerequis": [
+    "X-CHARGE"
+   ],
+   "testable_vm": false,
    "observabilite": "usages",
    "invisible_par_conception": false,
    "signaux_pilote": [
@@ -3162,16 +3144,6 @@
     "vm": {
      "VIDEO": [
       "CAM-ENTREE"
-     ],
-     "CONSULTATION": [
-      "PC-SEC"
-     ],
-     "WIFI_VISITEURS": [
-      "AP-GUEST-A:dhcp"
-     ],
-     "WIFI_PERSONNEL": [
-      "dhcp-dns",
-      "intranet"
      ]
     }
    },
@@ -3218,7 +3190,7 @@
     "famille": "PERTE",
     "mode": "perte aléatoire",
     "parametre": "3 %",
-    "mecanisme_vm": "tc qdisc add dev d1-dwifi root netem loss 3 % (dans l'espace ou sur l'hôte qui porte d1-dwifi)",
+    "mecanisme_vm": "à construire d'abord : X-CHARGE",
     "phases": "fenêtres saines, en panne, de récupération (découpage à fixer au pilote, Q-13)"
    },
    "usages_touches": {
@@ -3230,12 +3202,7 @@
       "AP-GUEST-B:web"
      ]
     },
-    "vm": {
-     "WIFI_VISITEURS": [
-      "AP-GUEST-A:dhcp",
-      "AP-GUEST-A:web"
-     ]
-    }
+    "vm": {}
    },
    "diagnostic": {
     "mesures": [
@@ -3254,8 +3221,10 @@
     "dégradation sur un lien commun aux flux (UP1 du switch du serveur, EDGE-1)",
     "lenteur des serveurs joints"
    ],
-   "prerequis": [],
-   "testable_vm": true,
+   "prerequis": [
+    "X-CHARGE"
+   ],
+   "testable_vm": false,
    "observabilite": "usages",
    "invisible_par_conception": false,
    "signaux_pilote": [
@@ -3297,12 +3266,6 @@
     "vm": {
      "VIDEO": [
       "CAM-ENTREE"
-     ],
-     "CONSULTATION": [
-      "PC-SEC"
-     ],
-     "PARKING": [
-      "PC-SEC"
      ]
     }
    },
@@ -3348,7 +3311,7 @@
     "famille": "PERTE",
     "mode": "perte aléatoire",
     "parametre": "3 %",
-    "mecanisme_vm": "tc qdisc add dev d1-diot root netem loss 3 % (dans l'espace ou sur l'hôte qui porte d1-diot)",
+    "mecanisme_vm": "à construire d'abord : X-CHARGE",
     "phases": "fenêtres saines, en panne, de récupération (découpage à fixer au pilote, Q-13)"
    },
    "usages_touches": {
@@ -3357,11 +3320,7 @@
       "PC-SEC"
      ]
     },
-    "vm": {
-     "PARKING": [
-      "PC-SEC"
-     ]
-    }
+    "vm": {}
    },
    "diagnostic": {
     "mesures": [
@@ -3380,8 +3339,10 @@
     "dégradation sur un lien commun aux flux (UP1 du switch du serveur, EDGE-1)",
     "lenteur des serveurs joints"
    ],
-   "prerequis": [],
-   "testable_vm": true,
+   "prerequis": [
+    "X-CHARGE"
+   ],
+   "testable_vm": false,
    "observabilite": "usages",
    "invisible_par_conception": false,
    "signaux_pilote": [
@@ -4441,7 +4402,9 @@
     "conception": {
      "WIFI_VISITEURS": [
       "AP-GUEST-A:dhcp",
-      "AP-GUEST-B:dhcp"
+      "AP-GUEST-A:web",
+      "AP-GUEST-B:dhcp",
+      "AP-GUEST-B:web"
      ],
      "WIFI_PERSONNEL": [
       "dhcp-dns",
@@ -4460,7 +4423,8 @@
     },
     "vm": {
      "WIFI_VISITEURS": [
-      "AP-GUEST-A:dhcp"
+      "AP-GUEST-A:dhcp",
+      "AP-GUEST-A:web"
      ],
      "WIFI_PERSONNEL": [
       "dhcp-dns",
@@ -6839,7 +6803,9 @@
     "conception": {
      "WIFI_VISITEURS": [
       "AP-GUEST-A:dhcp",
-      "AP-GUEST-B:dhcp"
+      "AP-GUEST-A:web",
+      "AP-GUEST-B:dhcp",
+      "AP-GUEST-B:web"
      ],
      "WIFI_PERSONNEL": [
       "dhcp-dns"
@@ -6851,7 +6817,8 @@
     },
     "vm": {
      "WIFI_VISITEURS": [
-      "AP-GUEST-A:dhcp"
+      "AP-GUEST-A:dhcp",
+      "AP-GUEST-A:web"
      ],
      "WIFI_PERSONNEL": [
       "dhcp-dns"
@@ -8692,7 +8659,7 @@
     "famille": "PERTE",
     "mode": "perte aléatoire",
     "parametre": "5 %",
-    "mecanisme_vm": "tc qdisc add dev sadm-p1 root netem loss 5 % (dans l'espace ou sur l'hôte qui porte sadm-p1)",
+    "mecanisme_vm": "à construire d'abord : X-CHARGE",
     "phases": "fenêtres saines, en panne, de récupération (découpage à fixer au pilote, Q-13)"
    },
    "usages_touches": {
@@ -8703,13 +8670,7 @@
       "web"
      ]
     },
-    "vm": {
-     "WIFI_PERSONNEL": [
-      "dhcp-dns",
-      "intranet",
-      "web"
-     ]
-    }
+    "vm": {}
    },
    "diagnostic": {
     "mesures": [
@@ -8727,8 +8688,10 @@
     "lenteur ou charge de AP-STAFF ou du service qu'il joint",
     "même dégradation sur UP1-SW-ADM quand AP-STAFF est le seul hôte actif de la zone"
    ],
-   "prerequis": [],
-   "testable_vm": true,
+   "prerequis": [
+    "X-CHARGE"
+   ],
+   "testable_vm": false,
    "observabilite": "usages",
    "invisible_par_conception": false,
    "signaux_pilote": [
@@ -8801,7 +8764,7 @@
     "famille": "PERTE",
     "mode": "perte aléatoire",
     "parametre": "5 %",
-    "mecanisme_vm": "tc qdisc add dev posa-eth0 root netem loss 5 % (dans l'espace ou sur l'hôte qui porte posa-eth0)",
+    "mecanisme_vm": "à construire d'abord : X-CHARGE",
     "phases": "fenêtres saines, en panne, de récupération (découpage à fixer au pilote, Q-13)"
    },
    "usages_touches": {
@@ -8810,11 +8773,7 @@
       "POS-A"
      ]
     },
-    "vm": {
-     "PAIEMENT": [
-      "POS-A"
-     ]
-    }
+    "vm": {}
    },
    "diagnostic": {
     "mesures": [
@@ -8832,8 +8791,10 @@
     "lenteur ou charge de POS-A ou du service qu'il joint",
     "même dégradation sur UP1-SW-COM-N quand POS-A est le seul hôte actif de la zone"
    ],
-   "prerequis": [],
-   "testable_vm": true,
+   "prerequis": [
+    "X-CHARGE"
+   ],
+   "testable_vm": false,
    "observabilite": "usages",
    "invisible_par_conception": false,
    "signaux_pilote": [
@@ -9261,7 +9222,7 @@
     "famille": "PERTE",
     "mode": "perte aléatoire",
     "parametre": "5 %",
-    "mecanisme_vm": "tc qdisc add dev app-eth0 root netem loss 5 % (dans l'espace ou sur l'hôte qui porte app-eth0)",
+    "mecanisme_vm": "à construire d'abord : X-CHARGE",
     "phases": "fenêtres saines, en panne, de récupération (découpage à fixer au pilote, Q-13)"
    },
    "usages_touches": {
@@ -9280,11 +9241,7 @@
       "PC-SHOP-D"
      ]
     },
-    "vm": {
-     "WIFI_PERSONNEL": [
-      "intranet"
-     ]
-    }
+    "vm": {}
    },
    "diagnostic": {
     "mesures": [
@@ -9303,8 +9260,10 @@
     "lenteur ou charge de SRV-APP ou du service qu'il joint",
     "même dégradation sur UP1-SW-SRV quand SRV-APP est le seul hôte actif de la zone"
    ],
-   "prerequis": [],
-   "testable_vm": true,
+   "prerequis": [
+    "X-CHARGE"
+   ],
+   "testable_vm": false,
    "observabilite": "usages",
    "invisible_par_conception": false,
    "signaux_pilote": [
@@ -9326,7 +9285,7 @@
     "famille": "PERTE",
     "mode": "perte aléatoire",
     "parametre": "5 %",
-    "mecanisme_vm": "tc qdisc add dev infra-eth0 root netem loss 5 % (dans l'espace ou sur l'hôte qui porte infra-eth0)",
+    "mecanisme_vm": "à construire d'abord : X-CHARGE",
     "phases": "fenêtres saines, en panne, de récupération (découpage à fixer au pilote, Q-13)"
    },
    "usages_touches": {
@@ -9343,14 +9302,7 @@
       "PC-ADM2"
      ]
     },
-    "vm": {
-     "WIFI_VISITEURS": [
-      "AP-GUEST-A:dhcp"
-     ],
-     "WIFI_PERSONNEL": [
-      "dhcp-dns"
-     ]
-    }
+    "vm": {}
    },
    "diagnostic": {
     "mesures": [
@@ -9369,8 +9321,10 @@
     "lenteur ou charge de SRV-INFRA ou du service qu'il joint",
     "même dégradation sur UP1-SW-SRV quand SRV-INFRA est le seul hôte actif de la zone"
    ],
-   "prerequis": [],
-   "testable_vm": true,
+   "prerequis": [
+    "X-CHARGE"
+   ],
+   "testable_vm": false,
    "observabilite": "usages",
    "invisible_par_conception": false,
    "signaux_pilote": [
@@ -9409,9 +9363,6 @@
     "vm": {
      "VIDEO": [
       "CAM-ENTREE"
-     ],
-     "CONSULTATION": [
-      "PC-SEC"
      ]
     }
    },
@@ -9454,7 +9405,7 @@
     "famille": "PERTE",
     "mode": "perte aléatoire",
     "parametre": "5 %",
-    "mecanisme_vm": "tc qdisc add dev swwf-p1 root netem loss 5 % (dans l'espace ou sur l'hôte qui porte swwf-p1)",
+    "mecanisme_vm": "à construire d'abord : X-CHARGE",
     "phases": "fenêtres saines, en panne, de récupération (découpage à fixer au pilote, Q-13)"
    },
    "usages_touches": {
@@ -9464,12 +9415,7 @@
       "AP-GUEST-A:web"
      ]
     },
-    "vm": {
-     "WIFI_VISITEURS": [
-      "AP-GUEST-A:dhcp",
-      "AP-GUEST-A:web"
-     ]
-    }
+    "vm": {}
    },
    "diagnostic": {
     "mesures": [
@@ -9487,8 +9433,10 @@
     "lenteur ou charge de AP-GUEST-A ou du service qu'il joint",
     "même dégradation sur UP1-SW-WIFI quand AP-GUEST-A est le seul hôte actif de la zone"
    ],
-   "prerequis": [],
-   "testable_vm": true,
+   "prerequis": [
+    "X-CHARGE"
+   ],
+   "testable_vm": false,
    "observabilite": "usages",
    "invisible_par_conception": false,
    "signaux_pilote": [
@@ -9563,7 +9511,7 @@
     "famille": "PERTE",
     "mode": "perte aléatoire",
     "parametre": "5 %",
-    "mecanisme_vm": "tc qdisc add dev pcsec-eth0 root netem loss 5 % (dans l'espace ou sur l'hôte qui porte pcsec-eth0)",
+    "mecanisme_vm": "à construire d'abord : X-CHARGE",
     "phases": "fenêtres saines, en panne, de récupération (découpage à fixer au pilote, Q-13)"
    },
    "usages_touches": {
@@ -9575,14 +9523,7 @@
       "PC-SEC"
      ]
     },
-    "vm": {
-     "CONSULTATION": [
-      "PC-SEC"
-     ],
-     "PARKING": [
-      "PC-SEC"
-     ]
-    }
+    "vm": {}
    },
    "diagnostic": {
     "mesures": [
@@ -9602,8 +9543,10 @@
     "lenteur ou charge de PC-SEC ou du service qu'il joint",
     "même dégradation sur UP1-SW-SEC quand PC-SEC est le seul hôte actif de la zone"
    ],
-   "prerequis": [],
-   "testable_vm": true,
+   "prerequis": [
+    "X-CHARGE"
+   ],
+   "testable_vm": false,
    "observabilite": "usages",
    "invisible_par_conception": false,
    "signaux_pilote": [
@@ -9783,7 +9726,7 @@
     "famille": "PERTE",
     "mode": "perte aléatoire",
     "parametre": "5 %",
-    "mecanisme_vm": "tc qdisc add dev iotgw-eth0 root netem loss 5 % (dans l'espace ou sur l'hôte qui porte iotgw-eth0)",
+    "mecanisme_vm": "à construire d'abord : X-CHARGE",
     "phases": "fenêtres saines, en panne, de récupération (découpage à fixer au pilote, Q-13)"
    },
    "usages_touches": {
@@ -9792,11 +9735,7 @@
       "PC-SEC"
      ]
     },
-    "vm": {
-     "PARKING": [
-      "PC-SEC"
-     ]
-    }
+    "vm": {}
    },
    "diagnostic": {
     "mesures": [
@@ -9814,8 +9753,10 @@
     "lenteur ou charge de IOT-GW ou du service qu'il joint",
     "même dégradation sur UP1-SW-IOT quand IOT-GW est le seul hôte actif de la zone"
    ],
-   "prerequis": [],
-   "testable_vm": true,
+   "prerequis": [
+    "X-CHARGE"
+   ],
+   "testable_vm": false,
    "observabilite": "usages",
    "invisible_par_conception": false,
    "signaux_pilote": [
@@ -12362,7 +12303,9 @@
     "conception": {
      "WIFI_VISITEURS": [
       "AP-GUEST-A:dhcp",
-      "AP-GUEST-B:dhcp"
+      "AP-GUEST-A:web",
+      "AP-GUEST-B:dhcp",
+      "AP-GUEST-B:web"
      ],
      "WIFI_PERSONNEL": [
       "dhcp-dns",
@@ -12381,7 +12324,8 @@
     },
     "vm": {
      "WIFI_VISITEURS": [
-      "AP-GUEST-A:dhcp"
+      "AP-GUEST-A:dhcp",
+      "AP-GUEST-A:web"
      ],
      "WIFI_PERSONNEL": [
       "dhcp-dns",
@@ -12722,7 +12666,9 @@
     "conception": {
      "WIFI_VISITEURS": [
       "AP-GUEST-A:dhcp",
-      "AP-GUEST-B:dhcp"
+      "AP-GUEST-A:web",
+      "AP-GUEST-B:dhcp",
+      "AP-GUEST-B:web"
      ],
      "WIFI_PERSONNEL": [
       "dhcp-dns"
@@ -12730,7 +12676,8 @@
     },
     "vm": {
      "WIFI_VISITEURS": [
-      "AP-GUEST-A:dhcp"
+      "AP-GUEST-A:dhcp",
+      "AP-GUEST-A:web"
      ],
      "WIFI_PERSONNEL": [
       "dhcp-dns"
@@ -12758,9 +12705,7 @@
    "testable_vm": true,
    "observabilite": "usages",
    "invisible_par_conception": false,
-   "signaux_pilote": [
-    "les clients déjà servis gardent-ils leur bail pendant la fenêtre ?"
-   ]
+   "signaux_pilote": []
   },
   {
    "id": "F-ACL-DSW-1-ACL_81_vers_80",
@@ -12945,12 +12890,15 @@
     "conception": {
      "WIFI_VISITEURS": [
       "AP-GUEST-A:dhcp",
-      "AP-GUEST-B:dhcp"
+      "AP-GUEST-A:web",
+      "AP-GUEST-B:dhcp",
+      "AP-GUEST-B:web"
      ]
     },
     "vm": {
      "WIFI_VISITEURS": [
-      "AP-GUEST-A:dhcp"
+      "AP-GUEST-A:dhcp",
+      "AP-GUEST-A:web"
      ]
     }
    },
@@ -13118,7 +13066,7 @@
     "exclues": "G3"
    },
    "confusions": [
-    "trou noir ≡ extinction du même switch : distinct seulement par le contrôle (X-CTRL) ou G3",
+    "trou noir ≡ extinction du même switch pour les usages ; séparés par les compteurs G2 (pilote P3 : le trou noir garde des entrées sans sortie sur ses ports, l'extinction les rend muets)",
     "coupure de UP1-SW-ADM (dans la VM, sans secours)",
     "coupure de tous ses liens d'accès"
    ],
@@ -13126,9 +13074,7 @@
    "testable_vm": true,
    "observabilite": "usages",
    "invisible_par_conception": false,
-   "signaux_pilote": [
-    "trou noir par règle OVS « drop » : la porteuse reste active ; les compteurs d'entrée montent-ils sans sortie ?"
-   ]
+   "signaux_pilote": []
   },
   {
    "id": "F-OFF-SW-COM-N",
@@ -13179,7 +13125,7 @@
     "exclues": "G3"
    },
    "confusions": [
-    "trou noir ≡ extinction du même switch : distinct seulement par le contrôle (X-CTRL) ou G3",
+    "trou noir ≡ extinction du même switch pour les usages ; séparés par les compteurs G2 (pilote P3 : le trou noir garde des entrées sans sortie sur ses ports, l'extinction les rend muets)",
     "coupure de UP1-SW-COM-N (dans la VM, sans secours)",
     "coupure de tous ses liens d'accès"
    ],
@@ -13187,9 +13133,7 @@
    "testable_vm": true,
    "observabilite": "usages",
    "invisible_par_conception": false,
-   "signaux_pilote": [
-    "trou noir par règle OVS « drop » : la porteuse reste active ; les compteurs d'entrée montent-ils sans sortie ?"
-   ]
+   "signaux_pilote": []
   },
   {
    "id": "F-OFF-SW-COM-S",
@@ -13236,7 +13180,7 @@
     "exclues": "G3"
    },
    "confusions": [
-    "trou noir ≡ extinction du même switch : distinct seulement par le contrôle (X-CTRL) ou G3",
+    "trou noir ≡ extinction du même switch pour les usages ; séparés par les compteurs G2 (pilote P3 : le trou noir garde des entrées sans sortie sur ses ports, l'extinction les rend muets)",
     "coupure de UP1-SW-COM-S (dans la VM, sans secours)",
     "coupure de tous ses liens d'accès"
    ],
@@ -13246,9 +13190,7 @@
    "testable_vm": false,
    "observabilite": "usages",
    "invisible_par_conception": false,
-   "signaux_pilote": [
-    "trou noir par règle OVS « drop » : la porteuse reste active ; les compteurs d'entrée montent-ils sans sortie ?"
-   ]
+   "signaux_pilote": []
   },
   {
    "id": "F-OFF-SW-OPS",
@@ -13288,7 +13230,7 @@
     "exclues": "G3"
    },
    "confusions": [
-    "trou noir ≡ extinction du même switch : distinct seulement par le contrôle (X-CTRL) ou G3",
+    "trou noir ≡ extinction du même switch pour les usages ; séparés par les compteurs G2 (pilote P3 : le trou noir garde des entrées sans sortie sur ses ports, l'extinction les rend muets)",
     "coupure de UP1-SW-OPS (dans la VM, sans secours)",
     "coupure de tous ses liens d'accès"
    ],
@@ -13298,9 +13240,7 @@
    "testable_vm": false,
    "observabilite": "usages",
    "invisible_par_conception": false,
-   "signaux_pilote": [
-    "trou noir par règle OVS « drop » : la porteuse reste active ; les compteurs d'entrée montent-ils sans sortie ?"
-   ]
+   "signaux_pilote": []
   },
   {
    "id": "F-OFF-SW-SRV",
@@ -13331,7 +13271,9 @@
      ],
      "WIFI_VISITEURS": [
       "AP-GUEST-A:dhcp",
-      "AP-GUEST-B:dhcp"
+      "AP-GUEST-A:web",
+      "AP-GUEST-B:dhcp",
+      "AP-GUEST-B:web"
      ],
      "WIFI_PERSONNEL": [
       "dhcp-dns",
@@ -13356,7 +13298,8 @@
       "PC-SEC"
      ],
      "WIFI_VISITEURS": [
-      "AP-GUEST-A:dhcp"
+      "AP-GUEST-A:dhcp",
+      "AP-GUEST-A:web"
      ],
      "WIFI_PERSONNEL": [
       "dhcp-dns",
@@ -13381,7 +13324,7 @@
     "exclues": "G3"
    },
    "confusions": [
-    "trou noir ≡ extinction du même switch : distinct seulement par le contrôle (X-CTRL) ou G3",
+    "trou noir ≡ extinction du même switch pour les usages ; séparés par les compteurs G2 (pilote P3 : le trou noir garde des entrées sans sortie sur ses ports, l'extinction les rend muets)",
     "coupure de UP1-SW-SRV (dans la VM, sans secours)",
     "coupure de tous ses liens d'accès"
    ],
@@ -13389,9 +13332,7 @@
    "testable_vm": true,
    "observabilite": "usages",
    "invisible_par_conception": false,
-   "signaux_pilote": [
-    "trou noir par règle OVS « drop » : la porteuse reste active ; les compteurs d'entrée montent-ils sans sortie ?"
-   ]
+   "signaux_pilote": []
   },
   {
    "id": "F-OFF-SW-WIFI",
@@ -13440,7 +13381,7 @@
     "exclues": "G3"
    },
    "confusions": [
-    "trou noir ≡ extinction du même switch : distinct seulement par le contrôle (X-CTRL) ou G3",
+    "trou noir ≡ extinction du même switch pour les usages ; séparés par les compteurs G2 (pilote P3 : le trou noir garde des entrées sans sortie sur ses ports, l'extinction les rend muets)",
     "coupure de UP1-SW-WIFI (dans la VM, sans secours)",
     "coupure de tous ses liens d'accès"
    ],
@@ -13448,9 +13389,7 @@
    "testable_vm": true,
    "observabilite": "usages",
    "invisible_par_conception": false,
-   "signaux_pilote": [
-    "trou noir par règle OVS « drop » : la porteuse reste active ; les compteurs d'entrée montent-ils sans sortie ?"
-   ]
+   "signaux_pilote": []
   },
   {
    "id": "F-OFF-SW-SEC",
@@ -13511,7 +13450,7 @@
     "exclues": "G3"
    },
    "confusions": [
-    "trou noir ≡ extinction du même switch : distinct seulement par le contrôle (X-CTRL) ou G3",
+    "trou noir ≡ extinction du même switch pour les usages ; séparés par les compteurs G2 (pilote P3 : le trou noir garde des entrées sans sortie sur ses ports, l'extinction les rend muets)",
     "coupure de UP1-SW-SEC (dans la VM, sans secours)",
     "coupure de tous ses liens d'accès"
    ],
@@ -13519,9 +13458,7 @@
    "testable_vm": true,
    "observabilite": "usages",
    "invisible_par_conception": false,
-   "signaux_pilote": [
-    "trou noir par règle OVS « drop » : la porteuse reste active ; les compteurs d'entrée montent-ils sans sortie ?"
-   ]
+   "signaux_pilote": []
   },
   {
    "id": "F-OFF-SW-IOT",
@@ -13566,7 +13503,7 @@
     "exclues": "G3"
    },
    "confusions": [
-    "trou noir ≡ extinction du même switch : distinct seulement par le contrôle (X-CTRL) ou G3",
+    "trou noir ≡ extinction du même switch pour les usages ; séparés par les compteurs G2 (pilote P3 : le trou noir garde des entrées sans sortie sur ses ports, l'extinction les rend muets)",
     "coupure de UP1-SW-IOT (dans la VM, sans secours)",
     "coupure de tous ses liens d'accès"
    ],
@@ -13574,9 +13511,7 @@
    "testable_vm": true,
    "observabilite": "usages",
    "invisible_par_conception": false,
-   "signaux_pilote": [
-    "trou noir par règle OVS « drop » : la porteuse reste active ; les compteurs d'entrée montent-ils sans sortie ?"
-   ]
+   "signaux_pilote": []
   },
   {
    "id": "F-BH-SW-ADM",
@@ -13630,7 +13565,7 @@
     "exclues": "G3"
    },
    "confusions": [
-    "trou noir ≡ extinction du même switch : distinct seulement par le contrôle (X-CTRL) ou G3",
+    "trou noir ≡ extinction du même switch pour les usages ; séparés par les compteurs G2 (pilote P3 : le trou noir garde des entrées sans sortie sur ses ports, l'extinction les rend muets)",
     "coupure de UP1-SW-ADM (dans la VM, sans secours)",
     "coupure de tous ses liens d'accès"
    ],
@@ -13638,9 +13573,7 @@
    "testable_vm": true,
    "observabilite": "usages",
    "invisible_par_conception": false,
-   "signaux_pilote": [
-    "trou noir par règle OVS « drop » : la porteuse reste active ; les compteurs d'entrée montent-ils sans sortie ?"
-   ]
+   "signaux_pilote": []
   },
   {
    "id": "F-BH-SW-COM-N",
@@ -13691,7 +13624,7 @@
     "exclues": "G3"
    },
    "confusions": [
-    "trou noir ≡ extinction du même switch : distinct seulement par le contrôle (X-CTRL) ou G3",
+    "trou noir ≡ extinction du même switch pour les usages ; séparés par les compteurs G2 (pilote P3 : le trou noir garde des entrées sans sortie sur ses ports, l'extinction les rend muets)",
     "coupure de UP1-SW-COM-N (dans la VM, sans secours)",
     "coupure de tous ses liens d'accès"
    ],
@@ -13699,9 +13632,7 @@
    "testable_vm": true,
    "observabilite": "usages",
    "invisible_par_conception": false,
-   "signaux_pilote": [
-    "trou noir par règle OVS « drop » : la porteuse reste active ; les compteurs d'entrée montent-ils sans sortie ?"
-   ]
+   "signaux_pilote": []
   },
   {
    "id": "F-BH-SW-COM-S",
@@ -13748,7 +13679,7 @@
     "exclues": "G3"
    },
    "confusions": [
-    "trou noir ≡ extinction du même switch : distinct seulement par le contrôle (X-CTRL) ou G3",
+    "trou noir ≡ extinction du même switch pour les usages ; séparés par les compteurs G2 (pilote P3 : le trou noir garde des entrées sans sortie sur ses ports, l'extinction les rend muets)",
     "coupure de UP1-SW-COM-S (dans la VM, sans secours)",
     "coupure de tous ses liens d'accès"
    ],
@@ -13758,9 +13689,7 @@
    "testable_vm": false,
    "observabilite": "usages",
    "invisible_par_conception": false,
-   "signaux_pilote": [
-    "trou noir par règle OVS « drop » : la porteuse reste active ; les compteurs d'entrée montent-ils sans sortie ?"
-   ]
+   "signaux_pilote": []
   },
   {
    "id": "F-BH-SW-OPS",
@@ -13800,7 +13729,7 @@
     "exclues": "G3"
    },
    "confusions": [
-    "trou noir ≡ extinction du même switch : distinct seulement par le contrôle (X-CTRL) ou G3",
+    "trou noir ≡ extinction du même switch pour les usages ; séparés par les compteurs G2 (pilote P3 : le trou noir garde des entrées sans sortie sur ses ports, l'extinction les rend muets)",
     "coupure de UP1-SW-OPS (dans la VM, sans secours)",
     "coupure de tous ses liens d'accès"
    ],
@@ -13810,9 +13739,7 @@
    "testable_vm": false,
    "observabilite": "usages",
    "invisible_par_conception": false,
-   "signaux_pilote": [
-    "trou noir par règle OVS « drop » : la porteuse reste active ; les compteurs d'entrée montent-ils sans sortie ?"
-   ]
+   "signaux_pilote": []
   },
   {
    "id": "F-BH-SW-SRV",
@@ -13843,7 +13770,9 @@
      ],
      "WIFI_VISITEURS": [
       "AP-GUEST-A:dhcp",
-      "AP-GUEST-B:dhcp"
+      "AP-GUEST-A:web",
+      "AP-GUEST-B:dhcp",
+      "AP-GUEST-B:web"
      ],
      "WIFI_PERSONNEL": [
       "dhcp-dns",
@@ -13868,7 +13797,8 @@
       "PC-SEC"
      ],
      "WIFI_VISITEURS": [
-      "AP-GUEST-A:dhcp"
+      "AP-GUEST-A:dhcp",
+      "AP-GUEST-A:web"
      ],
      "WIFI_PERSONNEL": [
       "dhcp-dns",
@@ -13893,7 +13823,7 @@
     "exclues": "G3"
    },
    "confusions": [
-    "trou noir ≡ extinction du même switch : distinct seulement par le contrôle (X-CTRL) ou G3",
+    "trou noir ≡ extinction du même switch pour les usages ; séparés par les compteurs G2 (pilote P3 : le trou noir garde des entrées sans sortie sur ses ports, l'extinction les rend muets)",
     "coupure de UP1-SW-SRV (dans la VM, sans secours)",
     "coupure de tous ses liens d'accès"
    ],
@@ -13901,9 +13831,7 @@
    "testable_vm": true,
    "observabilite": "usages",
    "invisible_par_conception": false,
-   "signaux_pilote": [
-    "trou noir par règle OVS « drop » : la porteuse reste active ; les compteurs d'entrée montent-ils sans sortie ?"
-   ]
+   "signaux_pilote": []
   },
   {
    "id": "F-BH-SW-WIFI",
@@ -13952,7 +13880,7 @@
     "exclues": "G3"
    },
    "confusions": [
-    "trou noir ≡ extinction du même switch : distinct seulement par le contrôle (X-CTRL) ou G3",
+    "trou noir ≡ extinction du même switch pour les usages ; séparés par les compteurs G2 (pilote P3 : le trou noir garde des entrées sans sortie sur ses ports, l'extinction les rend muets)",
     "coupure de UP1-SW-WIFI (dans la VM, sans secours)",
     "coupure de tous ses liens d'accès"
    ],
@@ -13960,9 +13888,7 @@
    "testable_vm": true,
    "observabilite": "usages",
    "invisible_par_conception": false,
-   "signaux_pilote": [
-    "trou noir par règle OVS « drop » : la porteuse reste active ; les compteurs d'entrée montent-ils sans sortie ?"
-   ]
+   "signaux_pilote": []
   },
   {
    "id": "F-BH-SW-SEC",
@@ -14023,7 +13949,7 @@
     "exclues": "G3"
    },
    "confusions": [
-    "trou noir ≡ extinction du même switch : distinct seulement par le contrôle (X-CTRL) ou G3",
+    "trou noir ≡ extinction du même switch pour les usages ; séparés par les compteurs G2 (pilote P3 : le trou noir garde des entrées sans sortie sur ses ports, l'extinction les rend muets)",
     "coupure de UP1-SW-SEC (dans la VM, sans secours)",
     "coupure de tous ses liens d'accès"
    ],
@@ -14031,9 +13957,7 @@
    "testable_vm": true,
    "observabilite": "usages",
    "invisible_par_conception": false,
-   "signaux_pilote": [
-    "trou noir par règle OVS « drop » : la porteuse reste active ; les compteurs d'entrée montent-ils sans sortie ?"
-   ]
+   "signaux_pilote": []
   },
   {
    "id": "F-BH-SW-IOT",
@@ -14078,7 +14002,7 @@
     "exclues": "G3"
    },
    "confusions": [
-    "trou noir ≡ extinction du même switch : distinct seulement par le contrôle (X-CTRL) ou G3",
+    "trou noir ≡ extinction du même switch pour les usages ; séparés par les compteurs G2 (pilote P3 : le trou noir garde des entrées sans sortie sur ses ports, l'extinction les rend muets)",
     "coupure de UP1-SW-IOT (dans la VM, sans secours)",
     "coupure de tous ses liens d'accès"
    ],
@@ -14086,9 +14010,7 @@
    "testable_vm": true,
    "observabilite": "usages",
    "invisible_par_conception": false,
-   "signaux_pilote": [
-    "trou noir par règle OVS « drop » : la porteuse reste active ; les compteurs d'entrée montent-ils sans sortie ?"
-   ]
+   "signaux_pilote": []
   },
   {
    "id": "F-OFF-PC-ADM1",
@@ -14833,7 +14755,9 @@
     "conception": {
      "WIFI_VISITEURS": [
       "AP-GUEST-A:dhcp",
-      "AP-GUEST-B:dhcp"
+      "AP-GUEST-A:web",
+      "AP-GUEST-B:dhcp",
+      "AP-GUEST-B:web"
      ],
      "WIFI_PERSONNEL": [
       "dhcp-dns"
@@ -14845,7 +14769,8 @@
     },
     "vm": {
      "WIFI_VISITEURS": [
-      "AP-GUEST-A:dhcp"
+      "AP-GUEST-A:dhcp",
+      "AP-GUEST-A:web"
      ],
      "WIFI_PERSONNEL": [
       "dhcp-dns"
@@ -15328,14 +15253,16 @@
     "famille": "SERVICE",
     "mode": "service arrêté",
     "parametre": null,
-    "mecanisme_vm": "arrêt du dnsmasq de SRV-INFRA (DHCP seul : --port=0 au redémarrage) (espace smi-infra)",
+    "mecanisme_vm": "arrêt du DHCP de SRV-INFRA : dnsmasq relancé sans ses options --dhcp-*, DNS gardé (espace smi-infra)",
     "phases": "fenêtres saines, en panne, de récupération (découpage à fixer au pilote, Q-13)"
    },
    "usages_touches": {
     "conception": {
      "WIFI_VISITEURS": [
       "AP-GUEST-A:dhcp",
-      "AP-GUEST-B:dhcp"
+      "AP-GUEST-A:web",
+      "AP-GUEST-B:dhcp",
+      "AP-GUEST-B:web"
      ],
      "WIFI_PERSONNEL": [
       "dhcp-dns"
@@ -15343,7 +15270,8 @@
     },
     "vm": {
      "WIFI_VISITEURS": [
-      "AP-GUEST-A:dhcp"
+      "AP-GUEST-A:dhcp",
+      "AP-GUEST-A:web"
      ],
      "WIFI_PERSONNEL": [
       "dhcp-dns"
@@ -15372,7 +15300,6 @@
    "observabilite": "usages",
    "invisible_par_conception": false,
    "signaux_pilote": [
-    "les baux DHCP déjà attribués (600 s) masquent-ils l'arrêt du DHCP pendant la fenêtre ?",
     "le NVR arrêté renvoie-t-il un refus TCP (visible) ou un silence ?",
     "après l'arrêt du contrôleur IOT-GW, le badge local fonctionne-t-il toujours (attendu : oui) ?"
    ]
@@ -15391,7 +15318,7 @@
     "famille": "SERVICE",
     "mode": "service arrêté",
     "parametre": null,
-    "mecanisme_vm": "arrêt du dnsmasq de SRV-INFRA (DNS seul : sans --dhcp-range au redémarrage) (espace smi-infra)",
+    "mecanisme_vm": "arrêt du DNS de SRV-INFRA : dnsmasq relancé avec --port=0, DHCP gardé (espace smi-infra)",
     "phases": "fenêtres saines, en panne, de récupération (découpage à fixer au pilote, Q-13)"
    },
    "usages_touches": {
@@ -15433,7 +15360,6 @@
    "observabilite": "usages",
    "invisible_par_conception": false,
    "signaux_pilote": [
-    "les baux DHCP déjà attribués (600 s) masquent-ils l'arrêt du DHCP pendant la fenêtre ?",
     "le NVR arrêté renvoie-t-il un refus TCP (visible) ou un silence ?",
     "après l'arrêt du contrôleur IOT-GW, le badge local fonctionne-t-il toujours (attendu : oui) ?"
    ]
@@ -15500,7 +15426,6 @@
    "observabilite": "usages",
    "invisible_par_conception": false,
    "signaux_pilote": [
-    "les baux DHCP déjà attribués (600 s) masquent-ils l'arrêt du DHCP pendant la fenêtre ?",
     "le NVR arrêté renvoie-t-il un refus TCP (visible) ou un silence ?",
     "après l'arrêt du contrôleur IOT-GW, le badge local fonctionne-t-il toujours (attendu : oui) ?"
    ]
@@ -15564,7 +15489,6 @@
    "observabilite": "usages",
    "invisible_par_conception": false,
    "signaux_pilote": [
-    "les baux DHCP déjà attribués (600 s) masquent-ils l'arrêt du DHCP pendant la fenêtre ?",
     "le NVR arrêté renvoie-t-il un refus TCP (visible) ou un silence ?",
     "après l'arrêt du contrôleur IOT-GW, le badge local fonctionne-t-il toujours (attendu : oui) ?"
    ]
@@ -15620,7 +15544,6 @@
    "observabilite": "usages",
    "invisible_par_conception": false,
    "signaux_pilote": [
-    "les baux DHCP déjà attribués (600 s) masquent-ils l'arrêt du DHCP pendant la fenêtre ?",
     "le NVR arrêté renvoie-t-il un refus TCP (visible) ou un silence ?",
     "après l'arrêt du contrôleur IOT-GW, le badge local fonctionne-t-il toujours (attendu : oui) ?"
    ]
@@ -15676,7 +15599,6 @@
    "observabilite": "usages",
    "invisible_par_conception": false,
    "signaux_pilote": [
-    "les baux DHCP déjà attribués (600 s) masquent-ils l'arrêt du DHCP pendant la fenêtre ?",
     "le NVR arrêté renvoie-t-il un refus TCP (visible) ou un silence ?",
     "après l'arrêt du contrôleur IOT-GW, le badge local fonctionne-t-il toujours (attendu : oui) ?"
    ]
@@ -15730,7 +15652,6 @@
    "observabilite": "usages",
    "invisible_par_conception": false,
    "signaux_pilote": [
-    "les baux DHCP déjà attribués (600 s) masquent-ils l'arrêt du DHCP pendant la fenêtre ?",
     "le NVR arrêté renvoie-t-il un refus TCP (visible) ou un silence ?",
     "après l'arrêt du contrôleur IOT-GW, le badge local fonctionne-t-il toujours (attendu : oui) ?"
    ]
@@ -15784,7 +15705,6 @@
    "observabilite": "usages",
    "invisible_par_conception": false,
    "signaux_pilote": [
-    "les baux DHCP déjà attribués (600 s) masquent-ils l'arrêt du DHCP pendant la fenêtre ?",
     "le NVR arrêté renvoie-t-il un refus TCP (visible) ou un silence ?",
     "après l'arrêt du contrôleur IOT-GW, le badge local fonctionne-t-il toujours (attendu : oui) ?"
    ]
@@ -15793,6 +15713,7 @@
  "pilotes": [
   {
    "id": "P1",
+   "constat_4_3": "Conforme. Seul le parking tombe (commande en délai d'attente, 0 rapport de position au lieu de 8), badge local accepté ; les deux extrémités de UP1-SW-IOT se taisent pendant que siot-p1 reçoit encore : les compteurs localisent la panne sur ce lien (coupure ou VLAN 70 retiré).",
    "scenarios": [
     "F-CUT-UP1-SW-IOT"
    ],
@@ -15801,6 +15722,7 @@
   },
   {
    "id": "P2",
+   "constat_4_3": "Conforme pour les deux. Mêmes usages et mêmes interfaces muettes : les compteurs G2 ne séparent pas la coupure de l'extinction. Seul le journal de la caisse diffère (tentative en échec « No route to host » contre aucune tentative).",
    "scenarios": [
     "F-CUT-ACC-POS-A",
     "F-OFF-POS-A"
@@ -15810,6 +15732,7 @@
   },
   {
    "id": "P3",
+   "constat_4_3": "Conforme pour les deux, et séparés par les compteurs G2 : l'extinction rend muets tous les ports de SW-SEC, le trou noir garde des entrées sans sortie (ssec-p1 18 paquets reçus, 0 émis). Erreurs différentes aussi : « No route to host » contre délai d'attente.",
    "scenarios": [
     "F-OFF-SW-SEC",
     "F-BH-SW-SEC"
@@ -15819,6 +15742,7 @@
   },
   {
    "id": "P4",
+   "constat_4_3": "Conforme : la vidéo (VLAN 80) continue, consultation et commande (VLAN 81) échouent. PC-SEC et la SVI 81 émettent sans rien recevoir : le VLAN est retiré entre eux.",
    "scenarios": [
     "F-VLAN-UP1-SW-SEC-VLAN_81"
    ],
@@ -15827,6 +15751,7 @@
   },
   {
    "id": "P5",
+   "constat_4_3": "Non conforme à la prédiction : le visiteur qui arrive sans adresse perd aussi DNS et Web ; le client qui garde son bail conserve DNS, intranet et Web, seul son renouvellement échoue. Le relais de DSW-1 transmet les requêtes, le serveur ne répond pas. Fiche corrigée : le Web visiteur requiert le bail.",
    "scenarios": [
     "F-SVC-SRV-INFRA-DHCP"
    ],
@@ -15835,6 +15760,7 @@
   },
   {
    "id": "P6",
+   "constat_4_3": "Conforme : paiement en délai d'attente, aucune requête au service, compteur NAT du VLAN 31 à 0 pendant que la caisse émet et que la SVI 31 relaie ; Web visiteur et personnel intacts.",
    "scenarios": [
     "F-NAT-R-EDGE-NAT_VLAN_31"
    ],
@@ -15843,6 +15769,7 @@
   },
   {
    "id": "P7",
+   "constat_4_3": "Non conforme à la prédiction : seule la vidéo montre la perte (accusés au-delà de 0,15 s dans les 3 cycles, maximum 1 à 2 s, contre 0 dans les 4 fenêtres saines) ; consultation, DHCP, DNS et intranet passent. Fiche corrigée : à une requête par fenêtre, la perte ne touche que le flux continu ; X-CHARGE pour les autres.",
    "scenarios": [
     "F-LOSS-UP1-SW-SRV"
    ],
@@ -15851,6 +15778,7 @@
   },
   {
    "id": "P8",
+   "constat_4_3": "Conforme : commande refusée (« No route to host », ICMP d'interdiction), consultation intacte, compteur de la règle +1 ; les rapports de position 70 vers 81 continuent, ce qui sépare ce refus d'une coupure côté IoT (P1).",
    "scenarios": [
     "F-ACL-DSW-1-ACL_81_vers_70"
    ],
@@ -15879,7 +15807,7 @@
   "scenarios_regles": 272,
   "scenarios_retenus": 213,
   "scenarios_exclus": 59,
-  "scenarios_testables_vm": 110,
+  "scenarios_testables_vm": 97,
   "scenarios_invisibles_par_conception": 9,
   "retenus_par_famille": {
    "ACL": 4,
@@ -15902,7 +15830,7 @@
    "DELAI": 17,
    "EXTINCTION": 17,
    "NAT": 4,
-   "PERTE": 17,
+   "PERTE": 4,
    "ROUTE": 2,
    "SERVICE": 7,
    "SVI": 7,
@@ -15963,6 +15891,12 @@
     "scenarios_mieux_observes": 68,
     "scenarios_sans_usage_touche_observes": 0
    },
+   "X-CHARGE": {
+    "description": "trafic soutenu sur les flux transactionnels de la VM (paiements, DNS, HTTP répétés) : une perte de 3 % n'y laisse aucun symptôme à une requête par fenêtre (pilote P7)",
+    "scenarios_debloques": 13,
+    "scenarios_mieux_observes": 0,
+    "scenarios_sans_usage_touche_observes": 0
+   },
    "X-SVI": {
     "description": "SVI des VLAN non routés dans l'essai intégré (10, 21 à 24, 32 à 34, 40, 90)",
     "scenarios_debloques": 10,
@@ -16002,7 +15936,7 @@
      },
      "PERTE": {
       "retenus": 3,
-      "testables_vm": 1
+      "testables_vm": 0
      }
     },
     "inventoriees": 3,
@@ -16062,7 +15996,7 @@
      },
      "PERTE": {
       "retenus": 1,
-      "testables_vm": 1
+      "testables_vm": 0
      },
      "VLAN_TRUNK": {
       "retenus": 2,
@@ -16117,7 +16051,7 @@
      },
      "PERTE": {
       "retenus": 4,
-      "testables_vm": 1
+      "testables_vm": 0
      }
     },
     "inventoriees": 4,
@@ -16164,7 +16098,7 @@
      },
      "PERTE": {
       "retenus": 1,
-      "testables_vm": 1
+      "testables_vm": 0
      },
      "VLAN_TRUNK": {
       "retenus": 4,
@@ -16414,7 +16348,7 @@
      },
      "PERTE": {
       "retenus": 3,
-      "testables_vm": 3
+      "testables_vm": 1
      }
     },
     "inventoriees": 3,
@@ -16507,7 +16441,7 @@
      },
      "PERTE": {
       "retenus": 2,
-      "testables_vm": 1
+      "testables_vm": 0
      }
     },
     "inventoriees": 2,
@@ -16554,7 +16488,7 @@
      },
      "PERTE": {
       "retenus": 1,
-      "testables_vm": 1
+      "testables_vm": 0
      },
      "VLAN_TRUNK": {
       "retenus": 1,
@@ -16617,7 +16551,7 @@
      },
      "PERTE": {
       "retenus": 4,
-      "testables_vm": 2
+      "testables_vm": 1
      }
     },
     "inventoriees": 4,
@@ -16706,7 +16640,7 @@
      },
      "PERTE": {
       "retenus": 1,
-      "testables_vm": 1
+      "testables_vm": 0
      }
     },
     "inventoriees": 1,
@@ -16757,7 +16691,7 @@
      },
      "PERTE": {
       "retenus": 1,
-      "testables_vm": 1
+      "testables_vm": 0
      },
      "VLAN_TRUNK": {
       "retenus": 1,
@@ -16841,7 +16775,7 @@
      },
      "PERTE": {
       "retenus": 1,
-      "testables_vm": 1
+      "testables_vm": 0
      }
     },
     "inventoriees": 1,
@@ -16900,7 +16834,7 @@
      },
      "PERTE": {
       "retenus": 1,
-      "testables_vm": 1
+      "testables_vm": 0
      }
     },
     "inventoriees": 1,

@@ -1,0 +1,25 @@
+Dec  6 01:16:43 dnsmasq[25390]: started, version 2.92 cachesize 150
+Dec  6 01:16:43 dnsmasq[25390]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+Dec  6 01:16:43 dnsmasq[25390]: warning: no upstream servers configured
+Dec  6 01:16:43 dnsmasq[25390]: cleared cache
+Dec  6 01:16:53 dnsmasq[25390]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:16:53 dnsmasq[25390]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:16:57 dnsmasq[25390]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:16:57 dnsmasq[25390]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:17:11 dnsmasq[25390]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:17:11 dnsmasq[25390]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:17:11 dnsmasq[25390]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:17:11 dnsmasq[25390]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:17:29 dnsmasq[25390]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:17:29 dnsmasq[25390]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:17:29 dnsmasq[25390]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:17:29 dnsmasq[25390]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:17:46 dnsmasq[25390]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:17:46 dnsmasq[25390]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:17:47 dnsmasq[25390]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:17:47 dnsmasq[25390]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:18:05 dnsmasq[25390]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:18:05 dnsmasq[25390]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:18:05 dnsmasq[25390]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:18:05 dnsmasq[25390]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:18:18 dnsmasq[25390]: exiting on receipt of SIGTERM

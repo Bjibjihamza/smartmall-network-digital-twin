@@ -87,6 +87,21 @@ class Catalogue(unittest.TestCase):
         self.assertEqual(set(self.by_id["F-SVC-SRV-INFRA-DHCP"]["usages_touches"]["vm"]), {"WIFI_VISITEURS", "WIFI_PERSONNEL"})
         self.assertEqual(set(self.by_id["F-ACL-DSW-1-ACL_81_vers_70"]["usages_touches"]["vm"]), {"PARKING"})
 
+    def test_corrections_from_the_4_3_pilots(self):
+        # P5: a visitor who arrives without an address loses its Web too
+        dhcp = self.by_id["F-SVC-SRV-INFRA-DHCP"]["usages_touches"]["vm"]
+        self.assertEqual(dhcp["WIFI_VISITEURS"], ["AP-GUEST-A:dhcp", "AP-GUEST-A:web"])
+        # P7: at 3 % loss only the continuous video shows it in the VM; the design view keeps every flow
+        loss = self.by_id["F-LOSS-UP1-SW-SRV"]["usages_touches"]
+        self.assertEqual(loss["vm"], {"VIDEO": ["CAM-ENTREE"]})
+        self.assertIn("CONSULTATION", loss["conception"])
+        pos = self.by_id["F-LOSS-ACC-POS-A"]
+        self.assertEqual(pos["prerequis"], ["X-CHARGE"])
+        self.assertFalse(pos["testable_vm"])
+        # P3: counters separate a black hole from a power-off
+        self.assertIn("compteurs G2", self.by_id["F-BH-SW-SEC"]["confusions"][0])
+        self.assertTrue(all(p["constat_4_3"] for p in self.cat["pilotes"]))
+
     def test_excluded_scenarios_have_a_reason(self):
         for s in self.cat["scenarios"]:
             self.assertEqual(s["retenu"], s["exclusion"] is None)

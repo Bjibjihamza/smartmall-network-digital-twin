@@ -20,13 +20,15 @@
 | [`FAULT_CATALOG_SCENARIOS.md`](FAULT_CATALOG_SCENARIOS.md) (généré) | les comptes, la **matrice zone × rôle × famille**, chaque scénario retenu par zone, les exclusions, les pilotes |
 | [`fault_catalog/catalog.json`](fault_catalog/catalog.json) (généré) | les 272 scénarios, un par entrée, avec tous leurs champs ; les usages et leurs flux ; les mesures |
 | [`scripts/build_fault_catalog.py`](../../scripts/build_fault_catalog.py) | les règles par rôle, et la génération à partir de l'inventaire |
-| [`tests/test_fault_catalog.py`](../../tests/test_fault_catalog.py) | 11 tests : cohérence avec l'inventaire et avec l'essai intégré, séparation de la vérité terrain, totaux de la matrice, pilotes testables |
+| [`tests/test_fault_catalog.py`](../../tests/test_fault_catalog.py) | 12 tests : cohérence avec l'inventaire et avec l'essai intégré, séparation de la vérité terrain, totaux de la matrice, pilotes testables, corrections issues des pilotes 4.3 |
 
 ```powershell
 python scripts/build_fault_catalog.py --check    # « up to date » si les fichiers générés sont à jour
 ```
 
-Cette étape s'arrête au catalogue et à sa matrice : aucune panne n'a été injectée.
+Cette étape s'arrête au catalogue et à sa matrice. Les huit pilotes de la phase 4.3 l'ont ensuite
+confronté aux pannes réelles et l'ont corrigé sur trois points (P3, P5, P7) : voir
+[`FAULT_PILOTS_4_3.md`](FAULT_PILOTS_4_3.md). Les nombres ci-dessous sont ceux du catalogue corrigé.
 
 ## 1. En bref
 
@@ -36,15 +38,16 @@ Cette étape s'arrête au catalogue et à sa matrice : aucune panne n'a été in
 | Cibles avec au moins un scénario retenu | **77** |
 | Cibles testables dans la VM actuelle | **34** |
 | Scénarios retenus / exclus | 213 / 59 |
-| Scénarios retenus testables dans la VM actuelle | 110 |
+| Scénarios retenus testables dans la VM actuelle | 97 (110 avant le pilote P7) |
 | Scénarios retenus invisibles par conception, étiquetés | 9 |
 
 - **Les 77 cibles ont toutes au moins un scénario retenu.** Dans LARGE, seules 22 des 78 cibles avaient
   été mises en panne (revue, limite 1). Chaque rôle de chaque zone est couvert, y compris les caisses,
   le Wi-Fi, la racine DSW-1 et les liens de secours.
-- **34 cibles sont testables aujourd'hui**, ce qui fait 110 scénarios. Ce sont exactement les
+- **34 cibles sont testables aujourd'hui**, ce qui fait 97 scénarios. Ce sont exactement les
   17 nœuds et 17 câbles que l'essai intégré construit. Les 43 autres cibles attendent des extensions
-  (§6).
+  (§6). Le pilote P7 a retiré 13 pertes : sur ces liens, la VM ne fait passer qu'une requête par
+  fenêtre, et une perte de 3 % n'y laisse aucun symptôme. Elles attendent `X-CHARGE`.
 - **Les familles couvrent les couches 2 et 3 et les services.** Aux six familles du moteur (coupure,
   délai, perte, débit, extinction, trou noir) s'ajoutent six familles nouvelles : VLAN retiré d'un
   trunk, SVI, route, NAT, règle d'accès et service arrêté. Dans LARGE, toutes les pannes étaient de
@@ -147,6 +150,7 @@ la liste « Exclus » de chaque zone.
 |---|---:|---|
 | `X-HOTES` : SW-COM-S, SW-OPS, caisses B à D, PC, PRN-OPS, deux caméras, AP-GUEST-B | 77 | la galerie sud, comparable forte de la galerie nord ; c'est le test « cible inédite » le plus propre (catalogue des cibles §5) |
 | **`X-REDOND`** : DSW-2, trunk, uplinks de secours, EDGE-2 et la bascule | **11** | **les liens de secours**, voir ci-dessous |
+| `X-CHARGE` : trafic soutenu sur les flux transactionnels de la VM (pilote P7) | 13 | les pertes sur les liens qui ne portent pas la vidéo deviennent mesurables |
 | `X-SVI` : SVI des VLAN non routés (10, 21 à 24, 32 à 34, 40, 90) | 10 | passerelles des boutiques, caisses B à D, exploitation, gestion |
 | `X-SUP` : PC-IT, VLAN 90, sondes E-05 | 1 à émuler ; observe 204 scénarios | seul canal pour 6 scénarios sans usage touché : DSW-2, trunk, imprimante |
 | `X-CTRL` : collecte du contrôle par port | observe 36 scénarios | **seul canal pour les 8 coupures d'uplinks de secours** |
@@ -169,7 +173,7 @@ L'option E-06 les rendrait actifs, en faisant de DSW-2 la racine d'une partie de
 ouverte (Q-19).
 
 **Ordre proposé :**
-1. `CNT-IF`, qui ne demande qu'une collecte ;
+1. `CNT-IF`, qui ne demande qu'une collecte (fait : collectée par les pilotes 4.3) ;
 2. `X-REDOND` avec `X-CTRL`, sans lesquels le cœur et les secours restent hors de portée ;
 3. `X-SUP` ;
 4. `X-HOTES` pour la galerie sud.
@@ -181,14 +185,14 @@ limite 6) :
 
 | Groupe | Ce qui les sépare | Ce qui ne les sépare pas |
 |---|---|---|
-| Hôte éteint ≡ coupure de son lien d'accès | rien hors G3 | usages, compteurs du port |
-| Extinction ≡ trou noir d'un switch d'accès | le contrôle (`X-CTRL`) ; peut-être les compteurs d'entrée sans sortie (pilote P3) | usages |
+| Hôte éteint ≡ coupure de son lien d'accès | rien hors G3, sauf le journal de l'hôte lui-même (confirmé par P2) | usages, compteurs du port |
+| Extinction ≡ trou noir d'un switch d'accès | **les compteurs G2** : entrées sans sortie pour le trou noir, ports muets pour l'extinction (P3) ; la forme de l'échec (délai contre « No route to host ») | usages |
 | Coupure de UP1 ≡ extinction de son switch, **dans la VM** | rien sans secours ; avec `X-REDOND`, la reconvergence | usages |
 | Les 8 coupures d'uplinks de secours entre elles | le port où les BPDU disparaissent (`X-CTRL`) | tout le reste |
 | SVI arrêtée ≡ VLAN retiré du trunk ≡ refus de tout le VLAN | les échanges commutés dans le VLAN continuent quand seule la SVI tombe | les flux routés |
-| DHCP arrêté ≡ relais arrêté ≡ refus du DHCP | les journaux du relais et du serveur | les clients |
+| DHCP arrêté ≡ relais arrêté ≡ refus du DHCP | les journaux du relais et du serveur (P5 : le relais transmet, le serveur ne répond pas) | les clients |
 | NAT absent pour un VLAN ≡ refus de sortie de ce VLAN | le compteur NAT | le paiement |
-| Dégradation d'un lien d'accès ≡ lenteur de l'hôte ou du service | les compteurs (pertes) ; rien pour un délai | l'application |
+| Dégradation d'un lien ≡ lenteur de l'hôte ou du service | rien dans la VM : les paquets jetés par la file ne sont pas comptés par l'interface (P7) | l'application, les compteurs G2 |
 
 ## 8. Signaux à vérifier en pilote
 
@@ -203,11 +207,14 @@ La liste complète, règle par règle, est dans `FAULT_CATALOG_SCENARIOS.md`. Po
 - **Intensités.** Il faut trouver le seuil où un délai ou une perte devient visible pour chaque usage.
   Les valeurs du catalogue sont des points de départ : 20 ms, 3 % sur les uplinks, 5 % sur les accès.
 - **Trou noir par règle OVS.** La porteuse reste active : les compteurs suffisent-ils à séparer un trou
-  noir d'une extinction ?
+  noir d'une extinction ? Oui (P3).
 - **Indépendance des usages.** Une panne dans une zone laisse-t-elle intacts les usages des autres
   zones ? C'est la condition pour que les quatre usages servent de capteurs.
 
-## 9. Pilotes proposés pour la phase 4.3
+## 9. Pilotes de la phase 4.3
+
+Les résultats sont dans [`FAULT_PILOTS_4_3.md`](FAULT_PILOTS_4_3.md) ; le constat de chaque pilote est
+aussi dans `catalog.json` (`pilotes[].constat_4_3`).
 
 Huit pilotes, tous testables dans la VM actuelle sur la topologie de l'essai intégré. Chacun teste une
 hypothèse du catalogue, pas une cible de plus :

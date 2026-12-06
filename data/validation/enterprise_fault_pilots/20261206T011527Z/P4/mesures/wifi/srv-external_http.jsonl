@@ -1,0 +1,6 @@
+{"horodatage": "2026-12-06T01:20:34.233+00:00", "evenement": "requete_http", "source": "198.51.100.2", "port_source": 35228, "hote": "www.exterieur.test", "chemin": "/", "statut": 200, "octets": 130}
+{"horodatage": "2026-12-06T01:20:38.069+00:00", "evenement": "requete_http", "source": "198.51.100.2", "port_source": 47012, "hote": "www.exterieur.test", "chemin": "/", "statut": 200, "octets": 130}
+{"horodatage": "2026-12-06T01:20:51.672+00:00", "evenement": "requete_http", "source": "198.51.100.2", "port_source": 46720, "hote": "www.exterieur.test", "chemin": "/", "statut": 200, "octets": 130}
+{"horodatage": "2026-12-06T01:20:52.221+00:00", "evenement": "requete_http", "source": "198.51.100.2", "port_source": 46634, "hote": "www.exterieur.test", "chemin": "/", "statut": 200, "octets": 130}
+{"horodatage": "2026-12-06T01:21:12.159+00:00", "evenement": "requete_http", "source": "198.51.100.2", "port_source": 52166, "hote": "www.exterieur.test", "chemin": "/", "statut": 200, "octets": 130}
+{"horodatage": "2026-12-06T01:21:12.419+00:00", "evenement": "requete_http", "source": "198.51.100.2", "port_source": 50756, "hote": "www.exterieur.test", "chemin": "/", "statut": 200, "octets": 130}

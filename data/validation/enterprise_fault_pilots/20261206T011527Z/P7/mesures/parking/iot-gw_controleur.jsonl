@@ -1,0 +1,186 @@
+{"horodatage": "2026-12-06T01:23:49.571+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "fermée", "depuis": "2026-12-06T01:23:49.571+00:00"}
+{"horodatage": "2026-12-06T01:23:49.591+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 1, "position": "fermée", "mesure_a": "2026-12-06T01:23:49.589+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:23:49.593+00:00", "objet": "IOT-GW", "canal": "local", "evenement": "controleur_demarre", "badges_autorises": ["BADGE-0042"], "poste_autorise": "10.20.81.10", "periode_s": 2.0}
+{"horodatage": "2026-12-06T01:23:51.591+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 2, "position": "fermée", "mesure_a": "2026-12-06T01:23:51.591+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:23:53.594+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 3, "position": "fermée", "mesure_a": "2026-12-06T01:23:53.594+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:23:55.595+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 4, "position": "fermée", "mesure_a": "2026-12-06T01:23:55.594+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:23:57.596+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 5, "position": "fermée", "mesure_a": "2026-12-06T01:23:57.596+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:23:57.654+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "commande_recue", "source": "10.20.81.10:38380", "commande": "CMD-PCSEC-20261206T012357650", "action": "ouvrir"}
+{"horodatage": "2026-12-06T01:23:57.654+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "accuse_envoye", "commande": "CMD-PCSEC-20261206T012357650"}
+{"horodatage": "2026-12-06T01:23:57.654+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "ouvrir", "origine": "commande_distante", "commande": "CMD-PCSEC-20261206T012357650"}
+{"horodatage": "2026-12-06T01:23:57.674+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:23:57.674+00:00"}
+{"horodatage": "2026-12-06T01:23:58.660+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "ouverte", "depuis": "2026-12-06T01:23:58.660+00:00"}
+{"horodatage": "2026-12-06T01:23:58.660+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_envoyee", "commande": "CMD-PCSEC-20261206T012357650", "position": "ouverte", "capteur_a": "2026-12-06T01:23:58.660+00:00"}
+{"horodatage": "2026-12-06T01:23:59.596+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 6, "position": "ouverte", "mesure_a": "2026-12-06T01:23:59.596+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:00.665+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "fermer", "origine": "refermeture_automatique", "commande": null}
+{"horodatage": "2026-12-06T01:24:00.700+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:24:00.700+00:00"}
+{"horodatage": "2026-12-06T01:24:01.600+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 7, "position": "en mouvement", "mesure_a": "2026-12-06T01:24:01.600+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:01.688+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "fermée", "depuis": "2026-12-06T01:24:01.688+00:00"}
+{"horodatage": "2026-12-06T01:24:01.717+00:00", "objet": "BADGE-PARKING", "canal": "local", "evenement": "badge_presente", "badge": "BADGE-0042"}
+{"horodatage": "2026-12-06T01:24:01.717+00:00", "objet": "IOT-GW", "canal": "local", "evenement": "badge_accepte", "badge": "BADGE-0042"}
+{"horodatage": "2026-12-06T01:24:01.717+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "ouvrir", "origine": "badge", "commande": null}
+{"horodatage": "2026-12-06T01:24:01.728+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:24:01.728+00:00"}
+{"horodatage": "2026-12-06T01:24:02.737+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "ouverte", "depuis": "2026-12-06T01:24:02.737+00:00"}
+{"horodatage": "2026-12-06T01:24:03.602+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 8, "position": "ouverte", "mesure_a": "2026-12-06T01:24:03.600+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:04.721+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "fermer", "origine": "refermeture_automatique", "commande": null}
+{"horodatage": "2026-12-06T01:24:04.741+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:24:04.741+00:00"}
+{"horodatage": "2026-12-06T01:24:05.601+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 9, "position": "en mouvement", "mesure_a": "2026-12-06T01:24:05.601+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:05.728+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "fermée", "depuis": "2026-12-06T01:24:05.728+00:00"}
+{"horodatage": "2026-12-06T01:24:07.606+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 10, "position": "fermée", "mesure_a": "2026-12-06T01:24:07.603+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:09.603+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 11, "position": "fermée", "mesure_a": "2026-12-06T01:24:09.603+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:11.603+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 12, "position": "fermée", "mesure_a": "2026-12-06T01:24:11.603+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:13.604+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 13, "position": "fermée", "mesure_a": "2026-12-06T01:24:13.603+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:15.383+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "commande_recue", "source": "10.20.81.10:39868", "commande": "CMD-PCSEC-20261206T012415380", "action": "ouvrir"}
+{"horodatage": "2026-12-06T01:24:15.383+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "accuse_envoye", "commande": "CMD-PCSEC-20261206T012415380"}
+{"horodatage": "2026-12-06T01:24:15.383+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "ouvrir", "origine": "commande_distante", "commande": "CMD-PCSEC-20261206T012415380"}
+{"horodatage": "2026-12-06T01:24:15.403+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:24:15.403+00:00"}
+{"horodatage": "2026-12-06T01:24:15.604+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 14, "position": "en mouvement", "mesure_a": "2026-12-06T01:24:15.604+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:16.391+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "ouverte", "depuis": "2026-12-06T01:24:16.391+00:00"}
+{"horodatage": "2026-12-06T01:24:16.392+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_envoyee", "commande": "CMD-PCSEC-20261206T012415380", "position": "ouverte", "capteur_a": "2026-12-06T01:24:16.391+00:00"}
+{"horodatage": "2026-12-06T01:24:17.604+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 15, "position": "ouverte", "mesure_a": "2026-12-06T01:24:17.604+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:18.384+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "fermer", "origine": "refermeture_automatique", "commande": null}
+{"horodatage": "2026-12-06T01:24:18.387+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:24:18.387+00:00"}
+{"horodatage": "2026-12-06T01:24:19.388+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "fermée", "depuis": "2026-12-06T01:24:19.388+00:00"}
+{"horodatage": "2026-12-06T01:24:19.423+00:00", "objet": "BADGE-PARKING", "canal": "local", "evenement": "badge_presente", "badge": "BADGE-0042"}
+{"horodatage": "2026-12-06T01:24:19.423+00:00", "objet": "IOT-GW", "canal": "local", "evenement": "badge_accepte", "badge": "BADGE-0042"}
+{"horodatage": "2026-12-06T01:24:19.423+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "ouvrir", "origine": "badge", "commande": null}
+{"horodatage": "2026-12-06T01:24:19.428+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:24:19.428+00:00"}
+{"horodatage": "2026-12-06T01:24:19.604+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 16, "position": "en mouvement", "mesure_a": "2026-12-06T01:24:19.604+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:20.439+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "ouverte", "depuis": "2026-12-06T01:24:20.439+00:00"}
+{"horodatage": "2026-12-06T01:24:21.604+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 17, "position": "ouverte", "mesure_a": "2026-12-06T01:24:21.604+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:22.424+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "fermer", "origine": "refermeture_automatique", "commande": null}
+{"horodatage": "2026-12-06T01:24:22.437+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:24:22.437+00:00"}
+{"horodatage": "2026-12-06T01:24:23.433+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "fermée", "depuis": "2026-12-06T01:24:23.433+00:00"}
+{"horodatage": "2026-12-06T01:24:23.605+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 18, "position": "fermée", "mesure_a": "2026-12-06T01:24:23.604+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:25.605+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 19, "position": "fermée", "mesure_a": "2026-12-06T01:24:25.604+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:27.605+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 20, "position": "fermée", "mesure_a": "2026-12-06T01:24:27.604+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:29.605+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 21, "position": "fermée", "mesure_a": "2026-12-06T01:24:29.605+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:31.605+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 22, "position": "fermée", "mesure_a": "2026-12-06T01:24:31.605+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:33.258+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "commande_recue", "source": "10.20.81.10:35502", "commande": "CMD-PCSEC-20261206T012433256", "action": "ouvrir"}
+{"horodatage": "2026-12-06T01:24:33.258+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "accuse_envoye", "commande": "CMD-PCSEC-20261206T012433256"}
+{"horodatage": "2026-12-06T01:24:33.258+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "ouvrir", "origine": "commande_distante", "commande": "CMD-PCSEC-20261206T012433256"}
+{"horodatage": "2026-12-06T01:24:33.262+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:24:33.262+00:00"}
+{"horodatage": "2026-12-06T01:24:33.605+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 23, "position": "en mouvement", "mesure_a": "2026-12-06T01:24:33.605+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:34.273+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "ouverte", "depuis": "2026-12-06T01:24:34.273+00:00"}
+{"horodatage": "2026-12-06T01:24:34.274+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_envoyee", "commande": "CMD-PCSEC-20261206T012433256", "position": "ouverte", "capteur_a": "2026-12-06T01:24:34.273+00:00"}
+{"horodatage": "2026-12-06T01:24:35.605+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 24, "position": "ouverte", "mesure_a": "2026-12-06T01:24:35.605+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:36.259+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "fermer", "origine": "refermeture_automatique", "commande": null}
+{"horodatage": "2026-12-06T01:24:36.278+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:24:36.278+00:00"}
+{"horodatage": "2026-12-06T01:24:37.270+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "fermée", "depuis": "2026-12-06T01:24:37.270+00:00"}
+{"horodatage": "2026-12-06T01:24:37.324+00:00", "objet": "BADGE-PARKING", "canal": "local", "evenement": "badge_presente", "badge": "BADGE-0042"}
+{"horodatage": "2026-12-06T01:24:37.324+00:00", "objet": "IOT-GW", "canal": "local", "evenement": "badge_accepte", "badge": "BADGE-0042"}
+{"horodatage": "2026-12-06T01:24:37.324+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "ouvrir", "origine": "badge", "commande": null}
+{"horodatage": "2026-12-06T01:24:37.331+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:24:37.331+00:00"}
+{"horodatage": "2026-12-06T01:24:37.605+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 25, "position": "en mouvement", "mesure_a": "2026-12-06T01:24:37.605+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:38.340+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "ouverte", "depuis": "2026-12-06T01:24:38.340+00:00"}
+{"horodatage": "2026-12-06T01:24:39.606+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 26, "position": "ouverte", "mesure_a": "2026-12-06T01:24:39.605+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:40.325+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "fermer", "origine": "refermeture_automatique", "commande": null}
+{"horodatage": "2026-12-06T01:24:40.341+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:24:40.341+00:00"}
+{"horodatage": "2026-12-06T01:24:41.340+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "fermée", "depuis": "2026-12-06T01:24:41.339+00:00"}
+{"horodatage": "2026-12-06T01:24:41.606+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 27, "position": "fermée", "mesure_a": "2026-12-06T01:24:41.606+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:43.606+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 28, "position": "fermée", "mesure_a": "2026-12-06T01:24:43.606+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:45.606+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 29, "position": "fermée", "mesure_a": "2026-12-06T01:24:45.606+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:47.607+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 30, "position": "fermée", "mesure_a": "2026-12-06T01:24:47.606+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:49.607+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 31, "position": "fermée", "mesure_a": "2026-12-06T01:24:49.607+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:50.935+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "commande_recue", "source": "10.20.81.10:56320", "commande": "CMD-PCSEC-20261206T012450932", "action": "ouvrir"}
+{"horodatage": "2026-12-06T01:24:50.935+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "accuse_envoye", "commande": "CMD-PCSEC-20261206T012450932"}
+{"horodatage": "2026-12-06T01:24:50.935+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "ouvrir", "origine": "commande_distante", "commande": "CMD-PCSEC-20261206T012450932"}
+{"horodatage": "2026-12-06T01:24:50.943+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:24:50.943+00:00"}
+{"horodatage": "2026-12-06T01:24:51.607+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 32, "position": "en mouvement", "mesure_a": "2026-12-06T01:24:51.607+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:51.953+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "ouverte", "depuis": "2026-12-06T01:24:51.953+00:00"}
+{"horodatage": "2026-12-06T01:24:51.954+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_envoyee", "commande": "CMD-PCSEC-20261206T012450932", "position": "ouverte", "capteur_a": "2026-12-06T01:24:51.953+00:00"}
+{"horodatage": "2026-12-06T01:24:53.611+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 33, "position": "ouverte", "mesure_a": "2026-12-06T01:24:53.611+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:53.936+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "fermer", "origine": "refermeture_automatique", "commande": null}
+{"horodatage": "2026-12-06T01:24:53.957+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:24:53.957+00:00"}
+{"horodatage": "2026-12-06T01:24:54.948+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "fermée", "depuis": "2026-12-06T01:24:54.948+00:00"}
+{"horodatage": "2026-12-06T01:24:55.049+00:00", "objet": "BADGE-PARKING", "canal": "local", "evenement": "badge_presente", "badge": "BADGE-0042"}
+{"horodatage": "2026-12-06T01:24:55.049+00:00", "objet": "IOT-GW", "canal": "local", "evenement": "badge_accepte", "badge": "BADGE-0042"}
+{"horodatage": "2026-12-06T01:24:55.049+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "ouvrir", "origine": "badge", "commande": null}
+{"horodatage": "2026-12-06T01:24:55.070+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:24:55.070+00:00"}
+{"horodatage": "2026-12-06T01:24:55.611+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 34, "position": "en mouvement", "mesure_a": "2026-12-06T01:24:55.611+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:56.058+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "ouverte", "depuis": "2026-12-06T01:24:56.058+00:00"}
+{"horodatage": "2026-12-06T01:24:57.611+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 35, "position": "ouverte", "mesure_a": "2026-12-06T01:24:57.611+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:24:58.051+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "fermer", "origine": "refermeture_automatique", "commande": null}
+{"horodatage": "2026-12-06T01:24:58.057+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:24:58.057+00:00"}
+{"horodatage": "2026-12-06T01:24:59.056+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "fermée", "depuis": "2026-12-06T01:24:59.056+00:00"}
+{"horodatage": "2026-12-06T01:24:59.611+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 36, "position": "fermée", "mesure_a": "2026-12-06T01:24:59.611+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:01.611+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 37, "position": "fermée", "mesure_a": "2026-12-06T01:25:01.611+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:03.612+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 38, "position": "fermée", "mesure_a": "2026-12-06T01:25:03.611+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:05.612+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 39, "position": "fermée", "mesure_a": "2026-12-06T01:25:05.611+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:07.612+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 40, "position": "fermée", "mesure_a": "2026-12-06T01:25:07.612+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:08.809+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "commande_recue", "source": "10.20.81.10:33216", "commande": "CMD-PCSEC-20261206T012508807", "action": "ouvrir"}
+{"horodatage": "2026-12-06T01:25:08.809+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "accuse_envoye", "commande": "CMD-PCSEC-20261206T012508807"}
+{"horodatage": "2026-12-06T01:25:08.809+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "ouvrir", "origine": "commande_distante", "commande": "CMD-PCSEC-20261206T012508807"}
+{"horodatage": "2026-12-06T01:25:08.826+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:25:08.826+00:00"}
+{"horodatage": "2026-12-06T01:25:09.612+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 41, "position": "en mouvement", "mesure_a": "2026-12-06T01:25:09.612+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:09.816+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "ouverte", "depuis": "2026-12-06T01:25:09.816+00:00"}
+{"horodatage": "2026-12-06T01:25:09.817+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_envoyee", "commande": "CMD-PCSEC-20261206T012508807", "position": "ouverte", "capteur_a": "2026-12-06T01:25:09.816+00:00"}
+{"horodatage": "2026-12-06T01:25:11.612+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 42, "position": "ouverte", "mesure_a": "2026-12-06T01:25:11.612+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:11.810+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "fermer", "origine": "refermeture_automatique", "commande": null}
+{"horodatage": "2026-12-06T01:25:11.811+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:25:11.811+00:00"}
+{"horodatage": "2026-12-06T01:25:12.819+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "fermée", "depuis": "2026-12-06T01:25:12.819+00:00"}
+{"horodatage": "2026-12-06T01:25:12.852+00:00", "objet": "BADGE-PARKING", "canal": "local", "evenement": "badge_presente", "badge": "BADGE-0042"}
+{"horodatage": "2026-12-06T01:25:12.852+00:00", "objet": "IOT-GW", "canal": "local", "evenement": "badge_accepte", "badge": "BADGE-0042"}
+{"horodatage": "2026-12-06T01:25:12.852+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "ouvrir", "origine": "badge", "commande": null}
+{"horodatage": "2026-12-06T01:25:12.859+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:25:12.859+00:00"}
+{"horodatage": "2026-12-06T01:25:13.612+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 43, "position": "en mouvement", "mesure_a": "2026-12-06T01:25:13.612+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:13.868+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "ouverte", "depuis": "2026-12-06T01:25:13.868+00:00"}
+{"horodatage": "2026-12-06T01:25:15.613+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 44, "position": "ouverte", "mesure_a": "2026-12-06T01:25:15.612+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:15.853+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "fermer", "origine": "refermeture_automatique", "commande": null}
+{"horodatage": "2026-12-06T01:25:15.867+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:25:15.867+00:00"}
+{"horodatage": "2026-12-06T01:25:16.855+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "fermée", "depuis": "2026-12-06T01:25:16.855+00:00"}
+{"horodatage": "2026-12-06T01:25:17.613+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 45, "position": "fermée", "mesure_a": "2026-12-06T01:25:17.612+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:19.613+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 46, "position": "fermée", "mesure_a": "2026-12-06T01:25:19.613+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:21.613+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 47, "position": "fermée", "mesure_a": "2026-12-06T01:25:21.613+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:23.613+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 48, "position": "fermée", "mesure_a": "2026-12-06T01:25:23.613+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:25.614+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 49, "position": "fermée", "mesure_a": "2026-12-06T01:25:25.613+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:26.486+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "commande_recue", "source": "10.20.81.10:56348", "commande": "CMD-PCSEC-20261206T012526484", "action": "ouvrir"}
+{"horodatage": "2026-12-06T01:25:26.487+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "accuse_envoye", "commande": "CMD-PCSEC-20261206T012526484"}
+{"horodatage": "2026-12-06T01:25:26.487+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "ouvrir", "origine": "commande_distante", "commande": "CMD-PCSEC-20261206T012526484"}
+{"horodatage": "2026-12-06T01:25:26.497+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:25:26.497+00:00"}
+{"horodatage": "2026-12-06T01:25:27.505+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "ouverte", "depuis": "2026-12-06T01:25:27.505+00:00"}
+{"horodatage": "2026-12-06T01:25:27.505+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_envoyee", "commande": "CMD-PCSEC-20261206T012526484", "position": "ouverte", "capteur_a": "2026-12-06T01:25:27.505+00:00"}
+{"horodatage": "2026-12-06T01:25:27.614+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 50, "position": "ouverte", "mesure_a": "2026-12-06T01:25:27.614+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:29.488+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "fermer", "origine": "refermeture_automatique", "commande": null}
+{"horodatage": "2026-12-06T01:25:29.502+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:25:29.501+00:00"}
+{"horodatage": "2026-12-06T01:25:29.614+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 51, "position": "en mouvement", "mesure_a": "2026-12-06T01:25:29.614+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:30.490+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "fermée", "depuis": "2026-12-06T01:25:30.490+00:00"}
+{"horodatage": "2026-12-06T01:25:30.547+00:00", "objet": "BADGE-PARKING", "canal": "local", "evenement": "badge_presente", "badge": "BADGE-0042"}
+{"horodatage": "2026-12-06T01:25:30.547+00:00", "objet": "IOT-GW", "canal": "local", "evenement": "badge_accepte", "badge": "BADGE-0042"}
+{"horodatage": "2026-12-06T01:25:30.547+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "ouvrir", "origine": "badge", "commande": null}
+{"horodatage": "2026-12-06T01:25:30.551+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:25:30.551+00:00"}
+{"horodatage": "2026-12-06T01:25:31.559+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "ouverte", "depuis": "2026-12-06T01:25:31.559+00:00"}
+{"horodatage": "2026-12-06T01:25:31.614+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 52, "position": "ouverte", "mesure_a": "2026-12-06T01:25:31.614+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:33.548+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "fermer", "origine": "refermeture_automatique", "commande": null}
+{"horodatage": "2026-12-06T01:25:33.559+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:25:33.559+00:00"}
+{"horodatage": "2026-12-06T01:25:33.614+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 53, "position": "en mouvement", "mesure_a": "2026-12-06T01:25:33.614+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:34.560+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "fermée", "depuis": "2026-12-06T01:25:34.560+00:00"}
+{"horodatage": "2026-12-06T01:25:35.614+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 54, "position": "fermée", "mesure_a": "2026-12-06T01:25:35.614+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:37.615+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 55, "position": "fermée", "mesure_a": "2026-12-06T01:25:37.615+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:39.616+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 56, "position": "fermée", "mesure_a": "2026-12-06T01:25:39.615+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:41.615+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 57, "position": "fermée", "mesure_a": "2026-12-06T01:25:41.615+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:43.621+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 58, "position": "fermée", "mesure_a": "2026-12-06T01:25:43.620+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:44.507+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "commande_recue", "source": "10.20.81.10:53468", "commande": "CMD-PCSEC-20261206T012544505", "action": "ouvrir"}
+{"horodatage": "2026-12-06T01:25:44.508+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "accuse_envoye", "commande": "CMD-PCSEC-20261206T012544505"}
+{"horodatage": "2026-12-06T01:25:44.508+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "ouvrir", "origine": "commande_distante", "commande": "CMD-PCSEC-20261206T012544505"}
+{"horodatage": "2026-12-06T01:25:44.510+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:25:44.510+00:00"}
+{"horodatage": "2026-12-06T01:25:45.518+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "ouverte", "depuis": "2026-12-06T01:25:45.518+00:00"}
+{"horodatage": "2026-12-06T01:25:45.519+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_envoyee", "commande": "CMD-PCSEC-20261206T012544505", "position": "ouverte", "capteur_a": "2026-12-06T01:25:45.518+00:00"}
+{"horodatage": "2026-12-06T01:25:45.621+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 59, "position": "ouverte", "mesure_a": "2026-12-06T01:25:45.620+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:47.508+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "fermer", "origine": "refermeture_automatique", "commande": null}
+{"horodatage": "2026-12-06T01:25:47.514+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:25:47.514+00:00"}
+{"horodatage": "2026-12-06T01:25:47.621+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 60, "position": "en mouvement", "mesure_a": "2026-12-06T01:25:47.621+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:48.524+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "fermée", "depuis": "2026-12-06T01:25:48.524+00:00"}
+{"horodatage": "2026-12-06T01:25:48.558+00:00", "objet": "BADGE-PARKING", "canal": "local", "evenement": "badge_presente", "badge": "BADGE-0042"}
+{"horodatage": "2026-12-06T01:25:48.558+00:00", "objet": "IOT-GW", "canal": "local", "evenement": "badge_accepte", "badge": "BADGE-0042"}
+{"horodatage": "2026-12-06T01:25:48.558+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "ouvrir", "origine": "badge", "commande": null}
+{"horodatage": "2026-12-06T01:25:48.565+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:25:48.565+00:00"}
+{"horodatage": "2026-12-06T01:25:49.573+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "ouverte", "depuis": "2026-12-06T01:25:49.573+00:00"}
+{"horodatage": "2026-12-06T01:25:49.621+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 61, "position": "ouverte", "mesure_a": "2026-12-06T01:25:49.621+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:51.559+00:00", "objet": "DOOR-PARKING", "canal": "local", "evenement": "ordre_barriere", "action": "fermer", "origine": "refermeture_automatique", "commande": null}
+{"horodatage": "2026-12-06T01:25:51.570+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "en mouvement", "depuis": "2026-12-06T01:25:51.570+00:00"}
+{"horodatage": "2026-12-06T01:25:51.621+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 62, "position": "en mouvement", "mesure_a": "2026-12-06T01:25:51.621+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:52.578+00:00", "objet": "CAPTEUR-PARKING", "canal": "local", "evenement": "capteur", "position": "fermée", "depuis": "2026-12-06T01:25:52.578+00:00"}
+{"horodatage": "2026-12-06T01:25:53.621+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 63, "position": "fermée", "mesure_a": "2026-12-06T01:25:53.621+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:55.622+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 64, "position": "fermée", "mesure_a": "2026-12-06T01:25:55.621+00:00", "resultat": "envoyee"}
+{"horodatage": "2026-12-06T01:25:57.622+00:00", "objet": "IOT-GW", "canal": "reseau", "evenement": "position_periodique", "seq": 65, "position": "fermée", "mesure_a": "2026-12-06T01:25:57.621+00:00", "resultat": "envoyee"}

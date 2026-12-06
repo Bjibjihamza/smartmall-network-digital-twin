@@ -1,0 +1,33 @@
+Dec  6 01:23:49 dnsmasq[32270]: started, version 2.92 cachesize 150
+Dec  6 01:23:49 dnsmasq[32270]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+Dec  6 01:23:49 dnsmasq[32270]: warning: no upstream servers configured
+Dec  6 01:23:49 dnsmasq[32270]: cleared cache
+Dec  6 01:23:59 dnsmasq[32270]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:23:59 dnsmasq[32270]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:24:03 dnsmasq[32270]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:24:03 dnsmasq[32270]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:24:19 dnsmasq[32270]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:24:19 dnsmasq[32270]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:24:19 dnsmasq[32270]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:24:19 dnsmasq[32270]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:24:34 dnsmasq[32270]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:24:34 dnsmasq[32270]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:24:35 dnsmasq[32270]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:24:35 dnsmasq[32270]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:24:52 dnsmasq[32270]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:24:52 dnsmasq[32270]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:24:52 dnsmasq[32270]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:24:52 dnsmasq[32270]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:25:10 dnsmasq[32270]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:25:10 dnsmasq[32270]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:25:10 dnsmasq[32270]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:25:10 dnsmasq[32270]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:25:28 dnsmasq[32270]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:25:28 dnsmasq[32270]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:25:28 dnsmasq[32270]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:25:28 dnsmasq[32270]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:25:46 dnsmasq[32270]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:25:46 dnsmasq[32270]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:25:46 dnsmasq[32270]: query[A] www.exterieur.test from 198.51.100.2
+Dec  6 01:25:46 dnsmasq[32270]: config www.exterieur.test is 203.0.113.10
+Dec  6 01:25:58 dnsmasq[32270]: exiting on receipt of SIGTERM

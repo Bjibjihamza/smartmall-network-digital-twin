@@ -18,8 +18,9 @@ Where the project stands, what was cleaned up and where the earlier work lives:
 | Integrated trial: the four usages at once on one topology | **validated**, two runs | [`HEALTHY_OPERATION_TRIAL_INTEGRATED.md`](docs/enterprise_study/HEALTHY_OPERATION_TRIAL_INTEGRATED.md) |
 | Interactive viewer (3D building, 2D network) with offline replays of the recorded payment, camera and parking trials | working, offline | [`viewer/enterprise/README.md`](viewer/enterprise/README.md) |
 | Review of the archived SMALL / LARGE campaigns (phase 4.1) | done | [`PHASE4_CAMPAIGN_REVIEW.md`](docs/enterprise_study/PHASE4_CAMPAIGN_REVIEW.md) |
-| Fault catalogue and coverage matrix (phase 4.2): 213 scenarios on the 77 targets, 110 testable in the VM today | done; pilots (4.3) not started | [`FAULT_CATALOG.md`](docs/enterprise_study/FAULT_CATALOG.md) |
-| Fault injection, telemetry campaigns, dataset, Graph AI on Enterprise | not started | — |
+| Fault catalogue and coverage matrix (phase 4.2): 213 scenarios on the 77 targets, 97 testable in the VM today (corrected by the pilots) | done | [`FAULT_CATALOG.md`](docs/enterprise_study/FAULT_CATALOG.md) |
+| Fault pilots P1–P8 on the integrated topology (phase 4.3): 10 faults on 9 targets, prediction before each run, ground truth apart from measures, return to normal checked | **done**: 10/10 detected, 6 located to one cause; 9 scenarios ready for the campaign, 3% loss not yet | [`FAULT_PILOTS_4_3.md`](docs/enterprise_study/FAULT_PILOTS_4_3.md) |
+| Fault campaign, dataset (phase 5), Graph AI on Enterprise | not started | — |
 
 The earlier SMALL, MEDIUM and LARGE campaigns, their datasets and the P4–P8 Graph AI work are no longer on
 `main`. They are kept intact under the Git tag **`archive/pre-enterprise-cleanup`**.

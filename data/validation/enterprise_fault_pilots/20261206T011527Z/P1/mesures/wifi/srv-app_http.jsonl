@@ -1,0 +1,3 @@
+{"horodatage": "2026-12-06T01:15:49.828+00:00", "evenement": "requete_http", "source": "10.20.55.10", "port_source": 58662, "hote": "intranet.smartmall.lan", "chemin": "/intranet/", "statut": 200, "octets": 124}
+{"horodatage": "2026-12-06T01:16:04.561+00:00", "evenement": "requete_http", "source": "10.20.55.10", "port_source": 36834, "hote": "intranet.smartmall.lan", "chemin": "/intranet/", "statut": 200, "octets": 124}
+{"horodatage": "2026-12-06T01:16:24.836+00:00", "evenement": "requete_http", "source": "10.20.55.10", "port_source": 52408, "hote": "intranet.smartmall.lan", "chemin": "/intranet/", "statut": 200, "octets": 124}

@@ -1,0 +1,48 @@
+{
+ "F-OFF-SW-SEC": {
+  "observe": [
+   "CONSULTATION:PC-SEC",
+   "PARKING:PC-SEC",
+   "VIDEO:CAM-ENTREE"
+  ],
+  "prevu": [
+   "CONSULTATION:PC-SEC",
+   "PARKING:PC-SEC",
+   "VIDEO:CAM-ENTREE"
+  ],
+  "conforme": true,
+  "detectee": true,
+  "retour_normal": true,
+  "configuration_retablie": true,
+  "causes_compatibles": 3
+ },
+ "F-BH-SW-SEC": {
+  "observe": [
+   "CONSULTATION:PC-SEC",
+   "PARKING:PC-SEC",
+   "VIDEO:CAM-ENTREE"
+  ],
+  "prevu": [
+   "CONSULTATION:PC-SEC",
+   "PARKING:PC-SEC",
+   "VIDEO:CAM-ENTREE"
+  ],
+  "conforme": true,
+  "detectee": true,
+  "retour_normal": true,
+  "configuration_retablie": true,
+  "causes_compatibles": 3
+ },
+ "sain_w01": {
+  "PAIEMENT:POS-A": "ok",
+  "VIDEO:CAM-ENTREE": "ok",
+  "CONSULTATION:PC-SEC": "ok",
+  "PARKING:PC-SEC": "ok",
+  "WIFI_VISITEURS:AP-GUEST-A:dhcp": "ok",
+  "WIFI_VISITEURS:AP-GUEST-A:web": "ok",
+  "WIFI_PERSONNEL:dhcp-dns": "ok",
+  "WIFI_PERSONNEL:intranet": "ok",
+  "WIFI_PERSONNEL:web": "ok"
+ },
+ "propre_apres": true
+}

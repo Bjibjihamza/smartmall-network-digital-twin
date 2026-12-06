@@ -1,0 +1,246 @@
+Dec  6 01:15:36 dnsmasq[24121]: started, version 2.92 cachesize 150
+Dec  6 01:15:36 dnsmasq[24121]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+Dec  6 01:15:36 dnsmasq-dhcp[24121]: DHCP, IP range 10.20.55.10 -- 10.20.55.29, lease time 10m
+Dec  6 01:15:36 dnsmasq-dhcp[24121]: DHCP, IP range 10.20.50.100 -- 10.20.50.199, lease time 10m
+Dec  6 01:15:36 dnsmasq[24121]: using nameserver 203.0.113.10#53
+Dec  6 01:15:36 dnsmasq[24121]: using only locally-known addresses for smartmall.lan
+Dec  6 01:15:36 dnsmasq[24121]: cleared cache
+Dec  6 01:15:43 dnsmasq-dhcp[24121]: 2734160488 available DHCP range: 10.20.50.100 -- 10.20.50.199
+Dec  6 01:15:43 dnsmasq-dhcp[24121]: 2734160488 vendor class: udhcp 1.37.0
+Dec  6 01:15:43 dnsmasq-dhcp[24121]: 2734160488 client provides name: GUEST-1
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 DHCPDISCOVER(infra-eth0) 02:50:52:a4:62:7e 
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 tags: guest, infra-eth0
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 DHCPOFFER(infra-eth0) 10.20.50.192 02:50:52:a4:62:7e 
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 requested options: 1:netmask, 3:router, 6:dns-server, 12:hostname, 
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 requested options: 15:domain-name, 28:broadcast, 42:ntp-server
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 next server: 10.20.60.11
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  1 option: 53 message-type  2
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option: 54 server-identifier  10.20.60.11
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option: 51 lease-time  10m
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option: 58 T1  5m
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option: 59 T2  8m45s
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option:  1 netmask  255.255.255.0
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option: 28 broadcast  10.20.50.255
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option:  6 dns-server  203.0.113.10
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option:  3 router  10.20.50.1
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 available DHCP range: 10.20.50.100 -- 10.20.50.199
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 vendor class: udhcp 1.37.0
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 client provides name: GUEST-1
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 DHCPDISCOVER(infra-eth0) 02:50:52:a4:62:7e 
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 tags: guest, infra-eth0
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 DHCPOFFER(infra-eth0) 10.20.50.192 02:50:52:a4:62:7e 
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 requested options: 1:netmask, 3:router, 6:dns-server, 12:hostname, 
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 requested options: 15:domain-name, 28:broadcast, 42:ntp-server
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 next server: 10.20.60.11
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  1 option: 53 message-type  2
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option: 54 server-identifier  10.20.60.11
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option: 51 lease-time  10m
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option: 58 T1  5m
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option: 59 T2  8m45s
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option:  1 netmask  255.255.255.0
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option: 28 broadcast  10.20.50.255
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option:  6 dns-server  203.0.113.10
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option:  3 router  10.20.50.1
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 available DHCP range: 10.20.50.100 -- 10.20.50.199
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 vendor class: udhcp 1.37.0
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 client provides name: GUEST-1
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 DHCPREQUEST(infra-eth0) 10.20.50.192 02:50:52:a4:62:7e 
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 tags: guest, infra-eth0
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 DHCPACK(infra-eth0) 10.20.50.192 02:50:52:a4:62:7e GUEST-1
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 requested options: 1:netmask, 3:router, 6:dns-server, 12:hostname, 
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 requested options: 15:domain-name, 28:broadcast, 42:ntp-server
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 next server: 10.20.60.11
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  1 option: 53 message-type  5
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option: 54 server-identifier  10.20.60.11
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option: 51 lease-time  10m
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option: 58 T1  5m
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option: 59 T2  8m45s
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option:  1 netmask  255.255.255.0
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option: 28 broadcast  10.20.50.255
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  7 option: 12 hostname  GUEST-1
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option:  6 dns-server  203.0.113.10
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2734160488 sent size:  4 option:  3 router  10.20.50.1
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2619582843 available DHCP range: 10.20.55.10 -- 10.20.55.29
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2619582843 vendor class: udhcp 1.37.0
+Dec  6 01:15:46 dnsmasq-dhcp[24121]: 2619582843 client provides name: STAFF-1
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 DHCPDISCOVER(infra-eth0) fa:78:c4:06:a5:19 
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 tags: staff, infra-eth0
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 DHCPOFFER(infra-eth0) 10.20.55.10 fa:78:c4:06:a5:19 
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 requested options: 1:netmask, 3:router, 6:dns-server, 12:hostname, 
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 requested options: 15:domain-name, 28:broadcast, 42:ntp-server
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 next server: 10.20.60.11
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  1 option: 53 message-type  2
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option: 54 server-identifier  10.20.60.11
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option: 51 lease-time  10m
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option: 58 T1  5m
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option: 59 T2  8m45s
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option:  1 netmask  255.255.255.224
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option: 28 broadcast  10.20.55.31
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size: 13 option: 15 domain-name  smartmall.lan
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option:  6 dns-server  10.20.60.11
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option:  3 router  10.20.55.1
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 available DHCP range: 10.20.55.10 -- 10.20.55.29
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 vendor class: udhcp 1.37.0
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 client provides name: STAFF-1
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 DHCPDISCOVER(infra-eth0) fa:78:c4:06:a5:19 
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 tags: staff, infra-eth0
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 DHCPOFFER(infra-eth0) 10.20.55.10 fa:78:c4:06:a5:19 
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 requested options: 1:netmask, 3:router, 6:dns-server, 12:hostname, 
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 requested options: 15:domain-name, 28:broadcast, 42:ntp-server
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 next server: 10.20.60.11
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  1 option: 53 message-type  2
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option: 54 server-identifier  10.20.60.11
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option: 51 lease-time  10m
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option: 58 T1  5m
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option: 59 T2  8m45s
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option:  1 netmask  255.255.255.224
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option: 28 broadcast  10.20.55.31
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size: 13 option: 15 domain-name  smartmall.lan
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option:  6 dns-server  10.20.60.11
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option:  3 router  10.20.55.1
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 available DHCP range: 10.20.55.10 -- 10.20.55.29
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 vendor class: udhcp 1.37.0
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 client provides name: STAFF-1
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 DHCPREQUEST(infra-eth0) 10.20.55.10 fa:78:c4:06:a5:19 
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 tags: staff, infra-eth0
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 DHCPACK(infra-eth0) 10.20.55.10 fa:78:c4:06:a5:19 STAFF-1
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 requested options: 1:netmask, 3:router, 6:dns-server, 12:hostname, 
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 requested options: 15:domain-name, 28:broadcast, 42:ntp-server
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 next server: 10.20.60.11
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  1 option: 53 message-type  5
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option: 54 server-identifier  10.20.60.11
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option: 51 lease-time  10m
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option: 58 T1  5m
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option: 59 T2  8m45s
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option:  1 netmask  255.255.255.224
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option: 28 broadcast  10.20.55.31
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  7 option: 12 hostname  STAFF-1
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size: 13 option: 15 domain-name  smartmall.lan
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option:  6 dns-server  10.20.60.11
+Dec  6 01:15:49 dnsmasq-dhcp[24121]: 2619582843 sent size:  4 option:  3 router  10.20.55.1
+Dec  6 01:15:49 dnsmasq[24121]: query[A] intranet.smartmall.lan from 10.20.55.10
+Dec  6 01:15:49 dnsmasq[24121]: config intranet.smartmall.lan is 10.20.60.10
+Dec  6 01:15:49 dnsmasq[24121]: query[A] www.exterieur.test from 10.20.55.10
+Dec  6 01:15:49 dnsmasq[24121]: forwarded www.exterieur.test to 203.0.113.10
+Dec  6 01:15:49 dnsmasq[24121]: reply www.exterieur.test is 203.0.113.10
+Dec  6 01:16:00 dnsmasq-dhcp[24121]: 2732978191 available DHCP range: 10.20.50.100 -- 10.20.50.199
+Dec  6 01:16:00 dnsmasq-dhcp[24121]: 2732978191 vendor class: udhcp 1.37.0
+Dec  6 01:16:00 dnsmasq-dhcp[24121]: 2732978191 client provides name: GUEST-1
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 DHCPDISCOVER(infra-eth0) 02:50:0a:1f:b9:a9 
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 tags: guest, infra-eth0
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 DHCPOFFER(infra-eth0) 10.20.50.103 02:50:0a:1f:b9:a9 
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 requested options: 1:netmask, 3:router, 6:dns-server, 12:hostname, 
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 requested options: 15:domain-name, 28:broadcast, 42:ntp-server
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 next server: 10.20.60.11
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  1 option: 53 message-type  2
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option: 54 server-identifier  10.20.60.11
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option: 51 lease-time  10m
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option: 58 T1  5m
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option: 59 T2  8m45s
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option:  1 netmask  255.255.255.0
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option: 28 broadcast  10.20.50.255
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option:  6 dns-server  203.0.113.10
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option:  3 router  10.20.50.1
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 available DHCP range: 10.20.50.100 -- 10.20.50.199
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 vendor class: udhcp 1.37.0
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 client provides name: GUEST-1
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 DHCPDISCOVER(infra-eth0) 02:50:0a:1f:b9:a9 
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 tags: guest, infra-eth0
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 DHCPOFFER(infra-eth0) 10.20.50.103 02:50:0a:1f:b9:a9 
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 requested options: 1:netmask, 3:router, 6:dns-server, 12:hostname, 
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 requested options: 15:domain-name, 28:broadcast, 42:ntp-server
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 next server: 10.20.60.11
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  1 option: 53 message-type  2
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option: 54 server-identifier  10.20.60.11
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option: 51 lease-time  10m
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option: 58 T1  5m
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option: 59 T2  8m45s
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option:  1 netmask  255.255.255.0
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option: 28 broadcast  10.20.50.255
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option:  6 dns-server  203.0.113.10
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option:  3 router  10.20.50.1
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 available DHCP range: 10.20.50.100 -- 10.20.50.199
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 vendor class: udhcp 1.37.0
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 client provides name: GUEST-1
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 DHCPREQUEST(infra-eth0) 10.20.50.103 02:50:0a:1f:b9:a9 
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 tags: guest, infra-eth0
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 DHCPACK(infra-eth0) 10.20.50.103 02:50:0a:1f:b9:a9 GUEST-1
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 requested options: 1:netmask, 3:router, 6:dns-server, 12:hostname, 
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 requested options: 15:domain-name, 28:broadcast, 42:ntp-server
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 next server: 10.20.60.11
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  1 option: 53 message-type  5
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option: 54 server-identifier  10.20.60.11
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option: 51 lease-time  10m
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option: 58 T1  5m
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option: 59 T2  8m45s
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option:  1 netmask  255.255.255.0
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option: 28 broadcast  10.20.50.255
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  7 option: 12 hostname  GUEST-1
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option:  6 dns-server  203.0.113.10
+Dec  6 01:16:03 dnsmasq-dhcp[24121]: 2732978191 sent size:  4 option:  3 router  10.20.50.1
+Dec  6 01:16:04 dnsmasq[24121]: query[A] intranet.smartmall.lan from 10.20.55.10
+Dec  6 01:16:04 dnsmasq[24121]: config intranet.smartmall.lan is 10.20.60.10
+Dec  6 01:16:04 dnsmasq[24121]: query[A] www.exterieur.test from 10.20.55.10
+Dec  6 01:16:04 dnsmasq[24121]: forwarded www.exterieur.test to 203.0.113.10
+Dec  6 01:16:04 dnsmasq[24121]: reply www.exterieur.test is 203.0.113.10
+Dec  6 01:16:21 dnsmasq-dhcp[24121]: 4196441437 available DHCP range: 10.20.50.100 -- 10.20.50.199
+Dec  6 01:16:21 dnsmasq-dhcp[24121]: 4196441437 vendor class: udhcp 1.37.0
+Dec  6 01:16:21 dnsmasq-dhcp[24121]: 4196441437 client provides name: GUEST-1
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 DHCPDISCOVER(infra-eth0) 02:50:f5:9c:d4:54 
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 tags: guest, infra-eth0
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 DHCPOFFER(infra-eth0) 10.20.50.153 02:50:f5:9c:d4:54 
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 requested options: 1:netmask, 3:router, 6:dns-server, 12:hostname, 
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 requested options: 15:domain-name, 28:broadcast, 42:ntp-server
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 next server: 10.20.60.11
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  1 option: 53 message-type  2
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option: 54 server-identifier  10.20.60.11
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option: 51 lease-time  10m
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option: 58 T1  5m
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option: 59 T2  8m45s
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option:  1 netmask  255.255.255.0
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option: 28 broadcast  10.20.50.255
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option:  6 dns-server  203.0.113.10
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option:  3 router  10.20.50.1
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 available DHCP range: 10.20.50.100 -- 10.20.50.199
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 vendor class: udhcp 1.37.0
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 client provides name: GUEST-1
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 DHCPDISCOVER(infra-eth0) 02:50:f5:9c:d4:54 
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 tags: guest, infra-eth0
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 DHCPOFFER(infra-eth0) 10.20.50.153 02:50:f5:9c:d4:54 
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 requested options: 1:netmask, 3:router, 6:dns-server, 12:hostname, 
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 requested options: 15:domain-name, 28:broadcast, 42:ntp-server
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 next server: 10.20.60.11
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  1 option: 53 message-type  2
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option: 54 server-identifier  10.20.60.11
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option: 51 lease-time  10m
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option: 58 T1  5m
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option: 59 T2  8m45s
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option:  1 netmask  255.255.255.0
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option: 28 broadcast  10.20.50.255
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option:  6 dns-server  203.0.113.10
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option:  3 router  10.20.50.1
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 available DHCP range: 10.20.50.100 -- 10.20.50.199
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 vendor class: udhcp 1.37.0
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 client provides name: GUEST-1
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 DHCPREQUEST(infra-eth0) 10.20.50.153 02:50:f5:9c:d4:54 
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 tags: guest, infra-eth0
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 DHCPACK(infra-eth0) 10.20.50.153 02:50:f5:9c:d4:54 GUEST-1
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 requested options: 1:netmask, 3:router, 6:dns-server, 12:hostname, 
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 requested options: 15:domain-name, 28:broadcast, 42:ntp-server
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 next server: 10.20.60.11
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  1 option: 53 message-type  5
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option: 54 server-identifier  10.20.60.11
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option: 51 lease-time  10m
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option: 58 T1  5m
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option: 59 T2  8m45s
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option:  1 netmask  255.255.255.0
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option: 28 broadcast  10.20.50.255
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  7 option: 12 hostname  GUEST-1
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option:  6 dns-server  203.0.113.10
+Dec  6 01:16:24 dnsmasq-dhcp[24121]: 4196441437 sent size:  4 option:  3 router  10.20.50.1
+Dec  6 01:16:24 dnsmasq[24121]: query[A] intranet.smartmall.lan from 10.20.55.10
+Dec  6 01:16:24 dnsmasq[24121]: config intranet.smartmall.lan is 10.20.60.10
+Dec  6 01:16:24 dnsmasq[24121]: query[A] www.exterieur.test from 10.20.55.10
+Dec  6 01:16:24 dnsmasq[24121]: forwarded www.exterieur.test to 203.0.113.10
+Dec  6 01:16:24 dnsmasq[24121]: reply www.exterieur.test is 203.0.113.10
+Dec  6 01:16:37 dnsmasq[24121]: exiting on receipt of SIGTERM

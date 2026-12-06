@@ -7,6 +7,7 @@
 | `validation/enterprise_parking_trial/<run>/` | Parking barrier, local badge and remote command: controller and PC-SEC logs, captures | `scripts/run_enterprise_parking_trials.sh` |
 | `validation/enterprise_wifi_trial/<run>/` | Visitor and staff Wi-Fi: DHCP leases, DNS answers, HTTP results, access-rule counters, captures | `scripts/run_enterprise_wifi_trials.sh` |
 | `validation/enterprise_integrated_trial/<run>/` | The four usages at once on one topology: per-usage folders, 18 captures, common chronology | `scripts/run_enterprise_integrated_trials.sh` |
+| `validation/enterprise_fault_pilots/<run>/P1..P8/` | Fault pilots of phase 4.3: `verite_terrain.json` (prediction, injections, window labels, configuration snapshots) apart from `mesures/` (usage and service logs, G2 interface counters, NAT and access-rule counters, unlabelled windows); `analyse.json` | `scripts/run_enterprise_fault_pilots.sh` |
 
 Each run holds `trial1/` and `trial2/` and the clean-state checks of the series. The viewer's replay data
 (`viewer/enterprise/recorded_*.js`) is generated from these folders by `scripts/build_recorded_*.py`.
