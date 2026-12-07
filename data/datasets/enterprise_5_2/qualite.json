@@ -1,0 +1,210 @@
+{
+ "fenetres": {
+  "attendues": 1566,
+  "trouvees": 1566,
+  "par_etiquette": {
+   "panne": 462,
+   "retabli": 462,
+   "sain": 642
+  },
+  "essais_sans_trois_fenetres": [],
+  "essais_manquants": []
+ },
+ "rattachement_temporel": {
+  "a_cheval_sur_un_bord": 37,
+  "dans_une_fenetre": 382774,
+  "en_retard_et_reclasses": 0,
+  "evenements": 454921,
+  "hors_fenetre": 72110,
+  "livres_en_retard": 1713,
+  "mal_classes": 0,
+  "sondages": 322183,
+  "sondages_a_cheval": 211,
+  "sondages_utilises": 249384,
+  "ordre_ecarts": {},
+  "derive_horloge_max_s": 0.0004,
+  "duree_fenetre_s": {
+   "min": 16.0,
+   "max": 16.1
+  },
+  "fenetres_hors_16_s_plus_ou_moins_0_5": 0
+ },
+ "donnees_manquantes": {
+  "sources_indisponibles_par_etiquette": {
+   "panne": {
+    "CNT-ACL": 6,
+    "CNT-NAT": 6,
+    "S-DHCP": 24,
+    "S-INTRANET": 24,
+    "S-IOTGW": 84,
+    "S-NVR": 66,
+    "S-RELAIS": 6,
+    "U-CONS": 84,
+    "U-PARK-CMD": 84,
+    "U-PARK-RAP": 84,
+    "U-PAY": 84,
+    "U-VID": 84,
+    "U-WIFI-P": 84,
+    "U-WIFI-V": 114
+   }
+  },
+  "ecarts_reel_modele": {},
+  "mesure_absente_alors_que_disponible": {},
+  "fenetres_saines_avec_source_indisponible": 0
+ },
+ "marqueurs": {
+  "entrees_avec_chaine_interdite": 0,
+  "essais_avec_marqueur_dans_le_flux_brut": []
+ },
+ "partitions": {
+  "essais_dans_plusieurs_parties": [],
+  "partie_differente_du_plan": [],
+  "profil_different_du_plan": [],
+  "cible_reservee_hors_test_B": [],
+  "identifiants_de_fenetre_dupliques": 0,
+  "par_profil_et_partie": {
+   "T1": {
+    "entrainement_pannes": 138,
+    "entrainement_sains": 22,
+    "test_A_pannes": 69,
+    "test_A_sains": 9,
+    "test_B_pannes": 24
+   },
+   "T2": {
+    "entrainement_pannes": 138,
+    "entrainement_sains": 21,
+    "test_A_pannes": 69,
+    "test_A_sains": 8,
+    "test_B_pannes": 24
+   }
+  },
+  "conforme_au_plan": true
+ },
+ "echecs_et_relances": {
+  "tentatives": 523,
+  "echecs": [
+   {
+    "essai": "F-BH-SW-SEC#5",
+    "tentative": 1,
+    "raisons": [
+     "rc 1",
+     "0 fenêtres complètes au lieu de 3",
+     "collecte/battements.jsonl vide",
+     "collecte/sondages.jsonl vide",
+     "collecte/flux.jsonl vide"
+    ],
+    "deplace_vers": "echecs/365-F-BH-SW-SEC_r5-t1"
+   }
+  ],
+  "essais_relances_puis_valides": [
+   "F-BH-SW-SEC#5"
+  ],
+  "abandons": []
+ },
+ "duree": {
+  "debut_utc": "2026-12-06T16:21:27+00:00",
+  "fin_utc": "2026-12-07T02:51:07+00:00",
+  "reprises_utc": [],
+  "duree_reelle_s": 37780,
+  "somme_des_tentatives_s": 37377.8,
+  "par_essai_valide_s": {
+   "moyenne": 71.5,
+   "min": 64.4,
+   "max": 107.9
+  }
+ },
+ "localiseur_a_priori": {
+  "detectees": 459,
+  "fenetres_en_panne": 462,
+  "fausses_alertes": 7,
+  "fenetres_saines_ou_retablies": 1104,
+  "localisation": {
+   "exacte": 111,
+   "groupe accepté": 12,
+   "plusieurs causes, dont la vraie": 163,
+   "vraie cause écartée": 176
+  },
+  "par_partie": {
+   "entrainement": {
+    "exacte": 62,
+    "groupe accepté": 8,
+    "plusieurs causes, dont la vraie": 96,
+    "vraie cause écartée": 110
+   },
+   "test_A": {
+    "exacte": 31,
+    "groupe accepté": 4,
+    "plusieurs causes, dont la vraie": 46,
+    "vraie cause écartée": 57
+   },
+   "test_B": {
+    "exacte": 18,
+    "plusieurs causes, dont la vraie": 21,
+    "vraie cause écartée": 9
+   }
+  },
+  "note": "essais conservés même quand le localiseur se trompe ; référence saine prise dans l'entraînement seulement"
+ },
+ "retablissements": {
+  "fenetres_retablies": 462,
+  "non_effectifs": [
+   {
+    "essai": "F-NAT-R-EDGE-NAT_SRV-INFRA#6",
+    "fenetre": "w03",
+    "partie": "entrainement",
+    "raison": "compteur NAT de 10.20.60.11 à 0 après rétablissement (1 dans la fenêtre saine)"
+   },
+   {
+    "essai": "F-NAT-R-EDGE-NAT_SRV-INFRA#2",
+    "fenetre": "w03",
+    "partie": "entrainement",
+    "raison": "compteur NAT de 10.20.60.11 à 0 après rétablissement (3 dans la fenêtre saine)"
+   },
+   {
+    "essai": "F-NAT-R-EDGE-NAT_SRV-INFRA#5",
+    "fenetre": "w03",
+    "partie": "entrainement",
+    "raison": "compteur NAT de 10.20.60.11 à 0 après rétablissement (1 dans la fenêtre saine)"
+   },
+   {
+    "essai": "F-NAT-R-EDGE-NAT_SRV-INFRA#3",
+    "fenetre": "w03",
+    "partie": "entrainement",
+    "raison": "compteur NAT de 10.20.60.11 à 0 après rétablissement (3 dans la fenêtre saine)"
+   },
+   {
+    "essai": "F-NAT-R-EDGE-NAT_SRV-INFRA#4",
+    "fenetre": "w03",
+    "partie": "test_A",
+    "raison": "compteur NAT de 10.20.60.11 à 0 après rétablissement (1 dans la fenêtre saine)"
+   },
+   {
+    "essai": "F-NAT-R-EDGE-NAT_SRV-INFRA#1",
+    "fenetre": "w03",
+    "partie": "test_A",
+    "raison": "compteur NAT de 10.20.60.11 à 0 après rétablissement (3 dans la fenêtre saine)"
+   }
+  ],
+  "note": "fenêtres conservées et signalées dans verite.jsonl (retablissement_effectif) ; à ne pas prendre comme fenêtres saines"
+ },
+ "versions": {
+  "campagne": "0d225b6",
+  "empreintes_sha256": {
+   "scripts/enterprise_campaign.py": "8eae5b02a671ed92673b2cfe0f4eb0862aa84cef588ce4ad61c92c0ae541c49b",
+   "scripts/enterprise_diagnostic_inputs.py": "6c9f03a9a421639d5ebd4e2836774bfd843323b289fc311a7ced22e8d2d59051",
+   "scripts/enterprise_fault_pilots.py": "83fb0721ca104683371985cf7a86bea63d7e86e5383215e3c54c2bc3da439875",
+   "scripts/enterprise_integrated_trial.py": "62cd866d0ccd658f844e1003b63696497ba83aec1961d9aba673ccc6a20f21bf",
+   "scripts/plan_phase5.py": "fe47b0e9ceb70212509e64421358aa992db3d38a263fcd8359cee84f6392d863",
+   "docs/enterprise_study/phase5_plan/plan.json": "b2d842413d60cea370a40963b4cf1e0b06d682e189c9408c882f987eaf20b00d"
+  },
+  "plan_sha256": "b2d842413d60cea370a40963b4cf1e0b06d682e189c9408c882f987eaf20b00d"
+ },
+ "verdict": {
+  "fenetres_completes": true,
+  "rattachement": true,
+  "sans_ecart_de_disponibilite": true,
+  "sans_marqueur": true,
+  "partitions_intactes": true,
+  "retablissements_effectifs": false
+ }
+}

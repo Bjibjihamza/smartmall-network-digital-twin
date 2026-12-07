@@ -39,6 +39,34 @@ _spec = importlib.util.spec_from_file_location("inputs_for_dataset", HERE / "ent
 DI = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(DI)
 WINDOW_S = 16.0
+# class counted by the NAT counters for each NAT scenario object (see enterprise_campaign.NAT_SRC)
+NAT_CLASS = {"NAT VLAN 31": "10.20.31.0/28", "NAT VLAN 50": "10.20.50.0/24", "NAT VLAN 55": "10.20.55.0/27",
+             "NAT SRV-INFRA": "10.20.60.11"}
+
+
+def restoration_checks(E: list, T: list, cat: dict) -> list:
+    """Restored windows where the fault visibly persists. Measured rule (5.2): after a NAT rule is put back, the
+    counter of its class must count again; the emulated router keeps the untranslated connection entries of the
+    fault, so a source that reuses its ports (dnsmasq towards the external DNS) stays untranslated. Sets
+    retablissement_effectif on every restored window of the ground truth and returns the windows where it fails."""
+    obj = {s["id"]: s["verite_terrain"]["objet"] for s in cat["scenarios"]}
+    win = {(t["essai_plan"], t["fenetre_du_pilote"]): e for e, t in zip(E, T)}
+    bad = []
+    for e, t in zip(E, T):
+        if t["etiquette"] != "retabli":
+            continue
+        t["retablissement_effectif"] = True
+        o = obj.get(t["scenario_de_l_essai"])
+        if o in NAT_CLASS:
+            c = NAT_CLASS[o]
+            before = win[(t["essai_plan"], "w01")]["mesures"]["CNT-NAT"][c]["paquets"]
+            now_ = e["mesures"]["CNT-NAT"][c]["paquets"]
+            if before and now_ == 0:
+                t["retablissement_effectif"] = False
+                t["retablissement_raison"] = f"compteur NAT de {c} à 0 après rétablissement ({before} dans la fenêtre saine)"
+                bad.append({"essai": t["essai_plan"], "fenetre": t["fenetre_du_pilote"], "partie": t["partie"],
+                            "raison": t["retablissement_raison"]})
+    return bad
 
 
 def jsonl(p: Path) -> list:
@@ -104,13 +132,15 @@ def build(root: Path, out: Path) -> int:
         runs.append(r)
         ins, truth = DI.build_collected(r, cat, vm)
         for t in truth:
-            t.update(essai_plan=e["essai"], partie=e["partie"], profil=e["profil"], dossier=v["dossier"])
+            t.update(essai_plan=e["essai"], partie=e["partie"], profil=e["profil"], dossier=v["dossier"],
+                     scenario_de_l_essai=e["scenario"])
             t.pop("pilote", None)
             t.pop("cle", None)
             t.pop("parametre", None)
         data[r] = (ins, truth)
         E += ins
         T += truth
+    restored_bad = restoration_checks(E, T, cat)
     train = {valid[e]["dossier"] for e in valid if by_essai[e]["partie"] == "entrainement"}
     ev = evaluate(runs, data, train, cat)
     # ---- quality
@@ -207,6 +237,9 @@ def build(root: Path, out: Path) -> int:
         "par_partie": {p: dict(sorted(collections.Counter(x["localisation"] for x in faults if x["partie"] == p).items()))
                        for p in ("entrainement", "test_A", "test_B")},
         "note": "essais conservés même quand le localiseur se trompe ; référence saine prise dans l'entraînement seulement"}
+    q["retablissements"] = {"fenetres_retablies": labels["retabli"], "non_effectifs": restored_bad,
+                            "note": "fenêtres conservées et signalées dans verite.jsonl (retablissement_effectif) ; "
+                                    "à ne pas prendre comme fenêtres saines"}
     q["versions"] = {"campagne": C["manifeste"]["version"], "empreintes_sha256": C["manifeste"]["empreintes"],
                      "plan_sha256": hashlib.sha256(PLAN.read_bytes()).hexdigest()}
     q["verdict"] = {
@@ -217,7 +250,8 @@ def build(root: Path, out: Path) -> int:
         "sans_marqueur": q["marqueurs"]["entrees_avec_chaine_interdite"] == 0 and not q["marqueurs"]["essais_avec_marqueur_dans_le_flux_brut"],
         "partitions_intactes": not any(q["partitions"][k] for k in ("essais_dans_plusieurs_parties", "partie_differente_du_plan",
                                                                     "profil_different_du_plan", "cible_reservee_hors_test_B",
-                                                                    "identifiants_de_fenetre_dupliques")) and q["partitions"]["conforme_au_plan"]}
+                                                                    "identifiants_de_fenetre_dupliques")) and q["partitions"]["conforme_au_plan"],
+        "retablissements_effectifs": not restored_bad}
     out.mkdir(parents=True, exist_ok=True)
     (out / "entrees.jsonl.gz").write_bytes(gz_lines(E))
     (out / "verite.jsonl.gz").write_bytes(gz_lines(T))
@@ -252,6 +286,11 @@ def archive(root: Path, out: Path) -> int:
         with tarfile.open(B / f"{v['dossier']}.tar.xz", "w:xz") as tf:
             for p in sorted(x for x in d.rglob("*") if x.is_file()):
                 add(tf, p, f"campagne/{v['dossier']}/{p.relative_to(d).as_posix()}")
+    for d in sorted(p for p in (root / "echecs").glob("*") if p.is_dir()):     # failed attempts, kept as a trace
+        (B / "echecs").mkdir(exist_ok=True)
+        with tarfile.open(B / "echecs" / f"{d.name}.tar.xz", "w:xz") as tf:
+            for p in sorted(x for x in d.rglob("*") if x.is_file()):
+                add(tf, p, f"echecs/{d.name}/{p.relative_to(d).as_posix()}")
     for f in ("etat.jsonl", "manifeste.json", "fin.json"):
         if (root / f).exists():
             (out / "campagne").mkdir(exist_ok=True)

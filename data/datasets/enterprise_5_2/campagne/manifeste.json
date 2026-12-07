@@ -1,0 +1,15 @@
+{
+ "version": "0d225b6",
+ "plan": "docs/enterprise_study/phase5_plan/plan.json",
+ "essais_prevus": 522,
+ "empreintes": {
+  "scripts/enterprise_campaign.py": "8eae5b02a671ed92673b2cfe0f4eb0862aa84cef588ce4ad61c92c0ae541c49b",
+  "scripts/enterprise_diagnostic_inputs.py": "6c9f03a9a421639d5ebd4e2836774bfd843323b289fc311a7ced22e8d2d59051",
+  "scripts/enterprise_fault_pilots.py": "83fb0721ca104683371985cf7a86bea63d7e86e5383215e3c54c2bc3da439875",
+  "scripts/enterprise_integrated_trial.py": "62cd866d0ccd658f844e1003b63696497ba83aec1961d9aba673ccc6a20f21bf",
+  "scripts/plan_phase5.py": "fe47b0e9ceb70212509e64421358aa992db3d38a263fcd8359cee84f6392d863",
+  "docs/enterprise_study/phase5_plan/plan.json": "b2d842413d60cea370a40963b4cf1e0b06d682e189c9408c882f987eaf20b00d"
+ },
+ "debut_utc": "2026-12-06T16:21:27+00:00",
+ "reprises": []
+}

@@ -164,8 +164,9 @@ def _effect(s: dict | None) -> dict:
     return {"famille": vt["famille"], "cible": vt["cible"], "objet": vt["objet"]}
 
 
-def broken(vm: VM, e: dict, nodes: list[str]) -> int | None:
-    """Index (in the node path) where the scenario stops traffic of a host of this path, or None."""
+def broken(vm: VM, e: dict, nodes: list[str], vlan_after: int | None = None) -> int | None:
+    """Index (in the node path) where the scenario stops traffic of a host of this path, or None.
+    vlan_after: VLAN of the cables after DSW-1 (routed traffic changes VLAN there); default: the source's VLAN."""
     fam, t, obj = e["famille"], e["cible"], e["objet"]
     if fam not in ("COUPURE", "EXTINCTION", "TROU_NOIR", "VLAN_TRUNK", "SVI"):
         return None
@@ -174,21 +175,34 @@ def broken(vm: VM, e: dict, nodes: list[str]) -> int | None:
             return i
         if i + 1 < len(nodes):
             c = vm.between(n, nodes[i + 1])
-            if c == t and (fam == "COUPURE" or (fam == "VLAN_TRUNK" and vm.vlan.get(nodes[0]) == int(obj.split()[-1]))):
+            vl = vm.vlan.get(nodes[0])
+            if vlan_after is not None and "DSW-1" in nodes[:i + 1]:
+                vl = vlan_after
+            if c == t and (fam == "COUPURE" or (fam == "VLAN_TRUNK" and vl == int(obj.split()[-1]))):
                 return i + 0.5
         if fam == "SVI" and n == "DSW-1" and f"SVI {obj.split()[-1]}" in vm.path_cables(nodes):
             return i
     return None
 
 
-def reaches_collector(vm: VM, e: dict, node: str) -> bool:
-    """Can a log of this node reach the collector during the window (sources of class B and C)?"""
+# The plan of phase 5 (plan.json, frozen) and the a priori localiser use the model of 4.4 as corrected in 5.1.
+# Phase 5.2 found two more cases on the campaign data; they are applied only with v52=True (the model recorded in
+# the ground truth of the dataset, next to the measured availability), so the frozen plan does not change.
+GUEST_TO_DHCP = ["GUEST-1", "AP-GUEST-A", "SW-WIFI", "DSW-1", "SW-SRV", "SRV-INFRA"]
+
+
+def reaches_collector(vm: VM, e: dict, node: str, v52: bool = False) -> bool:
+    """Can a log of this node reach the collector during the window (sources of class B and C)?
+    v52: after DSW-1 a log travels in VLAN 60 (the collector's VLAN), and the visitor gets no lease whenever the
+    path to the DHCP server is broken (F-VLAN-UP1-SW-SRV-VLAN_60, F-VLAN-UP1-SW-SRV-VLAN_80, F-CUT-ACC-SRV-INFRA)."""
     if e["famille"] in ("EXTINCTION",) and e["cible"] == node:
         return False
     if node in ("GUEST-1",) and ((e["famille"], e["objet"]) in (("SERVICE", "DHCP"), ("SERVICE", "relais DHCP"),
                                                               ("ACL", "ACL visiteurs, DHCP"))
                                  or (e["famille"], e["cible"]) == ("EXTINCTION", "SRV-INFRA")):
         return False                       # the visitor arrives without an address and gets none (SRV-INFRA off: 5.1)
+    if v52 and node == "GUEST-1" and broken(vm, e, GUEST_TO_DHCP, vlan_after=60) is not None:
+        return False
     acc = {"GUEST-1": ["GUEST-1", "AP-GUEST-A", "SW-WIFI"], "STAFF-1": ["STAFF-1", "AP-STAFF", "SW-ADM"]}.get(node)
     if not acc:
         sw = next((b for c, (a, b) in vm.cables.items() if a == node and c.startswith("ACC-")), None)
@@ -196,21 +210,21 @@ def reaches_collector(vm: VM, e: dict, node: str) -> bool:
     # the collector is in VLAN 60: a source of another VLAN goes through DSW-1 even on the collector's switch (NVR, 5.1)
     local = acc[-1] == COLLECTOR and vm.vlan.get(node) == 60
     path = acc if local else acc + ["DSW-1", COLLECTOR]
-    if broken(vm, e, path) is not None:
+    if broken(vm, e, path, vlan_after=60 if v52 else None) is not None:
         return False
     if e["famille"] == "SVI" and not local and int(e["objet"].split()[-1]) in (vm.vlan.get(node), 60):
         return False
     return True
 
 
-def availability(vm: VM, e: dict) -> dict:
-    """Source -> available, under the collection model."""
+def availability(vm: VM, e: dict, v52: bool = False) -> dict:
+    """Source -> available, under the collection model (v52: with the corrections of phase 5.2)."""
     out = {}
     for k, (cls, owner, _) in INPUT_SPEC.items():
         if cls == "A":
             out[k] = not (e["famille"] == "EXTINCTION" and e["cible"] in ({owner} if owner != "*" else set()))
         else:
-            out[k] = reaches_collector(vm, e, owner)
+            out[k] = reaches_collector(vm, e, owner, v52)
     return out
 
 
@@ -470,7 +484,7 @@ def build_collected(run: Path, cat: dict, vm: VM | None = None) -> tuple[list, l
             rec["disponible"]["U-WIFI-V"] = False
         ins.append(rec)
         s = by.get(w["scenario"]) if w["label"] == "panne" else None
-        model = availability(vm, _effect(s))
+        model = availability(vm, _effect(s), v52=True)
         truth.append({"essai": rec["essai"], "fenetre": rec["fenetre"], "pilote": gt["essai"], "fenetre_du_pilote": win,
                       "etiquette": w["label"], "scenario": w["scenario"] if w["label"] == "panne" else None, "profil": gt["profil"],
                       "parametre": None, "cle": w["scenario"],

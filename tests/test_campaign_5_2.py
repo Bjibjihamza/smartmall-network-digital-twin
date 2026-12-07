@@ -98,8 +98,16 @@ class Dataset(unittest.TestCase):
         self.assertEqual(len({x["fenetre"] for x in self.E}), len(self.E))
 
     def test_quality_verdict(self):
-        self.assertTrue(all(self.q["verdict"].values()), self.q["verdict"])
+        v = dict(self.q["verdict"])
+        self.assertFalse(v.pop("retablissements_effectifs"))      # the six windows below, kept and flagged
+        self.assertTrue(all(v.values()), v)
         self.assertEqual(self.q["rattachement_temporel"]["mal_classes"], 0)
+        self.assertEqual(self.q["rattachement_temporel"]["en_retard_et_reclasses"], 0)
+
+    def test_flagged_restorations_are_the_nat_srv_infra_ones(self):
+        bad = [(t["essai_plan"], t["fenetre_du_pilote"]) for t in self.T if t.get("retablissement_effectif") is False]
+        self.assertEqual(sorted(bad), sorted((f"F-NAT-R-EDGE-NAT_SRV-INFRA#{k}", "w03") for k in range(1, 7)))
+        self.assertTrue(all("retablissement_effectif" in t for t in self.T if t["etiquette"] == "retabli"))
 
     def test_one_archive_per_valid_essai(self):
         rows = [json.loads(l) for l in (DS / "essais.jsonl").read_text(encoding="utf-8").splitlines()]
