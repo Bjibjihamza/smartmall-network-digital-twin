@@ -1,0 +1,804 @@
+{
+ "parametres": {
+  "cache": 32,
+  "epoques": 60,
+  "lot": 16,
+  "pas": 0.005,
+  "graines": [
+   0,
+   1,
+   2
+  ],
+  "grille": [
+   {
+    "decroissance": 0.0001,
+    "familles": false
+   },
+   {
+    "decroissance": 0.01,
+    "familles": false
+   },
+   {
+    "decroissance": 0.0001,
+    "familles": true
+   },
+   {
+    "decroissance": 0.01,
+    "familles": true
+   }
+  ]
+ },
+ "graphe": {
+  "noeuds": 34,
+  "aretes": 33
+ },
+ "CV-C": {
+  "plis": [
+   {
+    "pli": 0,
+    "gnn": {
+     "reglage": {
+      "decroissance": 0.01,
+      "familles": false
+     },
+     "top1_interne": 0.3889
+    },
+    "sans_propagation": {
+     "reglage": {
+      "decroissance": 0.0001,
+      "familles": false
+     },
+     "top1_interne": 0.4667
+    },
+    "duree_s": 77.8
+   },
+   {
+    "pli": 1,
+    "gnn": {
+     "reglage": {
+      "decroissance": 0.0001,
+      "familles": false
+     },
+     "top1_interne": 0.3241
+    },
+    "sans_propagation": {
+     "reglage": {
+      "decroissance": 0.0001,
+      "familles": false
+     },
+     "top1_interne": 0.3148
+    },
+    "duree_s": 90.1
+   },
+   {
+    "pli": 2,
+    "gnn": {
+     "reglage": {
+      "decroissance": 0.01,
+      "familles": true
+     },
+     "top1_interne": 0.3448
+    },
+    "sans_propagation": {
+     "reglage": {
+      "decroissance": 0.01,
+      "familles": false
+     },
+     "top1_interne": 0.3578
+    },
+    "duree_s": 101.8
+   },
+   {
+    "pli": 3,
+    "gnn": {
+     "reglage": {
+      "decroissance": 0.01,
+      "familles": false
+     },
+     "top1_interne": 0.4181
+    },
+    "sans_propagation": {
+     "reglage": {
+      "decroissance": 0.01,
+      "familles": false
+     },
+     "top1_interne": 0.4655
+    },
+    "duree_s": 98.1
+   },
+   {
+    "pli": 4,
+    "gnn": {
+     "reglage": {
+      "decroissance": 0.01,
+      "familles": false
+     },
+     "top1_interne": 0.4098
+    },
+    "sans_propagation": {
+     "reglage": {
+      "decroissance": 0.01,
+      "familles": false
+     },
+     "top1_interne": 0.4508
+    },
+    "duree_s": 104.8
+   }
+  ],
+  "duree_s": 472.6
+ },
+ "CV-E": {
+  "plis": [
+   {
+    "pli": 0,
+    "gnn": {
+     "reglage": {
+      "decroissance": 0.0001,
+      "familles": true
+     },
+     "top1_interne": 0.8045
+    },
+    "sans_propagation": {
+     "reglage": {
+      "decroissance": 0.0001,
+      "familles": false
+     },
+     "top1_interne": 0.8045
+    },
+    "duree_s": 93.7
+   },
+   {
+    "pli": 1,
+    "gnn": {
+     "reglage": {
+      "decroissance": 0.0001,
+      "familles": true
+     },
+     "top1_interne": 0.8054
+    },
+    "sans_propagation": {
+     "reglage": {
+      "decroissance": 0.0001,
+      "familles": true
+     },
+     "top1_interne": 0.81
+    },
+    "duree_s": 99.3
+   },
+   {
+    "pli": 2,
+    "gnn": {
+     "reglage": {
+      "decroissance": 0.01,
+      "familles": false
+     },
+     "top1_interne": 0.7919
+    },
+    "sans_propagation": {
+     "reglage": {
+      "decroissance": 0.0001,
+      "familles": false
+     },
+     "top1_interne": 0.7873
+    },
+    "duree_s": 95.3
+   },
+   {
+    "pli": 3,
+    "gnn": {
+     "reglage": {
+      "decroissance": 0.0001,
+      "familles": false
+     },
+     "top1_interne": 0.8009
+    },
+    "sans_propagation": {
+     "reglage": {
+      "decroissance": 0.0001,
+      "familles": true
+     },
+     "top1_interne": 0.81
+    },
+    "duree_s": 99.4
+   },
+   {
+    "pli": 4,
+    "gnn": {
+     "reglage": {
+      "decroissance": 0.0001,
+      "familles": false
+     },
+     "top1_interne": 0.81
+    },
+    "sans_propagation": {
+     "reglage": {
+      "decroissance": 0.0001,
+      "familles": true
+     },
+     "top1_interne": 0.81
+    },
+    "duree_s": 119.6
+   }
+  ],
+  "duree_s": 507.3
+ },
+ "comparaison": {
+  "CV-E": {
+   "toutes": {
+    "n": 276,
+    "regles": {
+     "top1": 0.3865,
+     "top3": 0.587,
+     "groupe": 0.401,
+     "groupe_indiscernables": 0.5012,
+     "groupe_paires_6_1": 0.465,
+     "cible_top1": 0.4094
+    },
+    "foret_6_1": {
+     "top1": 0.7681,
+     "top3": 0.9928,
+     "groupe": 0.7862,
+     "groupe_indiscernables": 0.9601,
+     "groupe_paires_6_1": 0.913,
+     "cible_top1": 0.7681
+    },
+    "foret_6_2": {
+     "top1": 0.7609,
+     "top3": 0.9891,
+     "groupe": 0.779,
+     "groupe_indiscernables": 0.9565,
+     "groupe_paires_6_1": 0.9094,
+     "cible_top1": 0.7609
+    },
+    "gnn": {
+     "top1": 0.75,
+     "top3": 0.9928,
+     "groupe": 0.7681,
+     "groupe_indiscernables": 0.9529,
+     "groupe_paires_6_1": 0.9022,
+     "cible_top1": 0.75
+    },
+    "sans_propagation": {
+     "top1": 0.75,
+     "top3": 0.9928,
+     "groupe": 0.7681,
+     "groupe_indiscernables": 0.9529,
+     "groupe_paires_6_1": 0.9022,
+     "cible_top1": 0.75
+    }
+   },
+   "DSW-1 et R-EDGE": {
+    "n": 84,
+    "regles": {
+     "top1": 0.369,
+     "top3": 0.5,
+     "groupe": 0.369,
+     "groupe_indiscernables": 0.4405,
+     "groupe_paires_6_1": 0.369,
+     "cible_top1": 0.381
+    },
+    "foret_6_1": {
+     "top1": 0.9167,
+     "top3": 1.0,
+     "groupe": 0.9167,
+     "groupe_indiscernables": 0.9762,
+     "groupe_paires_6_1": 0.9167,
+     "cible_top1": 0.9167
+    },
+    "foret_6_2": {
+     "top1": 0.9167,
+     "top3": 0.9881,
+     "groupe": 0.9167,
+     "groupe_indiscernables": 0.9762,
+     "groupe_paires_6_1": 0.9167,
+     "cible_top1": 0.9167
+    },
+    "gnn": {
+     "top1": 0.9405,
+     "top3": 1.0,
+     "groupe": 0.9405,
+     "groupe_indiscernables": 1.0,
+     "groupe_paires_6_1": 0.9405,
+     "cible_top1": 0.9405
+    },
+    "sans_propagation": {
+     "top1": 0.9524,
+     "top3": 1.0,
+     "groupe": 0.9524,
+     "groupe_indiscernables": 1.0,
+     "groupe_paires_6_1": 0.9524,
+     "cible_top1": 0.9524
+    }
+   },
+   "autres cibles": {
+    "n": 192,
+    "regles": {
+     "top1": 0.3941,
+     "top3": 0.625,
+     "groupe": 0.4149,
+     "groupe_indiscernables": 0.5278,
+     "groupe_paires_6_1": 0.5069,
+     "cible_top1": 0.4219
+    },
+    "foret_6_1": {
+     "top1": 0.7031,
+     "top3": 0.9896,
+     "groupe": 0.7292,
+     "groupe_indiscernables": 0.9531,
+     "groupe_paires_6_1": 0.9115,
+     "cible_top1": 0.7031
+    },
+    "foret_6_2": {
+     "top1": 0.6927,
+     "top3": 0.9896,
+     "groupe": 0.7188,
+     "groupe_indiscernables": 0.9479,
+     "groupe_paires_6_1": 0.9062,
+     "cible_top1": 0.6927
+    },
+    "gnn": {
+     "top1": 0.6667,
+     "top3": 0.9896,
+     "groupe": 0.6927,
+     "groupe_indiscernables": 0.9323,
+     "groupe_paires_6_1": 0.8854,
+     "cible_top1": 0.6667
+    },
+    "sans_propagation": {
+     "top1": 0.6615,
+     "top3": 0.9896,
+     "groupe": 0.6875,
+     "groupe_indiscernables": 0.9323,
+     "groupe_paires_6_1": 0.8802,
+     "cible_top1": 0.6615
+    }
+   }
+  },
+  "CV-C": {
+   "toutes": {
+    "n": 276,
+    "regles": {
+     "top1": 0.3865,
+     "top3": 0.587,
+     "groupe": 0.401,
+     "groupe_indiscernables": 0.5012,
+     "groupe_paires_6_1": 0.465,
+     "cible_top1": 0.4094
+    },
+    "foret_6_1": {
+     "top1": 0.2935,
+     "top3": 0.8587,
+     "groupe": 0.3225,
+     "groupe_indiscernables": 0.6558,
+     "groupe_paires_6_1": 0.5543,
+     "cible_top1": 0.3007
+    },
+    "foret_6_2": {
+     "top1": 0.3913,
+     "top3": 0.9312,
+     "groupe": 0.4203,
+     "groupe_indiscernables": 0.7283,
+     "groupe_paires_6_1": 0.6268,
+     "cible_top1": 0.3986
+    },
+    "gnn": {
+     "top1": 0.2246,
+     "top3": 0.7717,
+     "groupe": 0.2536,
+     "groupe_indiscernables": 0.587,
+     "groupe_paires_6_1": 0.4855,
+     "cible_top1": 0.2391
+    },
+    "sans_propagation": {
+     "top1": 0.2754,
+     "top3": 0.7899,
+     "groupe": 0.3043,
+     "groupe_indiscernables": 0.6159,
+     "groupe_paires_6_1": 0.529,
+     "cible_top1": 0.2754
+    }
+   },
+   "DSW-1 et R-EDGE": {
+    "n": 84,
+    "regles": {
+     "top1": 0.369,
+     "top3": 0.5,
+     "groupe": 0.369,
+     "groupe_indiscernables": 0.4405,
+     "groupe_paires_6_1": 0.369,
+     "cible_top1": 0.381
+    },
+    "foret_6_1": {
+     "top1": 0.2381,
+     "top3": 0.7024,
+     "groupe": 0.2381,
+     "groupe_indiscernables": 0.4286,
+     "groupe_paires_6_1": 0.2381,
+     "cible_top1": 0.2619
+    },
+    "foret_6_2": {
+     "top1": 0.3452,
+     "top3": 0.8929,
+     "groupe": 0.3452,
+     "groupe_indiscernables": 0.5357,
+     "groupe_paires_6_1": 0.3452,
+     "cible_top1": 0.369
+    },
+    "gnn": {
+     "top1": 0.119,
+     "top3": 0.5595,
+     "groupe": 0.119,
+     "groupe_indiscernables": 0.3095,
+     "groupe_paires_6_1": 0.119,
+     "cible_top1": 0.1667
+    },
+    "sans_propagation": {
+     "top1": 0.2143,
+     "top3": 0.6429,
+     "groupe": 0.2143,
+     "groupe_indiscernables": 0.4048,
+     "groupe_paires_6_1": 0.2143,
+     "cible_top1": 0.2143
+    }
+   },
+   "autres cibles": {
+    "n": 192,
+    "regles": {
+     "top1": 0.3941,
+     "top3": 0.625,
+     "groupe": 0.4149,
+     "groupe_indiscernables": 0.5278,
+     "groupe_paires_6_1": 0.5069,
+     "cible_top1": 0.4219
+    },
+    "foret_6_1": {
+     "top1": 0.3177,
+     "top3": 0.9271,
+     "groupe": 0.3594,
+     "groupe_indiscernables": 0.7552,
+     "groupe_paires_6_1": 0.6927,
+     "cible_top1": 0.3177
+    },
+    "foret_6_2": {
+     "top1": 0.4115,
+     "top3": 0.9479,
+     "groupe": 0.4531,
+     "groupe_indiscernables": 0.8125,
+     "groupe_paires_6_1": 0.75,
+     "cible_top1": 0.4115
+    },
+    "gnn": {
+     "top1": 0.2708,
+     "top3": 0.8646,
+     "groupe": 0.3125,
+     "groupe_indiscernables": 0.7083,
+     "groupe_paires_6_1": 0.6458,
+     "cible_top1": 0.2708
+    },
+    "sans_propagation": {
+     "top1": 0.3021,
+     "top3": 0.8542,
+     "groupe": 0.3438,
+     "groupe_indiscernables": 0.7083,
+     "groupe_paires_6_1": 0.6667,
+     "cible_top1": 0.3021
+    }
+   }
+  }
+ },
+ "confusions_gnn": {
+  "CV-E": {
+   "erreurs_top1": 69,
+   "dont_paires_indiscernables": 56,
+   "principales": [
+    {
+     "vraie": "F-CUT-UP1-SW-WIFI",
+     "predite": "F-BH-SW-WIFI",
+     "n": 4,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-VLAN-UP1-SW-WIFI-VLAN_50",
+     "predite": "F-SVI-DSW-1-SVI_50",
+     "n": 4,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-CUT-ACC-CAM-ENTREE",
+     "predite": "F-OFF-CAM-ENTREE",
+     "n": 4,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-OFF-SRV-INFRA",
+     "predite": "F-CUT-ACC-SRV-INFRA",
+     "n": 4,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-OFF-NVR",
+     "predite": "F-CUT-ACC-NVR",
+     "n": 4,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-CUT-UP1-SW-COM-N",
+     "predite": "F-BH-SW-COM-N",
+     "n": 4,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-VLAN-UP1-SW-COM-N-VLAN_31",
+     "predite": "F-SVI-DSW-1-SVI_31",
+     "n": 3,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-RTE-DSW-1-route_par_défaut",
+     "predite": "F-CUT-EDGE-1",
+     "n": 3,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-OFF-PC-SEC",
+     "predite": "F-CUT-ACC-PC-SEC",
+     "n": 3,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-OFF-POS-A",
+     "predite": "F-CUT-ACC-POS-A",
+     "n": 3,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-OFF-CAM-ENTREE",
+     "predite": "F-CUT-ACC-CAM-ENTREE",
+     "n": 3,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-OFF-IOT-GW",
+     "predite": "F-CUT-ACC-IOT-GW",
+     "n": 3,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-CUT-ACC-POS-A",
+     "predite": "F-OFF-POS-A",
+     "n": 2,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-CUT-ACC-NVR",
+     "predite": "F-OFF-NVR",
+     "n": 2,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-CUT-ACC-IOT-GW",
+     "predite": "F-OFF-IOT-GW",
+     "n": 2,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-LOSS-ACC-NVR",
+     "predite": "F-LOSS-UP1-SW-SRV",
+     "n": 2,
+     "indiscernables": false
+    },
+    {
+     "vraie": "F-LOSS-ACC-CAM-ENTREE",
+     "predite": "F-LOSS-UP1-SW-SEC",
+     "n": 2,
+     "indiscernables": false
+    },
+    {
+     "vraie": "F-CUT-ACC-PC-SEC",
+     "predite": "F-OFF-PC-SEC",
+     "n": 2,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-CUT-EDGE-1",
+     "predite": "F-RTE-DSW-1-route_par_défaut",
+     "n": 2,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-LOSS-UP1-SW-SEC",
+     "predite": "F-LOSS-UP1-SW-SRV",
+     "n": 1,
+     "indiscernables": false
+    },
+    {
+     "vraie": "F-BH-SW-COM-N",
+     "predite": "F-CUT-UP1-SW-COM-N",
+     "n": 1,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-LOSS-ACC-CAM-ENTREE",
+     "predite": "F-LOSS-UP1-SW-SRV",
+     "n": 1,
+     "indiscernables": false
+    },
+    {
+     "vraie": "F-SVI-DSW-1-SVI_31",
+     "predite": "F-VLAN-UP1-SW-COM-N-VLAN_31",
+     "n": 1,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-SVI-DSW-1-SVI_50",
+     "predite": "F-VLAN-UP1-SW-WIFI-VLAN_50",
+     "n": 1,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-LOSS-UP1-SW-SRV",
+     "predite": "F-LOSS-UP1-SW-SEC",
+     "n": 1,
+     "indiscernables": false
+    }
+   ]
+  },
+  "CV-C": {
+   "erreurs_top1": 214,
+   "dont_paires_indiscernables": 100,
+   "principales": [
+    {
+     "vraie": "F-VLAN-UP1-SW-SEC-VLAN_80",
+     "predite": "F-SVC-NVR-service_d'enregistrement",
+     "n": 4,
+     "indiscernables": false
+    },
+    {
+     "vraie": "F-VLAN-UP1-SW-SEC-VLAN_81",
+     "predite": "F-SVC-IOT-GW-application_du_contrôleur",
+     "n": 4,
+     "indiscernables": false
+    },
+    {
+     "vraie": "F-CUT-ACC-IOT-GW",
+     "predite": "F-OFF-IOT-GW",
+     "n": 4,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-BH-DSW-1",
+     "predite": "F-SVI-DSW-1-SVI_60",
+     "n": 4,
+     "indiscernables": false
+    },
+    {
+     "vraie": "F-SVI-DSW-1-SVI_31",
+     "predite": "F-VLAN-UP1-SW-COM-N-VLAN_31",
+     "n": 4,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-SVI-DSW-1-SVI_50",
+     "predite": "F-VLAN-UP1-SW-WIFI-VLAN_50",
+     "n": 4,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-SVI-DSW-1-SVI_55",
+     "predite": "F-VLAN-UP1-SW-ADM-VLAN_55",
+     "n": 4,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-SVI-DSW-1-SVI_60",
+     "predite": "F-VLAN-UP1-SW-SRV-VLAN_60",
+     "n": 4,
+     "indiscernables": false
+    },
+    {
+     "vraie": "F-SVI-DSW-1-SVI_70",
+     "predite": "F-VLAN-UP1-SW-IOT-VLAN_70",
+     "n": 4,
+     "indiscernables": false
+    },
+    {
+     "vraie": "F-SVI-DSW-1-SVI_81",
+     "predite": "F-VLAN-UP1-SW-SEC-VLAN_81",
+     "n": 4,
+     "indiscernables": false
+    },
+    {
+     "vraie": "F-RTE-DSW-1-route_par_défaut",
+     "predite": "F-CUT-EDGE-1",
+     "n": 4,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-SVC-DSW-1-relais_DHCP",
+     "predite": "F-SVC-SRV-INFRA-DHCP",
+     "n": 4,
+     "indiscernables": false
+    },
+    {
+     "vraie": "F-ACL-DSW-1-ACL_81_vers_80",
+     "predite": "F-NAT-R-EDGE-NAT_SRV-INFRA",
+     "n": 4,
+     "indiscernables": false
+    },
+    {
+     "vraie": "F-ACL-DSW-1-ACL_81_vers_70",
+     "predite": "F-SVC-IOT-GW-application_du_contrôleur",
+     "n": 4,
+     "indiscernables": false
+    },
+    {
+     "vraie": "F-ACL-DSW-1-ACL_personnel_intranet",
+     "predite": "F-SVC-SRV-APP-Web",
+     "n": 4,
+     "indiscernables": false
+    },
+    {
+     "vraie": "F-ACL-DSW-1-ACL_visiteurs_DHCP",
+     "predite": "F-VLAN-UP1-SW-WIFI-VLAN_50",
+     "n": 4,
+     "indiscernables": false
+    },
+    {
+     "vraie": "F-BH-SW-COM-N",
+     "predite": "F-CUT-UP1-SW-COM-N",
+     "n": 4,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-CUT-WAN",
+     "predite": "F-RTE-DSW-1-route_par_défaut",
+     "n": 4,
+     "indiscernables": false
+    },
+    {
+     "vraie": "F-CUT-UP1-SW-WIFI",
+     "predite": "F-BH-SW-WIFI",
+     "n": 4,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-VLAN-UP1-SW-WIFI-VLAN_50",
+     "predite": "F-SVI-DSW-1-SVI_50",
+     "n": 4,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-NAT-R-EDGE-NAT_VLAN_31",
+     "predite": "F-RTE-DSW-1-route_par_défaut",
+     "n": 4,
+     "indiscernables": false
+    },
+    {
+     "vraie": "F-NAT-R-EDGE-NAT_VLAN_50",
+     "predite": "F-RTE-DSW-1-route_par_défaut",
+     "n": 4,
+     "indiscernables": false
+    },
+    {
+     "vraie": "F-RTE-R-EDGE-route_de_retour",
+     "predite": "F-RTE-DSW-1-route_par_défaut",
+     "n": 4,
+     "indiscernables": false
+    },
+    {
+     "vraie": "F-OFF-CAM-ENTREE",
+     "predite": "F-CUT-ACC-CAM-ENTREE",
+     "n": 4,
+     "indiscernables": true
+    },
+    {
+     "vraie": "F-CUT-UP1-SW-COM-N",
+     "predite": "F-BH-SW-COM-N",
+     "n": 4,
+     "indiscernables": true
+    }
+   ]
+  }
+ },
+ "duree_totale_s": 980.4
+}
