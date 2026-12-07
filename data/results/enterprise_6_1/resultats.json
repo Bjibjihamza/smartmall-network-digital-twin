@@ -1,0 +1,1211 @@
+{
+ "parametres": {
+  "graine": 0,
+  "plis_externes": 5,
+  "plis_internes": 3,
+  "fausses_alertes_max": 0.01,
+  "grille_C": [
+   0.01,
+   0.1,
+   1.0,
+   10.0
+  ],
+  "grille_foret": [
+   {
+    "max_depth": null,
+    "min_samples_leaf": 1
+   },
+   {
+    "max_depth": null,
+    "min_samples_leaf": 3
+   },
+   {
+    "max_depth": 12,
+    "min_samples_leaf": 1
+   },
+   {
+    "max_depth": 12,
+    "min_samples_leaf": 3
+   }
+  ],
+  "arbres": 200
+ },
+ "dataset": "data/datasets/enterprise_5_2 (b561122), partie entrainement seulement",
+ "CV-E": {
+  "synthese": {
+   "detection": {
+    "regression_logistique": {
+     "rappel": 1.0,
+     "detectees": 276,
+     "fenetres_en_panne": 276,
+     "fausses_alertes": 1,
+     "taux_fausses_alertes": 0.0015,
+     "fenetres_saines_ou_retablies": 677
+    },
+    "regles": {
+     "rappel": 0.9928,
+     "detectees": 274,
+     "fenetres_en_panne": 276,
+     "fausses_alertes": 0,
+     "taux_fausses_alertes": 0.0,
+     "fenetres_saines_ou_retablies": 677
+    }
+   },
+   "detection_par_niveau": {
+    "T1": {
+     "regression_logistique": {
+      "rappel": 1.0,
+      "detectees": 138,
+      "fenetres_en_panne": 138,
+      "fausses_alertes": 1,
+      "taux_fausses_alertes": 0.0029,
+      "fenetres_saines_ou_retablies": 340
+     },
+     "regles": {
+      "rappel": 0.9855,
+      "detectees": 136,
+      "fenetres_en_panne": 138,
+      "fausses_alertes": 0,
+      "taux_fausses_alertes": 0.0,
+      "fenetres_saines_ou_retablies": 340
+     }
+    },
+    "T2": {
+     "regression_logistique": {
+      "rappel": 1.0,
+      "detectees": 138,
+      "fenetres_en_panne": 138,
+      "fausses_alertes": 0,
+      "taux_fausses_alertes": 0.0,
+      "fenetres_saines_ou_retablies": 337
+     },
+     "regles": {
+      "rappel": 1.0,
+      "detectees": 138,
+      "fenetres_en_panne": 138,
+      "fausses_alertes": 0,
+      "taux_fausses_alertes": 0.0,
+      "fenetres_saines_ou_retablies": 337
+     }
+    }
+   },
+   "localisation": {
+    "foret": {
+     "top1": 0.7681,
+     "top3": 0.9928,
+     "groupe": 0.7862,
+     "groupe_plan": 0.8949,
+     "cible_top1": 0.7681,
+     "cible_top3": 0.9928
+    },
+    "regles": {
+     "top1": 0.3865,
+     "top3": 0.587,
+     "groupe": 0.401,
+     "groupe_plan": 0.5773,
+     "cible_top1": 0.4094,
+     "cible_top3": 0.587
+    }
+   },
+   "regles_sans_cause": 103,
+   "effectifs": {
+    "essais": 319,
+    "fenetres": 957,
+    "fenetres_en_panne": 276,
+    "fenetres_saines_ou_retablies": 677,
+    "fenetres_exclues": 4
+   },
+   "par_famille": {
+    "ACL": {
+     "n": 16,
+     "top1_foret": 1.0,
+     "top3_foret": 1.0,
+     "top1_regles": 0.625,
+     "rappel_rl": 1,
+     "rappel_regles": 1
+    },
+    "COUPURE": {
+     "n": 60,
+     "top1_foret": 0.7,
+     "top3_foret": 1.0,
+     "top1_regles": 0.344,
+     "rappel_rl": 1,
+     "rappel_regles": 1
+    },
+    "EXTINCTION": {
+     "n": 56,
+     "top1_foret": 0.75,
+     "top3_foret": 1.0,
+     "top1_regles": 0.411,
+     "rappel_rl": 1,
+     "rappel_regles": 1
+    },
+    "NAT": {
+     "n": 16,
+     "top1_foret": 0.875,
+     "top3_foret": 1.0,
+     "top1_regles": 0.562,
+     "rappel_rl": 1,
+     "rappel_regles": 1
+    },
+    "PERTE": {
+     "n": 16,
+     "top1_foret": 0.562,
+     "top3_foret": 0.875,
+     "top1_regles": 0.25,
+     "rappel_rl": 1,
+     "rappel_regles": 1
+    },
+    "ROUTE": {
+     "n": 8,
+     "top1_foret": 0.5,
+     "top3_foret": 1.0,
+     "top1_regles": 0.0,
+     "rappel_rl": 1,
+     "rappel_regles": 1
+    },
+    "SERVICE": {
+     "n": 24,
+     "top1_foret": 0.917,
+     "top3_foret": 1.0,
+     "top1_regles": 0.167,
+     "rappel_rl": 1,
+     "rappel_regles": 0.917
+    },
+    "SVI": {
+     "n": 28,
+     "top1_foret": 0.964,
+     "top3_foret": 1.0,
+     "top1_regles": 0.286,
+     "rappel_rl": 1,
+     "rappel_regles": 1
+    },
+    "TROU_NOIR": {
+     "n": 24,
+     "top1_foret": 0.667,
+     "top3_foret": 1.0,
+     "top1_regles": 0.583,
+     "rappel_rl": 1,
+     "rappel_regles": 1
+    },
+    "VLAN_TRUNK": {
+     "n": 28,
+     "top1_foret": 0.714,
+     "top3_foret": 1.0,
+     "top1_regles": 0.5,
+     "rappel_rl": 1,
+     "rappel_regles": 1
+    }
+   },
+   "confusions_foret": [
+    {
+     "vraie": "F-VLAN-UP1-SW-COM-N-VLAN_31",
+     "predite": "F-SVI-DSW-1-SVI_31",
+     "n": 4
+    },
+    {
+     "vraie": "F-VLAN-UP1-SW-WIFI-VLAN_50",
+     "predite": "F-SVI-DSW-1-SVI_50",
+     "n": 4
+    },
+    {
+     "vraie": "F-CUT-ACC-POS-A",
+     "predite": "F-OFF-POS-A",
+     "n": 4
+    },
+    {
+     "vraie": "F-RTE-DSW-1-route_par_défaut",
+     "predite": "F-CUT-EDGE-1",
+     "n": 4
+    },
+    {
+     "vraie": "F-BH-SW-COM-N",
+     "predite": "F-CUT-UP1-SW-COM-N",
+     "n": 4
+    },
+    {
+     "vraie": "F-BH-SW-WIFI",
+     "predite": "F-CUT-UP1-SW-WIFI",
+     "n": 4
+    },
+    {
+     "vraie": "F-OFF-CAM-ENTREE",
+     "predite": "F-CUT-ACC-CAM-ENTREE",
+     "n": 4
+    },
+    {
+     "vraie": "F-CUT-ACC-NVR",
+     "predite": "F-OFF-NVR",
+     "n": 3
+    },
+    {
+     "vraie": "F-CUT-ACC-CAM-ENTREE",
+     "predite": "F-OFF-CAM-ENTREE",
+     "n": 3
+    },
+    {
+     "vraie": "F-CUT-ACC-SRV-INFRA",
+     "predite": "F-OFF-SRV-INFRA",
+     "n": 3
+    },
+    {
+     "vraie": "F-CUT-ACC-PC-SEC",
+     "predite": "F-OFF-PC-SEC",
+     "n": 3
+    },
+    {
+     "vraie": "F-OFF-IOT-GW",
+     "predite": "F-CUT-ACC-IOT-GW",
+     "n": 3
+    },
+    {
+     "vraie": "F-CUT-ACC-IOT-GW",
+     "predite": "F-OFF-IOT-GW",
+     "n": 2
+    },
+    {
+     "vraie": "F-OFF-SRV-INFRA",
+     "predite": "F-CUT-ACC-SRV-INFRA",
+     "n": 2
+    },
+    {
+     "vraie": "F-OFF-PC-SEC",
+     "predite": "F-CUT-ACC-PC-SEC",
+     "n": 2
+    }
+   ],
+   "confusions_familles_foret": [
+    {
+     "vraie": "COUPURE",
+     "predite": "EXTINCTION",
+     "n": 18
+    },
+    {
+     "vraie": "EXTINCTION",
+     "predite": "COUPURE",
+     "n": 14
+    },
+    {
+     "vraie": "VLAN_TRUNK",
+     "predite": "SVI",
+     "n": 8
+    },
+    {
+     "vraie": "TROU_NOIR",
+     "predite": "COUPURE",
+     "n": 8
+    },
+    {
+     "vraie": "PERTE",
+     "predite": "PERTE",
+     "n": 7
+    },
+    {
+     "vraie": "ROUTE",
+     "predite": "COUPURE",
+     "n": 4
+    },
+    {
+     "vraie": "NAT",
+     "predite": "SERVICE",
+     "n": 2
+    },
+    {
+     "vraie": "SERVICE",
+     "predite": "NAT",
+     "n": 2
+    },
+    {
+     "vraie": "SVI",
+     "predite": "VLAN_TRUNK",
+     "n": 1
+    }
+   ],
+   "confusions_cibles_foret": [
+    {
+     "vraie": "UP1-SW-COM-N",
+     "predite": "DSW-1",
+     "n": 4
+    },
+    {
+     "vraie": "UP1-SW-WIFI",
+     "predite": "DSW-1",
+     "n": 4
+    },
+    {
+     "vraie": "ACC-POS-A",
+     "predite": "POS-A",
+     "n": 4
+    },
+    {
+     "vraie": "DSW-1",
+     "predite": "EDGE-1",
+     "n": 4
+    },
+    {
+     "vraie": "SW-COM-N",
+     "predite": "UP1-SW-COM-N",
+     "n": 4
+    },
+    {
+     "vraie": "SW-WIFI",
+     "predite": "UP1-SW-WIFI",
+     "n": 4
+    },
+    {
+     "vraie": "CAM-ENTREE",
+     "predite": "ACC-CAM-ENTREE",
+     "n": 4
+    },
+    {
+     "vraie": "ACC-NVR",
+     "predite": "NVR",
+     "n": 3
+    },
+    {
+     "vraie": "ACC-CAM-ENTREE",
+     "predite": "CAM-ENTREE",
+     "n": 3
+    },
+    {
+     "vraie": "ACC-SRV-INFRA",
+     "predite": "SRV-INFRA",
+     "n": 3
+    }
+   ],
+   "manquees_rl": [],
+   "fausses_alertes_rl": [
+    [
+     "F-LOSS-UP1-SW-SEC#1",
+     "w01",
+     "sain"
+    ]
+   ],
+   "fausses_alertes_regles": []
+  },
+  "plis": [
+   {
+    "pli": 0,
+    "essais_validation": 64,
+    "C": 0.01,
+    "seuil": 0.212433,
+    "rappel_interne": 1.0,
+    "foret": {
+     "max_depth": null,
+     "min_samples_leaf": 1
+    },
+    "cibles_validation": [
+     "ACC-AP-STAFF",
+     "ACC-CAM-ENTREE",
+     "ACC-IOT-GW",
+     "ACC-NVR",
+     "ACC-POS-A",
+     "ACC-SRV-APP",
+     "ACC-SRV-INFRA",
+     "AP-STAFF",
+     "DSW-1",
+     "EDGE-1",
+     "IOT-GW",
+     "NVR",
+     "PC-SEC",
+     "R-EDGE",
+     "SRV-INFRA",
+     "SW-ADM",
+     "SW-COM-N",
+     "SW-IOT",
+     "SW-SEC",
+     "SW-WIFI",
+     "UP1-SW-COM-N",
+     "UP1-SW-IOT",
+     "UP1-SW-SEC",
+     "UP1-SW-SRV",
+     "UP1-SW-WIFI"
+    ],
+    "duree_s": 147.5
+   },
+   {
+    "pli": 1,
+    "essais_validation": 64,
+    "C": 0.01,
+    "seuil": 0.219788,
+    "rappel_interne": 1.0,
+    "foret": {
+     "max_depth": null,
+     "min_samples_leaf": 3
+    },
+    "cibles_validation": [
+     "ACC-AP-STAFF",
+     "ACC-CAM-ENTREE",
+     "ACC-IOT-GW",
+     "ACC-NVR",
+     "ACC-PC-SEC",
+     "ACC-POS-A",
+     "ACC-SRV-APP",
+     "ACC-SRV-INFRA",
+     "CAM-ENTREE",
+     "DSW-1",
+     "IOT-GW",
+     "NVR",
+     "POS-A",
+     "R-EDGE",
+     "SRV-INFRA",
+     "SW-ADM",
+     "SW-COM-N",
+     "SW-IOT",
+     "SW-SEC",
+     "SW-WIFI",
+     "UP1-SW-COM-N",
+     "UP1-SW-IOT",
+     "UP1-SW-SEC",
+     "UP1-SW-SRV",
+     "WAN"
+    ],
+    "duree_s": 136.9
+   },
+   {
+    "pli": 2,
+    "essais_validation": 64,
+    "C": 0.01,
+    "seuil": 0.304961,
+    "rappel_interne": 1.0,
+    "foret": {
+     "max_depth": null,
+     "min_samples_leaf": 1
+    },
+    "cibles_validation": [
+     "ACC-AP-STAFF",
+     "ACC-CAM-ENTREE",
+     "ACC-NVR",
+     "ACC-PC-SEC",
+     "ACC-POS-A",
+     "ACC-SRV-APP",
+     "AP-STAFF",
+     "CAM-ENTREE",
+     "DSW-1",
+     "EDGE-1",
+     "IOT-GW",
+     "PC-SEC",
+     "POS-A",
+     "R-EDGE",
+     "SRV-INFRA",
+     "SW-ADM",
+     "SW-COM-N",
+     "SW-IOT",
+     "SW-SEC",
+     "SW-WIFI",
+     "UP1-SW-COM-N",
+     "UP1-SW-IOT",
+     "UP1-SW-SEC",
+     "UP1-SW-SRV",
+     "UP1-SW-WIFI",
+     "WAN"
+    ],
+    "duree_s": 182.0
+   },
+   {
+    "pli": 3,
+    "essais_validation": 64,
+    "C": 0.01,
+    "seuil": 0.209371,
+    "rappel_interne": 1.0,
+    "foret": {
+     "max_depth": null,
+     "min_samples_leaf": 1
+    },
+    "cibles_validation": [
+     "ACC-AP-STAFF",
+     "ACC-CAM-ENTREE",
+     "ACC-IOT-GW",
+     "ACC-NVR",
+     "ACC-PC-SEC",
+     "ACC-POS-A",
+     "ACC-SRV-INFRA",
+     "AP-STAFF",
+     "CAM-ENTREE",
+     "DSW-1",
+     "EDGE-1",
+     "NVR",
+     "PC-SEC",
+     "POS-A",
+     "R-EDGE",
+     "SRV-INFRA",
+     "SW-ADM",
+     "SW-COM-N",
+     "SW-IOT",
+     "SW-SEC",
+     "SW-WIFI",
+     "UP1-SW-COM-N",
+     "UP1-SW-IOT",
+     "UP1-SW-SEC",
+     "UP1-SW-SRV",
+     "UP1-SW-WIFI",
+     "WAN"
+    ],
+    "duree_s": 89.5
+   },
+   {
+    "pli": 4,
+    "essais_validation": 63,
+    "C": 0.01,
+    "seuil": 0.288328,
+    "rappel_interne": 1.0,
+    "foret": {
+     "max_depth": null,
+     "min_samples_leaf": 3
+    },
+    "cibles_validation": [
+     "ACC-CAM-ENTREE",
+     "ACC-IOT-GW",
+     "ACC-NVR",
+     "ACC-PC-SEC",
+     "ACC-SRV-APP",
+     "ACC-SRV-INFRA",
+     "AP-STAFF",
+     "CAM-ENTREE",
+     "DSW-1",
+     "EDGE-1",
+     "IOT-GW",
+     "NVR",
+     "PC-SEC",
+     "POS-A",
+     "R-EDGE",
+     "SRV-INFRA",
+     "SW-ADM",
+     "SW-COM-N",
+     "SW-IOT",
+     "SW-SEC",
+     "SW-WIFI",
+     "UP1-SW-COM-N",
+     "UP1-SW-IOT",
+     "UP1-SW-SEC",
+     "UP1-SW-SRV",
+     "UP1-SW-WIFI",
+     "WAN"
+    ],
+    "duree_s": 78.1
+   }
+  ],
+  "duree_s": 634.1
+ },
+ "CV-C": {
+  "synthese": {
+   "detection": {
+    "regression_logistique": {
+     "rappel": 0.9855,
+     "detectees": 272,
+     "fenetres_en_panne": 276,
+     "fausses_alertes": 2,
+     "taux_fausses_alertes": 0.003,
+     "fenetres_saines_ou_retablies": 677
+    },
+    "regles": {
+     "rappel": 0.9928,
+     "detectees": 274,
+     "fenetres_en_panne": 276,
+     "fausses_alertes": 0,
+     "taux_fausses_alertes": 0.0,
+     "fenetres_saines_ou_retablies": 677
+    }
+   },
+   "detection_par_niveau": {
+    "T1": {
+     "regression_logistique": {
+      "rappel": 0.9855,
+      "detectees": 136,
+      "fenetres_en_panne": 138,
+      "fausses_alertes": 2,
+      "taux_fausses_alertes": 0.0059,
+      "fenetres_saines_ou_retablies": 340
+     },
+     "regles": {
+      "rappel": 0.9855,
+      "detectees": 136,
+      "fenetres_en_panne": 138,
+      "fausses_alertes": 0,
+      "taux_fausses_alertes": 0.0,
+      "fenetres_saines_ou_retablies": 340
+     }
+    },
+    "T2": {
+     "regression_logistique": {
+      "rappel": 0.9855,
+      "detectees": 136,
+      "fenetres_en_panne": 138,
+      "fausses_alertes": 0,
+      "taux_fausses_alertes": 0.0,
+      "fenetres_saines_ou_retablies": 337
+     },
+     "regles": {
+      "rappel": 1.0,
+      "detectees": 138,
+      "fenetres_en_panne": 138,
+      "fausses_alertes": 0,
+      "taux_fausses_alertes": 0.0,
+      "fenetres_saines_ou_retablies": 337
+     }
+    }
+   },
+   "localisation": {
+    "foret": {
+     "top1": 0.2935,
+     "top3": 0.8587,
+     "groupe": 0.3225,
+     "groupe_plan": 0.6812,
+     "cible_top1": 0.3007,
+     "cible_top3": 0.8732
+    },
+    "regles": {
+     "top1": 0.3865,
+     "top3": 0.587,
+     "groupe": 0.401,
+     "groupe_plan": 0.5773,
+     "cible_top1": 0.4094,
+     "cible_top3": 0.587
+    }
+   },
+   "regles_sans_cause": 103,
+   "effectifs": {
+    "essais": 319,
+    "fenetres": 957,
+    "fenetres_en_panne": 276,
+    "fenetres_saines_ou_retablies": 677,
+    "fenetres_exclues": 4
+   },
+   "par_famille": {
+    "ACL": {
+     "n": 16,
+     "top1_foret": 0.0,
+     "top3_foret": 0.312,
+     "top1_regles": 0.625,
+     "rappel_rl": 0.812,
+     "rappel_regles": 1
+    },
+    "COUPURE": {
+     "n": 60,
+     "top1_foret": 0.267,
+     "top3_foret": 1.0,
+     "top1_regles": 0.344,
+     "rappel_rl": 1,
+     "rappel_regles": 1
+    },
+    "EXTINCTION": {
+     "n": 56,
+     "top1_foret": 0.571,
+     "top3_foret": 1.0,
+     "top1_regles": 0.411,
+     "rappel_rl": 1,
+     "rappel_regles": 1
+    },
+    "NAT": {
+     "n": 16,
+     "top1_foret": 0.5,
+     "top3_foret": 0.688,
+     "top1_regles": 0.562,
+     "rappel_rl": 0.938,
+     "rappel_regles": 1
+    },
+    "PERTE": {
+     "n": 16,
+     "top1_foret": 0.188,
+     "top3_foret": 0.688,
+     "top1_regles": 0.25,
+     "rappel_rl": 1,
+     "rappel_regles": 1
+    },
+    "ROUTE": {
+     "n": 8,
+     "top1_foret": 0.0,
+     "top3_foret": 0.5,
+     "top1_regles": 0.0,
+     "rappel_rl": 1,
+     "rappel_regles": 1
+    },
+    "SERVICE": {
+     "n": 24,
+     "top1_foret": 0.083,
+     "top3_foret": 0.625,
+     "top1_regles": 0.167,
+     "rappel_rl": 1,
+     "rappel_regles": 0.917
+    },
+    "SVI": {
+     "n": 28,
+     "top1_foret": 0.0,
+     "top3_foret": 0.964,
+     "top1_regles": 0.286,
+     "rappel_rl": 1,
+     "rappel_regles": 1
+    },
+    "TROU_NOIR": {
+     "n": 24,
+     "top1_foret": 0.333,
+     "top3_foret": 1.0,
+     "top1_regles": 0.583,
+     "rappel_rl": 1,
+     "rappel_regles": 1
+    },
+    "VLAN_TRUNK": {
+     "n": 28,
+     "top1_foret": 0.429,
+     "top3_foret": 0.857,
+     "top1_regles": 0.5,
+     "rappel_rl": 1,
+     "rappel_regles": 1
+    }
+   },
+   "confusions_foret": [
+    {
+     "vraie": "F-CUT-ACC-IOT-GW",
+     "predite": "F-OFF-IOT-GW",
+     "n": 4
+    },
+    {
+     "vraie": "F-SVI-DSW-1-SVI_31",
+     "predite": "F-VLAN-UP1-SW-COM-N-VLAN_31",
+     "n": 4
+    },
+    {
+     "vraie": "F-SVI-DSW-1-SVI_50",
+     "predite": "F-VLAN-UP1-SW-WIFI-VLAN_50",
+     "n": 4
+    },
+    {
+     "vraie": "F-SVI-DSW-1-SVI_55",
+     "predite": "F-VLAN-UP1-SW-ADM-VLAN_55",
+     "n": 4
+    },
+    {
+     "vraie": "F-SVI-DSW-1-SVI_60",
+     "predite": "F-VLAN-UP1-SW-SRV-VLAN_60",
+     "n": 4
+    },
+    {
+     "vraie": "F-SVI-DSW-1-SVI_70",
+     "predite": "F-VLAN-UP1-SW-IOT-VLAN_70",
+     "n": 4
+    },
+    {
+     "vraie": "F-SVI-DSW-1-SVI_80",
+     "predite": "F-VLAN-UP1-SW-SRV-VLAN_80",
+     "n": 4
+    },
+    {
+     "vraie": "F-SVI-DSW-1-SVI_81",
+     "predite": "F-VLAN-UP1-SW-SEC-VLAN_81",
+     "n": 4
+    },
+    {
+     "vraie": "F-RTE-DSW-1-route_par_défaut",
+     "predite": "F-CUT-EDGE-1",
+     "n": 4
+    },
+    {
+     "vraie": "F-SVC-DSW-1-relais_DHCP",
+     "predite": "F-SVC-SRV-INFRA-DHCP",
+     "n": 4
+    },
+    {
+     "vraie": "F-ACL-DSW-1-ACL_81_vers_80",
+     "predite": "F-SVC-NVR-service_d'enregistrement",
+     "n": 4
+    },
+    {
+     "vraie": "F-ACL-DSW-1-ACL_81_vers_70",
+     "predite": "F-SVC-IOT-GW-application_du_contrôleur",
+     "n": 4
+    },
+    {
+     "vraie": "F-ACL-DSW-1-ACL_personnel_intranet",
+     "predite": "F-SVC-SRV-APP-Web",
+     "n": 4
+    },
+    {
+     "vraie": "F-ACL-DSW-1-ACL_visiteurs_DHCP",
+     "predite": "F-VLAN-UP1-SW-WIFI-VLAN_50",
+     "n": 4
+    },
+    {
+     "vraie": "F-BH-SW-COM-N",
+     "predite": "F-CUT-UP1-SW-COM-N",
+     "n": 4
+    }
+   ],
+   "confusions_familles_foret": [
+    {
+     "vraie": "COUPURE",
+     "predite": "EXTINCTION",
+     "n": 28
+    },
+    {
+     "vraie": "SVI",
+     "predite": "VLAN_TRUNK",
+     "n": 28
+    },
+    {
+     "vraie": "EXTINCTION",
+     "predite": "COUPURE",
+     "n": 24
+    },
+    {
+     "vraie": "PERTE",
+     "predite": "PERTE",
+     "n": 13
+    },
+    {
+     "vraie": "SERVICE",
+     "predite": "SERVICE",
+     "n": 12
+    },
+    {
+     "vraie": "ACL",
+     "predite": "SERVICE",
+     "n": 12
+    },
+    {
+     "vraie": "TROU_NOIR",
+     "predite": "COUPURE",
+     "n": 12
+    },
+    {
+     "vraie": "COUPURE",
+     "predite": "ROUTE",
+     "n": 8
+    },
+    {
+     "vraie": "COUPURE",
+     "predite": "TROU_NOIR",
+     "n": 8
+    },
+    {
+     "vraie": "VLAN_TRUNK",
+     "predite": "SVI",
+     "n": 8
+    }
+   ],
+   "confusions_cibles_foret": [
+    {
+     "vraie": "DSW-1",
+     "predite": "UP1-SW-WIFI",
+     "n": 8
+    },
+    {
+     "vraie": "DSW-1",
+     "predite": "UP1-SW-SRV",
+     "n": 8
+    },
+    {
+     "vraie": "R-EDGE",
+     "predite": "SRV-INFRA",
+     "n": 6
+    },
+    {
+     "vraie": "ACC-IOT-GW",
+     "predite": "IOT-GW",
+     "n": 4
+    },
+    {
+     "vraie": "DSW-1",
+     "predite": "UP1-SW-COM-N",
+     "n": 4
+    },
+    {
+     "vraie": "DSW-1",
+     "predite": "UP1-SW-ADM",
+     "n": 4
+    },
+    {
+     "vraie": "DSW-1",
+     "predite": "UP1-SW-IOT",
+     "n": 4
+    },
+    {
+     "vraie": "DSW-1",
+     "predite": "UP1-SW-SEC",
+     "n": 4
+    },
+    {
+     "vraie": "DSW-1",
+     "predite": "EDGE-1",
+     "n": 4
+    },
+    {
+     "vraie": "DSW-1",
+     "predite": "SRV-INFRA",
+     "n": 4
+    }
+   ],
+   "manquees_rl": [
+    [
+     "F-ACL-DSW-1-ACL_personnel_intranet",
+     3
+    ],
+    [
+     "F-NAT-R-EDGE-NAT_VLAN_55",
+     1
+    ]
+   ],
+   "fausses_alertes_rl": [
+    [
+     "F-LOSS-UP1-SW-SEC#1",
+     "w01",
+     "sain"
+    ],
+    [
+     "F-CUT-ACC-SRV-INFRA#6",
+     "w03",
+     "retabli"
+    ]
+   ],
+   "fausses_alertes_regles": []
+  },
+  "plis": [
+   {
+    "pli": 0,
+    "essais_validation": 105,
+    "C": 1.0,
+    "seuil": 0.014132,
+    "rappel_interne": 0.9667,
+    "foret": {
+     "max_depth": 12,
+     "min_samples_leaf": 1
+    },
+    "cibles_validation": [
+     "ACC-AP-STAFF",
+     "ACC-IOT-GW",
+     "AP-STAFF",
+     "DSW-1",
+     "SW-COM-N",
+     "UP1-SW-SEC"
+    ],
+    "duree_s": 77.1
+   },
+   {
+    "pli": 1,
+    "essais_validation": 69,
+    "C": 10.0,
+    "seuil": 0.001804,
+    "rappel_interne": 0.9954,
+    "foret": {
+     "max_depth": 12,
+     "min_samples_leaf": 3
+    },
+    "cibles_validation": [
+     "CAM-ENTREE",
+     "R-EDGE",
+     "SW-IOT",
+     "SW-SEC",
+     "UP1-SW-WIFI",
+     "WAN"
+    ],
+    "duree_s": 135.6
+   },
+   {
+    "pli": 2,
+    "essais_validation": 53,
+    "C": 0.1,
+    "seuil": 0.062893,
+    "rappel_interne": 0.9009,
+    "foret": {
+     "max_depth": 12,
+     "min_samples_leaf": 3
+    },
+    "cibles_validation": [
+     "ACC-SRV-APP",
+     "ACC-SRV-INFRA",
+     "POS-A",
+     "SW-WIFI",
+     "UP1-SW-COM-N",
+     "UP1-SW-SRV"
+    ],
+    "duree_s": 115.6
+   },
+   {
+    "pli": 3,
+    "essais_validation": 52,
+    "C": 10.0,
+    "seuil": 0.002283,
+    "rappel_interne": 0.8793,
+    "foret": {
+     "max_depth": 12,
+     "min_samples_leaf": 3
+    },
+    "cibles_validation": [
+     "ACC-PC-SEC",
+     "ACC-POS-A",
+     "IOT-GW",
+     "NVR",
+     "SRV-INFRA",
+     "UP1-SW-IOT"
+    ],
+    "duree_s": 68.9
+   },
+   {
+    "pli": 4,
+    "essais_validation": 40,
+    "C": 10.0,
+    "seuil": 0.00327,
+    "rappel_interne": 0.9672,
+    "foret": {
+     "max_depth": null,
+     "min_samples_leaf": 3
+    },
+    "cibles_validation": [
+     "ACC-CAM-ENTREE",
+     "ACC-NVR",
+     "EDGE-1",
+     "PC-SEC",
+     "SW-ADM"
+    ],
+    "duree_s": 72.6
+   }
+  ],
+  "duree_s": 469.8
+ },
+ "duree_totale_s": 1105.0,
+ "analyse": {
+  "groupes_par_paires": [
+   [
+    "F-BH-SW-ADM",
+    "F-CUT-UP1-SW-ADM"
+   ],
+   [
+    "F-BH-SW-COM-N",
+    "F-CUT-UP1-SW-COM-N"
+   ],
+   [
+    "F-BH-SW-IOT",
+    "F-CUT-UP1-SW-IOT"
+   ],
+   [
+    "F-BH-SW-SEC",
+    "F-CUT-UP1-SW-SEC"
+   ],
+   [
+    "F-BH-SW-SRV",
+    "F-CUT-UP1-SW-SRV"
+   ],
+   [
+    "F-BH-SW-WIFI",
+    "F-CUT-UP1-SW-WIFI"
+   ],
+   [
+    "F-CUT-ACC-AP-GUEST-A",
+    "F-OFF-AP-GUEST-A"
+   ],
+   [
+    "F-CUT-ACC-AP-STAFF",
+    "F-OFF-AP-STAFF"
+   ],
+   [
+    "F-CUT-ACC-CAM-ENTREE",
+    "F-OFF-CAM-ENTREE"
+   ],
+   [
+    "F-CUT-ACC-IOT-GW",
+    "F-OFF-IOT-GW"
+   ],
+   [
+    "F-CUT-ACC-NVR",
+    "F-OFF-NVR"
+   ],
+   [
+    "F-CUT-ACC-PC-SEC",
+    "F-OFF-PC-SEC"
+   ],
+   [
+    "F-CUT-ACC-POS-A",
+    "F-OFF-POS-A"
+   ],
+   [
+    "F-CUT-ACC-SRV-APP",
+    "F-OFF-SRV-APP"
+   ],
+   [
+    "F-CUT-ACC-SRV-INFRA",
+    "F-OFF-SRV-INFRA"
+   ]
+  ],
+  "CV-E": {
+   "toutes": {
+    "n": 276,
+    "foret": {
+     "top1": 0.7681,
+     "top3": 0.9928,
+     "groupe_par_paires": 0.913
+    },
+    "regles": {
+     "top1": 0.3865,
+     "top3": 0.587,
+     "groupe_par_paires": 0.465
+    }
+   },
+   "hors DSW-1 et R-EDGE": {
+    "n": 192,
+    "foret": {
+     "top1": 0.7031,
+     "top3": 0.9896,
+     "groupe_par_paires": 0.9115
+    },
+    "regles": {
+     "top1": 0.3941,
+     "top3": 0.625,
+     "groupe_par_paires": 0.5069
+    }
+   },
+   "DSW-1 et R-EDGE": {
+    "n": 84,
+    "foret": {
+     "top1": 0.9167,
+     "top3": 1.0,
+     "groupe_par_paires": 0.9167
+    },
+    "regles": {
+     "top1": 0.369,
+     "top3": 0.5,
+     "groupe_par_paires": 0.369
+    }
+   }
+  },
+  "CV-C": {
+   "toutes": {
+    "n": 276,
+    "foret": {
+     "top1": 0.2935,
+     "top3": 0.8587,
+     "groupe_par_paires": 0.5543
+    },
+    "regles": {
+     "top1": 0.3865,
+     "top3": 0.587,
+     "groupe_par_paires": 0.465
+    }
+   },
+   "hors DSW-1 et R-EDGE": {
+    "n": 192,
+    "foret": {
+     "top1": 0.3177,
+     "top3": 0.9271,
+     "groupe_par_paires": 0.6927
+    },
+    "regles": {
+     "top1": 0.3941,
+     "top3": 0.625,
+     "groupe_par_paires": 0.5069
+    }
+   },
+   "DSW-1 et R-EDGE": {
+    "n": 84,
+    "foret": {
+     "top1": 0.2381,
+     "top3": 0.7024,
+     "groupe_par_paires": 0.2381
+    },
+    "regles": {
+     "top1": 0.369,
+     "top3": 0.5,
+     "groupe_par_paires": 0.369
+    }
+   }
+  }
+ }
+}

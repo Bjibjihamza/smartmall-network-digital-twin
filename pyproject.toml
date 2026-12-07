@@ -14,6 +14,8 @@ dependencies = []
 [project.optional-dependencies]
 # scripts/validate_topology.py and scripts/visualize_topology.py
 topology-tools = ["networkx>=3.0", "matplotlib>=3.5"]
+# scripts/train_6_1.py (phase 6.1 models)
+models = ["numpy>=2.0", "scikit-learn>=1.5"]
 # The Enterprise trials additionally need, on the Linux VM: openvswitch-switch, iproute2, iptables,
 # tcpdump, dnsmasq, busybox (udhcpc) and bind9-dnsutils (dig); they are not pip-installable here.
 
