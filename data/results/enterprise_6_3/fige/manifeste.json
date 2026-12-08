@@ -1,0 +1,230 @@
+{
+ "phase": "6.3",
+ "base": "cb2bd08",
+ "dataset": {
+  "dossier": "data/datasets/enterprise_5_2",
+  "partie_lue": "entrainement",
+  "entrees_sha256": "a4d35d2a2280cb7131eb3584c5354b779132c9d38a4b039f9de115d3b41c45ca",
+  "verite_sha256": "5026d2695c2c4191ee7772e6601bcc9c1a0bf7cf3c4798cb470f4b605f575531",
+  "essais": 319,
+  "fenetres": 957,
+  "fenetres_en_panne": 276,
+  "fenetres_exclues": 4
+ },
+ "entrees": {
+  "detection": "train_6_1.window_features, 295 valeurs par fenêtre",
+  "localisation": "train_6_2.Features62 sans indicateurs de famille ni de rôle, 76 valeurs par (fenêtre, cause)",
+  "reference_saine": "fenêtres saines de toute la partition d'entraînement (reference_saine.json)",
+  "causes_candidates": [
+   "F-ACL-DSW-1-ACL_81_vers_70",
+   "F-ACL-DSW-1-ACL_81_vers_80",
+   "F-ACL-DSW-1-ACL_personnel_intranet",
+   "F-ACL-DSW-1-ACL_visiteurs_DHCP",
+   "F-BH-DSW-1",
+   "F-BH-SW-ADM",
+   "F-BH-SW-COM-N",
+   "F-BH-SW-IOT",
+   "F-BH-SW-SEC",
+   "F-BH-SW-SRV",
+   "F-BH-SW-WIFI",
+   "F-CUT-ACC-AP-GUEST-A",
+   "F-CUT-ACC-AP-STAFF",
+   "F-CUT-ACC-CAM-ENTREE",
+   "F-CUT-ACC-IOT-GW",
+   "F-CUT-ACC-NVR",
+   "F-CUT-ACC-PC-SEC",
+   "F-CUT-ACC-POS-A",
+   "F-CUT-ACC-SRV-APP",
+   "F-CUT-ACC-SRV-INFRA",
+   "F-CUT-EDGE-1",
+   "F-CUT-UP1-SW-ADM",
+   "F-CUT-UP1-SW-COM-N",
+   "F-CUT-UP1-SW-IOT",
+   "F-CUT-UP1-SW-SEC",
+   "F-CUT-UP1-SW-SRV",
+   "F-CUT-UP1-SW-WIFI",
+   "F-CUT-WAN",
+   "F-LOSS-ACC-CAM-ENTREE",
+   "F-LOSS-ACC-NVR",
+   "F-LOSS-UP1-SW-SEC",
+   "F-LOSS-UP1-SW-SRV",
+   "F-NAT-R-EDGE-NAT_SRV-INFRA",
+   "F-NAT-R-EDGE-NAT_VLAN_31",
+   "F-NAT-R-EDGE-NAT_VLAN_50",
+   "F-NAT-R-EDGE-NAT_VLAN_55",
+   "F-OFF-AP-GUEST-A",
+   "F-OFF-AP-STAFF",
+   "F-OFF-CAM-ENTREE",
+   "F-OFF-DSW-1",
+   "F-OFF-IOT-GW",
+   "F-OFF-NVR",
+   "F-OFF-PC-SEC",
+   "F-OFF-POS-A",
+   "F-OFF-R-EDGE",
+   "F-OFF-SRV-APP",
+   "F-OFF-SRV-INFRA",
+   "F-OFF-SW-ADM",
+   "F-OFF-SW-COM-N",
+   "F-OFF-SW-IOT",
+   "F-OFF-SW-SEC",
+   "F-OFF-SW-SRV",
+   "F-OFF-SW-WIFI",
+   "F-RTE-DSW-1-route_par_défaut",
+   "F-RTE-R-EDGE-route_de_retour",
+   "F-SVC-CAM-ENTREE-flux_vidéo",
+   "F-SVC-DSW-1-relais_DHCP",
+   "F-SVC-IOT-GW-application_du_contrôleur",
+   "F-SVC-NVR-service_d'enregistrement",
+   "F-SVC-SRV-APP-Web",
+   "F-SVC-SRV-INFRA-DHCP",
+   "F-SVC-SRV-INFRA-DNS",
+   "F-SVI-DSW-1-SVI_31",
+   "F-SVI-DSW-1-SVI_50",
+   "F-SVI-DSW-1-SVI_55",
+   "F-SVI-DSW-1-SVI_60",
+   "F-SVI-DSW-1-SVI_70",
+   "F-SVI-DSW-1-SVI_80",
+   "F-SVI-DSW-1-SVI_81",
+   "F-VLAN-UP1-SW-ADM-VLAN_55",
+   "F-VLAN-UP1-SW-COM-N-VLAN_31",
+   "F-VLAN-UP1-SW-IOT-VLAN_70",
+   "F-VLAN-UP1-SW-SEC-VLAN_80",
+   "F-VLAN-UP1-SW-SEC-VLAN_81",
+   "F-VLAN-UP1-SW-SRV-VLAN_60",
+   "F-VLAN-UP1-SW-SRV-VLAN_80",
+   "F-VLAN-UP1-SW-WIFI-VLAN_50"
+  ]
+ },
+ "detection": {
+  "modele": "StandardScaler puis LogisticRegression(class_weight=balanced)",
+  "C": 10.0,
+  "seuil": 0.001641,
+  "grille": [
+   {
+    "C": 0.01,
+    "seuil": 0.157979,
+    "rappel_CV-E": 1.0,
+    "rappel_CV-C": 0.9855,
+    "fausses_alertes_CV-E": 0.0044,
+    "fausses_alertes_CV-C": 0.0044
+   },
+   {
+    "C": 0.1,
+    "seuil": 0.055877,
+    "rappel_CV-E": 1.0,
+    "rappel_CV-C": 0.9855,
+    "fausses_alertes_CV-E": 0.003,
+    "fausses_alertes_CV-C": 0.003
+   },
+   {
+    "C": 1.0,
+    "seuil": 0.014266,
+    "rappel_CV-E": 1.0,
+    "rappel_CV-C": 0.9855,
+    "fausses_alertes_CV-E": 0.003,
+    "fausses_alertes_CV-C": 0.003
+   },
+   {
+    "C": 10.0,
+    "seuil": 0.001641,
+    "rappel_CV-E": 1.0,
+    "rappel_CV-C": 0.9928,
+    "fausses_alertes_CV-E": 0.0074,
+    "fausses_alertes_CV-C": 0.0089
+   }
+  ],
+  "negatifs_hors_pli": 677,
+  "pannes_hors_pli": 276,
+  "regle": "plus grand rappel minimal entre CV-E et CV-C, au plus 1% de fausses alertes dans chacune"
+ },
+ "localisation": {
+  "modele": "RandomForestClassifier(class_weight=balanced_subsample)",
+  "arbres": 200,
+  "profondeur_max": 12,
+  "exemples_par_feuille_min": 3,
+  "indicateurs_famille_role": false,
+  "graine": 0,
+  "lignes_d_entrainement": 21252
+ },
+ "sortie": {
+  "regle": "classement des causes ; si les deux premières forment une paire indiscernable, elles sont rendues ensemble",
+  "paires_indiscernables": [
+   [
+    "F-CUT-ACC-POS-A",
+    "F-OFF-POS-A"
+   ],
+   [
+    "F-CUT-ACC-PC-SEC",
+    "F-OFF-PC-SEC"
+   ],
+   [
+    "F-CUT-ACC-CAM-ENTREE",
+    "F-OFF-CAM-ENTREE"
+   ],
+   [
+    "F-CUT-ACC-NVR",
+    "F-OFF-NVR"
+   ],
+   [
+    "F-CUT-ACC-SRV-INFRA",
+    "F-OFF-SRV-INFRA"
+   ],
+   [
+    "F-CUT-ACC-SRV-APP",
+    "F-OFF-SRV-APP"
+   ],
+   [
+    "F-CUT-ACC-IOT-GW",
+    "F-OFF-IOT-GW"
+   ],
+   [
+    "F-BH-SW-COM-N",
+    "F-CUT-UP1-SW-COM-N"
+   ],
+   [
+    "F-BH-SW-WIFI",
+    "F-CUT-UP1-SW-WIFI"
+   ],
+   [
+    "F-BH-SW-ADM",
+    "F-CUT-UP1-SW-ADM"
+   ],
+   [
+    "F-SVI-DSW-1-SVI_31",
+    "F-VLAN-UP1-SW-COM-N-VLAN_31"
+   ],
+   [
+    "F-SVI-DSW-1-SVI_50",
+    "F-VLAN-UP1-SW-WIFI-VLAN_50"
+   ],
+   [
+    "F-SVI-DSW-1-SVI_55",
+    "F-VLAN-UP1-SW-ADM-VLAN_55"
+   ],
+   [
+    "F-CUT-EDGE-1",
+    "F-RTE-DSW-1-route_par_défaut"
+   ]
+  ]
+ },
+ "artefacts": {
+  "reference_saine.json": "d9a65e814e3832159a36527c8457126ffc7b675e58fd2bb30b5e31026d7a9b94",
+  "detection.joblib": "5a77175cef78937c05ff9bb96712800185f29c200892e40ebd169009ddca2aa6",
+  "detection.json": "6a95df12c4f0186bd5928825b2f0e48770c4b857eadc4d1e6787551109e1c198",
+  "localisation.joblib": "df485d553bb5c72afb6dc5f50ceefce4f85f7e6446f5ea0d6322a5049b9eb815"
+ },
+ "code": {
+  "scripts/model_6_3.py": "c3ca19c3f2173f42a0d044aa8511ae50ad97982b9ad3adf9ba20809b1c923b05",
+  "scripts/train_6_2.py": "abcb5142a701266b99fa5539f63acbce916482076c0a093e00b7c085b5b7422b",
+  "scripts/train_6_1.py": "891b709fedc54eabef14fe18f380cf859af402382e089ebcdd20346b96329e7a",
+  "scripts/enterprise_diagnostic_inputs.py": "31b4d1597342fa77c72f086d064b3b7884dde44a8f5ba01b7497022d85305617",
+  "scripts/enterprise_fault_pilots.py": "83fb0721ca104683371985cf7a86bea63d7e86e5383215e3c54c2bc3da439875"
+ },
+ "versions": {
+  "python": "3.13.2",
+  "numpy": "2.2.3",
+  "scikit-learn": "1.9.0",
+  "joblib": "1.5.3"
+ },
+ "duree_s": 9.5
+}
