@@ -5,7 +5,8 @@ Première interface de **SmartMall Enterprise**. Elle montre la topologie de con
 le périmètre de [`TARGET_CATALOG.md`](../../docs/enterprise_study/TARGET_CATALOG.md).
 
 **Diagnostic :** depuis la phase 7.1, le visualiseur rejoue le diagnostic du modèle figé sur des fenêtres enregistrées
-du collecteur (voir [« Diagnostic en rejeu »](#diagnostic-en-rejeu-phase-71)). Pas de télémétrie en direct.
+du collecteur (voir [« Diagnostic en rejeu »](#diagnostic-en-rejeu-phase-71)). Depuis la phase 7.2, il suit aussi en
+direct le collecteur de la VM SmartMall (voir [« Diagnostic en direct »](#diagnostic-en-direct-phase-72)).
 
 ## Lancer
 
@@ -319,6 +320,37 @@ Scénarios, vérifications, temps mesurés et choix du rejeu avant le direct : v
 |---|---|
 | ![](screens/24_diag_paire.png) | ![](screens/25_diag_insuffisante.png) |
 
+## Diagnostic en direct (phase 7.2)
+
+Le bouton « Direct · VM » (touche `L`) suit le collecteur de la VM SmartMall. Une fenêtre de 16 s se ferme toutes les
+16 s ; le serveur direct la reçoit, la fait diagnostiquer par le même `Diagnostician()` chargé une fois, et pousse le
+résultat au navigateur, qui redessine les deux vues. Seules les mesures du collecteur entrent dans le diagnostic et le
+surlignage : le visualiseur n'a aucune commande d'injection et ne connaît pas la panne en cours.
+
+Le panneau montre en plus la fraîcheur du flux :
+- **À jour** : la dernière fenêtre est arrivée à temps ;
+- **Données périmées** : la fenêtre suivante est en retard ou manque ; le dernier diagnostic reste affiché, estompé,
+  marqué « dernier état connu, plus garanti » ;
+- **Flux interrompu** : plus rien n'arrive de la VM (ni fenêtre, ni battement) ou le serveur s'est tu.
+
+Seule une nouvelle fenêtre valide ramène l'écran à « À jour ». Une bande numérote les dernières fenêtres (vert : pas
+d'alerte, rouge : alerte, pointillés : fenêtre manquante).
+
+```powershell
+python scripts/live_server_7_2.py --vm <utilisateur>@<adresse-vm> --cle <clé-ssh> --deployer --demarrer
+```
+
+Puis ouvrir <http://127.0.0.1:8767/#direct>. Le rejeu de la 7.1 reste servi par le même processus. Parcours, délais
+mesurés et difficultés : voir [`LIVE_7_2.md`](../../docs/enterprise_study/LIVE_7_2.md).
+
+| Réseau sain | SW-SEC éteint, cause en tête | Rétabli |
+|---|---|---|
+| ![](screens/31_direct_sain.png) | ![](screens/32_direct_panne_sw_sec.png) | ![](screens/34_direct_retabli.png) |
+
+| Fenêtre manquante : données périmées | Flux interrompu | Retour avec une nouvelle fenêtre |
+|---|---|---|
+| ![](screens/35_direct_fenetre_manquante.png) | ![](screens/37_direct_flux_interrompu.png) | ![](screens/38_direct_retour.png) |
+
 ## Fidélité au périmètre (vérifiée par les tests)
 
 [`tests/js/enterprise_inventory.test.js`](../../tests/js/enterprise_inventory.test.js) vérifie :
@@ -363,7 +395,7 @@ sont nommés par rôle : `ACC-<hôte>`, `UP1-<switch>` et `UP2-<switch>`, `TRUNK
 | [`camera.js`](camera.js) | Rejeu de l'essai caméra : événements, étapes de lecture et preuves, états de la caméra, du NVR et de PC-SEC, SHA-256 des copies |
 | [`parking.js`](parking.js) | Rejeu de l'essai barrière : événements des trois cas, étapes de lecture et preuves, états de PC-SEC (position connue et son âge), d'IOT-GW et de la barrière, coupure |
 | [`recorded_parking.js`](recorded_parking.js) | Journaux et extraits de capture de l'essai barrière 1 (commit `12d4c53`), générés, pour le rejeu hors ligne |
-| [`diagnostic.js`](diagnostic.js) | Rejeu du diagnostic (7.1) : rendu sans DOM d'une sortie du modèle (état du panneau, phrases des causes, marques des deux vues, cadrage) ; la vérité terrain n'en est jamais un argument |
+| [`diagnostic.js`](diagnostic.js) | Rejeu du diagnostic (7.1) : rendu sans DOM d'une sortie du modèle (état du panneau, phrases des causes, marques des deux vues, cadrage) ; la vérité terrain n'en est jamais un argument. Direct (7.2) : états de fraîcheur du flux, âges |
 | [`recorded_camera.js`](recorded_camera.js) | Extraits des preuves et copies de l'image 008 de l'essai caméra 1 (commit `67fe39d`), générés, pour le rejeu hors ligne |
 | [`index.html`](index.html), [`style.css`](style.css) | Page et styles, lisibles au projecteur |
 | [`screens/`](screens/) | Captures en 1920×1080 et 1280×720 |

@@ -45,7 +45,8 @@
     $("#tg-cables").classList.toggle("on", st.cables);
     $("#goto").value = st.parcours ? "" : (st.zoom || "all");
     renderInfo(); renderRoute(); renderOpPanel(); renderOpViews(); renderDiagPanel(); writeHash();
-    $("#diag-open").classList.toggle("on", dg.on);
+    $("#diag-open").classList.toggle("on", dg.on && !dg.live);
+    $("#live-open").classList.toggle("on", dg.on && dg.live);
   }
 
   // ---------------------------------------------------------------- info panel
@@ -362,7 +363,8 @@
   // presenter opens its box, and is never read by highlight() or by the framing.
   const DG = window.SMDiagnostic;
   const dg = { on: false, sc: null, i: 0, data: null, server: null, out: null, inf: null, rtt: null, err: null,
-               busy: false, seq: 0, showTruth: false, truth: null };
+               busy: false, seq: 0, showTruth: false, truth: null,
+               live: false, es: null, timer: null, etat: null, lastEv: null, liveStart: 0, ev: null, hist: [], ifOwner: null };
   const dgScen = () => (dg.data ? dg.data.scenarios.find((s) => s.id === dg.sc) : null);
   async function dgFetch(url, opt) {
     const r = await fetch(url, Object.assign({ cache: "no-store" }, opt || {}));
@@ -374,10 +376,11 @@
     for (const id of k.marks.keys()) if (I.get(id) && I.get(id).type !== "link") related.add(id);
     const any = k.marks.size > 0;
     return { sel: null, related, links: k.links, flows: [], showAll: st.cables, focus: any, route: any,
-             diag: k.marks, unmeasured: DG.unmeasured(dg.out, dg.data && dg.data.interfaces) };
+             diag: k.marks, unmeasured: DG.unmeasured(dg.out, dg.live ? dg.ifOwner : dg.data && dg.data.interfaces) };
   }
   async function openDiag(sc, i) {
     if (op.sim) stopPayment();
+    if (dg.live) stopLive();
     st.parcours = null; st.sel = null; dg.on = true; dg.err = null;
     render();
     if (!dg.data) {
@@ -389,7 +392,102 @@
     dg.sc = (dg.data.scenarios.find((s) => s.id === sc) || dg.data.scenarios[0]).id;
     diagGo(i || 0);
   }
-  function closeDiag() { dg.on = false; dg.seq++; dg.out = null; dg.busy = false; render(); M.zoomTo(st.zoom, true); NET.reset(); }
+  function leaveDiag() { stopLive(); dg.on = false; dg.seq++; dg.out = null; dg.busy = false; }
+  function closeDiag() { leaveDiag(); render(); M.zoomTo(st.zoom, true); NET.reset(); }
+
+  // ---------------------------------------------------------------- live mode (phase 7.2)
+  // The live server (scripts/live_server_7_2.py) follows the collector of the VM, diagnoses every window when it
+  // arrives, with the same Diagnostician, and pushes it here (Server-Sent Events). The browser only draws: the
+  // diagnostic output alone drives the marks, as in the replay. Freshness comes from the server every second; if the
+  // server itself falls silent the browser says so. A stale screen never turns healthy by itself: only a new
+  // window does.
+  function liveFresh() {
+    if (dg.lastEv == null && Date.now() - dg.liveStart > DG.SILENT_MS) return "interrompu";
+    return DG.liveFreshness(dg.etat, dg.lastEv, Date.now());
+  }
+  function openLive() {
+    if (op.sim) stopPayment();
+    leaveDiag();
+    st.parcours = null; st.sel = null;
+    Object.assign(dg, { on: true, live: true, etat: null, lastEv: null, liveStart: Date.now(), ev: null, hist: [], err: null });
+    render(); NET.reset(); M.zoomTo("all", true);
+    const snapshot = (x) => {
+      dg.lastEv = Date.now();
+      dg.etat = x.etat; dg.hist = x.historique || []; dg.ifOwner = x.interfaces; dg.server = x.serveur; dg.clock = x.horloge;
+      if (x.derniere) liveWindow(x.derniere, false); else render();
+    };
+    if (/capture=1/.test(location.hash)) {            // screenshots: one read of the state, no stream
+      dgFetch(DG.API.live.state).then(snapshot).catch(() => render());
+      return;
+    }
+    const es = new EventSource(DG.API.live.stream);
+    dg.es = es;
+    const seen = () => { dg.lastEv = Date.now(); };
+    es.addEventListener("instantane", (m) => snapshot(JSON.parse(m.data)));
+    es.addEventListener("fenetre", (m) => {
+      seen(); const x = JSON.parse(m.data);
+      for (const k of x.manquantes_avant) dg.hist.push({ n: k, type: "manquante" });
+      dg.hist.push({ n: x.n, type: x.type_diagnostic, cause: x.diagnostic.causes.length ? x.diagnostic.causes[0].cause : null, t_fin: x.t_fin });
+      dg.hist = dg.hist.slice(-40);
+      liveWindow(x, true);
+    });
+    es.addEventListener("etat", (m) => {
+      seen(); const before = liveFresh(); dg.etat = JSON.parse(m.data);
+      if (liveFresh() !== before) render(); else renderDiagPanel();
+    });
+    dg.timer = setInterval(() => { if (dg.live) renderDiagPanel(); }, 1000);
+  }
+  function stopLive() {
+    if (dg.es) dg.es.close();
+    if (dg.timer) clearInterval(dg.timer);
+    dg.es = null; dg.timer = null; dg.live = false;
+  }
+  function liveWindow(ev, fresh) {
+    const key = (d) => (d ? [...DG.marks(d).marks.keys()].join() : "");
+    const before = key(dg.out);
+    dg.ev = ev; dg.out = ev.diagnostic; dg.inf = ev.inference_ms; dg.rtt = null;
+    render();
+    if (key(dg.out) !== before) frameDiag(true);
+    if (!fresh || /capture=1/.test(location.hash)) return;           // screenshots (headless, virtual clock) do not report
+    // once the window is drawn, tell the server when (delay from the close of the window to the browser update)
+    const post = () => fetch(DG.API.live.shown, { method: "POST", headers: { "Content-Type": "application/json" },
+                                                  body: JSON.stringify({ n: ev.n, t_affiche: Date.now() / 1000 }) }).catch(() => {});
+    if (document.hidden) setTimeout(post, 0); else requestAnimationFrame(() => setTimeout(post, 0));
+  }
+  const hhmmss = (t) => new Date(t * 1000).toLocaleTimeString("fr-FR");
+  function renderLivePanel(box, ban) {
+    const f = liveFresh(), F = DG.FRESH[f], ev = dg.ev, kind = DG.kind(dg.out), now = Date.now() / 1000;
+    const stale = f !== "a_jour";
+    document.body.dataset.diag = kind; document.body.dataset.flux = f;
+    const age = ev ? DG.ago(now - ev.t_fin) : "";
+    ban.innerHTML = `<b>DIRECT · VM SmartMall</b> · ` + (f === "a_jour" ? `fenêtre n° ${ev.n} fermée ${age}`
+      : `<b>${F.tag}</b>${ev ? ` · dernière fenêtre n° ${ev.n} fermée ${age}` : ""}`);
+    const head = `<div class="dhead"><b>Diagnostic · direct</b><button class="close" data-dg="close" title="Quitter le direct (Échap)">✕</button></div>
+      <div class="dmention live">Mode direct : fenêtres successives du collecteur de la VM SmartMall, diagnostiquées à leur fermeture. Seules les mesures du collecteur entrent dans le diagnostic et le surlignage.</div>`;
+    const miss = dg.etat && dg.etat.manquantes && dg.etat.manquantes.length ? `<small>Fenêtre${dg.etat.manquantes.length > 1 ? "s" : ""} manquante${dg.etat.manquantes.length > 1 ? "s" : ""} : n° ${dg.etat.manquantes.join(", ")}</small>` : "";
+    const status = `<div class="dfresh ${f}"><b>${F.tag}</b><span>${F.text}</span>
+      ${ev ? `<small>Fenêtre n° ${ev.n} · fermée à ${hhmmss(ev.t_fin)} · ${age}</small>` : ""}${miss}</div>`;
+    const strip = dg.hist.length ? `<div class="dhist"><span>Fenêtres</span>${dg.hist.slice(-14).map((h) =>
+      `<i class="h-${h.type}${ev && h.n === ev.n ? " cur" : ""}" title="n° ${h.n} · ${DG.HIST[h.type] || h.type}${h.cause ? " · " + esc(h.cause) : ""}">${h.n}</i>`).join("")}</div>` : "";
+    if (!ev) {
+      const none = dg.lastEv == null && f === "interrompu";
+      box.innerHTML = head + status + strip + (none ? `<div class="dcard absent"><b>Serveur direct non joint</b>
+        <p>Le direct a besoin du processus Python qui suit le collecteur de la VM. Lancez :</p>
+        <code>python scripts/live_server_7_2.py --demarrer</code><p>puis ouvrez <code>http://127.0.0.1:8767/#direct</code>.</p></div>`
+        : `<div class="dcard busy">Aucune fenêtre diagnostiquée pour l'instant.</div>`);
+      return;
+    }
+    const staleNote = stale ? `<div class="dstale">Diagnostic de la fenêtre n° ${ev.n}, fermée ${age} : dernier état connu, plus garanti. Il ne sera remplacé que par une nouvelle fenêtre valide.</div>` : "";
+    box.innerHTML = head + status + strip + staleNote + `<div class="${stale ? "dold" : ""}">` + diagCard(kind, stale) + diagHyp() + diagUnav() + `</div>` + diagLiveTimes();
+  }
+  function diagLiveTimes() {
+    const ev = dg.ev, m = dg.server && dg.server.modele;
+    if (!ev || !m) return "";
+    const s = (x) => DG.num(x, 2);
+    return `<div class="dmodel">Modèle <b>${esc(m.version)}</b> figé en <code>${esc(m.gel)}</code> · seuil ${DG.num(m.seuil_detection, 6)}, chargé une fois par le serveur
+      <br>Fenêtre n° ${ev.n} : fermée → publiée par la VM ${s(ev.t_publie - ev.t_fin)} s · → reçue ${s(ev.t_recu - ev.t_publie)} s · inférence ${DG.num(ev.inference_ms, 1)} ms
+      ${dg.clock ? `<br>Horloges : VM − poste = ${DG.num(dg.clock.decalage_vm_moins_local_s, 3)} s (± ${DG.num((dg.clock.incertitude_s || 0) * 1000, 1)} ms), déjà corrigé` : ""}</div>`;
+  }
   async function diagGo(i) {
     const s = dgScen();
     if (!s) return;
@@ -424,8 +522,11 @@
     const box = $("#diag");
     document.body.classList.toggle("diagnosing", dg.on);
     const ban = $(".diagbanner");
-    if (!dg.on) { box.hidden = true; ban.textContent = ""; return; }
+    document.body.classList.toggle("live", dg.on && dg.live);
+    if (!dg.on) { box.hidden = true; ban.textContent = ""; delete document.body.dataset.flux; return; }
     box.hidden = false;
+    if (dg.live) { renderLivePanel(box, ban); return; }
+    delete document.body.dataset.flux;
     const s = dgScen(), kind = DG.kind(dg.out);
     document.body.dataset.diag = dg.busy ? "busy" : kind;
     const mod = s && s.etapes[dg.i].modification;
@@ -451,17 +552,17 @@
       diagCard(kind) + diagHyp() + diagUnav() + diagModel() + diagTruth();
   }
   function problems(list) { return `<ul class="dprob">${list.map((p) => `<li><code>${esc(p.champ)}</code> ${esc(p.message)}</li>`).join("")}</ul>`; }
-  function diagCard(kind) {
+  function diagCard(kind, stale) {
     if (dg.busy) return `<div class="dcard busy">Diagnostic de la fenêtre en cours…</div>`;
     if (dg.err) return `<div class="dcard absent"><b>Échec de l'appel au diagnostic</b><small>${esc(dg.err)}</small><button data-dg="retry">Réessayer</button></div>`;
     const o = dg.out, det = DG.detectionText(o);
-    if (kind === "sain") return `<div class="dcard ok"><b>Pas d'alerte</b><span>Le détecteur ne signale pas de panne · ${esc(det)}</span></div>`;
+    if (kind === "sain") return `<div class="dcard ok"><b>${stale ? "Dernier état connu : pas d'alerte" : "Pas d'alerte"}</b><span>Le détecteur ne signale pas de panne · ${esc(det)}</span></div>`;
     if (kind === "insuffisante") return `<div class="dcard short"><b>Entrée insuffisante · aucun diagnostic</b>
         <span>La fenêtre respecte le format, mais sort de ce que le modèle a vu à l'entraînement : il ne se prononce pas, et rien n'est surligné.</span>${problems(o.problemes)}</div>`;
     if (kind === "invalide") return `<div class="dcard bad"><b>Entrée invalide · aucun diagnostic</b>${problems(o.problemes)}</div>`;
     const grp = kind === "paire" ? `<div class="dgroup"><small>Cause acceptée : paire indiscernable</small><b>${esc(DG.groupText(o))}</b>
         <span>Les mesures du contrat ne séparent pas ces deux causes : vérifier les deux sur place.</span></div>` : "";
-    return `<div class="dcard alert"><b>Alerte : panne détectée</b><span>${esc(det)}</span></div>${grp}`;
+    return `<div class="dcard alert"><b>${stale ? "Dernier état connu : alerte" : "Alerte : panne détectée"}</b><span>${esc(det)}</span></div>${grp}`;
   }
   function diagHyp() {
     const H = DG.hypotheses(dg.out);
@@ -522,7 +623,7 @@
   function select(id, opts) {
     opts = opts || {};
     if (op.sim && id !== opOwner()) stopPayment();
-    if (dg.on) { dg.on = false; dg.seq++; dg.out = null; }
+    if (dg.on) leaveDiag();
     st.sel = id;
     if (!opts.keepRoute) st.parcours = null;
     if (id && st.mode !== "2d" && opts.zoom !== false) {
@@ -545,7 +646,7 @@
 
   function startRoute(pid) {
     if (op.sim) stopPayment();
-    if (dg.on) { dg.on = false; dg.seq++; dg.out = null; }
+    if (dg.on) leaveDiag();
     st.parcours = pid; st.physical = true; st.functional = true;
     goStep(0, true);
   }
@@ -561,7 +662,7 @@
   }
   function goGeneral() {
     if (op.sim) stopPayment();
-    if (dg.on) { dg.on = false; dg.seq++; dg.out = null; }
+    if (dg.on) leaveDiag();
     st.parcours = null; st.sel = null; st.zoom = "all";
     M.zoomTo("all", true); NET.reset(); render();
   }
@@ -587,7 +688,8 @@
     if (st.parcours) { q.set("parcours", st.parcours); q.set("etape", String(st.step + 1)); }
     if (st.zoom !== "all" && !st.parcours) q.set("zone", st.zoom);
     if (st.cables) q.set("cables", "1");
-    if (dg.on) { q.delete("sel"); q.delete("zone"); q.set("diag", dg.sc || "parcours"); q.set("fen", String(dg.i + 1)); if (dg.showTruth) q.set("verite", "1"); }
+    if (dg.on && dg.live) { q.delete("sel"); q.delete("zone"); q.set("direct", "1"); if (/capture=1/.test(location.hash)) q.set("capture", "1"); }
+    else if (dg.on) { q.delete("sel"); q.delete("zone"); q.set("diag", dg.sc || "parcours"); q.set("fen", String(dg.i + 1)); if (dg.showTruth) q.set("verite", "1"); }
     writing = true; history.replaceState(null, "", "#" + q.toString()); writing = false;
   }
   function readHash() {
@@ -596,6 +698,7 @@
     st.cables = q.get("cables") === "1";
     st.diag = q.get("diag") ? [q.get("diag"), Math.max(0, (Number(q.get("fen")) || 1) - 1)] : null;
     if (st.diag) dg.showTruth = q.get("verite") === "1";
+    st.live = q.has("direct");
     const pr = q.get("parcours");
     if (pr && I.PARCOURS.some((p) => p.id === pr)) {
       const p = I.PARCOURS.find((x) => x.id === pr);
@@ -647,7 +750,8 @@
       else if (a === "replay") opReplay();
       return;
     }
-    if (t.id === "diag-open") { dg.on ? closeDiag() : openDiag(dg.sc || "parcours", 0); return; }
+    if (t.id === "diag-open") { dg.on && !dg.live ? closeDiag() : openDiag(dg.sc || "parcours", 0); return; }
+    if (t.id === "live-open") { dg.on && dg.live ? closeDiag() : openLive(); return; }
     if (t.dataset.dg) {
       const a = t.dataset.dg;
       if (a === "close") closeDiag(); else if (a === "truth") toggleTruth(); else if (a === "retry") { dg.data = dg.data || null; openDiag(dg.sc || "parcours", dg.i); }
@@ -685,7 +789,7 @@
     NET.init($("#net"), { onSelect: (id) => select(id) });
     fitBar();
     if (st.parcours) goStep(st.step, false); else { M.zoomTo(st.zoom, false); frame2d(); }
-    if (st.diag) openDiag(st.diag[0], st.diag[1]);
+    if (st.live) openLive(); else if (st.diag) openDiag(st.diag[0], st.diag[1]);
     document.addEventListener("click", onClick);
     $("#goto").addEventListener("change", (ev) => { if (ev.target.value) goZone(ev.target.value); ev.target.blur(); });
     $("#search").addEventListener("change", (ev) => {
@@ -695,10 +799,11 @@
     document.addEventListener("keydown", (ev) => {
       if (ev.target.tagName === "INPUT") return;
       if (op.proof >= 0) { if (ev.key === "Escape") closeProof(); return; }
-      if (dg.on && (ev.key === "ArrowRight" || ev.key === "ArrowLeft")) { diagGo(dg.i + (ev.key === "ArrowRight" ? 1 : -1)); return; }
+      if (dg.on && !dg.live && (ev.key === "ArrowRight" || ev.key === "ArrowLeft")) { diagGo(dg.i + (ev.key === "ArrowRight" ? 1 : -1)); return; }
       if (dg.on && ev.key === "Escape") { closeDiag(); return; }
-      if (dg.on && (ev.key === "v" || ev.key === "V")) { toggleTruth(); return; }
-      if (ev.key === "d" || ev.key === "D") { dg.on ? closeDiag() : openDiag(dg.sc || "parcours", 0); return; }
+      if (dg.on && !dg.live && (ev.key === "v" || ev.key === "V")) { toggleTruth(); return; }
+      if (ev.key === "d" || ev.key === "D") { dg.on && !dg.live ? closeDiag() : openDiag(dg.sc || "parcours", 0); return; }
+      if (ev.key === "l" || ev.key === "L") { dg.on && dg.live ? closeDiag() : openLive(); return; }
       if (op.sim && ev.key === " ") { ev.preventDefault(); op.playing ? pause() : play(); }
       else if (op.sim && ev.key === "ArrowRight") opNext();
       else if (ev.key === "Escape") goGeneral();
@@ -711,9 +816,9 @@
       }
     });
     window.addEventListener("resize", () => { fitBar(); reframe(); });
-    window.addEventListener("hashchange", () => { if (!writing) { readHash(); setMode(st.mode); if (st.diag) openDiag(st.diag[0], st.diag[1]); } });
+    window.addEventListener("hashchange", () => { if (!writing) { readHash(); setMode(st.mode); if (st.live) { if (!dg.live) openLive(); } else if (st.diag) openDiag(st.diag[0], st.diag[1]); } });
     render();
   }
   window.addEventListener("DOMContentLoaded", start);
-  window.SMApp = { st, op, select, startRoute, goStep, goGeneral, setMode, startPayment, startRecorded, startCamera, startParking, stopPayment, play, pause, opNext, opReplay, opGoStep, setPace, openProof, closeProof, opState, dg, openDiag, closeDiag, diagGo, toggleTruth };
+  window.SMApp = { st, op, select, startRoute, goStep, goGeneral, setMode, startPayment, startRecorded, startCamera, startParking, stopPayment, play, pause, opNext, opReplay, opGoStep, setPace, openProof, closeProof, opState, dg, openDiag, closeDiag, diagGo, toggleTruth, openLive, liveFresh };
 })();

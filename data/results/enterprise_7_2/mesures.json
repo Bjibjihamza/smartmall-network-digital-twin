@@ -1,0 +1,548 @@
+{
+ "phase": "7.2",
+ "date": "2026-12-08",
+ "horloge": {
+  "decalage_vm_moins_local_s": 0.19074368476867676,
+  "incertitude_s": 0.0009019374847412109
+ },
+ "panne": {
+  "scenario": "F-OFF-SW-SEC",
+  "injection_fenetre_en_cours": 29,
+  "injection_dans_la_fenetre_s": 3.47,
+  "premiere_alerte": {
+   "fenetre": 29,
+   "cause_en_tete": "F-SVC-CAM-ENTREE-flux_vidéo",
+   "panne_vers_fermeture_s": 12.53,
+   "panne_vers_alerte_affichee_s": 14.02
+  },
+  "sw_sec_en_tete": {
+   "fenetre": 30,
+   "panne_vers_affichage_s": 29.94
+  },
+  "retablissement": {
+   "fenetre_saine": 33,
+   "retablissement_vers_affichage_sain_s": 30.89
+  }
+ },
+ "fermeture_vers_navigateur": {
+  "total": {
+   "n": 12,
+   "mediane_s": 1.384,
+   "p95_s": 1.503,
+   "min_s": 1.355,
+   "max_s": 1.503
+  },
+  "fermeture_vers_publication_vm": {
+   "n": 12,
+   "mediane_s": 1.267,
+   "p95_s": 1.346,
+   "min_s": 1.251,
+   "max_s": 1.346
+  },
+  "publication_vers_reception_serveur": {
+   "n": 12,
+   "mediane_s": 0.045,
+   "p95_s": 0.057,
+   "min_s": 0.036,
+   "max_s": 0.057
+  },
+  "reception_vers_diagnostic": {
+   "n": 12,
+   "mediane_s": 0.05,
+   "p95_s": 0.089,
+   "min_s": 0.046,
+   "max_s": 0.089
+  },
+  "diagnostic_vers_affichage": {
+   "n": 12,
+   "mediane_s": 0.014,
+   "p95_s": 0.062,
+   "min_s": 0.007,
+   "max_s": 0.062
+  },
+  "fenetres_sans_heure_d_affichage": []
+ },
+ "fenetres": [
+  {
+   "n": 26,
+   "t_fin": 1796743465.799,
+   "t_publie": 1796743467.066,
+   "t_recu": 1796743467.102,
+   "t_diagnostic": 1796743467.153,
+   "inference_ms": 50.25,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796743467.163
+  },
+  {
+   "n": 27,
+   "t_fin": 1796743481.8,
+   "t_publie": 1796743483.064,
+   "t_recu": 1796743483.102,
+   "t_diagnostic": 1796743483.15,
+   "inference_ms": 48.14,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796743483.16
+  },
+  {
+   "n": 28,
+   "t_fin": 1796743497.801,
+   "t_publie": 1796743499.062,
+   "t_recu": 1796743499.101,
+   "t_diagnostic": 1796743499.148,
+   "inference_ms": 46.99,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796743499.156
+  },
+  {
+   "n": 29,
+   "t_fin": 1796743513.802,
+   "t_publie": 1796743515.094,
+   "t_recu": 1796743515.136,
+   "t_diagnostic": 1796743515.224,
+   "inference_ms": 88.68,
+   "type": "alerte",
+   "cause": "F-SVC-CAM-ENTREE-flux_vidéo",
+   "t_affiche": 1796743515.286
+  },
+  {
+   "n": 30,
+   "t_fin": 1796743529.803,
+   "t_publie": 1796743531.068,
+   "t_recu": 1796743531.111,
+   "t_diagnostic": 1796743531.174,
+   "inference_ms": 63.63,
+   "type": "alerte",
+   "cause": "F-OFF-SW-SEC",
+   "t_affiche": 1796743531.208
+  },
+  {
+   "n": 31,
+   "t_fin": 1796743545.839,
+   "t_publie": 1796743547.138,
+   "t_recu": 1796743547.181,
+   "t_diagnostic": 1796743547.245,
+   "inference_ms": 62.51,
+   "type": "alerte",
+   "cause": "F-OFF-SW-SEC",
+   "t_affiche": 1796743547.258
+  },
+  {
+   "n": 32,
+   "t_fin": 1796743561.84,
+   "t_publie": 1796743563.186,
+   "t_recu": 1796743563.234,
+   "t_diagnostic": 1796743563.32,
+   "inference_ms": 85.44,
+   "type": "alerte",
+   "cause": "F-LOSS-ACC-NVR",
+   "t_affiche": 1796743563.343
+  },
+  {
+   "n": 33,
+   "t_fin": 1796743577.841,
+   "t_publie": 1796743579.092,
+   "t_recu": 1796743579.139,
+   "t_diagnostic": 1796743579.187,
+   "inference_ms": 48.34,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796743579.228
+  },
+  {
+   "n": 34,
+   "t_fin": 1796743593.842,
+   "t_publie": 1796743595.106,
+   "t_recu": 1796743595.154,
+   "t_diagnostic": 1796743595.204,
+   "inference_ms": 48.46,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796743595.211
+  },
+  {
+   "n": 36,
+   "t_fin": 1796743625.844,
+   "t_publie": 1796743627.112,
+   "t_recu": 1796743627.164,
+   "t_diagnostic": 1796743627.21,
+   "inference_ms": 46.12,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796743627.226
+  },
+  {
+   "n": 38,
+   "t_fin": 1796743657.845,
+   "t_publie": 1796743659.116,
+   "t_recu": 1796743659.172,
+   "t_diagnostic": 1796743659.237,
+   "inference_ms": 64.64,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796743659.252
+  },
+  {
+   "n": 39,
+   "t_fin": 1796743673.846,
+   "t_publie": 1796743675.105,
+   "t_recu": 1796743675.161,
+   "t_diagnostic": 1796743675.207,
+   "inference_ms": 46.26,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796743675.218
+  }
+ ],
+ "manquantes": [
+  22,
+  24,
+  35,
+  37
+ ],
+ "etats": [
+  {
+   "t": 0.09,
+   "etat": "a_jour",
+   "fenetre": 26,
+   "silence_s": 0.7,
+   "type": "sain",
+   "manquantes": [
+    22,
+    24
+   ]
+  },
+  {
+   "t": 0.6,
+   "etat": "a_jour",
+   "fenetre": 27,
+   "silence_s": 0.2,
+   "type": "sain",
+   "manquantes": [
+    22,
+    24
+   ]
+  },
+  {
+   "t": 16.46,
+   "etat": "a_jour",
+   "fenetre": 28,
+   "silence_s": 0.0,
+   "type": "sain",
+   "manquantes": [
+    22,
+    24
+   ]
+  },
+  {
+   "t": 32.61,
+   "etat": "a_jour",
+   "fenetre": 29,
+   "silence_s": 0.1,
+   "type": "alerte",
+   "manquantes": [
+    22,
+    24
+   ]
+  },
+  {
+   "t": 48.53,
+   "etat": "a_jour",
+   "fenetre": 30,
+   "silence_s": 0.1,
+   "type": "alerte",
+   "manquantes": [
+    22,
+    24
+   ]
+  },
+  {
+   "t": 64.89,
+   "etat": "a_jour",
+   "fenetre": 31,
+   "silence_s": 0.4,
+   "type": "alerte",
+   "manquantes": [
+    22,
+    24
+   ]
+  },
+  {
+   "t": 80.84,
+   "etat": "a_jour",
+   "fenetre": 32,
+   "silence_s": 0.3,
+   "type": "alerte",
+   "manquantes": [
+    22,
+    24
+   ]
+  },
+  {
+   "t": 96.67,
+   "etat": "a_jour",
+   "fenetre": 33,
+   "silence_s": 0.2,
+   "type": "sain",
+   "manquantes": [
+    22,
+    24
+   ]
+  },
+  {
+   "t": 112.56,
+   "etat": "a_jour",
+   "fenetre": 34,
+   "silence_s": 0.0,
+   "type": "sain",
+   "manquantes": [
+    22,
+    24
+   ]
+  },
+  {
+   "t": 132.47,
+   "etat": "perime",
+   "fenetre": 34,
+   "silence_s": 0.9,
+   "type": "sain",
+   "manquantes": [
+    22,
+    24
+   ]
+  },
+  {
+   "t": 144.6,
+   "etat": "a_jour",
+   "fenetre": 36,
+   "silence_s": 0.1,
+   "type": "sain",
+   "manquantes": [
+    22,
+    24,
+    35
+   ]
+  },
+  {
+   "t": 150.78,
+   "etat": "interrompu",
+   "fenetre": 36,
+   "silence_s": 4.2,
+   "type": "sain",
+   "manquantes": [
+    22,
+    24,
+    35
+   ]
+  },
+  {
+   "t": 171.76,
+   "etat": "perime",
+   "fenetre": 36,
+   "silence_s": 0.2,
+   "type": "sain",
+   "manquantes": [
+    22,
+    24,
+    35
+   ]
+  },
+  {
+   "t": 176.59,
+   "etat": "a_jour",
+   "fenetre": 38,
+   "silence_s": 0.0,
+   "type": "sain",
+   "manquantes": [
+    22,
+    24,
+    35,
+    37
+   ]
+  },
+  {
+   "t": 192.58,
+   "etat": "a_jour",
+   "fenetre": 39,
+   "silence_s": 0.0,
+   "type": "sain",
+   "manquantes": [
+    22,
+    24,
+    35,
+    37
+   ]
+  }
+ ],
+ "commandes": [
+  {
+   "commande": "panne",
+   "t_local_envoi": 18.12,
+   "rc": 0
+  },
+  {
+   "commande": "retablir",
+   "t_local_envoi": 64.89,
+   "rc": 0
+  },
+  {
+   "commande": "perdre",
+   "t_local_envoi": 112.56,
+   "rc": 0
+  },
+  {
+   "commande": "suspendre",
+   "t_local_envoi": 146.28,
+   "rc": 0
+  },
+  {
+   "commande": "reprendre",
+   "t_local_envoi": 170.5,
+   "rc": 0
+  }
+ ],
+ "journal_vm": [
+  {
+   "t": -15.67,
+   "fenetre": 26,
+   "publiee": true,
+   "t_fin_fenetre": -16.93
+  },
+  {
+   "t": 0.33,
+   "fenetre": 27,
+   "publiee": true,
+   "t_fin_fenetre": -0.93
+  },
+  {
+   "t": 16.33,
+   "fenetre": 28,
+   "publiee": true,
+   "t_fin_fenetre": 15.07
+  },
+  {
+   "t": 18.54,
+   "commande": "panne",
+   "scenario": "F-OFF-SW-SEC",
+   "appliquee": true,
+   "t_debut": 18.52,
+   "t_fin": 18.54,
+   "fenetre_en_cours": 29
+  },
+  {
+   "t": 32.36,
+   "fenetre": 29,
+   "publiee": true,
+   "t_fin_fenetre": 31.07
+  },
+  {
+   "t": 48.34,
+   "fenetre": 30,
+   "publiee": true,
+   "t_fin_fenetre": 47.07
+  },
+  {
+   "t": 64.41,
+   "fenetre": 31,
+   "publiee": true,
+   "t_fin_fenetre": 63.11
+  },
+  {
+   "t": 65.61,
+   "commande": "retablir",
+   "scenario": "F-OFF-SW-SEC",
+   "appliquee": true,
+   "t_debut": 65.53,
+   "t_fin": 65.61,
+   "fenetre_en_cours": 32
+  },
+  {
+   "t": 80.45,
+   "fenetre": 32,
+   "publiee": true,
+   "t_fin_fenetre": 79.11
+  },
+  {
+   "t": 96.36,
+   "fenetre": 33,
+   "publiee": true,
+   "t_fin_fenetre": 95.11
+  },
+  {
+   "t": 112.37,
+   "fenetre": 34,
+   "publiee": true,
+   "t_fin_fenetre": 111.11
+  },
+  {
+   "t": 113.04,
+   "commande": "perdre",
+   "scenario": null,
+   "appliquee": true,
+   "t_debut": 113.04,
+   "t_fin": 113.04,
+   "fenetre_en_cours": 35
+  },
+  {
+   "t": 128.37,
+   "fenetre": 35,
+   "perdue": true
+  },
+  {
+   "t": 144.38,
+   "fenetre": 36,
+   "publiee": true,
+   "t_fin_fenetre": 143.11
+  },
+  {
+   "t": 146.77,
+   "commande": "suspendre",
+   "scenario": null,
+   "appliquee": true,
+   "t_debut": 146.77,
+   "t_fin": 146.77,
+   "fenetre_en_cours": 37
+  },
+  {
+   "t": 160.37,
+   "fenetre": 37,
+   "publiee": false,
+   "t_fin_fenetre": 159.11
+  },
+  {
+   "t": 171.07,
+   "commande": "reprendre",
+   "scenario": null,
+   "appliquee": true,
+   "t_debut": 171.07,
+   "t_fin": 171.07,
+   "fenetre_en_cours": 38
+  },
+  {
+   "t": 176.38,
+   "fenetre": 38,
+   "publiee": true,
+   "t_fin_fenetre": 175.11
+  },
+  {
+   "t": 192.37,
+   "fenetre": 39,
+   "publiee": true,
+   "t_fin_fenetre": 191.11
+  }
+ ],
+ "captures": [
+  "31_direct_sain.png",
+  "32_direct_panne_sw_sec.png",
+  "33_direct_panne_sw_sec_2d.png",
+  "34_direct_retabli.png",
+  "35_direct_fenetre_manquante.png",
+  "36_direct_apres_manquante.png",
+  "37_direct_flux_interrompu.png",
+  "38_direct_retour.png"
+ ],
+ "duree_s": 194.6,
+ "notes": "temps relatifs au début de la vérification (horloge du poste) ; heures de la VM corrigées du décalage mesuré"
+}

@@ -450,7 +450,9 @@ def agent_spec(equip: str, relay_log: Path) -> dict:
 
 
 # --------------------------------------------------------------------------------------------- one essai (root)
-def essai(sid: str, profil: str, out: Path) -> int:
+def essai(sid: str, profil: str, out: Path, live=None) -> int:
+    """One essai: three windows (sain, panne, rétabli). With `live` (phase 7.2, scripts/live_vm_7_2.py), the same
+    set-up and teardown, but the windows follow one another until `live` returns; it gets window(), apply(), off."""
     cat = FP.catalog()
     fault = injection(sid, cat) if sid != "SAIN" else None
     labels = ["sain", "panne", "retabli"] if fault else ["sain", "sain", "sain"]
@@ -805,6 +807,9 @@ def essai(sid: str, profil: str, out: Path) -> int:
         gt["configuration_reference"] = FP.config_snapshot()
         gt["chronometre"]["mise_en_place_s"] = round(time.monotonic() - t, 1)
         errors = []
+        if live is not None:
+            errors += live(window=window, apply=apply, off=off, fault=fault, gt=gt, save=save, out=out)
+            labels = []
         for i, lab in enumerate(labels, 1):
             win = f"w{i:02d}"
             w = {"fenetre": win, "label": lab, "scenario": sid if lab != "sain" else None}

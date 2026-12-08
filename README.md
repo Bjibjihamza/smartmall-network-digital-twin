@@ -16,7 +16,7 @@ Where the project stands, what was cleaned up and where the earlier work lives:
 | Enterprise study (requirements, topology v1, target catalogue, decisions) | done, choices still open are listed | [`docs/enterprise_study/README.md`](docs/enterprise_study/README.md) |
 | Healthy-operation trials in the VM, one usage at a time: payment, camera, parking, Wi-Fi | **4/4 validated**, two runs each from a clean state | [`docs/enterprise_study/HEALTHY_OPERATION.md`](docs/enterprise_study/HEALTHY_OPERATION.md) |
 | Integrated trial: the four usages at once on one topology | **validated**, two runs | [`HEALTHY_OPERATION_TRIAL_INTEGRATED.md`](docs/enterprise_study/HEALTHY_OPERATION_TRIAL_INTEGRATED.md) |
-| Interactive viewer (3D building, 2D network) with offline replays of the recorded payment, camera and parking trials, and the diagnostic replay (7.1) | working, offline; the diagnostic replay needs `scripts/replay_server_7_1.py` | [`viewer/enterprise/README.md`](viewer/enterprise/README.md) |
+| Interactive viewer (3D building, 2D network) with offline replays of the recorded payment, camera and parking trials, the diagnostic replay (7.1) and the live diagnostic of the VM (7.2) | working, offline; the diagnostic replay needs `scripts/replay_server_7_1.py`, the live mode `scripts/live_server_7_2.py` and the VM | [`viewer/enterprise/README.md`](viewer/enterprise/README.md) |
 | Review of the archived SMALL / LARGE campaigns (phase 4.1) | done | [`PHASE4_CAMPAIGN_REVIEW.md`](docs/enterprise_study/PHASE4_CAMPAIGN_REVIEW.md) |
 | Fault catalogue and coverage matrix (phase 4.2): 213 scenarios on the 77 targets, 97 testable in the VM today (corrected by the pilots) | done | [`FAULT_CATALOG.md`](docs/enterprise_study/FAULT_CATALOG.md) |
 | Fault pilots P1–P8 on the integrated topology (phase 4.3): 10 faults on 9 targets, prediction before each run, ground truth apart from measures, return to normal checked | **done**: 10/10 detected, 6 located to one cause; 9 scenarios ready for the campaign, 3% loss not yet | [`FAULT_PILOTS_4_3.md`](docs/enterprise_study/FAULT_PILOTS_4_3.md) |
@@ -28,6 +28,7 @@ Where the project stands, what was cleaned up and where the earlier work lives:
 | Frozen models on held-out tests A and B (6.3) | **done**: logistic regression then 6.2 forest, frozen on the training part before the tests were read; recall 138/138 on A (3 false alarms / 325) and 48/48 on B (0 / 96); Top-1 / Top-3 78.3 / 100 % on A and 79.2 / 100 % on B (rules 38.3 / 57.6 % and 57.3 / 81.3 %); the grouped output holds the true cause in 97.1 % (A) and 91.7 % (B) of fault windows | [`MODELS_6_3.md`](docs/enterprise_study/MODELS_6_3.md) |
 | Diagnostic entry point (6.4): CLI and Python API, one collector window in, one JSON diagnostic out, with the frozen 6.3 model | **done**: JSON contract with explicit statuses for invalid or out-of-domain inputs and listed unavailable measures; reproduces the 6.3 predictions on all 609 windows of tests A and B; 54.5 ms median per window once loaded; three examples for the interface | [`DIAGNOSTIC_6_4.md`](docs/enterprise_study/DIAGNOSTIC_6_4.md) |
 | Diagnostic in the Enterprise viewer (7.1), replay mode: recorded collector windows, one Python process that loads the frozen model once, 2D and 3D views in step | **done**: healthy → fault → restored route, a fault with one cause on top, the pair « caisse éteinte ou câble coupé », an insufficient input and a test B error; ground truth shown apart and never sent to the model; same marks in both views in 24/24 cases; 46.5 ms median inference, 88 ms from request to both views redrawn | [`REPLAY_7_1.md`](docs/enterprise_study/REPLAY_7_1.md) |
+| Live diagnostic of the VM collector in the Enterprise viewer (7.2): successive windows of the 6.4 contract, each diagnosed on arrival by the same Diagnostician, both views updated | **done**: healthy → SW-SEC off → restored validated twice end to end; stale screen when a window is missing, interrupted when the stream stops, back up to date only with a new valid window; fault → first alert shown 13.5–14.0 s, SW-SEC off on top 29.5–29.9 s; window close → browser 1.38 s median (1.61 s max, 1 s of it the collector's grace) | [`LIVE_7_2.md`](docs/enterprise_study/LIVE_7_2.md) |
 
 The earlier SMALL, MEDIUM and LARGE campaigns, their datasets and the P4–P8 Graph AI work are no longer on
 `main`. They are kept intact under the Git tag **`archive/pre-enterprise-cleanup`**.
@@ -43,6 +44,8 @@ scripts/
   run_enterprise_*_trials.sh  two trials from a clean state, on the experiment VM
   build_recorded_*.py       replay data of the viewer, generated from the committed trial evidence
   diagnostic_6_4.py         diagnostic entry point (frozen 6.3 model); replay_server_7_1.py serves it to the viewer
+  live_vm_7_2.py            continuous collector on the VM (5.1 essai, windows one after another)
+  live_server_7_2.py        live diagnostic: follows the VM collector over SSH, same frozen model, pushes to the viewer
   check_environment.py, check_clock.py, validate_topology.py, visualize_topology.py   engine tools
 src/smartmall/              emulation engine kept as the base to extend for Enterprise (topology,
                             emulation, forwarding, L2 safety, scenarios, probes, collector, telemetry,
@@ -69,6 +72,8 @@ python scripts/enterprise_integrated_trial.py plan
 Start-Process viewer\enterprise\index.html
 # Viewer with the diagnostic replay (frozen model loaded once), then open http://127.0.0.1:8767/#diag=parcours
 python scripts/replay_server_7_1.py
+# Live diagnostic of the VM collector, then open http://127.0.0.1:8767/#direct
+python scripts/live_server_7_2.py --vm <user>@<vm-address> --cle <ssh-key> --deployer --demarrer
 ```
 
 ```bash

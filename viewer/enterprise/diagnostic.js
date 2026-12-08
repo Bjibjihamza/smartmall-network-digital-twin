@@ -15,7 +15,8 @@
   "use strict";
 
   const CONTRACT = "smartmall-diagnostic/1";
-  const API = { state: "/api/etat", replays: "/api/rejeux", truth: "/api/verite", diagnose: "/api/diagnostic" };
+  const API = { state: "/api/etat", replays: "/api/rejeux", truth: "/api/verite", diagnose: "/api/diagnostic",
+                live: { state: "/api/direct/etat", stream: "/api/direct/flux", shown: "/api/direct/affiche" } };
 
   // What each source of the contract measures (FAULT_PROTOCOL_4_4.md §2), for the "mesures indisponibles" box.
   const SOURCES = {
@@ -129,5 +130,32 @@
     return `score ${fmt(d.score)} ${d.alerte ? "≥" : "<"} seuil ${fmt(d.seuil)}`;
   }
 
-  return { CONTRACT, API, SOURCES, causeText, groupText, kind, hypotheses, unmeasured, marks, frame, worldRect, detectionText, num };
+  // ---- live mode (phase 7.2). The server (scripts/live_server_7_2.py) decides the freshness of the stream:
+  // a_jour, perime (the next window is overdue), interrompu (no line, or the stream from the VM ended), attente.
+  // The browser adds one case of its own: no event from the server for SILENT_MS (server stopped).
+  const SILENT_MS = 5000;
+  const FRESH = {
+    attente: { tag: "EN ATTENTE", text: "en attente de la première fenêtre du collecteur" },
+    a_jour: { tag: "À JOUR", text: "dernière fenêtre reçue et diagnostiquée" },
+    perime: { tag: "DONNÉES PÉRIMÉES", text: "la fenêtre suivante n'est pas arrivée à temps : le diagnostic affiché n'est plus garanti" },
+    interrompu: { tag: "FLUX INTERROMPU", text: "plus rien ne parvient du collecteur de la VM : le diagnostic affiché n'est plus garanti" },
+  };
+  // Freshness seen by the browser: the server's state, or "interrompu" if the server itself fell silent.
+  function liveFreshness(etat, lastEventMs, nowMs) {
+    if (lastEventMs == null) return "attente";
+    if (nowMs - lastEventMs > SILENT_MS) return "interrompu";
+    return etat && FRESH[etat.etat] ? etat.etat : "attente";
+  }
+  // "il y a 12 s", "il y a 2 min 05 s"
+  function ago(s) {
+    if (s == null || !isFinite(s)) return "";
+    s = Math.max(0, Math.round(s));
+    return s < 60 ? `il y a ${s} s` : `il y a ${Math.floor(s / 60)} min ${String(s % 60).padStart(2, "0")} s`;
+  }
+  // Short label of one window of the history strip.
+  const HIST = { sain: "pas d'alerte", alerte: "alerte", paire: "alerte (paire)", insuffisante: "entrée insuffisante",
+                 invalide: "entrée invalide", manquante: "fenêtre manquante" };
+
+  return { CONTRACT, API, SOURCES, causeText, groupText, kind, hypotheses, unmeasured, marks, frame, worldRect, detectionText, num,
+           SILENT_MS, FRESH, liveFreshness, ago, HIST };
 });
