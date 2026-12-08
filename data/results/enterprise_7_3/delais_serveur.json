@@ -1,0 +1,305 @@
+{
+ "note": "délais relevés par le serveur direct pendant le second parcours à froid (panne en milieu de fenêtre) et les fenêtres qui ont suivi ; heures du poste, celles de la VM corrigées du décalage mesuré",
+ "etat": {
+  "type": "etat",
+  "etat": "a_jour",
+  "texte": "Ã  jour",
+  "maintenant": 1796749022.6352248,
+  "connecte": true,
+  "silence_s": 0.3,
+  "age_fenetre_s": 2.2,
+  "derniere_fenetre": 27,
+  "attendue_avant": 1796749041.7088292,
+  "periode_s": 16.0,
+  "manquantes": [
+   9,
+   10
+  ],
+  "depuis": 1796748765.652522
+ },
+ "delais": [
+  {
+   "n": 1,
+   "t_fin": 1796748604.0185065,
+   "t_publie": 1796748605.2904282,
+   "t_recu": 1796748605.296266,
+   "t_diagnostic": 1796748605.3968549,
+   "inference_ms": 99.61,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796748606.062
+  },
+  {
+   "n": 2,
+   "t_fin": 1796748620.0200706,
+   "t_publie": 1796748621.3040135,
+   "t_recu": 1796748621.3293452,
+   "t_diagnostic": 1796748621.5403976,
+   "inference_ms": 210.59,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796748622.152
+  },
+  {
+   "n": 3,
+   "t_fin": 1796748636.0219908,
+   "t_publie": 1796748637.5488527,
+   "t_recu": 1796748637.5594842,
+   "t_diagnostic": 1796748637.668544,
+   "inference_ms": 109.27,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796748638.248
+  },
+  {
+   "n": 4,
+   "t_fin": 1796748652.030514,
+   "t_publie": 1796748653.3233163,
+   "t_recu": 1796748653.3343468,
+   "t_diagnostic": 1796748653.4176004,
+   "inference_ms": 82.88,
+   "type": "alerte",
+   "cause": "F-NAT-R-EDGE-NAT_SRV-INFRA",
+   "t_affiche": 1796748654.344
+  },
+  {
+   "n": 5,
+   "t_fin": 1796748668.115637,
+   "t_publie": 1796748669.5747442,
+   "t_recu": 1796748669.599211,
+   "t_diagnostic": 1796748669.9473248,
+   "inference_ms": 347.89,
+   "type": "alerte",
+   "cause": "F-OFF-SW-SEC",
+   "t_affiche": 1796748670.529
+  },
+  {
+   "n": 6,
+   "t_fin": 1796748684.1580348,
+   "t_publie": 1796748685.5072699,
+   "t_recu": 1796748685.5359788,
+   "t_diagnostic": 1796748685.949757,
+   "inference_ms": 414.35,
+   "type": "alerte",
+   "cause": "F-OFF-SW-SEC",
+   "t_affiche": 1796748690.032
+  },
+  {
+   "n": 7,
+   "t_fin": 1796748700.211998,
+   "t_publie": 1796748701.5934544,
+   "t_recu": 1796748701.6505573,
+   "t_diagnostic": 1796748701.9459956,
+   "inference_ms": 294.61,
+   "type": "alerte",
+   "cause": "F-ACL-DSW-1-ACL_81_vers_70",
+   "t_affiche": 1796748703.036
+  },
+  {
+   "n": 8,
+   "t_fin": 1796748716.213577,
+   "t_publie": 1796748717.5532765,
+   "t_recu": 1796748717.5762105,
+   "t_diagnostic": 1796748717.69585,
+   "inference_ms": 119.86,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796748724.527
+  },
+  {
+   "n": 11,
+   "t_fin": 1796748764.222388,
+   "t_publie": 1796748765.5483086,
+   "t_recu": 1796748765.5715623,
+   "t_diagnostic": 1796748765.652522,
+   "inference_ms": 80.33,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796748765.657
+  },
+  {
+   "n": 12,
+   "t_fin": 1796748780.2235625,
+   "t_publie": 1796748781.5371034,
+   "t_recu": 1796748781.56216,
+   "t_diagnostic": 1796748781.6387858,
+   "inference_ms": 76.16,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796748781.641
+  },
+  {
+   "n": 13,
+   "t_fin": 1796748796.224597,
+   "t_publie": 1796748797.8958192,
+   "t_recu": 1796748797.9256454,
+   "t_diagnostic": 1796748798.060156,
+   "inference_ms": 134.6,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796748798.086
+  },
+  {
+   "n": 14,
+   "t_fin": 1796748812.2302074,
+   "t_publie": 1796748813.5329516,
+   "t_recu": 1796748813.5623434,
+   "t_diagnostic": 1796748813.6252272,
+   "inference_ms": 63.01,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796748813.628
+  },
+  {
+   "n": 15,
+   "t_fin": 1796748828.2426085,
+   "t_publie": 1796748829.7984827,
+   "t_recu": 1796748829.8504786,
+   "t_diagnostic": 1796748830.0505297,
+   "inference_ms": 199.12,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796748831.391
+  },
+  {
+   "n": 16,
+   "t_fin": 1796748844.2440681,
+   "t_publie": 1796748845.5438144,
+   "t_recu": 1796748845.5766134,
+   "t_diagnostic": 1796748845.6657991,
+   "inference_ms": 89.76,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796748845.676
+  },
+  {
+   "n": 17,
+   "t_fin": 1796748860.2452934,
+   "t_publie": 1796748861.5397243,
+   "t_recu": 1796748861.5724463,
+   "t_diagnostic": 1796748861.6587472,
+   "inference_ms": 84.89,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796748861.66
+  },
+  {
+   "n": 18,
+   "t_fin": 1796748876.249292,
+   "t_publie": 1796748878.3524725,
+   "t_recu": 1796748878.4193413,
+   "t_diagnostic": 1796748878.698213,
+   "inference_ms": 278.2,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796748880.104
+  },
+  {
+   "n": 19,
+   "t_fin": 1796748892.259706,
+   "t_publie": 1796748893.627089,
+   "t_recu": 1796748893.6665344,
+   "t_diagnostic": 1796748893.8008387,
+   "inference_ms": 133.91,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796748893.843
+  },
+  {
+   "n": 20,
+   "t_fin": 1796748908.2628727,
+   "t_publie": 1796748909.6637974,
+   "t_recu": 1796748909.7103868,
+   "t_diagnostic": 1796748909.8315547,
+   "inference_ms": 121.62,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796748913.425
+  },
+  {
+   "n": 21,
+   "t_fin": 1796748924.2686014,
+   "t_publie": 1796748925.7108939,
+   "t_recu": 1796748925.7592895,
+   "t_diagnostic": 1796748925.9092345,
+   "inference_ms": 149.99,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796748926.121
+  },
+  {
+   "n": 22,
+   "t_fin": 1796748940.2749848,
+   "t_publie": 1796748941.7997837,
+   "t_recu": 1796748941.894551,
+   "t_diagnostic": 1796748942.427135,
+   "inference_ms": 531.82,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796748947.836
+  },
+  {
+   "n": 23,
+   "t_fin": 1796748956.3583426,
+   "t_publie": 1796748958.0027354,
+   "t_recu": 1796748958.248404,
+   "t_diagnostic": 1796748959.2669897,
+   "inference_ms": 1018.54,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796748959.749
+  },
+  {
+   "n": 24,
+   "t_fin": 1796748972.3890133,
+   "t_publie": 1796748973.781217,
+   "t_recu": 1796748973.8325508,
+   "t_diagnostic": 1796748973.9989436,
+   "inference_ms": 166.76,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796748975.068
+  },
+  {
+   "n": 25,
+   "t_fin": 1796748988.3922944,
+   "t_publie": 1796748989.914397,
+   "t_recu": 1796748989.9695652,
+   "t_diagnostic": 1796748990.375229,
+   "inference_ms": 405.13,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796748992.386
+  },
+  {
+   "n": 26,
+   "t_fin": 1796749004.3939025,
+   "t_publie": 1796749005.884441,
+   "t_recu": 1796749005.944716,
+   "t_diagnostic": 1796749006.0926197,
+   "inference_ms": 147.57,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796749006.171
+  },
+  {
+   "n": 27,
+   "t_fin": 1796749020.395615,
+   "t_publie": 1796749021.705548,
+   "t_recu": 1796749021.757117,
+   "t_diagnostic": 1796749021.844589,
+   "inference_ms": 87.42,
+   "type": "sain",
+   "cause": null,
+   "t_affiche": 1796749021.846
+  }
+ ],
+ "manquantes": [
+  9,
+  10
+ ],
+ "horloge": {
+  "decalage_vm_moins_local_s": -0.39490556716918945,
+  "incertitude_s": 0.006295680999755859
+ }
+}

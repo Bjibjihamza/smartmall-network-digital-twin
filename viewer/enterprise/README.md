@@ -351,6 +351,10 @@ mesurés et difficultés : voir [`LIVE_7_2.md`](../../docs/enterprise_study/LIVE
 |---|---|---|
 | ![](screens/35_direct_fenetre_manquante.png) | ![](screens/37_direct_flux_interrompu.png) | ![](screens/38_direct_retour.png) |
 
+Démonstration de présentation (phase 7.3), script et secours : [`DEMO_7_3.md`](../../docs/enterprise_study/DEMO_7_3.md),
+synthèse et captures 2D / 3D : [`SYNTHESE_7_3.md`](../../docs/enterprise_study/SYNTHESE_7_3.md). Si la VM ne répond pas,
+le panneau direct propose « Passer au rejeu ».
+
 ## Fidélité au périmètre (vérifiée par les tests)
 
 [`tests/js/enterprise_inventory.test.js`](../../tests/js/enterprise_inventory.test.js) vérifie :

@@ -29,6 +29,7 @@ Where the project stands, what was cleaned up and where the earlier work lives:
 | Diagnostic entry point (6.4): CLI and Python API, one collector window in, one JSON diagnostic out, with the frozen 6.3 model | **done**: JSON contract with explicit statuses for invalid or out-of-domain inputs and listed unavailable measures; reproduces the 6.3 predictions on all 609 windows of tests A and B; 54.5 ms median per window once loaded; three examples for the interface | [`DIAGNOSTIC_6_4.md`](docs/enterprise_study/DIAGNOSTIC_6_4.md) |
 | Diagnostic in the Enterprise viewer (7.1), replay mode: recorded collector windows, one Python process that loads the frozen model once, 2D and 3D views in step | **done**: healthy → fault → restored route, a fault with one cause on top, the pair « caisse éteinte ou câble coupé », an insufficient input and a test B error; ground truth shown apart and never sent to the model; same marks in both views in 24/24 cases; 46.5 ms median inference, 88 ms from request to both views redrawn | [`REPLAY_7_1.md`](docs/enterprise_study/REPLAY_7_1.md) |
 | Live diagnostic of the VM collector in the Enterprise viewer (7.2): successive windows of the 6.4 contract, each diagnosed on arrival by the same Diagnostician, both views updated | **done**: healthy → SW-SEC off → restored validated twice end to end; stale screen when a window is missing, interrupted when the stream stops, back up to date only with a new valid window; fault → first alert shown 13.5–14.0 s, SW-SEC off on top 29.5–29.9 s; window close → browser 1.38 s median (1.61 s max, 1 s of it the collector's grace) | [`LIVE_7_2.md`](docs/enterprise_study/LIVE_7_2.md) |
+| Presentation demo (7.3), from a cold start, with the presentation commands | **done**: played twice end to end in the 2D and 3D views (healthy → first alert → SW-SEC on top → back to normal), stream interruption shown and cleared only by a new valid window, replay kept as the fallback when the VM is unreachable; alert delay 10.1–17.6 s and localisation delay 17.6–26.3 s depending on when the fault falls in the 16 s window | [`DEMO_7_3.md`](docs/enterprise_study/DEMO_7_3.md), [`SYNTHESE_7_3.md`](docs/enterprise_study/SYNTHESE_7_3.md) |
 
 The earlier SMALL, MEDIUM and LARGE campaigns, their datasets and the P4–P8 Graph AI work are no longer on
 `main`. They are kept intact under the Git tag **`archive/pre-enterprise-cleanup`**.
@@ -74,6 +75,7 @@ Start-Process viewer\enterprise\index.html
 python scripts/replay_server_7_1.py
 # Live diagnostic of the VM collector, then open http://127.0.0.1:8767/#direct
 python scripts/live_server_7_2.py --vm <user>@<vm-address> --cle <ssh-key> --deployer --demarrer
+# Presentation script and fallback: docs/enterprise_study/DEMO_7_3.md
 ```
 
 ```bash

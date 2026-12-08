@@ -81,6 +81,29 @@ class VMSide(unittest.TestCase):
         # the frozen model refuses to load if a file of its manifest changed (enterprise_diagnostic_inputs.py is one)
         self.assertIsNotNone(replay().d.manifest)
 
+    def test_set_up_is_retried_only_before_the_first_window(self):
+        calls = []
+
+        class EC:
+            @staticmethod
+            def essai(sid, profil, out, live=None):
+                calls.append(sid)
+                if len(calls) == 1:
+                    raise RuntimeError("ip link add : délai dépassé")     # kernel still deleting the last run
+                return 0
+
+        load, wait = LV._load, LV.SETUP_RETRY_S
+        LV._load = lambda name, file: EC if "campaign" in name else object()
+        LV.SETUP_RETRY_S = 0.0
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                self.assertEqual(LV.main(["marche", "--dir", d]), 0)
+        finally:
+            LV._load, LV.SETUP_RETRY_S = load, wait
+            import signal
+            signal.signal(signal.SIGTERM, signal.SIG_DFL)
+        self.assertEqual(len(calls), 2)
+
     def test_the_campaign_essai_still_runs_three_windows_without_the_hook(self):
         src = (REPO / "scripts/enterprise_campaign.py").read_text(encoding="utf-8")
         self.assertIn("def essai(sid: str, profil: str, out: Path, live=None) -> int:", src)
@@ -171,12 +194,12 @@ class Freshness(unittest.TestCase):
         L.connected = False
         self.assertEqual(L.evaluate()["etat"], "interrompu")
 
-    def test_no_line_after_connecting_means_interrupted(self):
+    def test_cold_start_is_waiting_while_connected_and_interrupted_when_the_vm_does_not_answer(self):
         c = Clock(1000.0)
         L = connected(c)
-        c.t = 1003.0
+        c.t = 1030.0                      # the collector sets its topology up: no line yet, SSH connected
         self.assertEqual(L.evaluate()["etat"], "attente")
-        c.t = 1005.0
+        L.connected = False               # ssh could not connect (VM down)
         self.assertEqual(L.evaluate()["etat"], "interrompu")
 
     def test_period_follows_the_windows(self):

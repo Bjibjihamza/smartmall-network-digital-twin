@@ -1,0 +1,13 @@
+{
+ "vm": "injoignable (adresse de documentation, RFC 5737)",
+ "serveur_pret_s": 12.0,
+ "messages": [
+  "Direct : http://127.0.0.1:8768/#direct   (rejeu 7.1 : http://127.0.0.1:8768/#diag=parcours)"
+ ],
+ "rejeu_fenetre_2_parcours": {
+  "statut": "diagnostic",
+  "cause_en_tete": "F-OFF-SW-SEC"
+ },
+ "etat_direct": "interrompu",
+ "conforme": true
+}

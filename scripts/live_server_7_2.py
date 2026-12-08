@@ -165,9 +165,14 @@ class Live:
         silence = None if last_msg is None else now - last_msg
         age = None if last is None else now - last["t_fin"]
         due = None if last is None else last["t_fin"] + per + (last["t_publie"] - last["t_fin"]) + LATE_MARGIN_S
-        quiet = silence if silence is not None else (None if self.connected_at is None else now - self.connected_at)
-        if not connected or quiet is None or quiet > SILENCE_S:
-            name = "interrompu" if (last is not None or quiet is not None and quiet > SILENCE_S or self.connections > 1) else "attente"
+        # Connected but nothing ever received: the VM answers SSH and its collector is still setting up (cold start,
+        # about 20 s) -> waiting. Once lines have come, silence means the stream stopped.
+        if not connected:
+            name = "interrompu" if (last is not None or self.connections > 0) else "attente"
+        elif silence is None:
+            name = "attente"
+        elif silence > SILENCE_S:
+            name = "interrompu"
         elif last is None:
             name = "attente"
         elif now > due:
@@ -257,10 +262,17 @@ class SSHStream:
         while not self.stopped.is_set():
             try:
                 self.measure_offset()
-            except (OSError, ValueError, TypeError, subprocess.SubprocessError) as e:
-                sys.stderr.write(f"horloge de la VM non mesurée : {e!r}\n")
-            path = shlex.quote(f"{self.remote_dir}/direct/flux.jsonl")
-            self.proc = subprocess.Popen(self.ssh + [f"tail -n 0 -F {path} 2>/dev/null"], stdout=subprocess.PIPE,
+            except (OSError, ValueError, TypeError, subprocess.SubprocessError):
+                # no answer over SSH: the VM is down or unreachable. The stream is not opened (an ssh still trying to
+                # connect would look connected); the screen says interrupted, and this is tried again in 2 s.
+                with self.live.lock:
+                    self.live.connected = False
+                    self.live.connections += 1
+                self.live.tick()
+                self.stopped.wait(2.0)
+                continue
+            path =shlex.quote(f"{self.remote_dir}/direct/flux.jsonl")
+            self.proc = subprocess.Popen(self.ssh + [f"tail -n 0 -F {path} 2>/dev/null"], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                                          stderr=subprocess.DEVNULL, text=True, encoding="utf-8", bufsize=1)
             with self.live.lock:
                 self.live.connected, self.live.connected_at = True, time.time()
@@ -343,16 +355,24 @@ def watchdog(live: Live, stop: threading.Event):
 
 
 def remote(ssh: list[str], cmd: str, timeout=60) -> subprocess.CompletedProcess:
-    return subprocess.run(ssh + [cmd], capture_output=True, text=True, timeout=timeout)
+    # stdin closed: an ssh or scp started without a console (an IDE, a launcher) must never wait on its input
+    return subprocess.run(ssh + [cmd], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout)
+
+
+def reachable(vm: str, key: str | None) -> bool:
+    try:
+        return remote(ssh_base(vm, key), "true", timeout=20).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
 
 
 def deploy(vm: str, key: str | None, repo: str = REMOTE_REPO) -> None:
     ssh = ssh_base(vm, key)
     remote(ssh, f"mkdir -p {repo}/scripts {repo}/docs/enterprise_study/fault_catalog")
     scp = ["scp", "-q", "-o", "BatchMode=yes"] + (["-i", key] if key else [])
-    subprocess.run(scp + [str(HERE / f) for f in DEPLOY] + [f"{vm}:{repo}/scripts/"], check=True)
+    subprocess.run(scp + [str(HERE / f) for f in DEPLOY] + [f"{vm}:{repo}/scripts/"], check=True, stdin=subprocess.DEVNULL, timeout=120)
     subprocess.run(scp + [str(REPO / "docs/enterprise_study/fault_catalog/catalog.json"),
-                          f"{vm}:{repo}/docs/enterprise_study/fault_catalog/"], check=True)
+                          f"{vm}:{repo}/docs/enterprise_study/fault_catalog/"], check=True, stdin=subprocess.DEVNULL, timeout=120)
 
 
 def start_collector(vm: str, key: str | None, repo: str = REMOTE_REPO, remote_dir: str = REMOTE_DIR) -> str:
@@ -392,16 +412,33 @@ def main(argv=None) -> int:
             ap.error("commande : panne, retablir, perdre, suspendre, reprendre ou arreter")
         return command(a.vm, a.cle, a.mot)
     t0 = time.perf_counter()
-    if a.deployer:
-        deploy(a.vm, a.cle); print("scripts du collecteur copiés dans la VM")
-    if a.demarrer:
-        print("collecteur de la VM :", start_collector(a.vm, a.cle))
+    # The web server starts first. The VM is reached in the background: if it is down or still booting, the live
+    # screen says the stream is interrupted and the replay of phase 7.1 (#diag=parcours) is the fallback, served by
+    # this same process; as soon as the VM answers, the scripts are copied and the collector started.
+    def setup_vm():
+        said = False
+        while a.deployer or a.demarrer:
+            if reachable(a.vm, a.cle):
+                try:
+                    if a.deployer:
+                        deploy(a.vm, a.cle); print("scripts du collecteur copiés dans la VM", flush=True)
+                    if a.demarrer:
+                        print("collecteur de la VM :", start_collector(a.vm, a.cle), flush=True)
+                    return
+                except (OSError, subprocess.SubprocessError, SystemExit) as e:
+                    print(f"VM : échec du déploiement ou du lancement ({e}) ; nouvel essai dans 5 s", flush=True)
+            elif not said:
+                print("VM injoignable pour l'instant : le direct affiche « flux interrompu » ; secours : le rejeu, "
+                      "touche D ou #diag=parcours. Nouvel essai toutes les 5 s.", flush=True)
+                said = True
+            time.sleep(5)
     live = Live(RS.Replay())
     httpd = serve(a.port, live, a.quiet)
     stream = SSHStream(live, ssh_base(a.vm, a.cle))
     stop = threading.Event()
     threading.Thread(target=stream.run, daemon=True).start()
     threading.Thread(target=watchdog, args=(live, stop), daemon=True).start()
+    threading.Thread(target=setup_vm, daemon=True).start()
     print(f"Diagnostician chargé une fois en {live.R.load_s:.2f} s ; serveur prêt en {time.perf_counter() - t0:.2f} s")
     print(f"Direct : http://127.0.0.1:{a.port}/#direct   (rejeu 7.1 : http://127.0.0.1:{a.port}/#diag=parcours)")
     try:

@@ -1,0 +1,237 @@
+{
+ "phase": "7.3",
+ "date": "2026-12-08",
+ "horloge": {
+  "decalage_vm_moins_local_s": -0.39490556716918945,
+  "incertitude_s": 0.006295680999755859
+ },
+ "demarrage_a_froid": {
+  "mise_en_place_topologie_vm_s": 16.2,
+  "premiere_fenetre": 1,
+  "debut_fenetres_vers_premiere_fenetre_affichee_s": 18.04,
+  "verification_lancee_vers_premiere_fenetre_s": 39.6
+ },
+ "panne": {
+  "scenario": "F-OFF-SW-SEC",
+  "fenetre_en_cours": 4,
+  "injection_apres_ouverture_s": 8.19,
+  "delai_d_alerte": {
+   "fenetre": 4,
+   "cause_en_tete": "F-NAT-R-EDGE-NAT_SRV-INFRA",
+   "panne_vers_alerte_affichee_s": 10.12
+  },
+  "delai_de_localisation": {
+   "fenetre": 5,
+   "cause_en_tete": "F-OFF-SW-SEC",
+   "panne_vers_sw_sec_en_tete_affiche_s": 26.31
+  },
+  "retour_a_la_normale": {
+   "fenetre": 8,
+   "retablissement_vers_affichage_sain_s": 27.05
+  }
+ },
+ "fermeture_vers_navigateur": {
+  "n": 9,
+  "mediane_s": 2.31,
+  "max_s": 8.31,
+  "min_s": 1.43
+ },
+ "fenetres": [
+  {
+   "n": 1,
+   "type": "sain",
+   "cause": null,
+   "fermeture_vers_affichage_s": 2.043
+  },
+  {
+   "n": 2,
+   "type": "sain",
+   "cause": null,
+   "fermeture_vers_affichage_s": 2.132
+  },
+  {
+   "n": 3,
+   "type": "sain",
+   "cause": null,
+   "fermeture_vers_affichage_s": 2.226
+  },
+  {
+   "n": 4,
+   "type": "alerte",
+   "cause": "F-NAT-R-EDGE-NAT_SRV-INFRA",
+   "fermeture_vers_affichage_s": 2.313
+  },
+  {
+   "n": 5,
+   "type": "alerte",
+   "cause": "F-OFF-SW-SEC",
+   "fermeture_vers_affichage_s": 2.413
+  },
+  {
+   "n": 6,
+   "type": "alerte",
+   "cause": "F-OFF-SW-SEC",
+   "fermeture_vers_affichage_s": 5.874
+  },
+  {
+   "n": 7,
+   "type": "alerte",
+   "cause": "F-ACL-DSW-1-ACL_81_vers_70",
+   "fermeture_vers_affichage_s": 2.824
+  },
+  {
+   "n": 8,
+   "type": "sain",
+   "cause": null,
+   "fermeture_vers_affichage_s": 8.313
+  },
+  {
+   "n": 11,
+   "type": "sain",
+   "cause": null,
+   "fermeture_vers_affichage_s": 1.435
+  }
+ ],
+ "manquantes": [
+  9,
+  10
+ ],
+ "etats": [
+  {
+   "t": 0.22,
+   "etat": "attente",
+   "fenetre": null,
+   "silence_s": null,
+   "type": null,
+   "manquantes": []
+  },
+  {
+   "t": 39.62,
+   "etat": "a_jour",
+   "fenetre": 1,
+   "silence_s": 0.2,
+   "type": "sain",
+   "manquantes": []
+  },
+  {
+   "t": 55.94,
+   "etat": "a_jour",
+   "fenetre": 2,
+   "silence_s": 0.5,
+   "type": "sain",
+   "manquantes": []
+  },
+  {
+   "t": 72.0,
+   "etat": "a_jour",
+   "fenetre": 3,
+   "silence_s": 0.3,
+   "type": "sain",
+   "manquantes": []
+  },
+  {
+   "t": 87.72,
+   "etat": "a_jour",
+   "fenetre": 4,
+   "silence_s": 0.3,
+   "type": "alerte",
+   "manquantes": []
+  },
+  {
+   "t": 104.2,
+   "etat": "a_jour",
+   "fenetre": 5,
+   "silence_s": 0.5,
+   "type": "alerte",
+   "manquantes": []
+  },
+  {
+   "t": 131.4,
+   "etat": "a_jour",
+   "fenetre": 6,
+   "silence_s": 0.1,
+   "type": "alerte",
+   "manquantes": []
+  },
+  {
+   "t": 136.57,
+   "etat": "a_jour",
+   "fenetre": 7,
+   "silence_s": 0.1,
+   "type": "alerte",
+   "manquantes": []
+  },
+  {
+   "t": 152.29,
+   "etat": "a_jour",
+   "fenetre": 8,
+   "silence_s": 0.6,
+   "type": "sain",
+   "manquantes": []
+  },
+  {
+   "t": 167.45,
+   "etat": "interrompu",
+   "fenetre": 8,
+   "silence_s": 4.0,
+   "type": "sain",
+   "manquantes": []
+  },
+  {
+   "t": 185.54,
+   "etat": "perime",
+   "fenetre": 8,
+   "silence_s": 0.1,
+   "type": "sain",
+   "manquantes": []
+  },
+  {
+   "t": 200.04,
+   "etat": "a_jour",
+   "fenetre": 11,
+   "silence_s": 0.4,
+   "type": "sain",
+   "manquantes": [
+    9,
+    10
+   ]
+  }
+ ],
+ "commandes": [
+  {
+   "commande": "panne",
+   "t_local_envoi": 77.14,
+   "rc": 0
+  },
+  {
+   "commande": "retablir",
+   "t_local_envoi": 130.39,
+   "rc": 0
+  },
+  {
+   "commande": "suspendre",
+   "t_local_envoi": 162.84,
+   "rc": 0
+  },
+  {
+   "commande": "reprendre",
+   "t_local_envoi": 183.86,
+   "rc": 0
+  }
+ ],
+ "captures": [
+  "41_demo_sain_3d.png",
+  "41_demo_sain_2d.png",
+  "42_demo_premiere_alerte_3d.png",
+  "42_demo_premiere_alerte_2d.png",
+  "43_demo_sw_sec_en_tete_3d.png",
+  "43_demo_sw_sec_en_tete_2d.png",
+  "44_demo_retour_normal_3d.png",
+  "44_demo_retour_normal_2d.png",
+  "45_demo_flux_interrompu.png",
+  "46_demo_reprise_perime.png",
+  "47_demo_a_jour.png"
+ ],
+ "duree_s": 205.2,
+ "panne_programmee_apres_ouverture_s": 7.0
+}

@@ -41,6 +41,7 @@ HERE = Path(__file__).resolve().parent
 INPUT_KEYS = ("fenetre", "duree_s", "disponible", "mesures")      # the input of the contract smartmall-diagnostic/1
 COMMANDS = ("panne", "retablir", "perdre", "suspendre", "reprendre", "arreter")
 HEARTBEAT_S = 1.0
+SETUP_ATTEMPTS, SETUP_RETRY_S = 3, 20.0
 KEEP_S = 60.0                  # collected lines older than this before the window opened are dropped from memory
 
 
@@ -87,7 +88,7 @@ def entree_of(rec: dict) -> dict:
     return {k: rec[k] for k in INPUT_KEYS}
 
 
-def make_live(DI, scenario: str, out: Path):
+def make_live(DI, scenario: str, out: Path, started: threading.Event | None = None):
     """The `live` hook of enterprise_campaign.essai()."""
 
     def live(window, apply, off, fault, gt, save, out=out):
@@ -187,6 +188,8 @@ def make_live(DI, scenario: str, out: Path):
             t.start()
         errors, builders = [], []
         note(debut=True, scenario=scenario)
+        if started is not None:
+            started.set()
         try:
             while not st["arret"]:
                 st["n"] += 1
@@ -226,10 +229,21 @@ def main(argv=None) -> int:
     signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt()))   # teardown runs
     a.dir.mkdir(parents=True, exist_ok=True)
     (a.dir / "pid").write_text(str(os.getpid()))
-    try:
-        return EC.essai(a.scenario, "bas", a.dir, live=make_live(DI, a.scenario, a.dir))
-    except KeyboardInterrupt:
-        return 130
+    # Set-up can fail when the kernel is still deleting the namespaces of a run stopped a moment ago (an `ip link add`
+    # then waits for the network lock beyond its 20 s budget). essai() tears down what it built; the set-up is retried
+    # while no window has opened yet.
+    for attempt in range(1, SETUP_ATTEMPTS + 1):
+        started = threading.Event()
+        try:
+            return EC.essai(a.scenario, "bas", a.dir, live=make_live(DI, a.scenario, a.dir, started))
+        except KeyboardInterrupt:
+            return 130
+        except Exception as e:                            # noqa: BLE001
+            if started.is_set() or attempt == SETUP_ATTEMPTS:
+                raise
+            print(f"mise en place échouée ({e!r}), nouvel essai dans {SETUP_RETRY_S:.0f} s", file=sys.stderr, flush=True)
+            time.sleep(SETUP_RETRY_S)
+    return 1
 
 
 if __name__ == "__main__":

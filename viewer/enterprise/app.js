@@ -414,7 +414,8 @@
     const snapshot = (x) => {
       dg.lastEv = Date.now();
       dg.etat = x.etat; dg.hist = x.historique || []; dg.ifOwner = x.interfaces; dg.server = x.serveur; dg.clock = x.horloge;
-      if (x.derniere) liveWindow(x.derniere, false); else render();
+      // a new server (restarted) may have no window yet: forget what the previous one showed
+      if (x.derniere) liveWindow(x.derniere, false); else { dg.ev = null; dg.out = null; render(); }
     };
     if (/capture=1/.test(location.hash)) {            // screenshots: one read of the state, no stream
       dgFetch(DG.API.live.state).then(snapshot).catch(() => render());
@@ -450,9 +451,10 @@
     if (key(dg.out) !== before) frameDiag(true);
     if (!fresh || /capture=1/.test(location.hash)) return;           // screenshots (headless, virtual clock) do not report
     // once the window is drawn, tell the server when (delay from the close of the window to the browser update)
-    const post = () => fetch(DG.API.live.shown, { method: "POST", headers: { "Content-Type": "application/json" },
-                                                  body: JSON.stringify({ n: ev.n, t_affiche: Date.now() / 1000 }) }).catch(() => {});
-    if (document.hidden) setTimeout(post, 0); else requestAnimationFrame(() => setTimeout(post, 0));
+    // the time is taken in the frame callback (the views are drawn), then sent: a throttled timer never delays it
+    const post = (t) => fetch(DG.API.live.shown, { method: "POST", headers: { "Content-Type": "application/json" },
+                                                   body: JSON.stringify({ n: ev.n, t_affiche: t / 1000 }) }).catch(() => {});
+    if (document.hidden) post(Date.now()); else requestAnimationFrame(() => post(Date.now()));
   }
   const hhmmss = (t) => new Date(t * 1000).toLocaleTimeString("fr-FR");
   function renderLivePanel(box, ban) {
@@ -474,7 +476,9 @@
       box.innerHTML = head + status + strip + (none ? `<div class="dcard absent"><b>Serveur direct non joint</b>
         <p>Le direct a besoin du processus Python qui suit le collecteur de la VM. Lancez :</p>
         <code>python scripts/live_server_7_2.py --demarrer</code><p>puis ouvrez <code>http://127.0.0.1:8767/#direct</code>.</p></div>`
-        : `<div class="dcard busy">Aucune fenêtre diagnostiquée pour l'instant.</div>`);
+        : `<div class="dcard busy">Aucune fenêtre diagnostiquée pour l'instant.</div>`) +
+        (f === "interrompu" ? `<div class="dcard absent"><b>VM indisponible ?</b><span>Solution de secours : le rejeu des fenêtres
+          enregistrées, servi par le même processus.</span><button data-dg="fallback">Passer au rejeu (touche D)</button></div>` : "");
       return;
     }
     const staleNote = stale ? `<div class="dstale">Diagnostic de la fenêtre n° ${ev.n}, fermée ${age} : dernier état connu, plus garanti. Il ne sera remplacé que par une nouvelle fenêtre valide.</div>` : "";
@@ -754,6 +758,7 @@
     if (t.id === "live-open") { dg.on && dg.live ? closeDiag() : openLive(); return; }
     if (t.dataset.dg) {
       const a = t.dataset.dg;
+      if (a === "fallback") { openDiag("parcours", 0); return; }
       if (a === "close") closeDiag(); else if (a === "truth") toggleTruth(); else if (a === "retry") { dg.data = dg.data || null; openDiag(dg.sc || "parcours", dg.i); }
       return;
     }
