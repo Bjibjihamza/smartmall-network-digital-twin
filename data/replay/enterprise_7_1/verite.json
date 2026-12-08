@@ -1,0 +1,80 @@
+{
+ "contrat_entree": "smartmall-diagnostic/1",
+ "origine": "fenêtres du collecteur enregistrées dans data/datasets/enterprise_5_2 (tests A et B)",
+ "mode": "rejeu",
+ "note": "vérité terrain, affichée à part pour expliquer le scénario ; jamais envoyée au diagnostic",
+ "etapes": {
+  "parcours/f1": {
+   "etiquette": "sain",
+   "scenario": null,
+   "partie": "test_A",
+   "essai_plan": "F-OFF-SW-SEC#5",
+   "fenetre_du_pilote": "w01",
+   "retablissement_effectif": null,
+   "test": "A"
+  },
+  "parcours/f2": {
+   "etiquette": "panne",
+   "scenario": "F-OFF-SW-SEC",
+   "partie": "test_A",
+   "essai_plan": "F-OFF-SW-SEC#5",
+   "fenetre_du_pilote": "w02",
+   "retablissement_effectif": null,
+   "test": "A"
+  },
+  "parcours/f3": {
+   "etiquette": "retabli",
+   "scenario": null,
+   "partie": "test_A",
+   "essai_plan": "F-OFF-SW-SEC#5",
+   "fenetre_du_pilote": "w03",
+   "retablissement_effectif": true,
+   "test": "A"
+  },
+  "paire/f1": {
+   "etiquette": "sain",
+   "scenario": null,
+   "partie": "test_A",
+   "essai_plan": "F-CUT-ACC-POS-A#5",
+   "fenetre_du_pilote": "w01",
+   "retablissement_effectif": null,
+   "test": "A"
+  },
+  "paire/f2": {
+   "etiquette": "panne",
+   "scenario": "F-CUT-ACC-POS-A",
+   "partie": "test_A",
+   "essai_plan": "F-CUT-ACC-POS-A#5",
+   "fenetre_du_pilote": "w02",
+   "retablissement_effectif": null,
+   "test": "A"
+  },
+  "paire/f3": {
+   "etiquette": "retabli",
+   "scenario": null,
+   "partie": "test_A",
+   "essai_plan": "F-CUT-ACC-POS-A#5",
+   "fenetre_du_pilote": "w03",
+   "retablissement_effectif": true,
+   "test": "A"
+  },
+  "insuffisante/f1": {
+   "etiquette": "panne",
+   "scenario": "F-OFF-SW-SEC",
+   "partie": "test_A",
+   "essai_plan": "F-OFF-SW-SEC#5",
+   "fenetre_du_pilote": "w02",
+   "retablissement_effectif": null,
+   "test": "A"
+  },
+  "cible_reservee/f1": {
+   "etiquette": "panne",
+   "scenario": "F-SVC-SRV-APP-Web",
+   "partie": "test_B",
+   "essai_plan": "F-SVC-SRV-APP-Web#2",
+   "fenetre_du_pilote": "w02",
+   "retablissement_effectif": null,
+   "test": "B"
+  }
+ }
+}

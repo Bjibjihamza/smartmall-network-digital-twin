@@ -530,11 +530,12 @@
         `<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>` +
         `<g class="ground">${ground.join("")}${internet}</g>` +
         `<g class="solids">${solids.map((s) => s.s).join("")}</g>` +
-        `<g class="cables"></g><g class="flows"></g><g class="alabels">${areaLabels}</g><g class="toplabels"></g><g class="oplayer"></g>`;
+        `<g class="cables"></g><g class="flows"></g><g class="alabels">${areaLabels}</g><g class="toplabels"></g><g class="diaglayer"></g><g class="oplayer"></g>`;
       this.cableLayer = svg.querySelector(".cables");
       this.flowLayer = svg.querySelector(".flows");
       this.labelLayer = svg.querySelector(".toplabels");
       this.opLayer = svg.querySelector(".oplayer");
+      this.diagLayer = svg.querySelector(".diaglayer");
       const all = [...svg.querySelectorAll(".ground, .solids")].map((g) => g.getBBox());
       const x0 = Math.min(...all.map((b) => b.x)), y0 = Math.min(...all.map((b) => b.y));
       const x1 = Math.max(...all.map((b) => b.x + b.width)), y1 = Math.max(...all.map((b) => b.y + b.height));
@@ -643,6 +644,10 @@
       for (const g of this.svg.querySelectorAll(".dev")) {
         g.classList.toggle("sel", g.dataset.id === h.sel);
         g.classList.toggle("rel", h.related.has(g.dataset.id));
+        const m = h.diag && h.diag.get(g.dataset.id);
+        for (const r of [1, 2, 3]) g.classList.toggle("d" + r, !!m && m.rank === r);
+        g.classList.toggle("dgrp", !!m && m.group);
+        g.classList.toggle("unmeasured", !!(h.unmeasured && h.unmeasured.has(g.dataset.id)));
       }
       // Labels of the selection and its related devices go above walls, cables and paths.
       const top = [...h.related].filter((id) => LABELS[id]);
@@ -652,6 +657,26 @@
       const list = h.showAll ? I.allLinks() : I.allLinks().filter((l) => ids.has(l.id));
       this.renderCables(list, ids, h.showAll);
       this.renderFlows(h.flows || []);
+      this.renderDiag(h);
+    },
+    // Diagnostic replay: rank classes on the marked cables and a rank badge above each marked target.
+    renderDiag(h) {
+      if (!this.diagLayer) return;
+      if (!h.diag || !h.diag.size) { this.diagLayer.innerHTML = ""; return; }
+      for (const c of this.cableLayer.querySelectorAll(".cable")) {
+        const m = h.diag.get(c.dataset.link);
+        for (const r of [1, 2, 3]) c.classList.toggle("d" + r, !!m && m.rank === r);
+        c.classList.toggle("dgrp", !!m && m.group);
+      }
+      let s = "";
+      for (const [id, m] of h.diag) {
+        const e = I.get(id);
+        let X, Y;
+        if (e.type === "link") { const r = route(I.get(e.a), I.get(e.b), 0); [X, Y] = r[2]; }
+        else { [X, Y] = P(e.pos[0], e.pos[1], 0); Y += 14; }      // on the floor, in front of the device: clear of the labels on top
+        s += `<g class="dbadge r${m.rank}${m.group ? " grp" : ""}" transform="translate(${X.toFixed(1)},${Y.toFixed(1)})"><g class="dbi"><circle r="${m.ranks.length > 1 ? 19 : 15}"/><text dy="${m.ranks.length > 1 ? 5 : 6}" class="${m.ranks.length > 1 ? "multi" : ""}">${m.ranks.join("·")}</text></g></g>`;
+      }
+      this.diagLayer.innerHTML = s;
     },
     renderCables(list, hi, showAll) {
       if (!this.cableLayer) return;

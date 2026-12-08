@@ -1,0 +1,99 @@
+{
+ "commande": "python scripts/replay_server_7_1.py --port <port libre> --quiet",
+ "demarrage_serveur_s": 3.15,
+ "chargement_diagnostician_s": 0.147,
+ "modele": {
+  "version": "enterprise-6.3",
+  "gel": "8fa3958",
+  "manifeste_sha256": "3ef5269e538cf761c19b88a04e7d7075870d75733ce574d015335a50e610cdbd",
+  "seuil_detection": 0.001641,
+  "paires_indiscernables": 14
+ },
+ "passes": 20,
+ "fenetres": 8,
+ "inference_dans_le_serveur": {
+  "n": 160,
+  "mediane_ms": 46.5,
+  "p95_ms": 65.0,
+  "max_ms": 110.7,
+  "moyenne_ms": 44.3
+ },
+ "aller_retour_http_client": {
+  "n": 160,
+  "mediane_ms": 50.2,
+  "p95_ms": 74.3,
+  "max_ms": 112.6,
+  "moyenne_ms": 49.5
+ },
+ "reponses_identiques_a_chaque_passe": true,
+ "par_fenetre": {
+  "parcours/f1": {
+   "statut": "diagnostic",
+   "alerte": false,
+   "tete": null,
+   "groupe": null,
+   "inference_ms": 47.1,
+   "aller_retour_ms": 52.0
+  },
+  "parcours/f2": {
+   "statut": "diagnostic",
+   "alerte": true,
+   "tete": "F-OFF-SW-SEC",
+   "groupe": null,
+   "inference_ms": 46.5,
+   "aller_retour_ms": 55.3
+  },
+  "parcours/f3": {
+   "statut": "diagnostic",
+   "alerte": false,
+   "tete": null,
+   "groupe": null,
+   "inference_ms": 47.9,
+   "aller_retour_ms": 50.9
+  },
+  "paire/f1": {
+   "statut": "diagnostic",
+   "alerte": false,
+   "tete": null,
+   "groupe": null,
+   "inference_ms": 48.4,
+   "aller_retour_ms": 53.5
+  },
+  "paire/f2": {
+   "statut": "diagnostic",
+   "alerte": true,
+   "tete": "F-OFF-POS-A",
+   "groupe": [
+    "F-OFF-POS-A",
+    "F-CUT-ACC-POS-A"
+   ],
+   "inference_ms": 47.6,
+   "aller_retour_ms": 55.8
+  },
+  "paire/f3": {
+   "statut": "diagnostic",
+   "alerte": false,
+   "tete": null,
+   "groupe": null,
+   "inference_ms": 46.5,
+   "aller_retour_ms": 50.1
+  },
+  "insuffisante/f1": {
+   "statut": "entree_insuffisante",
+   "alerte": null,
+   "tete": null,
+   "groupe": null,
+   "inference_ms": 0.1,
+   "aller_retour_ms": 1.9
+  },
+  "cible_reservee/f1": {
+   "statut": "diagnostic",
+   "alerte": true,
+   "tete": "F-ACL-DSW-1-ACL_personnel_intranet",
+   "groupe": null,
+   "inference_ms": 47.7,
+   "aller_retour_ms": 50.1
+  }
+ },
+ "duree_totale_s": 11.1
+}

@@ -4,7 +4,8 @@ Première interface de **SmartMall Enterprise**. Elle montre la topologie de con
 [`docs/enterprise_study/TOPOLOGY_PROPOSAL.md`](../../docs/enterprise_study/TOPOLOGY_PROPOSAL.md) et
 le périmètre de [`TARGET_CATALOG.md`](../../docs/enterprise_study/TARGET_CATALOG.md).
 
-**Hors périmètre :** pas de pannes, pas de télémétrie, pas de prédiction. Ces couches viendront après.
+**Diagnostic :** depuis la phase 7.1, le visualiseur rejoue le diagnostic du modèle figé sur des fenêtres enregistrées
+du collecteur (voir [« Diagnostic en rejeu »](#diagnostic-en-rejeu-phase-71)). Pas de télémétrie en direct.
 
 ## Lancer
 
@@ -291,6 +292,33 @@ python scripts/build_recorded_parking.py --check
 |---|---|---|---|
 | ![](screens/17_barriere_coupure.png) | ![](screens/18_barriere_commande_recue.png) | ![](screens/19_barriere_ouverture_confirmee.png) | ![](screens/20_preuve_coupure.png) |
 
+## Diagnostic en rejeu (phase 7.1)
+
+Le bouton « Diagnostic · rejeu » (touche `D`) rejoue des fenêtres du collecteur enregistrées pendant les essais. Chaque
+fenêtre est envoyée, seule, au serveur de rejeu, un processus Python qui a chargé le modèle figé une fois. Le panneau
+montre :
+- la décision du détecteur, avec son score et le seuil ;
+- les trois hypothèses classées, avec leurs scores du modèle ;
+- la paire acceptée, quand il y en a une ;
+- les mesures indisponibles ;
+- un état distinct quand l'entrée est insuffisante.
+
+Les deux vues marquent les mêmes cibles, rang 1 en rouge, 2 en orange, 3 en ocre. La vérité terrain s'affiche à part
+(touche `V`) et ne pilote pas le surlignage. Une bannière rappelle en permanence qu'il s'agit d'un rejeu.
+
+```powershell
+python scripts/replay_server_7_1.py
+```
+
+Puis ouvrir <http://127.0.0.1:8767/#diag=parcours>. Sans ce serveur, le panneau indique la commande à lancer.
+
+Scénarios, vérifications, temps mesurés et choix du rejeu avant le direct : voir
+[`REPLAY_7_1.md`](../../docs/enterprise_study/REPLAY_7_1.md).
+
+| Paire indiscernable « caisse éteinte ou câble coupé » | Entrée insuffisante |
+|---|---|
+| ![](screens/24_diag_paire.png) | ![](screens/25_diag_insuffisante.png) |
+
 ## Fidélité au périmètre (vérifiée par les tests)
 
 [`tests/js/enterprise_inventory.test.js`](../../tests/js/enterprise_inventory.test.js) vérifie :
@@ -335,6 +363,7 @@ sont nommés par rôle : `ACC-<hôte>`, `UP1-<switch>` et `UP2-<switch>`, `TRUNK
 | [`camera.js`](camera.js) | Rejeu de l'essai caméra : événements, étapes de lecture et preuves, états de la caméra, du NVR et de PC-SEC, SHA-256 des copies |
 | [`parking.js`](parking.js) | Rejeu de l'essai barrière : événements des trois cas, étapes de lecture et preuves, états de PC-SEC (position connue et son âge), d'IOT-GW et de la barrière, coupure |
 | [`recorded_parking.js`](recorded_parking.js) | Journaux et extraits de capture de l'essai barrière 1 (commit `12d4c53`), générés, pour le rejeu hors ligne |
+| [`diagnostic.js`](diagnostic.js) | Rejeu du diagnostic (7.1) : rendu sans DOM d'une sortie du modèle (état du panneau, phrases des causes, marques des deux vues, cadrage) ; la vérité terrain n'en est jamais un argument |
 | [`recorded_camera.js`](recorded_camera.js) | Extraits des preuves et copies de l'image 008 de l'essai caméra 1 (commit `67fe39d`), générés, pour le rejeu hors ligne |
 | [`index.html`](index.html), [`style.css`](style.css) | Page et styles, lisibles au projecteur |
 | [`screens/`](screens/) | Captures en 1920×1080 et 1280×720 |

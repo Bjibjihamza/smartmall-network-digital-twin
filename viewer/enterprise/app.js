@@ -12,6 +12,7 @@
 
   // ---------------------------------------------------------------- highlight model shared by both views
   function highlight() {
+    if (dg.on) return diagHighlight();
     const related = new Set(), links = new Set();
     let flows = [];
     const p = route(), s = p && p.steps[st.step];
@@ -43,7 +44,8 @@
     for (const b of document.querySelectorAll("[data-parcours]")) b.classList.toggle("on", b.dataset.parcours === st.parcours);
     $("#tg-cables").classList.toggle("on", st.cables);
     $("#goto").value = st.parcours ? "" : (st.zoom || "all");
-    renderInfo(); renderRoute(); renderOpPanel(); renderOpViews(); writeHash();
+    renderInfo(); renderRoute(); renderOpPanel(); renderOpViews(); renderDiagPanel(); writeHash();
+    $("#diag-open").classList.toggle("on", dg.on);
   }
 
   // ---------------------------------------------------------------- info panel
@@ -353,10 +355,174 @@
   function openProof(i) { if (!op.rec) return; pause(); op.proof = Math.max(0, Math.min(op.rec.steps.length - 1, i)); renderProof(); }
   function closeProof() { op.proof = -1; renderProof(); }
 
+  // ---------------------------------------------------------------- diagnostic replay (phase 7.1)
+  // Recorded collector windows are sent, one at a time and with only the input of the contract, to the replay
+  // server (scripts/replay_server_7_1.py), which runs Diagnostician() loaded once. The answer alone drives the
+  // marks of both views (SMDiagnostic.marks). The ground truth is fetched from its own route, only when the
+  // presenter opens its box, and is never read by highlight() or by the framing.
+  const DG = window.SMDiagnostic;
+  const dg = { on: false, sc: null, i: 0, data: null, server: null, out: null, inf: null, rtt: null, err: null,
+               busy: false, seq: 0, showTruth: false, truth: null };
+  const dgScen = () => (dg.data ? dg.data.scenarios.find((s) => s.id === dg.sc) : null);
+  async function dgFetch(url, opt) {
+    const r = await fetch(url, Object.assign({ cache: "no-store" }, opt || {}));
+    if (!r.ok) throw new Error(`${url} : HTTP ${r.status}`);
+    return r.json();
+  }
+  function diagHighlight() {
+    const k = DG.marks(dg.out), related = new Set(k.related);
+    for (const id of k.marks.keys()) if (I.get(id) && I.get(id).type !== "link") related.add(id);
+    const any = k.marks.size > 0;
+    return { sel: null, related, links: k.links, flows: [], showAll: st.cables, focus: any, route: any,
+             diag: k.marks, unmeasured: DG.unmeasured(dg.out, dg.data && dg.data.interfaces) };
+  }
+  async function openDiag(sc, i) {
+    if (op.sim) stopPayment();
+    st.parcours = null; st.sel = null; dg.on = true; dg.err = null;
+    render();
+    if (!dg.data) {
+      try { [dg.data, dg.server] = await Promise.all([dgFetch(DG.API.replays), dgFetch(DG.API.state)]); }
+      catch (e) { dg.err = String(e.message || e); render(); return; }
+    }
+    if (!dg.on) return;
+    if (dg.showTruth && !dg.truth) dg.truth = await dgFetch(DG.API.truth).catch((e) => ({ erreur: String(e.message || e) }));
+    dg.sc = (dg.data.scenarios.find((s) => s.id === sc) || dg.data.scenarios[0]).id;
+    diagGo(i || 0);
+  }
+  function closeDiag() { dg.on = false; dg.seq++; dg.out = null; dg.busy = false; render(); M.zoomTo(st.zoom, true); NET.reset(); }
+  async function diagGo(i) {
+    const s = dgScen();
+    if (!s) return;
+    dg.i = Math.max(0, Math.min(s.etapes.length - 1, i));
+    const step = s.etapes[dg.i], seq = ++dg.seq;
+    dg.busy = true; dg.out = null; dg.err = null;
+    render();
+    const t0 = performance.now();
+    try {
+      const r = await dgFetch(DG.API.diagnose, { method: "POST", headers: { "Content-Type": "application/json" },
+                                                  body: JSON.stringify(step.entree) });
+      if (seq !== dg.seq) return;                       // a later window was asked meanwhile
+      dg.out = r.diagnostic; dg.inf = r.inference_ms; dg.rtt = performance.now() - t0;
+      dg.server = await dgFetch(DG.API.state).catch(() => dg.server);
+    } catch (e) { if (seq === dg.seq) dg.err = String(e.message || e); }
+    if (seq !== dg.seq) return;
+    dg.busy = false;
+    render(); frameDiag(true);
+  }
+  async function toggleTruth() {
+    dg.showTruth = !dg.showTruth;
+    if (dg.showTruth && !dg.truth) { try { dg.truth = await dgFetch(DG.API.truth); } catch (e) { dg.truth = { erreur: String(e.message || e) }; } }
+    renderDiagPanel(); writeHash();
+  }
+  function frameDiag(animate) {
+    const ids = DG.frame(dg.out), rect = DG.worldRect(ids);
+    if (ids.length) { NET.frameIds(ids, st.mode === "duo", 30); if (st.mode !== "2d") M.zoomRect(rect, animate); }
+    else { NET.reset(); if (st.mode !== "2d") M.zoomTo("all", animate); }
+  }
+  const SRC = DG ? DG.SOURCES : {};
+  function renderDiagPanel() {
+    const box = $("#diag");
+    document.body.classList.toggle("diagnosing", dg.on);
+    const ban = $(".diagbanner");
+    if (!dg.on) { box.hidden = true; ban.textContent = ""; return; }
+    box.hidden = false;
+    const s = dgScen(), kind = DG.kind(dg.out);
+    document.body.dataset.diag = dg.busy ? "busy" : kind;
+    const mod = s && s.etapes[dg.i].modification;
+    ban.innerHTML = `<b>REJEU</b> · fenêtre enregistrée du collecteur${s ? ` ${dg.i + 1} / ${s.etapes.length}` : ""}${mod ? ", modifiée pour la démo" : ""} · pas le réseau en direct` +
+      (kind === "insuffisante" ? " · <b>entrée insuffisante</b>" : "");
+    const head = `<div class="dhead"><b>Diagnostic · rejeu</b><button class="close" data-dg="close" title="Quitter le rejeu (Échap)">✕</button></div>
+      <div class="dmention">Mode rejeu : fenêtres du collecteur enregistrées pendant les essais, pas le réseau en direct</div>`;
+    if (dg.err && !dg.data) {
+      box.innerHTML = head + `<div class="dcard absent"><b>Serveur de diagnostic non joint</b>
+        <p>Le rejeu a besoin du processus Python qui charge le modèle figé. Lancez :</p>
+        <code>python scripts/replay_server_7_1.py</code><p>puis ouvrez <code>http://127.0.0.1:8767/</code>.</p>
+        <small>${esc(dg.err)}</small><button data-dg="retry">Réessayer</button></div>`;
+      return;
+    }
+    if (!s) { box.innerHTML = head + `<div class="dcard busy">Chargement des scénarios…</div>`; return; }
+    const scen = dg.data.scenarios.map((x, j) => `<button data-dg-sc="${x.id}" class="${x.id === dg.sc ? "on" : ""}" title="${esc(x.texte)}">${j + 1}. ${esc(x.titre)}</button>`).join("");
+    const dots = s.etapes.map((q, j) => `<button class="dot ${j === dg.i ? "cur" : ""}" data-dg-step="${j}">${j + 1}</button>`).join("");
+    const nav = `<div class="dsteps"><span>Fenêtre</span>${dots}
+        <span class="dmv"><button data-dg-move="-1" ${dg.i === 0 ? "disabled" : ""}>◀ Précédente</button>
+        <button class="next" data-dg-move="1" ${dg.i === s.etapes.length - 1 ? "disabled" : ""}>Suivante ▶</button></span></div>`;
+    const modNote = mod ? `<p class="dmod">Entrée modifiée : ${esc(mod)}.</p>` : "";
+    box.innerHTML = head + `<div class="dscen">${scen}</div><p class="dtext">${esc(s.texte)}</p>${modNote}${nav}` +
+      diagCard(kind) + diagHyp() + diagUnav() + diagModel() + diagTruth();
+  }
+  function problems(list) { return `<ul class="dprob">${list.map((p) => `<li><code>${esc(p.champ)}</code> ${esc(p.message)}</li>`).join("")}</ul>`; }
+  function diagCard(kind) {
+    if (dg.busy) return `<div class="dcard busy">Diagnostic de la fenêtre en cours…</div>`;
+    if (dg.err) return `<div class="dcard absent"><b>Échec de l'appel au diagnostic</b><small>${esc(dg.err)}</small><button data-dg="retry">Réessayer</button></div>`;
+    const o = dg.out, det = DG.detectionText(o);
+    if (kind === "sain") return `<div class="dcard ok"><b>Pas d'alerte</b><span>Le détecteur ne signale pas de panne · ${esc(det)}</span></div>`;
+    if (kind === "insuffisante") return `<div class="dcard short"><b>Entrée insuffisante · aucun diagnostic</b>
+        <span>La fenêtre respecte le format, mais sort de ce que le modèle a vu à l'entraînement : il ne se prononce pas, et rien n'est surligné.</span>${problems(o.problemes)}</div>`;
+    if (kind === "invalide") return `<div class="dcard bad"><b>Entrée invalide · aucun diagnostic</b>${problems(o.problemes)}</div>`;
+    const grp = kind === "paire" ? `<div class="dgroup"><small>Cause acceptée : paire indiscernable</small><b>${esc(DG.groupText(o))}</b>
+        <span>Les mesures du contrat ne séparent pas ces deux causes : vérifier les deux sur place.</span></div>` : "";
+    return `<div class="dcard alert"><b>Alerte : panne détectée</b><span>${esc(det)}</span></div>${grp}`;
+  }
+  function diagHyp() {
+    const H = DG.hypotheses(dg.out);
+    if (!H.length) return "";
+    const li = H.map((h) => `<li class="r${h.inGroup ? 1 : h.rank}${h.inGroup ? " grp" : ""}"><i>${h.rank}</i>
+        <div><b>${esc(h.text)}</b><small><a href="#" class="idl" data-dg-goto="${h.target}">${esc(h.target)}</a> · ${esc(h.family.toLowerCase().replace("_", " "))}${h.inGroup ? " · dans la paire acceptée" : ""}</small>
+</div>
+        <em title="Score du modèle">${DG.num(h.score, 4)}</em></li>`).join("");
+    return `<h3>Trois hypothèses classées</h3><ol class="dhyp">${li}</ol>
+      <p class="dnote">Scores du modèle (forêt figée, moyenne des 200 arbres) : chaque cause est notée à part, les scores ne somment pas à 1 et ne sont pas des probabilités.</p>`;
+  }
+  function diagUnav() {
+    const o = dg.out;
+    if (!o || dg.busy) return "";
+    const u = o.mesures_indisponibles, rows = [];
+    if (u.sources.length) rows.push(["Sources", u.sources.map((x) => `<span class="chip" title="${esc(SRC[x] || "")}">${esc(x)}</span>`).join("")]);
+    if (u.equipements.length) rows.push(["Équipements", u.equipements.map((x) => `<span class="chip eq">${esc(x)}</span>`).join("")]);
+    if (u.interfaces.length) rows.push([`Interfaces (${u.interfaces.length} / 42)`, u.interfaces.length > 8 ? `<span class="chip">toutes sans compteur</span>`
+                                        : u.interfaces.map((x) => `<span class="chip">${esc(x)}</span>`).join("")]);
+    if (u.nat.length) rows.push(["Compteurs NAT", u.nat.map((x) => `<span class="chip">${esc(x)}</span>`).join("")]);
+    if (u.acl.length) rows.push(["Compteurs ACL", u.acl.map((x) => `<span class="chip">${esc(x)}</span>`).join("")]);
+    const body = rows.length ? `<table class="dunav">${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}</table>
+        ${u.sources.length ? `<p class="dnote">${u.sources.map((x) => `${esc(x)} : ${esc(SRC[x] || "")}`).join(" · ")}</p>` : ""}`
+      : `<p class="dnote">Toutes les mesures du contrat sont disponibles dans cette fenêtre.</p>`;
+    return `<h3>Mesures indisponibles</h3>${body}`;
+  }
+  function diagModel() {
+    const m = dg.server && dg.server.modele;
+    if (!m) return "";
+    const st2 = dg.server.inferences;
+    return `<div class="dmodel">Modèle <b>${esc(m.version)}</b> figé en <code>${esc(m.gel)}</code> · seuil ${DG.num(m.seuil_detection, 6)} · ${m.paires_indiscernables} paires indiscernables
+      ${dg.inf != null ? `<br>Cette fenêtre : inférence ${DG.num(dg.inf, 1)} ms dans le serveur${dg.rtt >= dg.inf ? `, aller-retour ${DG.num(dg.rtt, 1)} ms` : ""}` : ""}
+      ${st2 ? ` · médiane ${DG.num(st2.mediane_ms, 1)} ms sur ${st2.n} appels` : ""}
+      <br>Modèle chargé une fois en ${DG.num(dg.server.chargement_modele_s, 2)} s par le serveur.</div>`;
+  }
+  const PHASE = { w01: "avant la panne", w02: "pendant la panne", w03: "après le rétablissement" };
+  const LABEL = { sain: "réseau sain", panne: "panne en cours", retabli: "panne levée, réseau rétabli" };
+  function diagTruth() {
+    const btn = `<button class="dtbtn" data-dg="truth">${dg.showTruth ? "Masquer" : "Afficher"} la vérité terrain <small>(touche V)</small></button>`;
+    if (!dg.showTruth) return `<div class="dtruth closed">${btn}</div>`;
+    if (!dg.truth) return `<div class="dtruth">${btn}<p>Chargement…</p></div>`;
+    if (dg.truth.erreur) return `<div class="dtruth">${btn}<p>${esc(dg.truth.erreur)}</p></div>`;
+    const s = dgScen(), t = dg.truth.etapes[`${s.id}/${s.etapes[dg.i].id}`];
+    if (!t) return `<div class="dtruth">${btn}</div>`;
+    let rank = "";
+    if (t.scenario && dg.out && dg.out.causes) {
+      const c = dg.out.causes.find((x) => x.cause === t.scenario);
+      rank = c ? `rang ${c.rang} dans le classement du modèle` : (DG.kind(dg.out) === "sain" ? "non détectée" : "hors des trois premières");
+    }
+    return `<div class="dtruth">${btn}<div class="dttag">Hors inférence · affichée à part pour expliquer le scénario · jamais envoyée au modèle, ne pilote pas le surlignage</div>
+      <table><tr><th>Moment</th><td>${esc(PHASE[t.fenetre_du_pilote] || t.fenetre_du_pilote)} · ${esc(LABEL[t.etiquette] || t.etiquette)}</td></tr>
+      <tr><th>Panne injectée</th><td>${t.scenario ? `<code>${esc(t.scenario)}</code>${rank ? ` · ${esc(rank)}` : ""}` : "aucune dans cette fenêtre"}</td></tr>
+      <tr><th>Essai</th><td><code>${esc(t.essai_plan)}</code> · test ${esc(t.test)}</td></tr>
+      ${t.modification ? `<tr><th>Modification</th><td>${esc(t.modification)}</td></tr>` : ""}</table></div>`;
+  }
+
   // ---------------------------------------------------------------- actions
   function select(id, opts) {
     opts = opts || {};
     if (op.sim && id !== opOwner()) stopPayment();
+    if (dg.on) { dg.on = false; dg.seq++; dg.out = null; }
     st.sel = id;
     if (!opts.keepRoute) st.parcours = null;
     if (id && st.mode !== "2d" && opts.zoom !== false) {
@@ -368,6 +534,7 @@
     render();
   }
   function frame2d() {
+    if (dg.on) { frameDiag(false); return; }
     if (op.sim) { NET.frameIds(opNodes(), st.mode === "duo", 90); return; }   // room for the callouts and the banner
     const s = curStep();
     if (s) { const h = highlight(); NET.frameIds([...s.focus, ...h.related], st.mode === "duo"); return; }
@@ -378,6 +545,7 @@
 
   function startRoute(pid) {
     if (op.sim) stopPayment();
+    if (dg.on) { dg.on = false; dg.seq++; dg.out = null; }
     st.parcours = pid; st.physical = true; st.functional = true;
     goStep(0, true);
   }
@@ -393,6 +561,7 @@
   }
   function goGeneral() {
     if (op.sim) stopPayment();
+    if (dg.on) { dg.on = false; dg.seq++; dg.out = null; }
     st.parcours = null; st.sel = null; st.zoom = "all";
     M.zoomTo("all", true); NET.reset(); render();
   }
@@ -404,6 +573,7 @@
 
   function reframe() {
     const s = curStep();
+    if (dg.on) { frameDiag(false); return; }
     if (op.sim) M.zoomRect(opView(), false); else if (s) M.zoomRect(s.view, false); else M.zoomTo(st.zoom, false);
     frame2d();
   }
@@ -417,12 +587,15 @@
     if (st.parcours) { q.set("parcours", st.parcours); q.set("etape", String(st.step + 1)); }
     if (st.zoom !== "all" && !st.parcours) q.set("zone", st.zoom);
     if (st.cables) q.set("cables", "1");
+    if (dg.on) { q.delete("sel"); q.delete("zone"); q.set("diag", dg.sc || "parcours"); q.set("fen", String(dg.i + 1)); if (dg.showTruth) q.set("verite", "1"); }
     writing = true; history.replaceState(null, "", "#" + q.toString()); writing = false;
   }
   function readHash() {
     const q = new URLSearchParams(location.hash.slice(1));
     st.mode = ["3d", "2d", "duo"].includes(q.get("vue")) ? q.get("vue") : "3d";
     st.cables = q.get("cables") === "1";
+    st.diag = q.get("diag") ? [q.get("diag"), Math.max(0, (Number(q.get("fen")) || 1) - 1)] : null;
+    if (st.diag) dg.showTruth = q.get("verite") === "1";
     const pr = q.get("parcours");
     if (pr && I.PARCOURS.some((p) => p.id === pr)) {
       const p = I.PARCOURS.find((x) => x.id === pr);
@@ -460,7 +633,7 @@
 
   function onClick(ev) {
     if (ev.target.id === "proof") { closeProof(); return; }            // click on the backdrop
-    const t = ev.target.closest("button, [data-goto], [data-step]");
+    const t = ev.target.closest("button, [data-goto], [data-step], [data-dg-goto]");
     if (!t) return;
     if (t.dataset.op) {
       const a = t.dataset.op;
@@ -474,6 +647,17 @@
       else if (a === "replay") opReplay();
       return;
     }
+    if (t.id === "diag-open") { dg.on ? closeDiag() : openDiag(dg.sc || "parcours", 0); return; }
+    if (t.dataset.dg) {
+      const a = t.dataset.dg;
+      if (a === "close") closeDiag(); else if (a === "truth") toggleTruth(); else if (a === "retry") { dg.data = dg.data || null; openDiag(dg.sc || "parcours", dg.i); }
+      return;
+    }
+    if (t.dataset.dgSc) { dg.sc = t.dataset.dgSc; diagGo(0); return; }
+    if (t.dataset.dgStep) { diagGo(Number(t.dataset.dgStep)); return; }
+    if (t.dataset.dgMove) { diagGo(dg.i + Number(t.dataset.dgMove)); return; }
+    if (t.dataset.dgGoto) { ev.preventDefault(); const ids = DG.frame({ ...dg.out, causes: dg.out.causes.filter((c) => c.cible === t.dataset.dgGoto), groupe_accepte: null });
+      NET.frameIds(ids, st.mode === "duo", 30); if (st.mode !== "2d") M.zoomRect(DG.worldRect(ids), true); return; }
     if (t.dataset.pace) { setPace(t.dataset.pace); return; }
     if (t.dataset.rstep) { opGoStep(Number(t.dataset.rstep)); return; }
     if (t.dataset.proof) { openProof(Number(t.dataset.proof)); return; }
@@ -501,6 +685,7 @@
     NET.init($("#net"), { onSelect: (id) => select(id) });
     fitBar();
     if (st.parcours) goStep(st.step, false); else { M.zoomTo(st.zoom, false); frame2d(); }
+    if (st.diag) openDiag(st.diag[0], st.diag[1]);
     document.addEventListener("click", onClick);
     $("#goto").addEventListener("change", (ev) => { if (ev.target.value) goZone(ev.target.value); ev.target.blur(); });
     $("#search").addEventListener("change", (ev) => {
@@ -510,6 +695,10 @@
     document.addEventListener("keydown", (ev) => {
       if (ev.target.tagName === "INPUT") return;
       if (op.proof >= 0) { if (ev.key === "Escape") closeProof(); return; }
+      if (dg.on && (ev.key === "ArrowRight" || ev.key === "ArrowLeft")) { diagGo(dg.i + (ev.key === "ArrowRight" ? 1 : -1)); return; }
+      if (dg.on && ev.key === "Escape") { closeDiag(); return; }
+      if (dg.on && (ev.key === "v" || ev.key === "V")) { toggleTruth(); return; }
+      if (ev.key === "d" || ev.key === "D") { dg.on ? closeDiag() : openDiag(dg.sc || "parcours", 0); return; }
       if (op.sim && ev.key === " ") { ev.preventDefault(); op.playing ? pause() : play(); }
       else if (op.sim && ev.key === "ArrowRight") opNext();
       else if (ev.key === "Escape") goGeneral();
@@ -522,9 +711,9 @@
       }
     });
     window.addEventListener("resize", () => { fitBar(); reframe(); });
-    window.addEventListener("hashchange", () => { if (!writing) { readHash(); setMode(st.mode); } });
+    window.addEventListener("hashchange", () => { if (!writing) { readHash(); setMode(st.mode); if (st.diag) openDiag(st.diag[0], st.diag[1]); } });
     render();
   }
   window.addEventListener("DOMContentLoaded", start);
-  window.SMApp = { st, op, select, startRoute, goStep, goGeneral, setMode, startPayment, startRecorded, startCamera, startParking, stopPayment, play, pause, opNext, opReplay, opGoStep, setPace, openProof, closeProof, opState };
+  window.SMApp = { st, op, select, startRoute, goStep, goGeneral, setMode, startPayment, startRecorded, startCamera, startParking, stopPayment, play, pause, opNext, opReplay, opGoStep, setPace, openProof, closeProof, opState, dg, openDiag, closeDiag, diagGo, toggleTruth };
 })();

@@ -8,7 +8,7 @@
 </head>
 <body data-mode="3d">
 <header>
-  <div class="brand"><b>SmartMall Enterprise</b><span>topologie de conception v1 · sans pannes ni télémétrie</span></div>
+  <div class="brand"><b>SmartMall Enterprise</b><span>topologie de conception v1 · diagnostic en rejeu</span></div>
   <div class="modes">
     <button data-mode="3d" title="Touche 1">Bâtiment 3D</button>
     <button data-mode="2d" title="Touche 2">Réseau 2D</button>
@@ -17,6 +17,7 @@
   <div class="tools">
     <input id="search" list="ids" placeholder="Rechercher un identifiant (ex. POS-A)" autocomplete="off">
     <datalist id="ids"></datalist>
+    <button id="diag-open" title="Touche D : rejeu du diagnostic sur des fenêtres enregistrées">Diagnostic · rejeu</button>
     <button id="tg-cables" title="Touche C">Tous les câbles</button>
     <button id="home" title="Échap">⌂ Vue générale</button>
   </div>
@@ -31,6 +32,7 @@
     <div class="pane p3d"><div class="cap">Où est-il ? <small>bâtiment, toit ouvert</small></div><svg id="mall" role="img" aria-label="Maquette 3D du centre commercial"></svg></div>
     <div class="pane p2d"><div class="cap">À quoi est-il relié ? <small>réseau</small></div><svg id="net" role="img" aria-label="Schéma réseau"></svg></div>
     <div class="opbanner">Simulation illustrative · trajet prévu</div>
+    <div class="diagbanner" aria-live="polite"></div>
     <div class="legend">
       <span><i class="lg acc"></i>Accès</span><span><i class="lg up"></i>Uplink, chemin principal prévu</span>
       <span><i class="lg bk"></i>Uplink, liaison de secours prévue</span><span><i class="lg tr"></i>Trunk</span>
@@ -39,7 +41,7 @@
       <span class="keys">Molette : zoom · glisser : déplacer · Échap : vue générale</span>
     </div>
   </section>
-  <aside><div id="op" hidden></div><div id="route" hidden></div><div id="info"></div></aside>
+  <aside><div id="diag" hidden></div><div id="op" hidden></div><div id="route" hidden></div><div id="info"></div></aside>
 </main>
 <div id="proof" hidden></div>
 <script src="inventory.js"></script>
@@ -49,6 +51,7 @@
 <script src="recorded_camera.js"></script>
 <script src="parking.js"></script>
 <script src="recorded_parking.js"></script>
+<script src="diagnostic.js"></script>
 <script src="mall3d.js"></script>
 <script src="net2d.js"></script>
 <script src="app.js"></script>

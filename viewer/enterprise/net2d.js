@@ -72,6 +72,12 @@
       return [p[0] + v[0] / L * k, p[1] + v[1] / L * k];
     });
   }
+  // Diagnostic replay classes: d1, d2, d3 by rank of the hypothesis, grp when it belongs to the accepted pair.
+  function diagClasses(g, h, id) {
+    const m = h.diag && h.diag.get(id);
+    for (const r of [1, 2, 3]) g.classList.toggle("d" + r, !!m && m.rank === r);
+    g.classList.toggle("dgrp", !!m && m.group);
+  }
   const ptsOf = (g) => g.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
 
   const N = {
@@ -103,10 +109,11 @@
            `<text x="12" y="16">Usage 1 : ${esc(I.USAGES.PAY.name)}</text></g>` +
            `<g transform="translate(${ex.x + ex.w / 2 + 16},${ex.y + 4})"><rect class="ubadge web" width="210" height="22" rx="11"/>` +
            `<text x="12" y="16">Usage 2 : ${esc(I.USAGES.WEB.name)}</text></g></g>`;
-      s += `<g class="flows2d"></g><g class="oplayer"></g>`;
+      s += `<g class="flows2d"></g><g class="diaglayer"></g><g class="oplayer"></g>`;
       svg.innerHTML = s;
       this.flowLayer = svg.querySelector(".flows2d");
       this.opLayer = svg.querySelector(".oplayer");
+      this.diagLayer = svg.querySelector(".diaglayer");
       this.full = [-10, 0, W + 20, H];
       this.setVB(this.full);
       this.bind();
@@ -207,12 +214,16 @@
         g.classList.toggle("sel", g.dataset.id === h.sel);
         g.classList.toggle("rel", h.related.has(g.dataset.id));
         g.classList.toggle("dim", h.focus && g.dataset.id !== h.sel && !h.related.has(g.dataset.id));
+        diagClasses(g, h, g.dataset.id);
+        g.classList.toggle("unmeasured", !!(h.unmeasured && h.unmeasured.has(g.dataset.id)));
       }
       for (const g of this.svg.querySelectorAll(".link")) {
         g.classList.toggle("hi", h.links.has(g.dataset.link));
         g.classList.toggle("sel", g.dataset.link === h.sel);
         g.classList.toggle("dim", h.focus && !h.links.has(g.dataset.link));
+        diagClasses(g, h, g.dataset.link);
       }
+      this.renderDiag(h);
       let s = "";
       (h.flows || []).forEach((f, k) => {
         const fi = f.ci != null ? f.ci : k;
@@ -222,6 +233,20 @@
         s += `<circle class="flowend f${fi}" cx="${e[0]}" cy="${e[1]}" r="7"/>`;
       });
       this.flowLayer.innerHTML = s;
+    },
+    // Diagnostic replay: a rank badge on each marked target (card corner, or middle of the cable).
+    renderDiag(h) {
+      if (!this.diagLayer) return;
+      if (!h.diag || !h.diag.size) { this.diagLayer.innerHTML = ""; return; }
+      let s = "";
+      for (const [id, m] of h.diag) {
+        const e = I.get(id);
+        let x, y;
+        if (e.type === "link") { const g = geom(e), k = Math.floor((g.length - 1) / 2); x = (g[k][0] + g[k + 1][0]) / 2; y = (g[k][1] + g[k + 1][1]) / 2; }
+        else { const p = pos[id]; x = p.x + p.w / 2 - 4; y = p.y - p.h / 2 + 2; }
+        s += `<g class="dbadge r${m.rank}${m.group ? " grp" : ""}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><g class="dbi"><circle r="${m.ranks.length > 1 ? 19 : 15}"/><text dy="${m.ranks.length > 1 ? 5 : 6}" class="${m.ranks.length > 1 ? "multi" : ""}">${m.ranks.join("·")}</text></g></g>`;
+      }
+      this.diagLayer.innerHTML = s;
     },
     center(id) {
       const p = pos[id];

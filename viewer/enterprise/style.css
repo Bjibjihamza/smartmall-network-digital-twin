@@ -370,3 +370,105 @@ body.operating[data-mode="duo"] .p2d .cap { display: none; }
 .opcut { fill: none; stroke: #e03131; stroke-width: 7; stroke-dasharray: 6 6; vector-effect: non-scaling-stroke; opacity: .9; pointer-events: none; }
 .opcutx { pointer-events: none; } .opcutx circle { fill: #e03131; stroke: #fff; stroke-width: 3; } .opcutx path { stroke: #fff; stroke-width: 3; stroke-linecap: round; }
 .oppill.cutpill rect { stroke: #e03131; fill: #fff5f5; } .oppill.cutpill text.cutl { fill: #c92a2a; font-weight: 800; }
+
+/* ---------------------------------------------------------------- diagnostic replay (phase 7.1) */
+:root { --d1: #e03131; --d2: #f08c00; --d3: #c99700; --dshort: #6741d9; }
+#diag-open { font-weight: 700; border-color: #e88b8b; }
+#diag-open.on { background: #ffe3e3; color: #a51111; border-color: #ffe3e3; }
+.diagbanner { display: none; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 4; pointer-events: none;
+              font-size: 16px; font-weight: 600; padding: 5px 16px; border-radius: 22px; white-space: nowrap;
+              background: #fff4e6; border: 2px solid #d9480f; color: #a33a00; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.diagbanner b { font-weight: 900; letter-spacing: .6px; }
+body.diagnosing .diagbanner { display: block; }
+body.diagnosing[data-diag="insuffisante"] .diagbanner { background: #f3f0ff; border-color: var(--dshort); color: #4b2bb0; }
+body.diagnosing .legend .lgf { display: none; }
+body.diagnosing .pane .cap { display: none; }
+body.diagnosing[data-diag="insuffisante"] .views .pane svg { filter: grayscale(.85); opacity: .75; }
+
+#diag { background: #fff9f5; border-bottom: 2px solid #f3c7a8; padding: 12px 18px 14px; font-size: 15px; }
+#diag .dhead { display: flex; align-items: center; } #diag .dhead b { font-size: 19px; margin-right: auto; }
+#diag .close { padding: 2px 10px; }
+#diag .dmention { margin-top: 6px; font-size: 13px; font-weight: 700; color: #a33a00; background: #ffe8d6; border-radius: 8px; padding: 4px 9px; line-height: 1.3; }
+#diag .dscen { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 6px; }
+#diag .dscen button { font-size: 12.5px; padding: 3px 7px; white-space: normal; text-align: left; line-height: 1.2; }
+#diag .dscen button.on { background: #d9480f; border-color: #d9480f; color: #fff; }
+#diag .dmod { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #4b2bb0; }
+#diag .dtext { margin: 5px 0; font-size: 13px; line-height: 1.3; color: var(--muted); }
+#diag .dsteps { display: flex; align-items: center; gap: 5px; margin: 6px 0 8px; }
+#diag .dsteps > span { font-size: 12.5px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); font-weight: 700; }
+#diag .dsteps .dot { width: 30px; height: 30px; padding: 0; border-radius: 50%; font-weight: 800; }
+#diag .dsteps .dot.cur { background: #d9480f; border-color: #d9480f; color: #fff; }
+#diag .dsteps button:not(.dot) { font-size: 13.5px; padding: 4px 8px; }
+#diag .dsteps .dmv { margin-left: auto; display: flex; gap: 5px; }
+#diag .dsteps .next { background: #d9480f; border-color: #d9480f; color: #fff; font-weight: 700; }
+#diag .dcard { border: 2px solid #ced4da; border-radius: 10px; padding: 7px 11px; margin: 4px 0 8px; background: #fff; }
+#diag .dcard b { display: block; font-size: 18px; line-height: 1.25; }
+#diag .dcard span, #diag .dcard small { display: block; font-size: 13.5px; color: var(--muted); }
+#diag .dcard.ok { border-color: #2f9e44; background: #ebfbee; } #diag .dcard.ok b { color: #2b8a3e; }
+#diag .dcard.alert { border-color: var(--d1); background: #fff5f5; } #diag .dcard.alert b { color: #c92a2a; }
+#diag .dcard.short { border-color: var(--dshort); background: #f3f0ff; border-style: dashed; } #diag .dcard.short b { color: #4b2bb0; }
+#diag .dcard.bad, #diag .dcard.absent { border-color: #868e96; background: #f1f3f5; }
+#diag .dcard.busy { color: var(--muted); font-style: italic; }
+#diag .dcard code { display: block; margin: 4px 0; font: 700 14px Consolas, "Cascadia Mono", monospace; }
+#diag .dcard button { margin-top: 6px; }
+#diag .dprob { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; } #diag .dprob code { font-size: 12.5px; color: #4b2bb0; }
+#diag .dgroup { border: 2px dashed var(--d1); border-radius: 10px; padding: 7px 11px; margin: 0 0 8px; background: #fff; }
+#diag .dgroup small { display: block; font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #c92a2a; }
+#diag .dgroup b { display: block; font-size: 17px; line-height: 1.25; }
+#diag .dgroup span { display: block; font-size: 13px; color: var(--muted); }
+#diag h3 { margin: 8px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .7px; color: var(--muted); }
+#diag .dhyp { list-style: none; padding: 0; margin: 0; display: grid; gap: 5px; }
+#diag .dhyp li { display: grid; grid-template-columns: 30px 1fr auto; gap: 8px; align-items: center; border: 1px solid var(--line); border-radius: 9px; padding: 5px 8px; background: #fff; }
+#diag .dhyp li.grp { border: 2px dashed var(--d1); }
+#diag .dhyp i { font-style: normal; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; color: #fff; background: var(--d3); }
+#diag .dhyp li.r1 i { background: var(--d1); } #diag .dhyp li.r2 i { background: var(--d2); }
+#diag .dhyp b { display: block; font-size: 15px; line-height: 1.2; }
+#diag .dhyp small { display: block; font-size: 12.5px; color: var(--muted); }
+#diag .dhyp .bar { display: block; height: 5px; border-radius: 3px; background: #f1f3f5; margin-top: 3px; }
+#diag .dhyp .bar span { display: block; height: 100%; border-radius: 3px; background: #868e96; }
+#diag .dhyp em { font: 700 14px Consolas, "Cascadia Mono", monospace; font-style: normal; }
+#diag .dnote { margin: 4px 0 0; font-size: 12px; line-height: 1.3; color: var(--muted); }
+#diag .dunav { border-collapse: collapse; font-size: 13.5px; } #diag .dunav th { text-align: left; padding: 2px 8px 2px 0; color: var(--muted); font-weight: 600; vertical-align: top; white-space: nowrap; }
+#diag .chip { display: inline-block; margin: 1px 3px 1px 0; padding: 0 6px; border-radius: 6px; background: #e9ecef; font: 600 12.5px Consolas, "Cascadia Mono", monospace; }
+#diag .chip.eq { background: #dee2e6; outline: 1px dashed #868e96; }
+#diag .dmodel { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+#diag .dtruth { margin-top: 8px; border: 2px dashed #adb5bd; border-radius: 10px; padding: 6px 10px; background: #f8f9fa; font-size: 13.5px; }
+#diag .dtruth.closed { border-style: none; padding: 0; background: none; }
+#diag .dtbtn { font-size: 13.5px; padding: 4px 9px; } #diag .dtbtn small { color: var(--muted); }
+#diag .dttag { margin: 5px 0; font-size: 12px; font-weight: 700; color: #495057; }
+#diag .dtruth th { text-align: left; padding: 1px 8px 1px 0; color: var(--muted); font-weight: 600; vertical-align: top; }
+
+/* Marks of the hypotheses in both views: rank 1 red, 2 orange, 3 amber; the accepted pair both in red, dashed. */
+.dbadge { pointer-events: none; }
+.dbadge .dbi { transform: scale(var(--s)); }
+.dbadge circle { fill: var(--d3); stroke: #fff; stroke-width: 3; }
+.dbadge.r1 circle { fill: var(--d1); } .dbadge.r2 circle { fill: var(--d2); }
+.dbadge.grp circle { stroke: var(--d1); stroke-dasharray: 4 3; fill: #fff; }
+.dbadge text { font: 900 17px "Segoe UI", sans-serif; fill: #fff; text-anchor: middle; }
+.dbadge.grp text { fill: var(--d1); }
+.dbadge text.multi { font-size: 14px; }
+#net .node.d1 .card { stroke: var(--d1); stroke-width: 4; fill: #fff5f5; }
+#net .node.d2 .card { stroke: var(--d2); stroke-width: 3.4; fill: #fff9db; }
+#net .node.d3 .card { stroke: var(--d3); stroke-width: 3; }
+#net .node.dgrp .card { stroke-dasharray: 9 5; }
+#net .link.d1 .ln { stroke: var(--d1); stroke-width: 6; }
+#net .link.d2 .ln { stroke: var(--d2); stroke-width: 5; }
+#net .link.d3 .ln { stroke: var(--d3); stroke-width: 4.5; }
+#net .link.dgrp .ln { stroke-dasharray: 10 6; }
+#net .node.unmeasured .card { stroke: #868e96; stroke-dasharray: 3 3; fill: #f1f3f5; }
+#net .node.unmeasured .nsub { fill: #868e96; }
+#mall .dev.d1 .halo { fill: rgba(224,49,49,.3); stroke: var(--d1); stroke-width: 1.8; animation: pulse 1.6s ease-in-out infinite; }
+#mall .dev.d2 .halo { fill: rgba(240,140,0,.28); stroke: var(--d2); stroke-width: 1.4; }
+#mall .dev.d3 .halo { fill: rgba(201,151,0,.25); stroke: var(--d3); stroke-width: 1.2; }
+#mall .dev.dgrp .halo { stroke-dasharray: 3 2; }
+#mall .dev.unmeasured .halo { fill: rgba(134,142,150,.25); stroke: #868e96; stroke-width: 1; stroke-dasharray: 2 2; }
+.cable.d1 { stroke: var(--d1); stroke-width: 6; filter: url(#glow); }
+.cable.d2 { stroke: var(--d2); stroke-width: 5; }
+.cable.d3 { stroke: var(--d3); stroke-width: 4.5; }
+.cable.dgrp { stroke-dasharray: 10 6; }
+@media (max-width: 1500px) {
+  #diag { padding: 9px 13px 11px; font-size: 14px; }
+  #diag .dcard b { font-size: 16.5px; } #diag .dhyp b { font-size: 14px; }
+  .diagbanner { font-size: 14px; padding: 3px 12px; }
+}
+body.diagnosing #info { display: none; }
