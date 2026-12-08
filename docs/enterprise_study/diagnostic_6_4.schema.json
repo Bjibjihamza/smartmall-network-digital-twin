@@ -1,0 +1,2852 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "smartmall-diagnostic/1",
+ "title": "SmartMall Enterprise — diagnostic d'une fenêtre du collecteur (modèle figé 6.3)",
+ "description": "Contrat généré par scripts/diagnostic_6_4.py schema. Le contrôle du script est plus strict que ce schéma sur trois points : une source déclarée disponible doit avoir ses mesures, une interface de CNT-IF doit être présente même si elle vaut null, et les limites d'insuffisance ci-dessous.",
+ "$defs": {
+  "entree": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "duree_s",
+    "disponible",
+    "mesures"
+   ],
+   "properties": {
+    "fenetre": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "identifiant opaque, recopié dans la sortie"
+    },
+    "essai": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "identifiant opaque, ignoré"
+    },
+    "duree_s": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "description": "durée de la fenêtre ; hors de [15, 17] s : entree_insuffisante"
+    },
+    "disponible": {
+     "type": "object",
+     "required": [
+      "U-PAY",
+      "U-VID",
+      "S-NVR",
+      "U-CONS",
+      "U-PARK-CMD",
+      "U-PARK-RAP",
+      "S-IOTGW",
+      "U-WIFI-V",
+      "U-WIFI-P",
+      "S-DHCP",
+      "S-RELAIS",
+      "S-INTRANET",
+      "CNT-IF",
+      "CNT-NAT",
+      "CNT-ACL"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "U-PAY": {
+       "type": "boolean"
+      },
+      "U-VID": {
+       "type": "boolean"
+      },
+      "S-NVR": {
+       "type": "boolean"
+      },
+      "U-CONS": {
+       "type": "boolean"
+      },
+      "U-PARK-CMD": {
+       "type": "boolean"
+      },
+      "U-PARK-RAP": {
+       "type": "boolean"
+      },
+      "S-IOTGW": {
+       "type": "boolean"
+      },
+      "U-WIFI-V": {
+       "type": "boolean"
+      },
+      "U-WIFI-P": {
+       "type": "boolean"
+      },
+      "S-DHCP": {
+       "type": "boolean"
+      },
+      "S-RELAIS": {
+       "type": "boolean"
+      },
+      "S-INTRANET": {
+       "type": "boolean"
+      },
+      "CNT-IF": {
+       "type": "boolean"
+      },
+      "CNT-NAT": {
+       "type": "boolean"
+      },
+      "CNT-ACL": {
+       "type": "boolean"
+      },
+      "EQ:AP-GUEST-A": {
+       "type": "boolean"
+      },
+      "EQ:AP-STAFF": {
+       "type": "boolean"
+      },
+      "EQ:DSW-1": {
+       "type": "boolean"
+      },
+      "EQ:R-EDGE": {
+       "type": "boolean"
+      },
+      "EQ:SW-ADM": {
+       "type": "boolean"
+      },
+      "EQ:SW-COM-N": {
+       "type": "boolean"
+      },
+      "EQ:SW-IOT": {
+       "type": "boolean"
+      },
+      "EQ:SW-SEC": {
+       "type": "boolean"
+      },
+      "EQ:SW-SRV": {
+       "type": "boolean"
+      },
+      "EQ:SW-WIFI": {
+       "type": "boolean"
+      }
+     }
+    },
+    "mesures": {
+     "type": "object",
+     "required": [
+      "U-PAY",
+      "U-VID",
+      "S-NVR",
+      "U-CONS",
+      "U-PARK-CMD",
+      "U-PARK-RAP",
+      "S-IOTGW",
+      "U-WIFI-V",
+      "U-WIFI-P",
+      "S-DHCP",
+      "S-RELAIS",
+      "S-INTRANET",
+      "CNT-IF",
+      "CNT-NAT",
+      "CNT-ACL"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "U-PAY": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "additionalProperties": false,
+       "required": [
+        "tentatives",
+        "reussies",
+        "echec_forme",
+        "echec_delai_s"
+       ],
+       "properties": {
+        "tentatives": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "reussies": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "echec_forme": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "echec_delai_s": {
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       }
+      },
+      "U-VID": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "additionalProperties": false,
+       "required": [
+        "images_produites",
+        "images_accusees",
+        "echecs_envoi",
+        "accuse_median_s",
+        "accuse_max_s",
+        "accuses_au_dela_0_15_s",
+        "accuses_au_dela_0_5_s"
+       ],
+       "properties": {
+        "images_produites": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "images_accusees": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "echecs_envoi": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "accuse_median_s": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "accuse_max_s": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "accuses_au_dela_0_15_s": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "accuses_au_dela_0_5_s": {
+         "type": "integer",
+         "minimum": 0
+        }
+       }
+      },
+      "S-NVR": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "additionalProperties": false,
+       "required": [
+        "images_enregistrees"
+       ],
+       "properties": {
+        "images_enregistrees": {
+         "type": "integer",
+         "minimum": 0
+        }
+       }
+      },
+      "U-CONS": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "additionalProperties": false,
+       "required": [
+        "tentatives",
+        "reussies",
+        "echec_forme",
+        "echec_delai_s",
+        "age_s"
+       ],
+       "properties": {
+        "tentatives": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "reussies": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "echec_forme": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "echec_delai_s": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "age_s": {
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       }
+      },
+      "U-PARK-CMD": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "additionalProperties": false,
+       "required": [
+        "tentatives",
+        "reussies",
+        "echec_forme",
+        "echec_delai_s"
+       ],
+       "properties": {
+        "tentatives": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "reussies": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "echec_forme": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "echec_delai_s": {
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       }
+      },
+      "U-PARK-RAP": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "additionalProperties": false,
+       "required": [
+        "rapports_recus",
+        "plus_long_silence_s"
+       ],
+       "properties": {
+        "rapports_recus": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "plus_long_silence_s": {
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       }
+      },
+      "S-IOTGW": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "additionalProperties": false,
+       "required": [
+        "commandes_recues",
+        "badge_local_accepte"
+       ],
+       "properties": {
+        "commandes_recues": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "badge_local_accepte": {
+         "type": [
+          "boolean",
+          "null"
+         ]
+        }
+       }
+      },
+      "U-WIFI-V": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "additionalProperties": false,
+       "required": [
+        "bail",
+        "bail_s",
+        "dns",
+        "web",
+        "intranet_refuse"
+       ],
+       "properties": {
+        "bail": {
+         "type": [
+          "boolean",
+          "null"
+         ]
+        },
+        "bail_s": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "dns": {
+         "type": [
+          "boolean",
+          "null"
+         ]
+        },
+        "web": {
+         "type": [
+          "boolean",
+          "null"
+         ]
+        },
+        "intranet_refuse": {
+         "type": [
+          "boolean",
+          "null"
+         ]
+        }
+       }
+      },
+      "U-WIFI-P": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "additionalProperties": false,
+       "required": [
+        "adresse",
+        "renouvellement",
+        "dns_interne",
+        "dns_externe",
+        "intranet",
+        "web"
+       ],
+       "properties": {
+        "adresse": {
+         "type": [
+          "boolean",
+          "null"
+         ]
+        },
+        "renouvellement": {
+         "type": [
+          "boolean",
+          "null"
+         ]
+        },
+        "dns_interne": {
+         "type": [
+          "boolean",
+          "null"
+         ]
+        },
+        "dns_externe": {
+         "type": [
+          "boolean",
+          "null"
+         ]
+        },
+        "intranet": {
+         "type": [
+          "boolean",
+          "null"
+         ]
+        },
+        "web": {
+         "type": [
+          "boolean",
+          "null"
+         ]
+        }
+       }
+      },
+      "S-DHCP": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "additionalProperties": false,
+       "required": [
+        "dhcp_requetes",
+        "dhcp_reponses",
+        "dns_requetes",
+        "dns_reponses"
+       ],
+       "properties": {
+        "dhcp_requetes": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "dhcp_reponses": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "dns_requetes": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "dns_reponses": {
+         "type": "integer",
+         "minimum": 0
+        }
+       }
+      },
+      "S-RELAIS": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "additionalProperties": false,
+       "required": [
+        "relayees_vlan_50",
+        "relayees_vlan_55"
+       ],
+       "properties": {
+        "relayees_vlan_50": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "relayees_vlan_55": {
+         "type": "integer",
+         "minimum": 0
+        }
+       }
+      },
+      "S-INTRANET": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "additionalProperties": false,
+       "required": [
+        "requetes"
+       ],
+       "properties": {
+        "requetes": {
+         "type": "integer",
+         "minimum": 0
+        }
+       }
+      },
+      "CNT-IF": {
+       "type": "object",
+       "required": [
+        "apga-p1",
+        "apga-up",
+        "apst-p1",
+        "apst-up",
+        "d1-dadm",
+        "d1-diot",
+        "d1-dn1",
+        "d1-dsec",
+        "d1-dsrv",
+        "d1-dwifi",
+        "d1-gi01",
+        "d1-svi31",
+        "d1-svi31b",
+        "d1-svi50",
+        "d1-svi50b",
+        "d1-svi55",
+        "d1-svi55b",
+        "d1-svi60",
+        "d1-svi60b",
+        "d1-svi70",
+        "d1-svi70b",
+        "d1-svi80",
+        "d1-svi80b",
+        "d1-svi81",
+        "d1-svi81b",
+        "re-gi01",
+        "re-wan",
+        "sadm-p1",
+        "sadm-up1",
+        "siot-p1",
+        "siot-up1",
+        "ssec-p1",
+        "ssec-p2",
+        "ssec-up1",
+        "ssrv-p1",
+        "ssrv-p2",
+        "ssrv-p3",
+        "ssrv-up1",
+        "swn-p1",
+        "swn-up1",
+        "swwf-p1",
+        "swwf-up1"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "apga-p1": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "apga-up": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "apst-p1": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "apst-up": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "d1-dadm": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "d1-diot": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "d1-dn1": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "d1-dsec": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "d1-dsrv": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "d1-dwifi": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "d1-gi01": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "d1-svi31": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "d1-svi31b": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "d1-svi50": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "d1-svi50b": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "d1-svi55": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "d1-svi55b": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "d1-svi60": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "d1-svi60b": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "d1-svi70": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "d1-svi70b": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "d1-svi80": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "d1-svi80b": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "d1-svi81": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "d1-svi81b": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "re-gi01": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "re-wan": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "sadm-p1": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "sadm-up1": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "siot-p1": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "siot-up1": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "ssec-p1": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "ssec-p2": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "ssec-up1": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "ssrv-p1": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "ssrv-p2": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "ssrv-p3": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "ssrv-up1": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "swn-p1": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "swn-up1": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "swwf-p1": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        },
+        "swwf-up1": {
+         "type": [
+          "object",
+          "null"
+         ],
+         "required": [
+          "rx_packets",
+          "tx_packets"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "rx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_packets": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "rx_errors": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_bytes": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "tx_errors": {
+           "type": "integer",
+           "minimum": 0
+          }
+         }
+        }
+       }
+      },
+      "CNT-NAT": {
+       "type": "object",
+       "required": [
+        "10.20.31.0/28",
+        "10.20.32.0/28",
+        "10.20.50.0/24",
+        "10.20.55.0/27",
+        "10.20.60.11"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "10.20.31.0/28": {
+         "type": "object",
+         "required": [
+          "paquets",
+          "disponible"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "paquets": {
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 0
+          },
+          "disponible": {
+           "type": "boolean"
+          }
+         }
+        },
+        "10.20.32.0/28": {
+         "type": "object",
+         "required": [
+          "paquets",
+          "disponible"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "paquets": {
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 0
+          },
+          "disponible": {
+           "type": "boolean"
+          }
+         }
+        },
+        "10.20.50.0/24": {
+         "type": "object",
+         "required": [
+          "paquets",
+          "disponible"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "paquets": {
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 0
+          },
+          "disponible": {
+           "type": "boolean"
+          }
+         }
+        },
+        "10.20.55.0/27": {
+         "type": "object",
+         "required": [
+          "paquets",
+          "disponible"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "paquets": {
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 0
+          },
+          "disponible": {
+           "type": "boolean"
+          }
+         }
+        },
+        "10.20.60.11": {
+         "type": "object",
+         "required": [
+          "paquets",
+          "disponible"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "paquets": {
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 0
+          },
+          "disponible": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      },
+      "CNT-ACL": {
+       "type": "object",
+       "required": [
+        "GUEST-05-permit-dhcp-srv-infra",
+        "GUEST-10-deny-reseaux-internes",
+        "GUEST-20-permit-exterieur",
+        "STAFF-05-permit-dhcp-srv-infra",
+        "STAFF-10-permit-dns-srv-infra-udp",
+        "STAFF-11-permit-dns-srv-infra-tcp",
+        "STAFF-20-permit-intranet-srv-app",
+        "STAFF-30-deny-autres-internes",
+        "STAFF-40-permit-web-exterieur"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "GUEST-05-permit-dhcp-srv-infra": {
+         "type": "object",
+         "required": [
+          "paquets",
+          "disponible"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "paquets": {
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 0
+          },
+          "disponible": {
+           "type": "boolean"
+          }
+         }
+        },
+        "GUEST-10-deny-reseaux-internes": {
+         "type": "object",
+         "required": [
+          "paquets",
+          "disponible"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "paquets": {
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 0
+          },
+          "disponible": {
+           "type": "boolean"
+          }
+         }
+        },
+        "GUEST-20-permit-exterieur": {
+         "type": "object",
+         "required": [
+          "paquets",
+          "disponible"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "paquets": {
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 0
+          },
+          "disponible": {
+           "type": "boolean"
+          }
+         }
+        },
+        "STAFF-05-permit-dhcp-srv-infra": {
+         "type": "object",
+         "required": [
+          "paquets",
+          "disponible"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "paquets": {
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 0
+          },
+          "disponible": {
+           "type": "boolean"
+          }
+         }
+        },
+        "STAFF-10-permit-dns-srv-infra-udp": {
+         "type": "object",
+         "required": [
+          "paquets",
+          "disponible"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "paquets": {
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 0
+          },
+          "disponible": {
+           "type": "boolean"
+          }
+         }
+        },
+        "STAFF-11-permit-dns-srv-infra-tcp": {
+         "type": "object",
+         "required": [
+          "paquets",
+          "disponible"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "paquets": {
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 0
+          },
+          "disponible": {
+           "type": "boolean"
+          }
+         }
+        },
+        "STAFF-20-permit-intranet-srv-app": {
+         "type": "object",
+         "required": [
+          "paquets",
+          "disponible"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "paquets": {
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 0
+          },
+          "disponible": {
+           "type": "boolean"
+          }
+         }
+        },
+        "STAFF-30-deny-autres-internes": {
+         "type": "object",
+         "required": [
+          "paquets",
+          "disponible"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "paquets": {
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 0
+          },
+          "disponible": {
+           "type": "boolean"
+          }
+         }
+        },
+        "STAFF-40-permit-web-exterieur": {
+         "type": "object",
+         "required": [
+          "paquets",
+          "disponible"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "paquets": {
+           "type": [
+            "integer",
+            "null"
+           ],
+           "minimum": 0
+          },
+          "disponible": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "x-insuffisante": {
+    "CNT-IF indisponible": true,
+    "sources_indisponibles_max": 11,
+    "interfaces_sans_compteur_max": 21,
+    "duree_s": [
+     15.0,
+     17.0
+    ]
+   },
+   "x-refuses": [
+    "cause",
+    "cible",
+    "dossier",
+    "essai_plan",
+    "etiquette",
+    "famille",
+    "partie",
+    "profil",
+    "retablissement_effectif",
+    "scenario",
+    "scenario_de_l_essai",
+    "verite"
+   ]
+  },
+  "sortie": {
+   "type": "object",
+   "required": [
+    "contrat",
+    "statut",
+    "modele",
+    "fenetre",
+    "mesures_indisponibles",
+    "detection",
+    "causes",
+    "groupe_accepte",
+    "problemes"
+   ],
+   "properties": {
+    "contrat": {
+     "const": "smartmall-diagnostic/1"
+    },
+    "statut": {
+     "enum": [
+      "diagnostic",
+      "entree_invalide",
+      "entree_insuffisante"
+     ]
+    },
+    "modele": {
+     "type": "object",
+     "required": [
+      "version",
+      "gel",
+      "manifeste_sha256",
+      "seuil_detection",
+      "paires_indiscernables"
+     ],
+     "properties": {
+      "version": {
+       "const": "enterprise-6.3"
+      },
+      "gel": {
+       "const": "8fa3958"
+      },
+      "manifeste_sha256": {
+       "const": "3ef5269e538cf761c19b88a04e7d7075870d75733ce574d015335a50e610cdbd"
+      },
+      "seuil_detection": {
+       "const": 0.001641
+      },
+      "paires_indiscernables": {
+       "const": 14
+      }
+     }
+    },
+    "fenetre": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "mesures_indisponibles": {
+     "type": "object",
+     "required": [
+      "sources",
+      "equipements",
+      "interfaces",
+      "nat",
+      "acl"
+     ],
+     "properties": {
+      "sources": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "equipements": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "interfaces": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "nat": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "acl": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "detection": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "description": "null si statut n'est pas diagnostic",
+     "required": [
+      "alerte",
+      "score",
+      "seuil",
+      "nature_du_score"
+     ],
+     "properties": {
+      "alerte": {
+       "type": "boolean"
+      },
+      "score": {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      },
+      "seuil": {
+       "type": "number"
+      },
+      "nature_du_score": {
+       "type": "string"
+      }
+     }
+    },
+    "causes": {
+     "type": "array",
+     "maxItems": 3,
+     "items": {
+      "type": "object",
+      "required": [
+       "rang",
+       "cause",
+       "cible",
+       "famille",
+       "objet",
+       "type_de_cible",
+       "score_modele"
+      ],
+      "properties": {
+       "rang": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 3
+       },
+       "cause": {
+        "enum": [
+         "F-ACL-DSW-1-ACL_81_vers_70",
+         "F-ACL-DSW-1-ACL_81_vers_80",
+         "F-ACL-DSW-1-ACL_personnel_intranet",
+         "F-ACL-DSW-1-ACL_visiteurs_DHCP",
+         "F-BH-DSW-1",
+         "F-BH-SW-ADM",
+         "F-BH-SW-COM-N",
+         "F-BH-SW-IOT",
+         "F-BH-SW-SEC",
+         "F-BH-SW-SRV",
+         "F-BH-SW-WIFI",
+         "F-CUT-ACC-AP-GUEST-A",
+         "F-CUT-ACC-AP-STAFF",
+         "F-CUT-ACC-CAM-ENTREE",
+         "F-CUT-ACC-IOT-GW",
+         "F-CUT-ACC-NVR",
+         "F-CUT-ACC-PC-SEC",
+         "F-CUT-ACC-POS-A",
+         "F-CUT-ACC-SRV-APP",
+         "F-CUT-ACC-SRV-INFRA",
+         "F-CUT-EDGE-1",
+         "F-CUT-UP1-SW-ADM",
+         "F-CUT-UP1-SW-COM-N",
+         "F-CUT-UP1-SW-IOT",
+         "F-CUT-UP1-SW-SEC",
+         "F-CUT-UP1-SW-SRV",
+         "F-CUT-UP1-SW-WIFI",
+         "F-CUT-WAN",
+         "F-LOSS-ACC-CAM-ENTREE",
+         "F-LOSS-ACC-NVR",
+         "F-LOSS-UP1-SW-SEC",
+         "F-LOSS-UP1-SW-SRV",
+         "F-NAT-R-EDGE-NAT_SRV-INFRA",
+         "F-NAT-R-EDGE-NAT_VLAN_31",
+         "F-NAT-R-EDGE-NAT_VLAN_50",
+         "F-NAT-R-EDGE-NAT_VLAN_55",
+         "F-OFF-AP-GUEST-A",
+         "F-OFF-AP-STAFF",
+         "F-OFF-CAM-ENTREE",
+         "F-OFF-DSW-1",
+         "F-OFF-IOT-GW",
+         "F-OFF-NVR",
+         "F-OFF-PC-SEC",
+         "F-OFF-POS-A",
+         "F-OFF-R-EDGE",
+         "F-OFF-SRV-APP",
+         "F-OFF-SRV-INFRA",
+         "F-OFF-SW-ADM",
+         "F-OFF-SW-COM-N",
+         "F-OFF-SW-IOT",
+         "F-OFF-SW-SEC",
+         "F-OFF-SW-SRV",
+         "F-OFF-SW-WIFI",
+         "F-RTE-DSW-1-route_par_défaut",
+         "F-RTE-R-EDGE-route_de_retour",
+         "F-SVC-CAM-ENTREE-flux_vidéo",
+         "F-SVC-DSW-1-relais_DHCP",
+         "F-SVC-IOT-GW-application_du_contrôleur",
+         "F-SVC-NVR-service_d'enregistrement",
+         "F-SVC-SRV-APP-Web",
+         "F-SVC-SRV-INFRA-DHCP",
+         "F-SVC-SRV-INFRA-DNS",
+         "F-SVI-DSW-1-SVI_31",
+         "F-SVI-DSW-1-SVI_50",
+         "F-SVI-DSW-1-SVI_55",
+         "F-SVI-DSW-1-SVI_60",
+         "F-SVI-DSW-1-SVI_70",
+         "F-SVI-DSW-1-SVI_80",
+         "F-SVI-DSW-1-SVI_81",
+         "F-VLAN-UP1-SW-ADM-VLAN_55",
+         "F-VLAN-UP1-SW-COM-N-VLAN_31",
+         "F-VLAN-UP1-SW-IOT-VLAN_70",
+         "F-VLAN-UP1-SW-SEC-VLAN_80",
+         "F-VLAN-UP1-SW-SEC-VLAN_81",
+         "F-VLAN-UP1-SW-SRV-VLAN_60",
+         "F-VLAN-UP1-SW-SRV-VLAN_80",
+         "F-VLAN-UP1-SW-WIFI-VLAN_50"
+        ]
+       },
+       "cible": {
+        "type": "string"
+       },
+       "famille": {
+        "type": "string"
+       },
+       "objet": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "type_de_cible": {
+        "type": "string"
+       },
+       "score_modele": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+       }
+      }
+     },
+     "description": "les 3 premières causes si alerte, sinon vide"
+    },
+    "groupe_accepte": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "required": [
+      "causes",
+      "cibles",
+      "motif"
+     ],
+     "description": "non null si les deux premières causes forment une paire indiscernable figée",
+     "properties": {
+      "causes": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      "cibles": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "motif": {
+       "type": "string"
+      }
+     }
+    },
+    "nature_des_scores_de_causes": {
+     "type": "string"
+    },
+    "problemes": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "champ",
+       "message"
+      ],
+      "properties": {
+       "champ": {
+        "type": "string"
+       },
+       "message": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "x-paires_indiscernables": [
+  [
+   "F-CUT-ACC-POS-A",
+   "F-OFF-POS-A"
+  ],
+  [
+   "F-CUT-ACC-PC-SEC",
+   "F-OFF-PC-SEC"
+  ],
+  [
+   "F-CUT-ACC-CAM-ENTREE",
+   "F-OFF-CAM-ENTREE"
+  ],
+  [
+   "F-CUT-ACC-NVR",
+   "F-OFF-NVR"
+  ],
+  [
+   "F-CUT-ACC-SRV-INFRA",
+   "F-OFF-SRV-INFRA"
+  ],
+  [
+   "F-CUT-ACC-SRV-APP",
+   "F-OFF-SRV-APP"
+  ],
+  [
+   "F-CUT-ACC-IOT-GW",
+   "F-OFF-IOT-GW"
+  ],
+  [
+   "F-BH-SW-COM-N",
+   "F-CUT-UP1-SW-COM-N"
+  ],
+  [
+   "F-BH-SW-WIFI",
+   "F-CUT-UP1-SW-WIFI"
+  ],
+  [
+   "F-BH-SW-ADM",
+   "F-CUT-UP1-SW-ADM"
+  ],
+  [
+   "F-SVI-DSW-1-SVI_31",
+   "F-VLAN-UP1-SW-COM-N-VLAN_31"
+  ],
+  [
+   "F-SVI-DSW-1-SVI_50",
+   "F-VLAN-UP1-SW-WIFI-VLAN_50"
+  ],
+  [
+   "F-SVI-DSW-1-SVI_55",
+   "F-VLAN-UP1-SW-ADM-VLAN_55"
+  ],
+  [
+   "F-CUT-EDGE-1",
+   "F-RTE-DSW-1-route_par_défaut"
+  ]
+ ]
+}

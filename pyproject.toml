@@ -14,7 +14,7 @@ dependencies = []
 [project.optional-dependencies]
 # scripts/validate_topology.py and scripts/visualize_topology.py
 topology-tools = ["networkx>=3.0", "matplotlib>=3.5"]
-# scripts/train_6_1.py, train_6_2.py, gnn_6_2.py and model_6_3.py (phase 6 models; the GNN uses numpy only, joblib comes with scikit-learn)
+# scripts/train_6_1.py, train_6_2.py, gnn_6_2.py, model_6_3.py and diagnostic_6_4.py (phase 6 models; the GNN uses numpy only, joblib comes with scikit-learn)
 models = ["numpy>=2.0", "scikit-learn>=1.5"]
 # The Enterprise trials additionally need, on the Linux VM: openvswitch-switch, iproute2, iptables,
 # tcpdump, dnsmasq, busybox (udhcpc) and bind9-dnsutils (dig); they are not pip-installable here.

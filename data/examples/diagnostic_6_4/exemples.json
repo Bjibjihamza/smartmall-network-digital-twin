@@ -1,0 +1,43 @@
+[
+ {
+  "exemple": "1_reseau_sain",
+  "partie": "test_A",
+  "verite_terrain": "sain",
+  "description": "essai sain : aucune alerte attendue",
+  "statut": "diagnostic",
+  "alerte": false,
+  "causes": [],
+  "groupe_accepte": null
+ },
+ {
+  "exemple": "2_panne_cause_proposee",
+  "partie": "test_A",
+  "verite_terrain": "F-OFF-SW-SEC",
+  "description": "extinction du switch de sécurité SW-SEC",
+  "statut": "diagnostic",
+  "alerte": true,
+  "causes": [
+   "F-OFF-SW-SEC",
+   "F-CUT-UP1-SW-SEC",
+   "F-BH-SW-SEC"
+  ],
+  "groupe_accepte": null
+ },
+ {
+  "exemple": "3_panne_paire_ambigue",
+  "partie": "test_A",
+  "verite_terrain": "F-CUT-ACC-POS-A",
+  "description": "coupure du lien d'accès du terminal de paiement POS-A",
+  "statut": "diagnostic",
+  "alerte": true,
+  "causes": [
+   "F-OFF-POS-A",
+   "F-CUT-ACC-POS-A",
+   "F-CUT-UP1-SW-COM-N"
+  ],
+  "groupe_accepte": [
+   "F-OFF-POS-A",
+   "F-CUT-ACC-POS-A"
+  ]
+ }
+]

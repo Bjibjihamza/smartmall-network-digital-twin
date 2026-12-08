@@ -1,0 +1,68 @@
+{
+ "contrat": "smartmall-diagnostic/1",
+ "statut": "diagnostic",
+ "modele": {
+  "version": "enterprise-6.3",
+  "gel": "8fa3958",
+  "manifeste_sha256": "3ef5269e538cf761c19b88a04e7d7075870d75733ce574d015335a50e610cdbd",
+  "seuil_detection": 0.001641,
+  "paires_indiscernables": 14
+ },
+ "fenetre": "fe3b33443c5e",
+ "mesures_indisponibles": {
+  "sources": [
+   "U-VID",
+   "U-CONS",
+   "U-PARK-CMD",
+   "U-PARK-RAP"
+  ],
+  "equipements": [
+   "SW-SEC"
+  ],
+  "interfaces": [
+   "ssec-p1",
+   "ssec-p2",
+   "ssec-up1"
+  ],
+  "nat": [],
+  "acl": []
+ },
+ "detection": {
+  "alerte": true,
+  "score": 1.0,
+  "seuil": 0.001641,
+  "nature_du_score": "sortie de la régression logistique figée (classes équilibrées à l'entraînement) ; à comparer au seuil, ce n'est pas une probabilité calibrée de panne"
+ },
+ "causes": [
+  {
+   "rang": 1,
+   "cause": "F-OFF-SW-SEC",
+   "cible": "SW-SEC",
+   "famille": "EXTINCTION",
+   "objet": null,
+   "type_de_cible": "nœud",
+   "score_modele": 0.9966
+  },
+  {
+   "rang": 2,
+   "cause": "F-CUT-UP1-SW-SEC",
+   "cible": "UP1-SW-SEC",
+   "famille": "COUPURE",
+   "objet": null,
+   "type_de_cible": "lien",
+   "score_modele": 0.0886
+  },
+  {
+   "rang": 3,
+   "cause": "F-BH-SW-SEC",
+   "cible": "SW-SEC",
+   "famille": "TROU_NOIR",
+   "objet": null,
+   "type_de_cible": "nœud",
+   "score_modele": 0.0236
+  }
+ ],
+ "groupe_accepte": null,
+ "problemes": [],
+ "nature_des_scores_de_causes": "moyenne, sur les 200 arbres de la forêt figée, de l'estimation que la cause est la bonne ; chaque cause est notée à part, les scores ne somment pas à 1 et ne sont pas des probabilités calibrées"
+}

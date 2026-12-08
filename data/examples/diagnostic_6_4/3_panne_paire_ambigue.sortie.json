@@ -1,0 +1,69 @@
+{
+ "contrat": "smartmall-diagnostic/1",
+ "statut": "diagnostic",
+ "modele": {
+  "version": "enterprise-6.3",
+  "gel": "8fa3958",
+  "manifeste_sha256": "3ef5269e538cf761c19b88a04e7d7075870d75733ce574d015335a50e610cdbd",
+  "seuil_detection": 0.001641,
+  "paires_indiscernables": 14
+ },
+ "fenetre": "e37c374d3c1d",
+ "mesures_indisponibles": {
+  "sources": [
+   "U-PAY"
+  ],
+  "equipements": [],
+  "interfaces": [],
+  "nat": [],
+  "acl": []
+ },
+ "detection": {
+  "alerte": true,
+  "score": 0.999977,
+  "seuil": 0.001641,
+  "nature_du_score": "sortie de la régression logistique figée (classes équilibrées à l'entraînement) ; à comparer au seuil, ce n'est pas une probabilité calibrée de panne"
+ },
+ "causes": [
+  {
+   "rang": 1,
+   "cause": "F-OFF-POS-A",
+   "cible": "POS-A",
+   "famille": "EXTINCTION",
+   "objet": null,
+   "type_de_cible": "nœud",
+   "score_modele": 0.9853
+  },
+  {
+   "rang": 2,
+   "cause": "F-CUT-ACC-POS-A",
+   "cible": "ACC-POS-A",
+   "famille": "COUPURE",
+   "objet": null,
+   "type_de_cible": "lien",
+   "score_modele": 0.9847
+  },
+  {
+   "rang": 3,
+   "cause": "F-CUT-UP1-SW-COM-N",
+   "cible": "UP1-SW-COM-N",
+   "famille": "COUPURE",
+   "objet": null,
+   "type_de_cible": "lien",
+   "score_modele": 0.4525
+  }
+ ],
+ "groupe_accepte": {
+  "causes": [
+   "F-OFF-POS-A",
+   "F-CUT-ACC-POS-A"
+  ],
+  "cibles": [
+   "POS-A",
+   "ACC-POS-A"
+  ],
+  "motif": "les deux premières causes forment une paire que les mesures du contrat ne permettent pas de séparer ; les vérifier toutes les deux"
+ },
+ "problemes": [],
+ "nature_des_scores_de_causes": "moyenne, sur les 200 arbres de la forêt figée, de l'estimation que la cause est la bonne ; chaque cause est notée à part, les scores ne somment pas à 1 et ne sont pas des probabilités calibrées"
+}

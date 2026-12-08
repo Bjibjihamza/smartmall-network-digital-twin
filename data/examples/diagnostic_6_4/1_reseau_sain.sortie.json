@@ -1,0 +1,28 @@
+{
+ "contrat": "smartmall-diagnostic/1",
+ "statut": "diagnostic",
+ "modele": {
+  "version": "enterprise-6.3",
+  "gel": "8fa3958",
+  "manifeste_sha256": "3ef5269e538cf761c19b88a04e7d7075870d75733ce574d015335a50e610cdbd",
+  "seuil_detection": 0.001641,
+  "paires_indiscernables": 14
+ },
+ "fenetre": "51e6dffa2bcb",
+ "mesures_indisponibles": {
+  "sources": [],
+  "equipements": [],
+  "interfaces": [],
+  "nat": [],
+  "acl": []
+ },
+ "detection": {
+  "alerte": false,
+  "score": 0.000172,
+  "seuil": 0.001641,
+  "nature_du_score": "sortie de la régression logistique figée (classes équilibrées à l'entraînement) ; à comparer au seuil, ce n'est pas une probabilité calibrée de panne"
+ },
+ "causes": [],
+ "groupe_accepte": null,
+ "problemes": []
+}

@@ -1,0 +1,446 @@
+{
+ "fenetre": "fe3b33443c5e",
+ "duree_s": 16.05,
+ "disponible": {
+  "U-PAY": true,
+  "U-VID": false,
+  "S-NVR": true,
+  "U-CONS": false,
+  "U-PARK-CMD": false,
+  "U-PARK-RAP": false,
+  "S-IOTGW": true,
+  "U-WIFI-V": true,
+  "U-WIFI-P": true,
+  "S-DHCP": true,
+  "S-INTRANET": true,
+  "S-RELAIS": true,
+  "CNT-NAT": true,
+  "CNT-ACL": true,
+  "CNT-IF": true,
+  "EQ:SW-SEC": false
+ },
+ "mesures": {
+  "U-PAY": {
+   "tentatives": 4,
+   "reussies": 4,
+   "echec_forme": null,
+   "echec_delai_s": null
+  },
+  "U-VID": null,
+  "S-NVR": {
+   "images_enregistrees": 0
+  },
+  "U-CONS": null,
+  "U-PARK-CMD": null,
+  "U-PARK-RAP": null,
+  "S-IOTGW": {
+   "commandes_recues": 0,
+   "badge_local_accepte": true
+  },
+  "U-WIFI-V": {
+   "bail": true,
+   "bail_s": 3.12,
+   "dns": true,
+   "web": true,
+   "intranet_refuse": true
+  },
+  "U-WIFI-P": {
+   "adresse": true,
+   "renouvellement": true,
+   "dns_interne": true,
+   "dns_externe": true,
+   "intranet": true,
+   "web": true
+  },
+  "S-DHCP": {
+   "dhcp_requetes": 5,
+   "dhcp_reponses": 5,
+   "dns_requetes": 6,
+   "dns_reponses": 9
+  },
+  "S-RELAIS": {
+   "relayees_vlan_50": 3,
+   "relayees_vlan_55": 2
+  },
+  "S-INTRANET": {
+   "requetes": 3
+  },
+  "CNT-IF": {
+   "apga-p1": {
+    "rx_packets": 72,
+    "rx_bytes": 8265,
+    "rx_errors": 0,
+    "tx_packets": 52,
+    "tx_bytes": 4623,
+    "tx_errors": 0
+   },
+   "apga-up": {
+    "rx_packets": 52,
+    "rx_bytes": 4623,
+    "rx_errors": 0,
+    "tx_packets": 72,
+    "tx_bytes": 8265,
+    "tx_errors": 0
+   },
+   "apst-p1": {
+    "rx_packets": 126,
+    "rx_bytes": 17427,
+    "rx_errors": 0,
+    "tx_packets": 92,
+    "tx_bytes": 8749,
+    "tx_errors": 0
+   },
+   "apst-up": {
+    "rx_packets": 92,
+    "rx_bytes": 8749,
+    "rx_errors": 0,
+    "tx_packets": 126,
+    "tx_bytes": 17427,
+    "tx_errors": 0
+   },
+   "d1-dadm": {
+    "rx_packets": 126,
+    "rx_bytes": 17427,
+    "rx_errors": 0,
+    "tx_packets": 92,
+    "tx_bytes": 8749,
+    "tx_errors": 0
+   },
+   "d1-diot": {
+    "rx_packets": 97,
+    "rx_bytes": 13215,
+    "rx_errors": 0,
+    "tx_packets": 54,
+    "tx_bytes": 3708,
+    "tx_errors": 0
+   },
+   "d1-dn1": {
+    "rx_packets": 128,
+    "rx_bytes": 14520,
+    "rx_errors": 0,
+    "tx_packets": 88,
+    "tx_bytes": 7160,
+    "tx_errors": 0
+   },
+   "d1-dsec": {
+    "rx_packets": 0,
+    "rx_bytes": 0,
+    "rx_errors": 0,
+    "tx_packets": 0,
+    "tx_bytes": 0,
+    "tx_errors": 0
+   },
+   "d1-dsrv": {
+    "rx_packets": 351,
+    "rx_bytes": 27346,
+    "rx_errors": 0,
+    "tx_packets": 482,
+    "tx_bytes": 55013,
+    "tx_errors": 0
+   },
+   "d1-dwifi": {
+    "rx_packets": 72,
+    "rx_bytes": 8265,
+    "rx_errors": 0,
+    "tx_packets": 52,
+    "tx_bytes": 4623,
+    "tx_errors": 0
+   },
+   "d1-gi01": {
+    "rx_packets": 56,
+    "rx_bytes": 6208,
+    "rx_errors": 0,
+    "tx_packets": 56,
+    "tx_bytes": 5544,
+    "tx_errors": 0
+   },
+   "d1-svi31": {
+    "rx_packets": 128,
+    "rx_bytes": 14520,
+    "rx_errors": 0,
+    "tx_packets": 88,
+    "tx_bytes": 7160,
+    "tx_errors": 0
+   },
+   "d1-svi31b": {
+    "rx_packets": 88,
+    "rx_bytes": 7160,
+    "rx_errors": 0,
+    "tx_packets": 128,
+    "tx_bytes": 14520,
+    "tx_errors": 0
+   },
+   "d1-svi50": {
+    "rx_packets": 72,
+    "rx_bytes": 8265,
+    "rx_errors": 0,
+    "tx_packets": 52,
+    "tx_bytes": 4623,
+    "tx_errors": 0
+   },
+   "d1-svi50b": {
+    "rx_packets": 52,
+    "rx_bytes": 4623,
+    "rx_errors": 0,
+    "tx_packets": 72,
+    "tx_bytes": 8265,
+    "tx_errors": 0
+   },
+   "d1-svi55": {
+    "rx_packets": 126,
+    "rx_bytes": 17427,
+    "rx_errors": 0,
+    "tx_packets": 92,
+    "tx_bytes": 8749,
+    "tx_errors": 0
+   },
+   "d1-svi55b": {
+    "rx_packets": 92,
+    "rx_bytes": 8749,
+    "rx_errors": 0,
+    "tx_packets": 126,
+    "tx_bytes": 17427,
+    "tx_errors": 0
+   },
+   "d1-svi60": {
+    "rx_packets": 276,
+    "rx_bytes": 21470,
+    "rx_errors": 0,
+    "tx_packets": 437,
+    "tx_bytes": 51923,
+    "tx_errors": 0
+   },
+   "d1-svi60b": {
+    "rx_packets": 437,
+    "rx_bytes": 51923,
+    "rx_errors": 0,
+    "tx_packets": 276,
+    "tx_bytes": 21470,
+    "tx_errors": 0
+   },
+   "d1-svi70": {
+    "rx_packets": 97,
+    "rx_bytes": 13215,
+    "rx_errors": 0,
+    "tx_packets": 54,
+    "tx_bytes": 3708,
+    "tx_errors": 0
+   },
+   "d1-svi70b": {
+    "rx_packets": 54,
+    "rx_bytes": 3708,
+    "rx_errors": 0,
+    "tx_packets": 97,
+    "tx_bytes": 13215,
+    "tx_errors": 0
+   },
+   "d1-svi80": {
+    "rx_packets": 75,
+    "rx_bytes": 5876,
+    "rx_errors": 0,
+    "tx_packets": 45,
+    "tx_bytes": 3090,
+    "tx_errors": 0
+   },
+   "d1-svi80b": {
+    "rx_packets": 45,
+    "rx_bytes": 3090,
+    "rx_errors": 0,
+    "tx_packets": 75,
+    "tx_bytes": 5876,
+    "tx_errors": 0
+   },
+   "d1-svi81": {
+    "rx_packets": 0,
+    "rx_bytes": 0,
+    "rx_errors": 0,
+    "tx_packets": 7,
+    "tx_bytes": 1575,
+    "tx_errors": 0
+   },
+   "d1-svi81b": {
+    "rx_packets": 7,
+    "rx_bytes": 1575,
+    "rx_errors": 0,
+    "tx_packets": 0,
+    "tx_bytes": 0,
+    "tx_errors": 0
+   },
+   "re-gi01": {
+    "rx_packets": 56,
+    "rx_bytes": 5544,
+    "rx_errors": 0,
+    "tx_packets": 56,
+    "tx_bytes": 6208,
+    "tx_errors": 0
+   },
+   "re-wan": {
+    "rx_packets": 56,
+    "rx_bytes": 6208,
+    "rx_errors": 0,
+    "tx_packets": 56,
+    "tx_bytes": 5544,
+    "tx_errors": 0
+   },
+   "sadm-p1": {
+    "rx_packets": 126,
+    "rx_bytes": 17427,
+    "rx_errors": 0,
+    "tx_packets": 92,
+    "tx_bytes": 8749,
+    "tx_errors": 0
+   },
+   "sadm-up1": {
+    "rx_packets": 92,
+    "rx_bytes": 8749,
+    "rx_errors": 0,
+    "tx_packets": 126,
+    "tx_bytes": 17427,
+    "tx_errors": 0
+   },
+   "siot-p1": {
+    "rx_packets": 97,
+    "rx_bytes": 13215,
+    "rx_errors": 0,
+    "tx_packets": 54,
+    "tx_bytes": 3708,
+    "tx_errors": 0
+   },
+   "siot-up1": {
+    "rx_packets": 54,
+    "rx_bytes": 3708,
+    "rx_errors": 0,
+    "tx_packets": 97,
+    "tx_bytes": 13215,
+    "tx_errors": 0
+   },
+   "ssec-p1": null,
+   "ssec-p2": null,
+   "ssec-up1": null,
+   "ssrv-p1": {
+    "rx_packets": 117,
+    "rx_bytes": 32294,
+    "rx_errors": 0,
+    "tx_packets": 76,
+    "tx_bytes": 6897,
+    "tx_errors": 0
+   },
+   "ssrv-p2": {
+    "rx_packets": 108,
+    "rx_bytes": 10012,
+    "rx_errors": 0,
+    "tx_packets": 72,
+    "tx_bytes": 5259,
+    "tx_errors": 0
+   },
+   "ssrv-p3": {
+    "rx_packets": 75,
+    "rx_bytes": 5876,
+    "rx_errors": 0,
+    "tx_packets": 45,
+    "tx_bytes": 3090,
+    "tx_errors": 0
+   },
+   "ssrv-up1": {
+    "rx_packets": 482,
+    "rx_bytes": 55013,
+    "rx_errors": 0,
+    "tx_packets": 351,
+    "tx_bytes": 27346,
+    "tx_errors": 0
+   },
+   "swn-p1": {
+    "rx_packets": 128,
+    "rx_bytes": 14520,
+    "rx_errors": 0,
+    "tx_packets": 88,
+    "tx_bytes": 7160,
+    "tx_errors": 0
+   },
+   "swn-up1": {
+    "rx_packets": 88,
+    "rx_bytes": 7160,
+    "rx_errors": 0,
+    "tx_packets": 128,
+    "tx_bytes": 14520,
+    "tx_errors": 0
+   },
+   "swwf-p1": {
+    "rx_packets": 72,
+    "rx_bytes": 8265,
+    "rx_errors": 0,
+    "tx_packets": 52,
+    "tx_bytes": 4623,
+    "tx_errors": 0
+   },
+   "swwf-up1": {
+    "rx_packets": 52,
+    "rx_bytes": 4623,
+    "rx_errors": 0,
+    "tx_packets": 72,
+    "tx_bytes": 8265,
+    "tx_errors": 0
+   }
+  },
+  "CNT-NAT": {
+   "10.20.31.0/28": {
+    "paquets": 4,
+    "disponible": true
+   },
+   "10.20.32.0/28": {
+    "paquets": 0,
+    "disponible": true
+   },
+   "10.20.50.0/24": {
+    "paquets": 2,
+    "disponible": true
+   },
+   "10.20.55.0/27": {
+    "paquets": 3,
+    "disponible": true
+   },
+   "10.20.60.11": {
+    "paquets": 3,
+    "disponible": true
+   }
+  },
+  "CNT-ACL": {
+   "GUEST-05-permit-dhcp-srv-infra": {
+    "paquets": 0,
+    "disponible": true
+   },
+   "GUEST-10-deny-reseaux-internes": {
+    "paquets": 1,
+    "disponible": true
+   },
+   "GUEST-20-permit-exterieur": {
+    "paquets": 7,
+    "disponible": true
+   },
+   "STAFF-05-permit-dhcp-srv-infra": {
+    "paquets": 0,
+    "disponible": true
+   },
+   "STAFF-10-permit-dns-srv-infra-udp": {
+    "paquets": 6,
+    "disponible": true
+   },
+   "STAFF-11-permit-dns-srv-infra-tcp": {
+    "paquets": 0,
+    "disponible": true
+   },
+   "STAFF-20-permit-intranet-srv-app": {
+    "paquets": 18,
+    "disponible": true
+   },
+   "STAFF-30-deny-autres-internes": {
+    "paquets": 0,
+    "disponible": true
+   },
+   "STAFF-40-permit-web-exterieur": {
+    "paquets": 18,
+    "disponible": true
+   }
+  }
+ }
+}
