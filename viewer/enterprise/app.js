@@ -12,6 +12,8 @@
   "use strict";
   const I = window.SMInventory, M = window.SMMall, NET = window.SMNet, PAY = window.SMPayment, CAMR = window.SMCamera, PARK = window.SMParking;
   const PER = window.SMPerimeter || { emulated: () => true, noeuds: [], locaux: [], liens: [] };
+  // Candidate causes of the frozen model and their targets (generated from the manifest: scripts/build_model_targets.py).
+  const MT = window.SMModelTargets || null;
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const icon = (n) => `<svg><use href="#i-${n}"/></svg>`;
@@ -201,6 +203,16 @@
   function zoneTag(z) { if (!z) return ""; const Z = I.ZONES[z]; return `<span class="tag zone" style="--c:${Z.color}">${esc(Z.name)}</span>`; }
   function idLink(id) { return `<a href="#" class="idl" data-goto="${id}">${esc(id)}</a>`; }
   const perTag = (id) => PER.emulated(id) ? `<span class="tag emu">Émulé dans la VM</span>` : `<span class="tag design">Conception seulement</span>`;
+  // Whether the model can rank this element at all: the target of at least one candidate cause of the frozen manifest.
+  // The inventory flag `candidate` is the fault catalogue's list of inventoried targets, a wider notion.
+  function targetText(e) {
+    if (e.type === "local") return "Objet local à IOT-GW";
+    if (e.type === "client") return "Hors cibles du modèle · aucune mesure";
+    const cs = MT ? MT.causesOf(e.id) : [];
+    if (cs.length) return `<span title="${esc(cs.map((c) => DG.causeText(c)).join("\n"))}">Cible du modèle · ${cs.length} cause${cs.length > 1 ? "s" : ""} candidate${cs.length > 1 ? "s" : ""}</span>`;
+    if (e.candidate === false) return "Hors cibles (Internet simulé)";
+    return PER.emulated(e.id) ? "Visé par aucune cause candidate du modèle" : "Conception seulement · visé par aucune cause candidate du modèle";
+  }
 
   // What the current diagnostic says about one element, without ever implying it is healthy.
   function diagLine(id) {
@@ -211,6 +223,7 @@
     if (!m && !PER.emulated(id)) return `<p class="small" title="Pas émulé dans la VM : aucune mesure, rien ne peut être dit de son état."><b>Non observé</b> · hors périmètre émulé</p>`;
     if (m) return `<p class="small" style="color:var(--d1)"><b>Cause suspectée</b> · ${m.group ? "paire indiscernable" : `rang${m.ranks.length > 1 ? "s" : ""} ${m.ranks.join(" et ")}`}</p>`;
     if (DG.unmeasured(dg.out, dg.live ? dg.ifOwner : dg.data && dg.data.interfaces).has(id)) return `<p class="small"><b>Mesures indisponibles</b> · état non confirmé</p>`;
+    if (MT && !MT.isTarget(id)) return `<p class="small muted" title="Aucune cause candidate du modèle ne vise cet élément : il n'est jamais classé.">Hors causes candidates · non classé par le modèle</p>`;
     return `<p class="small muted" title="Non cité par le modèle dans cette fenêtre : ce n'est pas une preuve de bon fonctionnement.">Non suspecté · État non confirmé</p>`;
   }
 
@@ -222,14 +235,13 @@
     if (e.type === "link") {
       html = phd("link", esc(I.LINK_LABEL[e.kind]), `<span class="eid">${esc(e.id)}</span>`, xbtn("desel", "Fermer la fiche")) +
         `<div class="chips">${perTag(e.id)} ${zoneTag(e.zone)}</div>${diagLine(e.id)}
-        <dl class="kv"><dt>Relie</dt><dd>${idLink(e.a)} ↔ ${idLink(e.b)}</dd><dt>Rôle</dt><dd>${esc(e.state)}</dd></dl>`;
+        <dl class="kv"><dt>Relie</dt><dd>${idLink(e.a)} ↔ ${idLink(e.b)}</dd><dt>Rôle</dt><dd>${esc(e.state)}</dd><dt>Diagnostic</dt><dd>${targetText(e)}</dd></dl>`;
     } else {
       const where = e.area ? AREA[e.area].name : e.type === "client" ? "Aucun : client de test émulé, sans place physique" : "";
       const rows = [["Emplacement", esc(where)], ["VLAN", e.vlan], ["Gestion", e.mgmt && esc(e.mgmt)],
                     ["Usages", e.usages && e.usages.map((u) => esc(I.USAGES[u].name)).join("<br>")],
                     ["Borne", e.ap && idLink(e.ap)],
-                    ["Diagnostic", e.type === "local" ? "Objet local à IOT-GW" : e.type === "client" ? "Hors cibles du modèle · aucune mesure"
-                      : e.candidate ? "Cible du modèle" : "Hors cibles (Internet simulé)"]]
+                    ["Diagnostic", targetText(e)]]
         .filter((r) => r[1]).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
       const conn = I.connection(e.id).map((c) => `<li class="c-${c.kind}${PER.emulated(c.link) ? "" : " design"}"><i></i>` +
         `<span>${esc(I.LINK_LABEL[c.kind])} vers ${idLink(c.peer)}</span></li>`).join("");

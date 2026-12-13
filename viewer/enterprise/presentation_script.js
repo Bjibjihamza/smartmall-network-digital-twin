@@ -54,7 +54,7 @@
     { id: "secours", chapter: "reseau", title: "Liens principaux et de secours", view: "2d", sel: "DSW-2", cables: true,
       note: "Chaque switch d'accès a deux uplinks : vers DSW-1, chemin principal, et vers DSW-2, secours prévu par la conception. DSW-2 et ces liens de secours ne sont pas émulés dans la VM." },
     { id: "perimetre", chapter: "reseau", title: "Conception et périmètre émulé", view: "2d", legend: true, sel: "PC-ADM1",
-      note: "Trait plein : émulé dans la VM, 19 équipements et 3 objets IoT. Pointillés : conception seulement, aucune mesure n'en provient. Les 77 causes candidates du modèle figé sont définies sur le périmètre émulé ; ce que la conception montre au-delà n'est pas mesuré." },
+      note: "Trait plein : émulé dans la VM, 19 équipements et 3 objets IoT. Pointillés : conception seulement, aucune mesure n'en provient. Les 77 causes candidates du modèle figé visent 34 éléments, tous émulés ; ce que la conception montre au-delà n'est ni mesuré ni classé." },
     { id: "correspondance", chapter: "reseau", title: "Du schéma au bâtiment", view: "duo", sel: "SW-COM-N",
       note: "La même sélection dans les deux vues : SW-COM-N est un switch du schéma, et un local technique de la galerie nord dans le bâtiment." },
 

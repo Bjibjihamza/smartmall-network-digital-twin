@@ -164,6 +164,8 @@
       LINKS.push({ id: "ACC-" + h, a: h, b: sw, kind: "access", zone: NODES.find((n) => n.id === h).zone, state: "Câble d'accès" });
     }
   }
+  // candidate: inventoried target of the fault catalogue (docs/enterprise_study/TARGET_CATALOG.md, 77 elements). It is not
+  // "ranked by the model": the frozen model's candidate causes cover 34 of them (viewer/enterprise/model_targets.js).
   for (const n of NODES) if (n.candidate === undefined) n.candidate = true;
   for (const l of LINKS) if (l.candidate === undefined) l.candidate = true;
 

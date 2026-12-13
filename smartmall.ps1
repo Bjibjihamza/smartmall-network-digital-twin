@@ -5,7 +5,8 @@
 .DESCRIPTION
   Un seul serveur (scripts/smartmall_server.py) sert le viewer, le rejeu et, si la VM répond, le direct.
   Connexion à la VM : variables SMARTMALL_VM et SMARTMALL_VM_CLE, ou fichier local non suivi smartmall.local.json
-  (modèle : smartmall.example.json). Python : SMARTMALL_PYTHON, "python" de smartmall.local.json, sinon python du PATH.
+  (modèle : smartmall.example.json). Python : SMARTMALL_PYTHON, "python" de smartmall.local.json, sinon .venv du projet
+  (requirements-models.txt : les versions du modèle figé), sinon python du PATH.
   Journal du serveur : .smartmall\serveur.log (non suivi).
 
 .EXAMPLE
@@ -49,6 +50,7 @@ function Pick($envName, $key) { $v = [Environment]::GetEnvironmentVariable($envN
 $Vm = Pick 'SMARTMALL_VM' 'vm'
 $Key = Pick 'SMARTMALL_VM_CLE' 'cle'
 $Py = Pick 'SMARTMALL_PYTHON' 'python'
+if (-not $Py) { $v = Join-Path $Root '.venv\Scripts\python.exe'; if (Test-Path $v) { $Py = $v } }
 if (-not $Py) { $c = Get-Command python -ErrorAction SilentlyContinue; if ($c) { $Py = $c.Source } }
 
 function Get-Session([int]$p) {
@@ -117,6 +119,10 @@ Write-Host 'SmartMall · lancement'
 if (-not $Py) { Fail 'Python introuvable : définir SMARTMALL_PYTHON ou "python" dans smartmall.local.json.' }
 if ((Invoke-Native { & $Py -c "import sys; assert sys.version_info >= (3, 10), sys.version; import numpy, sklearn, joblib" }) -ne 0) { Fail "Python $Py : version 3.10 ou plus avec numpy, scikit-learn et joblib requise." }
 Ok "Python : $Py"
+# the frozen artefacts were serialised with the versions of their manifest: say so when they differ (never hidden)
+$ver = $null
+[void](Invoke-Native { & $Py -c "import json, sys, numpy, sklearn, joblib; m = json.load(open(r'$Root\data\results\enterprise_6_3\fige\manifeste.json', encoding='utf-8'))['versions']; h = {'python': sys.version.split()[0], 'numpy': numpy.__version__, 'scikit-learn': sklearn.__version__, 'joblib': joblib.__version__}; print(' ; '.join(k + ' ' + h[k] + ' au lieu de ' + m[k] for k in m if h[k] != m[k]))" } ([ref]$ver))
+if ($ver) { Warn "versions différentes du modèle figé : $ver (voir requirements-models.txt)" } else { Ok 'versions du modèle figé (Python, numpy, scikit-learn, joblib)' }
 
 # a SmartMall server already running is reused; another program on the port moves us to the next free one
 $running = Get-Session $Port

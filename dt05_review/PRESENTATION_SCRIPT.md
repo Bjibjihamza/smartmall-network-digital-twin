@@ -40,7 +40,7 @@ Chaque switch d'accès a deux uplinks : vers DSW-1, chemin principal, et vers DS
 
 **2.5 · Conception et périmètre émulé**
 
-Trait plein : émulé dans la VM, 19 équipements et 3 objets IoT. Pointillés : conception seulement, aucune mesure n'en provient. Les 77 causes candidates du modèle figé sont définies sur le périmètre émulé ; ce que la conception montre au-delà n'est pas mesuré.
+Trait plein : émulé dans la VM, 19 équipements et 3 objets IoT. Pointillés : conception seulement, aucune mesure n'en provient. Les 77 causes candidates du modèle figé visent 34 éléments, tous émulés ; ce que la conception montre au-delà n'est ni mesuré ni classé.
 
 **2.6 · Du schéma au bâtiment**
 

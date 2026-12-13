@@ -1,0 +1,11 @@
+# Python environment of the frozen 6.3 artefacts (data/results/enterprise_6_3/fige/manifeste.json, "versions").
+# The models were serialised with exactly these versions: loading them with others raises scikit-learn's
+# InconsistentVersionWarning. Python 3.13.2.
+#   py -3.13 -m venv .venv
+#   .venv\Scripts\python -m pip install -r requirements-models.txt
+numpy==2.2.3
+scikit-learn==1.9.0
+joblib==1.5.3
+scipy==1.18.0
+threadpoolctl==3.6.0
+narwhals==2.24.0
