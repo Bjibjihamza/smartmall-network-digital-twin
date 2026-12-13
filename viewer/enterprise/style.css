@@ -523,3 +523,8 @@ body.live[data-flux="interrompu"] .views .pane svg { filter: grayscale(1); opaci
   .viewctl .tools { display: none; }
   .hright .chip { max-width: 160px; overflow: hidden; }
 }
+@media (max-width: 560px) {
+  .brand > :not(.logo) { display: none; }
+  .searchbox { flex: 1 1 auto; min-width: 0; }
+  .hright .chip { max-width: 120px; }
+}

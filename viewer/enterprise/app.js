@@ -184,8 +184,8 @@
     if (!dg.on || dg.busy || !dg.out) return "";
     const k = DG.kind(dg.out);
     if (k === "insuffisante" || k === "invalide") return `<p class="small"><b>Diagnostic impossible</b> sur cette fenêtre.</p>`;
-    if (!PER.emulated(id)) return `<p class="small"><b>Hors périmètre émulé</b> : aucune mesure, état inconnu.</p>`;
     const m = DG.marks(dg.out).marks.get(id);
+    if (!m && !PER.emulated(id)) return `<p class="small"><b>Hors périmètre émulé</b> : aucune mesure, état inconnu.</p>`;
     if (m) return `<p class="small" style="color:var(--d1)"><b>Cause suspectée</b> · ${m.group ? "paire indiscernable" : `rang${m.ranks.length > 1 ? "s" : ""} ${m.ranks.join(" et ")}`}</p>`;
     if (DG.unmeasured(dg.out, dg.live ? dg.ifOwner : dg.data && dg.data.interfaces).has(id)) return `<p class="small"><b>Mesures indisponibles</b> dans cette fenêtre.</p>`;
     return `<p class="small muted">Non cité par le modèle dans cette fenêtre (ce n'est pas une preuve de bon fonctionnement).</p>`;
