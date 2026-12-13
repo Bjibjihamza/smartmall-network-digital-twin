@@ -599,23 +599,60 @@ button.danger:not(:disabled) { color: #b91c1c; }
 .ractions button.run::after { content: ""; position: absolute; right: 8px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%;
                               border: 2px solid var(--accent-line); border-top-color: var(--accent-2); animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-/* Presentation: the step bar above the dock. */
+/* Presentation (DT-05.2): one compact bar above the dock; the map and the notes are temporary floating cards. */
 #pres-open.on { background: var(--accent-soft); color: var(--accent-2); }
 .presbar { position: absolute; left: calc((100% - var(--rp)) / 2); bottom: calc(var(--dockh) + 30px); transform: translateX(-50%); z-index: 9;
-           display: flex; align-items: center; gap: 4px; padding: 5px; background: var(--glass-strong); border: 1px solid var(--line);
-           border-radius: 999px; box-shadow: var(--shadow); backdrop-filter: blur(10px); white-space: nowrap; }
+           display: flex; align-items: center; gap: 4px; padding: 5px; max-width: calc(100% - var(--rp) - 32px); background: var(--glass-strong);
+           border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); backdrop-filter: blur(10px); white-space: nowrap; }
 .presbar[hidden] { display: none; }
-.presbar ol { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
-.presbar ol button { border: 0; background: transparent; border-radius: 999px; padding: 5px 12px 5px 6px; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
-.presbar ol button i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 12px; background: #eef1f6; color: var(--ink-2); }
-.presbar ol button:hover { background: #f1f4f9; }
-.presbar ol button.cur { background: var(--accent); color: #fff; }
-.presbar ol button.cur i { background: #fff; color: var(--accent-2); }
-.presbar .iconbtn { width: 32px; height: 32px; border: 0; background: transparent; border-radius: 50%; color: var(--ink-2); }
+.presbar .iconbtn { width: 34px; height: 34px; flex: none; border: 0; background: transparent; border-radius: 50%; color: var(--ink-2); }
 .presbar .iconbtn:hover { background: #f1f4f9; }
-.presbar .sep { width: 1px; height: 20px; background: var(--line-2); margin: 0 3px; }
-body.present .legendbox { bottom: 16px; }
-@media (max-width: 1440px) { .presbar ol button:not(.cur) span { display: none; } .presbar ol button:not(.cur) { padding: 5px; } }
+.presbar .iconbtn.on { background: var(--accent-soft); color: var(--accent-2); }
+.presbar .ptitle { display: flex; flex-direction: column; align-items: flex-start; gap: 0; min-width: 0; max-width: 380px; border: 0; background: transparent;
+                   padding: 3px 12px; border-radius: 14px; text-align: left; }
+.presbar .ptitle:hover { background: #f1f4f9; }
+.presbar .ptitle small { font-size: 11.5px; color: var(--muted); font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.presbar .ptitle small span { margin-left: 4px; font-variant-numeric: tabular-nums; }
+.presbar .ptitle b { font-size: 15px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.presbar .ppos { font: 12px var(--mono); color: var(--muted); padding: 0 6px; flex: none; }
+.presbar .sep { width: 1px; height: 22px; background: var(--line-2); margin: 0 3px; flex: none; }
+.presbar .resume { flex: none; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--accent-2);
+                   border-color: var(--accent-line); background: var(--accent-soft); }
+.presbar .resume svg { width: 16px; height: 16px; }
+.pstat { flex: none; max-width: 300px; overflow: hidden; text-overflow: ellipsis; font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+         background: #eef1f6; color: var(--ink-2); }
+.pstat.done { background: var(--ok-soft); color: #146c36; }
+.pstat.act { background: var(--warn-soft); color: #9a4d00; }
+.presmap { position: absolute; left: 50%; bottom: calc(var(--dockh) + 82px); transform: translateX(-50%); z-index: 12;
+           width: min(1180px, calc(100% - 32px)); max-height: calc(100% - var(--dockh) - 120px); overflow: auto; padding: 14px 18px;
+           background: var(--glass-strong); border: 1px solid var(--line); border-radius: var(--r-l); box-shadow: var(--shadow); backdrop-filter: blur(12px); }
+.presmap[hidden], .presnotes[hidden] { display: none; }
+.presmap .mhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.presmap .mhead small { color: var(--muted); font-weight: 500; }
+.pmap { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.pmap section:nth-child(3) { grid-column: span 2; }
+.pmap section:nth-child(3) ol { grid-template-columns: 1fr 1fr; column-gap: 8px; }
+.pmap h4 { margin: 0 0 6px; font-size: 13px; display: flex; gap: 7px; align-items: center; }
+.pmap h4 i { width: 20px; height: 20px; flex: none; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px; background: var(--accent); color: #fff; }
+.pmap ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.pmap ol button { width: 100%; justify-content: flex-start; text-align: left; white-space: normal; line-height: 1.25; border: 0; background: transparent;
+                  padding: 4px 7px; border-radius: 7px; font-size: 12.5px; color: var(--ink-2); }
+.pmap ol button:hover { background: #f1f4f9; }
+.pmap ol button.done { color: var(--muted); }
+.pmap ol button.cur { background: var(--accent); color: #fff; font-weight: 600; }
+.pmap ol button em { font-style: normal; font-size: 10.5px; font-weight: 700; color: #9a4d00; background: var(--warn-soft); border-radius: 5px; padding: 0 4px; margin-right: 5px; }
+.pmap ol button.cur em { background: #fff; }
+.pmfoot { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+.pmfoot button { gap: 6px; font-size: 13px; }
+.pmfoot button svg { width: 16px; height: 16px; }
+.presnotes { position: absolute; left: 16px; bottom: calc(var(--dockh) + 30px); z-index: 10; width: 340px; padding: 12px 14px; font-size: 14px;
+             background: var(--glass-strong); border: 1px solid var(--line); border-radius: var(--r-l); box-shadow: var(--shadow); backdrop-filter: blur(10px); }
+.presnotes p { margin: 4px 0 6px; line-height: 1.45; }
+.presnotes small { color: var(--muted); }
+.ractions button.expect { box-shadow: 0 0 0 3px var(--accent-line); border-color: var(--accent); animation: expect 1.6s ease-in-out infinite; }
+@keyframes expect { 50% { box-shadow: 0 0 0 6px rgba(37,99,235,.10); } }
+@media (max-width: 1440px) { .presbar .ptitle { max-width: 280px; } .pstat { max-width: 220px; } .pmap ol button { font-size: 12px; padding: 3px 6px; } }
+@media (max-width: 1100px) { .presbar .ppos, .presbar .ptitle small span { display: none; } .presbar .ptitle { max-width: 200px; } .pstat { display: none; } }
 
 @media (max-width: 1500px) {
   :root { --pw: 350px; }

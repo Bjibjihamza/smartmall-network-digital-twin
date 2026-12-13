@@ -292,7 +292,8 @@
   function startRecorded() { if (REC) openOp("rec"); }
   function startCamera() { if (RCAM && CAMR) openOp("cam"); }
   function startParking() { if (RPARK && PARK) openOp("park"); }
-  function openOp(mode) {
+  // hold: open the usage at rest (the presentation then plays one reading step); otherwise it starts playing.
+  function openOp(mode, hold) {
     pause();
     if (dg.on) leaveDiag();
     op.mode = mode; op.proof = -1;
@@ -302,7 +303,7 @@
     op.sim = op.rec ? op.rec.sim : PAY.build(PAY.newRef());
     op.k = 0; op.t = 0;
     render();
-    requestAnimationFrame(() => { if (st.mode !== "2d") M.zoomRect(opView(), true); frame2d(); play(); });
+    requestAnimationFrame(() => { if (st.mode !== "2d") M.zoomRect(opView(), true); frame2d(); if (!hold) play(); });
   }
   function stopPayment(toServices) {
     pause(); op.sim = null; op.rec = null; op.proof = -1; renderProof();
@@ -342,6 +343,8 @@
     renderCtx(); renderOpViews();
   }
   function opGoStep(i) { pause(); op.k = op.rec.steps[i].to; op.t = 1; renderCtx(); renderOpViews(); }
+  // Play one reading step of a recorded trial from its start, step by step (the presentation's "next").
+  function opPlayStep(i) { if (!op.rec) return; pause(); op.pace = "pas"; op.k = op.rec.steps[Math.max(0, Math.min(op.rec.steps.length - 1, i))].from; op.t = 0; play(); }
   function opReplay() { op.k = 0; op.t = 0; play(); }
   function setPace(p) { if (PACES[p]) { op.pace = p; renderCtx(); } }
 
@@ -466,7 +469,7 @@
     if (!dg.on || dg.live) return;
     const ids = dg.data.scenarios.map((s) => s.id);
     dg.sc = (dg.data.scenarios.find((s) => s.id === (ids.includes(sc) ? sc : SS.fromBlindKey(sc, ids))) || dg.data.scenarios[0]).id;
-    diagGo(i || 0);
+    return diagGo(i || 0);
   }
   function leaveDiag() { stopAuto(); stopLive(); dg.on = false; dg.seq++; dg.out = null; dg.ev = null; dg.busy = false; if (st.panel === "diag") st.panel = null; st.ctxMin = false; }
   function closeDiag() { leaveDiag(); render(); reframe(true); }
@@ -847,80 +850,162 @@
         <span><kbd>V</kbd></span><span>Vérité terrain du rejeu (espace technique)</span>
         <span><kbd>?</kbd></span><span>Cette aide</span>
         <span><kbd>P</kbd></span><span>Mode présentation (entrer ou quitter)</span>
-        <span><kbd>Page suiv.</kbd> <kbd>Page préc.</kbd></span><span>Étape suivante ou précédente de la présentation</span>
-        <span><kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>5</kbd></span><span>Aller à une étape de la présentation</span>
+        <span><kbd>Page suiv.</kbd> <kbd>Page préc.</kbd></span><span>Séquence suivante ou précédente de la présentation</span>
+        <span><kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>5</kbd></span><span>Début d'un chapitre de la présentation</span>
+        <span><kbd>M</kbd> · <kbd>N</kbd> · <kbd>R</kbd></span><span>Carte, notes du présentateur, retour à la séquence</span>
         <span><kbd>F</kbd></span><span>Plein écran pendant la présentation</span></div>
       <p class="note">Les éléments en pointillés appartiennent à la conception seulement : ils ne sont pas émulés dans la VM et ne sont jamais observés.
       Un équipement non marqué par le diagnostic n'est pas déclaré sain : seule la fenêtre analysée est jugée, sur les mesures disponibles.</p></div></div>`;
   }
 
-  // ---------------------------------------------------------------- presentation mode (DT-05)
-  // A layer over the application: a step bar above the dock and the presenter's keys. Each step arranges the screen with
-  // the existing functions (setMode, openDiag, openLive, the panels); the application stays fully interactive. No step
-  // sends anything to the control room: injecting, restoring, suspending and stopping stay the presenter's clicks.
-  // Entering keeps what runs (the entry step is the one that matches it); leaving keeps the screen as it is.
+  // ---------------------------------------------------------------- presentation mode (DT-05.2)
+  // A guided presentation over the application: chapters and their sequences, written in presentation_script.js.
+  // Each sequence arranges the screen with the existing functions (views, selection, guided routes, recorded trials,
+  // diagnostic replay, live diagnostic); the application stays fully interactive. No sequence sends anything to the
+  // control room: a sequence that expects an action only names it, the presenter clicks it. Entering keeps what runs
+  // (the entry sequence matches it); leaving keeps the screen as it is; going back repeats nothing.
   const PR = window.SMPresentation;
-  const pres = { on: false, step: 0 };
-  const PRES_INSET = 150, BASE_INSET = M.inset.b;                 // room for the step bar above the dock
-  function presEnter(step) {
-    const i = step != null ? PR.clamp(step) : PR.entryStep({ live: dg.on && dg.live, replay: dg.on && !dg.live, service: !!op.sim || st.panel === "services",
-                                                              route: !!st.parcours, mode: st.mode });
-    pres.on = true; pres.step = i;
-    document.body.classList.add("present"); M.inset.b = PRES_INSET;
-    presGo(i, true);
+  const pres = { on: false, i: 0, tok: 0, snap: null, view: null, map: false, notes: false, chan: null };
+  const PRES_INSET = 150, BASE_INSET = M.inset.b, NET_BASE_INSET = NET.inset.b;   // room for the bar above the dock
+  function presEnter(i) {
+    const to = i != null ? PR.clamp(i) : PR.entryIndex({ live: dg.on && dg.live, replay: dg.on && !dg.live, service: !!op.sim,
+                                                          route: !!st.parcours, mode: st.mode });
+    pres.on = true; pres.i = to;
+    document.body.classList.add("present"); M.inset.b = PRES_INSET; NET.inset.b = PRES_INSET; NET.smooth = true;
+    presGo(to, true);
   }
   function presExit() {
-    pres.on = false;
-    document.body.classList.remove("present"); M.inset.b = BASE_INSET;
+    pres.on = false; pres.map = false; pres.notes = false; pres.view = null; RG.R.expect = null;
+    document.body.classList.remove("present"); M.inset.b = BASE_INSET; NET.inset.b = NET_BASE_INSET; NET.smooth = false;
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
-    render(); reframe(false);
+    render(); reframe(false); presBroadcast();
   }
   function presToggle() { pres.on ? presExit() : presEnter(); }
   function presFullscreen() {
     if (document.fullscreenElement) { if (document.exitFullscreen) document.exitFullscreen().catch(() => {}); }
     else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
   }
-  function presGo(i, entering) {
-    const to = PR.clamp(i), S = PR.STEPS[to], L = PR.leaving(entering ? to : pres.step, to);
-    pres.step = to;
-    stopAuto();
+  async function presGo(i, entering) {
+    const to = PR.clamp(i), S = PR.SEQ[to], L = PR.leaving(entering ? to : pres.i, to), tok = ++pres.tok;
+    pres.i = to; pres.map = false; pres.view = null; pres.snap = null;
+    stopAuto(); closeTech(); $("#help").hidden = true; if (op.proof >= 0) closeProof();
     if (dg.on && ((dg.live && L.live) || (!dg.live && L.replay))) leaveDiag();     // the VM session itself goes on
-    if (L.service) { if (op.sim) stopPayment(false); if (st.parcours) { st.parcours = null; document.body.classList.remove("routing"); } }
-    if (L.selection) st.sel = null;
-    st.legend = S.legend; st.legendSeen = true; st.cables = false; M.manual = false;
-    if (S.source === "replay") {
-      if (st.mode !== S.mode) { st.mode = S.mode; document.body.dataset.mode = S.mode; }
-      if (dg.on && !dg.live) { st.panel = "diag"; st.ctxMin = false; render(); frameDiag(true); }
-      else openDiag(dg.sc || "parcours", dg.i || 0);
-    } else if (S.source === "live") {
-      if (st.mode !== S.mode) { st.mode = S.mode; document.body.dataset.mode = S.mode; }
+    if (L.usage) { if (op.sim) stopPayment(false); if (st.parcours) { st.parcours = null; document.body.classList.remove("routing"); } }
+    st.cables = !!S.cables; st.legend = !!S.legend; st.legendSeen = true; M.manual = false; NET.manual = false;
+    RG.R.expect = S.action || null;
+    st.mode = S.view || st.mode; document.body.dataset.mode = st.mode;
+    if (S.route) {                                     // a step of a guided route: planned path
+      if (st.parcours !== S.route.id) { st.parcours = S.route.id; st.physical = true; st.functional = true; }
+      st.panel = "route"; goStep(S.route.step, true);
+      if (S.sel && S.sel !== st.sel) { st.sel = S.sel; render(); }
+    } else if (S.trial) {                              // a reading step of a recorded trial: replayed evidence
+      if (!(op.sim && op.rec && op.mode === S.trial.mode)) openOp(S.trial.mode, true);
+      st.panel = "op"; opPlayStep(S.trial.step);
+    } else if (S.replay) {                             // a recorded window, sent to the model as in the replay
+      st.sel = null; dg.blind = !!S.replay.blind; dg.revealed = false;
+      if (dg.on && !dg.live) { st.panel = "diag"; st.ctxMin = false; dg.sc = S.replay.sc; await diagGo(S.replay.fen - 1); }
+      else await openDiag(S.replay.sc, S.replay.fen - 1);
+      if (tok !== pres.tok) return;
+      if (S.replay.tech) { if (S.replay.tech === "verite") dg.revealed = true; await openTech(S.replay.tech); }
+    } else if (S.live) {                               // the live diagnostic: display only
       if (RG.R.on) { RG.R.open = true; RG.R.mini = false; }
-      if (dg.on && dg.live) { st.panel = "diag"; st.ctxMin = false; render(); frameDiag(true); }
-      else openLive();
-    } else {
-      st.panel = S.panel === "services" ? (op.sim ? "op" : st.parcours ? "route" : "services") : null;
-      if (!(op.sim || st.parcours)) st.zoom = "all";
-      setMode(S.mode);
+      st.sel = null;
+      if (dg.on && dg.live) { st.panel = "diag"; st.ctxMin = false; } else openLive();
+    } else {                                           // a view of the twin: framing, selection, panel
+      st.parcours = null; document.body.classList.remove("routing");
+      st.sel = S.sel || null; st.panel = S.panel || null;
+      st.zoom = S.frame && S.frame.zone ? S.frame.zone : S.sel ? M.viewForDevice(e2node(S.sel)) : "all";
+      pres.view = S.frame && S.frame.ids ? S.frame.ids : null;
     }
-    requestAnimationFrame(() => reframe(true));
+    if (tok !== pres.tok) return;
+    render();
+    requestAnimationFrame(() => {
+      if (tok !== pres.tok) return;
+      reframe(true);
+      requestAnimationFrame(() => { if (tok === pres.tok) { presSnap(); renderPres(); presBroadcast(); } });
+    });
+  }
+  // What the sequence put on screen; any difference afterwards is the presenter exploring (zoom, selection, view…).
+  const presState = () => ({ mode: st.mode, sel: st.sel, panel: st.panel, parcours: st.parcours, step: st.step,
+                             op: op.sim ? op.mode : null, on: dg.on, live: dg.live, sc: dg.sc, i: dg.i, blind: dg.blind });
+  function presSnap() { pres.snap = JSON.stringify(presState()); M.manual = false; NET.manual = false; }
+  function presDrift() { return !!pres.snap && (pres.snap !== JSON.stringify(presState()) || M.manual || NET.manual); }
+  function presResume() { presGo(pres.i); }
+  function presMove(by) { const i = PR.clamp(pres.i + by); if (i !== pres.i) presGo(i); }
+  // Live sequences: what really happened in the current session (never made to happen).
+  function presLive(S) {
+    if (!S.live || !(dg.on && dg.live)) return null;
+    const runs = SS.sessions(dg.chrono), run = runs[runs.length - 1] || null, cy = run ? SS.cycles(run.delays) : [];
+    return PR.liveStatus(S, run, cy[cy.length - 1] || null, dg.session, hhmmss);
   }
   function renderPres() {
     const bar = $("#presbar");
     $("#pres-open").classList.toggle("on", pres.on);
     bar.hidden = !pres.on;
+    renderPresMap(); renderPresNotes();
     if (!pres.on) return;
-    const h = `<button class="iconbtn" data-pres-move="-1" aria-label="Étape précédente" title="Étape précédente (Page préc.)" ${pres.step === 0 ? "disabled" : ""}><svg style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button>` +
-      `<ol>${PR.STEPS.map((x, i) => `<li><button class="${i === pres.step ? "cur" : ""}" data-pres-go="${i}" title="${esc(x.name)} (Alt+${i + 1})" aria-current="${i === pres.step ? "step" : "false"}"><i>${i + 1}</i><span>${esc(x.short)}</span></button></li>`).join("")}</ol>` +
-      `<button class="iconbtn" data-pres-move="1" aria-label="Étape suivante" title="Étape suivante (Page suiv.)" ${pres.step === PR.STEPS.length - 1 ? "disabled" : ""}>${icon("chev")}</button>` +
-      `<span class="sep"></span><button class="iconbtn" data-pres-fs aria-label="Plein écran" title="Plein écran (F)">${icon("expand")}</button>` +
-      `<button class="iconbtn" data-pres-quit aria-label="Quitter la présentation" title="Quitter la présentation (P)">${icon("x")}</button>`;
-    if (bar.dataset.k !== h) { bar.innerHTML = h; bar.dataset.k = h; }
+    const S = PR.SEQ[pres.i], C = PR.CHAPTERS[S.ci], n = PR.inChapter(S.ci).length, live = presLive(S), drift = presDrift();
+    const chev = (r) => `<svg style="${r ? "transform:rotate(180deg)" : ""}"><use href="#i-chev"/></svg>`;
+    const h = `<button class="iconbtn" data-pres-move="-1" aria-label="Séquence précédente" title="Précédent (Page préc.)" ${pres.i === 0 ? "disabled" : ""}>${chev(true)}</button>` +
+      `<button class="ptitle" data-pres-map title="Carte de la présentation (M)"><small>${S.ci + 1} · ${esc(C.name)} <span>${S.pos + 1}/${n}</span></small><b>${esc(S.title)}</b></button>` +
+      (live ? `<span class="pstat ${live.done ? "done" : S.action ? "act" : "wait"}" title="${S.action ? "Action à faire par le présentateur dans la régie : la présentation ne l'envoie jamais" : "Observé dans la session en cours"}">${live.done ? "✓ " : ""}${esc(live.text)}</span>` : "") +
+      `<span class="ppos">${pres.i + 1} / ${PR.N}</span>` +
+      `<button class="iconbtn" data-pres-move="1" aria-label="Séquence suivante" title="Suivant (Page suiv.)" ${pres.i === PR.N - 1 ? "disabled" : ""}>${chev(false)}</button>` +
+      `<span class="sep"></span>` +
+      (drift ? `<button class="resume" data-pres-resume title="Revenir au cadrage de la séquence (R)">${icon("target")}Reprendre</button>` : "") +
+      `<button class="iconbtn${pres.map ? " on" : ""}" data-pres-map aria-label="Carte de la présentation" title="Carte (M)">${icon("map")}</button>` +
+      `<button class="iconbtn${pres.notes ? " on" : ""}" data-pres-notes aria-label="Notes du présentateur" title="Notes (N)">${icon("doc")}</button>` +
+      `<button class="iconbtn" data-pres-fs aria-label="Plein écran" title="Plein écran (F)">${icon("expand")}</button>` +
+      `<button class="iconbtn" data-pres-quit aria-label="Quitter la présentation" title="Quitter (P)">${icon("x")}</button>`;
+    if (bar.dataset.k !== h) { bar.innerHTML = h; bar.dataset.k = h; presBroadcast(); }
+  }
+  // Presentation map: a temporary floating card with every chapter and sequence; the current one is marked.
+  function renderPresMap() {
+    const box = $("#presmap");
+    box.hidden = !(pres.on && pres.map);
+    if (box.hidden) { box.innerHTML = ""; box.dataset.k = ""; return; }
+    const h = `<div class="mhead"><b>Carte de la présentation <small>· ${PR.N} séquences</small></b>${xbtn("pres-map-close", "Fermer")}</div>
+      <div class="pmap">${PR.CHAPTERS.map((c, ci) => `<section><h4><i>${ci + 1}</i>${esc(c.name)}</h4><ol>${PR.inChapter(ci).map((s) =>
+        `<li><button class="${s.index === pres.i ? "cur" : s.index < pres.i ? "done" : ""}" data-pres-seq="${s.index}">${s.live && s.action ? `<em>régie</em>` : ""}${esc(s.title)}</button></li>`).join("")}</ol></section>`).join("")}</div>
+      <div class="pmfoot"><button data-pres-resume>${icon("target")}Reprendre la séquence en cours</button><button data-pres-window>${icon("present")}Fenêtre présentateur</button></div>`;
+    if (box.dataset.k !== h) { box.innerHTML = h; box.dataset.k = h; }
+  }
+  // Presenter notes: never shown by default; on demand here, or in the separate presenter window (presenter.html).
+  function renderPresNotes() {
+    const box = $("#presnotes");
+    box.hidden = !(pres.on && pres.notes);
+    if (box.hidden) { box.innerHTML = ""; box.dataset.k = ""; return; }
+    const S = PR.SEQ[pres.i], nx = PR.SEQ[pres.i + 1];
+    const h = `<div class="rhead"><b>${icon("doc")}Notes</b><button class="iconbtn" data-pres-notes aria-label="Masquer les notes">${icon("x")}</button></div>
+      <p>${esc(S.note)}</p>${nx ? `<small>Ensuite : ${esc(nx.title)}</small>` : ""}`;
+    if (box.dataset.k !== h) { box.innerHTML = h; box.dataset.k = h; }
+  }
+  // The presenter window and this one share the position over a BroadcastChannel (same origin, no server).
+  function presChannel() {
+    if (pres.chan || typeof BroadcastChannel === "undefined") return;
+    pres.chan = new BroadcastChannel("smartmall-presentation");
+    pres.chan.onmessage = (m) => {
+      const c = m.data && m.data.cmd;
+      if (c === "hello") { pres.sent = null; presBroadcast(); }
+      else if (pres.on && c === "move") presMove(Number(m.data.by) || 0);
+      else if (pres.on && c === "seq") presGo(Number(m.data.i));
+      else if (pres.on && c === "resume") presResume();
+    };
+  }
+  function presBroadcast() {
+    if (!pres.chan) return;
+    const S = PR.SEQ[pres.i], live = pres.on ? presLive(S) : null, m = { on: pres.on, i: pres.i, drift: presDrift(), live };
+    const k = JSON.stringify(m);
+    if (k !== pres.sent) { pres.sent = k; pres.chan.postMessage(m); }
   }
   function presKey(k) {
     if (k.type === "toggle") presToggle();
     else if (k.type === "fullscreen") presFullscreen();
-    else if (k.type === "move") { const i = PR.clamp(pres.step + k.by); if (i !== pres.step) presGo(i); }
-    else if (k.type === "go") { if (k.step !== pres.step) presGo(k.step); }
+    else if (k.type === "move") presMove(k.by);
+    else if (k.type === "chapter") { const i = PR.firstOf(k.chapter); if (i !== pres.i) presGo(i); }
+    else if (k.type === "map") { pres.map = !pres.map; renderPres(); }
+    else if (k.type === "notes") { pres.notes = !pres.notes; renderPres(); }
+    else if (k.type === "resume") presResume();
   }
 
   // ---------------------------------------------------------------- actions
@@ -943,6 +1028,7 @@
     if (op.sim) { NET.frameIds(opNodes(), st.mode === "duo", 90, 140, 0.4); return; }
     const s = curStep();
     if (s) { const h = highlight(); NET.frameIds([...s.focus, ...h.related], st.mode === "duo"); return; }
+    if (pres.on && pres.view && !presDrift()) { if (pres.view.length) NET.frameIds(pres.view, st.mode === "duo"); else NET.reset(); return; }
     if (st.mode === "duo" && st.sel) NET.focus(e2node(st.sel));
     else { NET.reset(); if (st.sel) NET.center(e2node(st.sel)); }
   }
@@ -986,8 +1072,8 @@
   function dockAction(name) {
     // In the presentation, the replay and the live diagnostic are steps: opening one from the dock goes to its step,
     // so that the step bar always says which source is on screen.
-    if (pres.on && name === "replay" && !(dg.on && !dg.live)) { presGo(3); return; }
-    if (pres.on && name === "live" && !(dg.on && dg.live)) { presGo(4); return; }
+    if (pres.on && name === "replay" && !(dg.on && !dg.live)) { presGo(PR.find("sans-alerte")); return; }
+    if (pres.on && name === "live" && !(dg.on && dg.live)) { presGo(PR.firstOf(4)); return; }
     if (name === "live") { if (dg.on && dg.live) { st.ctxMin = st.panel === "diag" ? !st.ctxMin : false; st.panel = "diag"; render(); } else openLive(); return; }
     if (name === "replay") { if (dg.on && !dg.live) { st.ctxMin = st.panel === "diag" ? !st.ctxMin : false; st.panel = "diag"; render(); } else openDiag(dg.sc || "parcours", 0); return; }
     if (name === "services" && (st.panel === "route" || st.panel === "op")) { st.panel = "services"; render(); return; }
@@ -1032,7 +1118,7 @@
       q.set("fen", String(dg.i + 1));
     }
     if (st.panel && st.panel !== "diag" && st.panel !== "route" && st.panel !== "op") q.set("panneau", st.panel);
-    if (pres.on) q.set("presentation", String(pres.step + 1));
+    if (pres.on) q.set("presentation", PR.hashOf(pres.i));
     const h = "#" + q.toString();
     if (location.hash !== h) { writing = true; history.replaceState(null, "", h); writing = false; }
   }
@@ -1044,7 +1130,7 @@
     st.live = q.has("direct");
     st.blind = q.get("aveugle") === "1";
     st.panelReq = ["infra", "services"].includes(q.get("panneau")) ? q.get("panneau") : null;
-    st.presReq = q.has("presentation") ? PR.clamp((Number(q.get("presentation")) || 1) - 1) : null;
+    st.presReq = q.has("presentation") ? PR.fromHash(q.get("presentation")) : null;
     const pr = q.get("parcours");
     if (pr && I.PARCOURS.some((p) => p.id === pr)) {
       const p = I.PARCOURS.find((x) => x.id === pr);
@@ -1080,7 +1166,11 @@
     if (d.quit) { if (d.quit === "op") stopPayment(false); else if (d.quit === "route") endRoute(); else closeDiag(); return; }
     if (d.dock) { dockAction(d.dock); return; }
     if (t.id === "pres-open") { presToggle(); return; }
-    if (d.presGo) { const i = Number(d.presGo); if (i !== pres.step) presGo(i); return; }
+    if (d.presSeq) { const i = Number(d.presSeq); pres.map = false; if (i !== pres.i) presGo(i); else renderPres(); return; }
+    if ("presMap" in d) { pres.map = !pres.map; renderPres(); return; }
+    if ("presNotes" in d) { pres.notes = !pres.notes; renderPres(); return; }
+    if ("presResume" in d) { presResume(); return; }
+    if ("presWindow" in d) { presChannel(); window.open("presenter.html", "smartmall-presentateur", "width=520,height=640"); return; }
     if (d.presMove) { presKey({ type: "move", by: Number(d.presMove) }); return; }
     if ("presFs" in d) { presFullscreen(); return; }
     if ("presQuit" in d) { presExit(); return; }
@@ -1102,6 +1192,7 @@
       else if (a === "tech") openTech();
       else if (a === "tech-close") closeTech();
       else if (a === "help-close") $("#help").hidden = true;
+      else if (a === "pres-map-close") { pres.map = false; renderPres(); }
       else if (a === "proof-close") closeProof();
       else if (a === "retry") { dg.err = null; openDiag(dg.sc || "parcours", dg.i); }
       else if (a === "reveal") { dg.revealed = true; renderCtx(); openTech("verite"); }
@@ -1166,11 +1257,14 @@
       onArea: (a) => { if (dg.on) return; const v = M.viewForArea(a); if (v !== st.zoom) { st.zoom = v; M.zoomTo(v, true); writeHash(); } },
     });
     NET.init($("#net"), { onSelect: (id) => select(id) });
+    // exploring by hand during the presentation shows the way back to the sequence
+    M.onZoom = NET.onView = () => { if (pres.on && (M.manual || NET.manual)) renderPres(); };
     bindSplitter();
     render();
     if (st.parcours) goStep(st.step, false); else { M.zoomTo(st.zoom, false); frame2d(); }
     if (st.live) openLive(); else if (st.diag) { dg.blind = st.blind; openDiag(st.diag[0], st.diag[1]); }
-    RG.init(() => { $("#regie-open").hidden = !RG.R.on; if (pres.on && PR.STEPS[pres.step].regie && dg.live) RG.R.open = true; renderRegie(); });
+    RG.init(() => { $("#regie-open").hidden = !RG.R.on; if (pres.on && PR.SEQ[pres.i].live && dg.live) RG.R.open = true; renderRegie(); });
+    presChannel();
     if (st.presReq != null) presEnter(st.presReq);
     document.addEventListener("click", onClick);
     document.addEventListener("change", (ev) => {
@@ -1188,17 +1282,19 @@
     });
     document.addEventListener("keydown", (ev) => {
       if (ev.target.tagName === "INPUT" || ev.target.tagName === "SELECT") return;
+      // presenter keys first: a sequence may have opened a technical tab or a proof, and the next one closes it
+      const pk = PR.key({ key: ev.key, code: ev.code, altKey: ev.altKey, ctrlKey: ev.ctrlKey, metaKey: ev.metaKey, targetTag: ev.target.tagName }, pres.on);
+      if (pk) { ev.preventDefault(); presKey(pk); return; }
       if (op.proof >= 0) { if (ev.key === "Escape") closeProof(); return; }
       const modal = [...document.querySelectorAll(".modal")].find((x) => !x.hidden);
       if (modal) { if (ev.key === "Escape") modal.hidden = true; return; }
-      const pk = PR.key({ key: ev.key, code: ev.code, altKey: ev.altKey, ctrlKey: ev.ctrlKey, metaKey: ev.metaKey, targetTag: ev.target.tagName }, pres.on);
-      if (pk) { ev.preventDefault(); presKey(pk); return; }
+      if (pres.map && ev.key === "Escape") { pres.map = false; renderPres(); return; }
       if (ev.key === "?") { $("#help").hidden = false; return; }
       if (dg.on && !dg.live && (ev.key === "ArrowRight" || ev.key === "ArrowLeft")) { stopAuto(); diagGo(dg.i + (ev.key === "ArrowRight" ? 1 : -1)); return; }
       if (dg.on && !dg.live && ev.key === " ") { ev.preventDefault(); autoPlay(!dg.auto); return; }
       if (dg.on && !dg.live && (ev.key === "v" || ev.key === "V")) { openTech("verite"); return; }
-      if (ev.key === "d" || ev.key === "D") { dg.on && !dg.live ? closeDiag() : pres.on ? presGo(3) : openDiag(dg.sc || "parcours", 0); return; }
-      if (ev.key === "l" || ev.key === "L") { dg.on && dg.live ? closeDiag() : pres.on ? presGo(4) : openLive(); return; }
+      if (ev.key === "d" || ev.key === "D") { dg.on && !dg.live ? closeDiag() : pres.on ? presGo(PR.find("sans-alerte")) : openDiag(dg.sc || "parcours", 0); return; }
+      if (ev.key === "l" || ev.key === "L") { dg.on && dg.live ? closeDiag() : pres.on ? presGo(PR.firstOf(4)) : openLive(); return; }
       if (op.sim && ev.key === " ") { ev.preventDefault(); op.playing ? pause() : play(); }
       else if (op.sim && ev.key === "ArrowRight") opNext();
       else if (ev.key === "Escape") {
@@ -1228,5 +1324,5 @@
     });
   }
   window.addEventListener("DOMContentLoaded", start);
-  window.SMApp = { pres, presEnter, presExit, presGo, st, op, select, startRoute, goStep, goGeneral, setMode, startPayment, startRecorded, startCamera, startParking, stopPayment, play, pause, opNext, opReplay, opGoStep, setPace, openProof, closeProof, opState, dg, openDiag, closeDiag, diagGo, openLive, liveFresh, livePhase, openTech, dockAction, searchFor, autoPlay, toggleRegie };
+  window.SMApp = { pres, presEnter, presExit, presGo, presResume, presDrift, st, op, select, startRoute, goStep, goGeneral, setMode, startPayment, startRecorded, startCamera, startParking, stopPayment, play, pause, opNext, opReplay, opGoStep, setPace, openProof, closeProof, opState, dg, openDiag, closeDiag, diagGo, openLive, liveFresh, livePhase, openTech, dockAction, searchFor, autoPlay, toggleRegie };
 })();

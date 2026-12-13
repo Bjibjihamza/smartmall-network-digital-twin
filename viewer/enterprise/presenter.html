@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartMall · fenêtre présentateur</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* The presenter's own window (laptop screen); the projected window shows no note. */
+  body.presenter { display: block; height: auto; min-height: 100vh; overflow: auto; background: var(--stage); padding: 18px; }
+  .pv { max-width: 620px; margin: 0 auto; display: grid; gap: 12px; }
+  .pv .card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-l); box-shadow: var(--shadow-s); padding: 14px 16px; }
+  .pv h1 { margin: 2px 0 0; font-size: 22px; line-height: 1.25; }
+  .pv .chap { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .pv .note { font-size: 17px; line-height: 1.5; margin: 0; color: var(--ink); }
+  .pv .live { font-size: 14px; font-weight: 600; padding: 6px 10px; border-radius: 10px; background: #eef1f6; }
+  .pv .live.done { background: var(--ok-soft); color: #146c36; } .pv .live.act { background: var(--warn-soft); color: #9a4d00; }
+  .pv .next { font-size: 14px; color: var(--ink-2); }
+  .pv .nav { display: flex; gap: 8px; }
+  .pv .nav button { flex: 1; justify-content: center; padding: 12px; font-size: 15px; }
+  .pv .off { color: var(--muted); }
+</style>
+</head>
+<body class="presenter">
+<main class="pv">
+  <div id="state" class="card off">Fenêtre principale non jointe : ouvrir SmartMall dans le même navigateur, puis le mode présentation (P).</div>
+  <div class="card joined" hidden><div id="chap" class="chap"></div><h1 id="title"></h1></div>
+  <div id="live" class="live" hidden></div>
+  <div class="card joined" hidden><p id="note" class="note"></p></div>
+  <div id="next" class="next"></div>
+  <div class="nav"><button id="prev">Précédent</button><button id="resume">Reprendre la séquence</button><button id="fwd" class="primary">Suivant</button></div>
+  <p class="small muted">Les actions sur la VM (injecter, rétablir, arrêter) se font uniquement dans la régie de la fenêtre principale.</p>
+</main>
+<script src="presentation_script.js"></script>
+<script src="presentation.js"></script>
+<script>
+(function () {
+  "use strict";
+  const PR = window.SMPresentation, $ = (s) => document.querySelector(s);
+  const ch = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("smartmall-presentation") : null;
+  function show(m) {
+    $("#state").hidden = !!(m && m.on);
+    for (const e of document.querySelectorAll(".joined")) e.hidden = !(m && m.on);
+    if (!m) return;
+    const S = PR.SEQ[PR.clamp(m.i)], C = PR.CHAPTERS[S.ci], nx = PR.SEQ[S.index + 1];
+    $("#chap").textContent = `Chapitre ${S.ci + 1} · ${C.name} · séquence ${S.pos + 1}/${PR.inChapter(S.ci).length} · ${S.index + 1}/${PR.N}${m.drift ? " · exploration libre" : ""}`;
+    $("#title").textContent = S.title;
+    $("#note").textContent = S.note;
+    $("#next").textContent = nx ? `Ensuite : ${nx.title}` : "Dernière séquence.";
+    const l = $("#live");
+    l.hidden = !m.live; if (m.live) { l.textContent = m.live.text; l.className = "live " + (m.live.done ? "done" : S.action ? "act" : ""); }
+  }
+  if (ch) {
+    ch.onmessage = (e) => { if (e.data && "i" in e.data) show(e.data); };
+    ch.postMessage({ cmd: "hello" });
+  }
+  $("#prev").onclick = () => ch && ch.postMessage({ cmd: "move", by: -1 });
+  $("#fwd").onclick = () => ch && ch.postMessage({ cmd: "move", by: 1 });
+  $("#resume").onclick = () => ch && ch.postMessage({ cmd: "resume" });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "PageDown" || ev.key === "ArrowRight") { ch && ch.postMessage({ cmd: "move", by: 1 }); ev.preventDefault(); }
+    if (ev.key === "PageUp" || ev.key === "ArrowLeft") { ch && ch.postMessage({ cmd: "move", by: -1 }); ev.preventDefault(); }
+  });
+})();
+</script>
+</body>
+</html>

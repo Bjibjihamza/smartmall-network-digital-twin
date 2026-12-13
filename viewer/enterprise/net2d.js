@@ -157,6 +157,7 @@
         const r = svg.getBoundingClientRect(), [x, y, w, h] = this.vb;
         const px = x + (ev.clientX - r.left) / r.width * w, py = y + (ev.clientY - r.top) / r.height * h;
         const nw = Math.min(this.full[2] * 1.3, Math.max(300, w * f)), nh = nw * h / w;
+        this.manual = true;
         this.setVB([px - (px - x) * nw / w, py - (py - y) * nh / h, nw, nh]);
       }, { passive: false });
       let start = null;
@@ -164,7 +165,7 @@
       window.addEventListener("pointermove", (ev) => {
         if (!start) return;
         const dx = ev.clientX - start[0], dy = ev.clientY - start[1];
-        if (Math.abs(dx) + Math.abs(dy) > 4) this.dragged = true;
+        if (Math.abs(dx) + Math.abs(dy) > 4) { this.dragged = true; this.manual = true; }
         if (!this.dragged) return;
         const r = svg.getBoundingClientRect(), s = start[4] / r.width;
         this.setVB([start[2] - dx * s, start[3] - dy * s, start[4], start[5]]);
@@ -180,8 +181,11 @@
       const cx = x + w / 2, cy = y + h / 2;
       return [cx - (ins.l + aw / 2) / k, cy - (ins.t + ah / 2) / k, RW / k, RH / k];
     },
+    // manual: the user zoomed or panned by hand. smooth: framings glide (presentation) instead of jumping.
+    manual: false, smooth: false,
     zoomBy(f) {
       if (!this.vb) return;
+      this.manual = true;
       const [x, y, w, h] = this.vb, nw = Math.min(this.full[2] * 1.3, Math.max(300, w * f)), nh = nw * h / w;
       this.setVB([x + (w - nw) / 2, y + (h - nh) / 2, nw, nh]);
     },
@@ -190,9 +194,9 @@
     reset() {
       const r = this.svg.getBoundingClientRect(), RW = r.width || 1600, kmin = 0.66;
       const vb = this.fit(this.full), k = RW / vb[2];
-      if (k >= kmin) { this.setVB(vb); return; }
+      if (k >= kmin) { this.to(vb); return; }
       const w = (RW - this.inset.l - this.inset.r) / kmin;
-      this.setVB(this.fit([W / 2 - w / 2, 0, w, 860]));
+      this.to(this.fit([W / 2 - w / 2, 0, w, 860]));
     },
     // Neighbourhood of a device, from the core down: used when the 2D pane is narrow (side-by-side mode).
     focus(id) {
@@ -200,7 +204,7 @@
       if (!p) { this.reset(); return; }
       const w = 900, x = Math.max(-10, Math.min(W + 10 - w, p.x - w / 2));
       const y0 = p.y < Y.core ? 0 : 290, y1 = Math.max(p.y + 70, y0 + 520);
-      this.setVB(this.fit([x, y0, w, Math.min(H, y1) - y0]));
+      this.to(this.fit([x, y0, w, Math.min(H, y1) - y0]));
     },
     // Frame a set of devices (a route step): their bounding box with room for the cards, never tighter than 640 wide.
     frameIds(ids, narrow, pad, padX, kmin) {
@@ -215,9 +219,21 @@
       const r = this.svg.getBoundingClientRect(), RW = r.width || 1600, RH = r.height || 900;
       kmin = kmin || 0.62;
       const vb = this.fit([x0, y0, x1 - x0, y1 - y0]);
-      if (RW / vb[2] >= kmin) { this.setVB(vb); return; }
+      if (RW / vb[2] >= kmin) { this.to(vb); return; }
       const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, ins = this.inset;
-      this.setVB([cx - (ins.l + (RW - ins.l - ins.r) / 2) / kmin, cy - (ins.t + (RH - ins.t - ins.b) / 2) / kmin, RW / kmin, RH / kmin]);
+      this.to([cx - (ins.l + (RW - ins.l - ins.r) / 2) / kmin, cy - (ins.t + (RH - ins.t - ins.b) / 2) / kmin, RW / kmin, RH / kmin]);
+    },
+    to(vb) {
+      cancelAnimationFrame(this.anim); clearTimeout(this.animEnd);
+      if (!this.smooth || !this.vb) { this.setVB(vb); return; }
+      const from = this.vb.slice(), t0 = performance.now(), D = 550;
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / D), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        this.setVB(from.map((v0, i) => v0 + (vb[i] - v0) * e));
+        if (k < 1) this.anim = requestAnimationFrame(step);
+      };
+      this.anim = requestAnimationFrame(step);
+      this.animEnd = setTimeout(() => { cancelAnimationFrame(this.anim); this.setVB(vb); }, D + 80);
     },
     setVB(vb) {
       this.vb = vb; this.svg.setAttribute("viewBox", vb.map((v) => v.toFixed(1)).join(" "));
@@ -225,6 +241,7 @@
       this.svg.style.setProperty("--s", (vb[2] / (r.width || 1600)).toFixed(4));   // svg units per screen px
       // level of detail: identifiers only when the schema is drawn small
       this.svg.classList.toggle("compact", (r.width || 1600) / vb[2] < 0.5);
+      if (this.onView) this.onView();
     },
     // Test payment overlay (SMPayment.draw) on the drawn cables: outbound on one side, return on the other.
     renderOp(v) {

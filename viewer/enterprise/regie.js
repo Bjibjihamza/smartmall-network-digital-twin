@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   const ROUTE = "/api/regie", ACTION = "/api/regie/action";
-  const R = { on: false, open: false, mini: false, token: null, labels: {}, confirmer: [], ask: null, err: null };
+  const R = { on: false, open: false, mini: false, expect: null, token: null, labels: {}, confirmer: [], ask: null, err: null };
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const icon = (n) => `<svg><use href="#i-${n}"/></svg>`;
   const hms = (t) => new Date(t * 1000).toLocaleTimeString("fr-FR");
@@ -50,7 +50,7 @@
     const ok = (a) => s && s.possibles && s.possibles[a];
     const why = (a) => (s && s.refus && s.refus[a]) || "";
     const run = s && s.action && (s.action.etat === "en_cours" || s.action.etat === "envoyee") ? s.action.action : null;
-    const btn = (a, cls, ic) => `<button data-regie="${a}" class="${cls || ""}${run === a ? " run" : ""}" ${ok(a) ? "" : "disabled"} title="${esc(ok(a) ? R.labels[a] : why(a))}">` +
+    const btn = (a, cls, ic) => `<button data-regie="${a}" class="${cls || ""}${run === a ? " run" : ""}${R.expect === a && ok(a) ? " expect" : ""}" ${ok(a) ? "" : "disabled"} title="${esc(ok(a) ? R.labels[a] : why(a))}">` +
       `${ic ? icon(ic) : ""}<span>${esc(SHORT[a] || R.labels[a])}</span></button>`;
     const flux = s && s.suspendu ? btn("reprendre", "", "play") : btn("suspendre", "", "pause");
     const a = s && s.action;
