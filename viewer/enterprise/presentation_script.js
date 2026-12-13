@@ -54,7 +54,7 @@
     { id: "secours", chapter: "reseau", title: "Liens principaux et de secours", view: "2d", sel: "DSW-2", cables: true,
       note: "Chaque switch d'accès a deux uplinks : vers DSW-1, chemin principal, et vers DSW-2, secours prévu par la conception. DSW-2 et ces liens de secours ne sont pas émulés dans la VM." },
     { id: "perimetre", chapter: "reseau", title: "Conception et périmètre émulé", view: "2d", legend: true, sel: "PC-ADM1",
-      note: "Trait plein : émulé dans la VM, 19 équipements et 3 objets IoT. Pointillés : conception seulement, jamais observés. Le modèle ne peut rien dire de l'état d'un équipement non émulé." },
+      note: "Trait plein : émulé dans la VM, 19 équipements et 3 objets IoT. Pointillés : conception seulement, aucune mesure n'en provient. Les 77 causes candidates du modèle figé sont définies sur le périmètre émulé ; ce que la conception montre au-delà n'est pas mesuré." },
     { id: "correspondance", chapter: "reseau", title: "Du schéma au bâtiment", view: "duo", sel: "SW-COM-N",
       note: "La même sélection dans les deux vues : SW-COM-N est un switch du schéma, et un local technique de la galerie nord dans le bâtiment." },
 
@@ -122,7 +122,7 @@
     { id: "panne", chapter: "rejeu", title: "Une panne apparaît", view: "duo", replay: { sc: "parcours", fen: 2 },
       note: "Fenêtre suivante du même essai : le détecteur dépasse son seuil. Sur les tests figés : 138 pannes sur 138 détectées au test A, 3 fausses alertes sur 325 fenêtres saines." },
     { id: "top3", chapter: "rejeu", title: "Première hypothèse et Top-3", view: "3d", replay: { sc: "parcours", fen: 2 },
-      note: "Le modèle classe les causes : SW-SEC éteint en premier. Top-1 de 78 % au test A et 79 % au test B, et la vraie cause est dans le Top-3 dans 100 % des cas." },
+      note: "Le modèle classe les causes : SW-SEC éteint en premier. Top-1 de 78 % au test A et 79 % au test B, et la vraie cause est dans le Top-3 pour toutes les fenêtres en panne des tests A et B." },
     { id: "equipements", chapter: "rejeu", title: "Équipements concernés", view: "2d", replay: { sc: "parcours", fen: 2 },
       note: "Les mêmes marques dans le réseau : le rang est porté sur l'équipement ou le lien. Le surlignage vient uniquement de la sortie du modèle." },
     { id: "paire", chapter: "rejeu", title: "Causes indiscernables", view: "duo", replay: { sc: "paire", fen: 2 },
@@ -132,7 +132,7 @@
     { id: "verite", chapter: "rejeu", title: "La vérité terrain", view: "duo", replay: { sc: "cible_reservee", fen: 1, blind: true, tech: "verite" },
       note: "Révélation : une fenêtre du test B, sur une cible jamais vue à l'entraînement. La panne injectée n'est pas classée première : c'est une limite réelle du modèle, montrée telle quelle." },
     { id: "retour", chapter: "rejeu", title: "Retour sans alerte", view: "duo", replay: { sc: "parcours", fen: 3 },
-      note: "Après le rétablissement, la fenêtre suivante ne donne plus d'alerte." },
+      note: "Dans cet enregistrement, la fenêtre qui suit le rétablissement ne donne plus d'alerte : aucune panne détectée sur les mesures disponibles, ce qui ne démontre pas à lui seul le bon état de chaque équipement." },
 
     // ------------------------------------------------------------------ 5. Diagnostic en direct
     { id: "connexion", chapter: "direct", title: "Connexion à la VM", view: "duo", live: true, observe: "a_jour",
@@ -142,17 +142,17 @@
     { id: "injection", chapter: "direct", title: "Injection de la panne", view: "duo", live: true, action: "panne",
       note: "J'éteins SW-SEC depuis la régie. La présentation ne le fait jamais à ma place : c'est ce clic, et lui seul." },
     { id: "premiere-alerte", chapter: "direct", title: "La première alerte", view: "duo", live: true, observe: "alerte",
-      note: "L'alerte arrive à la fin de la fenêtre en cours. Sa première hypothèse peut être fausse : en DT-04, la fenêtre de première alerte plaçait le NAT de R-EDGE en tête, car la panne ne couvrait qu'une partie de la fenêtre." },
+      note: "L'alerte arrive à la fin de la fenêtre en cours. Sa première hypothèse peut être fausse : en DT-04, la fenêtre de première alerte plaçait le NAT de R-EDGE en tête. Explication possible, non démontrée : la panne ne couvrait qu'une partie de cette fenêtre." },
     { id: "evolution", chapter: "direct", title: "Évolution du diagnostic", view: "3d", live: true, observe: "hypothese",
-      note: "Fenêtre suivante, entièrement en panne : l'hypothèse principale change. Rien n'est filtré ni retardé." },
+      note: "La fenêtre suivante peut couvrir entièrement la panne, et l'hypothèse principale peut alors changer, sans garantie. Rien n'est filtré ni retardé : chaque fenêtre est montrée telle que le modèle la classe." },
     { id: "localisation", chapter: "direct", title: "Localisation de la cause", view: "duo", live: true, observe: "localisation",
-      note: "SW-SEC au rang 1. En DT-04 : environ 6 s de l'injection à la première alerte, 22 s jusqu'à SW-SEC en tête. Ces délais dépendent du moment où la panne tombe dans la fenêtre." },
+      note: "Quand SW-SEC passe au rang 1, la barre l'indique avec son délai. Ce n'est garanti à aucune fenêtre précise : cela dépend notamment du moment où la panne tombe dans la fenêtre de 16 s." },
     { id: "retablissement", chapter: "direct", title: "Rétablissement", view: "duo", live: true, action: "retablir",
       note: "Je rallume SW-SEC depuis la régie." },
     { id: "nouvelles-fenetres", chapter: "direct", title: "Les fenêtres suivantes", view: "duo", live: true, observe: "sain",
-      note: "Une alerte transitoire peut suivre le rétablissement : la fenêtre mêle encore la panne et le retour. La fenêtre saine arrive ensuite." },
+      note: "Une alerte peut encore suivre le rétablissement ; explication possible : la fenêtre mêle la panne et le retour. Une fenêtre sans alerte suit en général, sans délai garanti. Sans alerte veut dire aucune panne détectée sur les mesures disponibles, pas un bon état démontré." },
     { id: "bilan", chapter: "direct", title: "Bilan des délais mesurés", view: "duo", live: true, observe: "delais",
-      note: "Les délais de ce cycle, mesurés maintenant : de la fin de l'application de la commande sur la VM à la réception de la fenêtre. Arrêter la session depuis la régie à la fin." },
+      note: "Les délais de ce cycle partent de la fin de l'application de la commande sur la VM et s'arrêtent à la réception de la fenêtre ; l'intervalle couvre la durée d'application et l'incertitude d'horloge. En DT-04, le départ était le début de l'application : environ 5,7–5,9 s jusqu'à la première alerte et 21,8–21,9 s jusqu'à SW-SEC en tête. Les deux séries ne se comparent pas directement, et quelques cycles ne font pas une distribution. Arrêter la session depuis la régie à la fin." },
   ];
 
   return { CHAPTERS, SEQUENCES };

@@ -883,7 +883,11 @@
   function presToggle() { pres.on ? presExit() : presEnter(); }
   function presFullscreen() {
     if (document.fullscreenElement) { if (document.exitFullscreen) document.exitFullscreen().catch(() => {}); }
-    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch((e) => {
+      // the browser may refuse (window without focus, embedded view): say so instead of failing silently
+      console.warn("Plein écran refusé par le navigateur :", e && e.message);
+      pres.fsErr = true; renderPres(); setTimeout(() => { pres.fsErr = false; renderPres(); }, 4000);
+    });
   }
   async function presGo(i, entering) {
     const to = PR.clamp(i), S = PR.SEQ[to], L = PR.leaving(entering ? to : pres.i, to), tok = ++pres.tok;
@@ -948,6 +952,7 @@
     const chev = (r) => `<svg style="${r ? "transform:rotate(180deg)" : ""}"><use href="#i-chev"/></svg>`;
     const h = `<button class="iconbtn" data-pres-move="-1" aria-label="Séquence précédente" title="Précédent (Page préc.)" ${pres.i === 0 ? "disabled" : ""}>${chev(true)}</button>` +
       `<button class="ptitle" data-pres-map title="Carte de la présentation (M)"><small>${S.ci + 1} · ${esc(C.name)} <span>${S.pos + 1}/${n}</span></small><b>${esc(S.title)}</b></button>` +
+      (pres.fsErr ? `<span class="pstat act">Plein écran refusé par le navigateur : touche F11</span>` : "") +
       (live ? `<span class="pstat ${live.done ? "done" : S.action ? "act" : "wait"}" title="${S.action ? "Action à faire par le présentateur dans la régie : la présentation ne l'envoie jamais" : "Observé dans la session en cours"}">${live.done ? "✓ " : ""}${esc(live.text)}</span>` : "") +
       `<span class="ppos">${pres.i + 1} / ${PR.N}</span>` +
       `<button class="iconbtn" data-pres-move="1" aria-label="Séquence suivante" title="Suivant (Page suiv.)" ${pres.i === PR.N - 1 ? "disabled" : ""}>${chev(false)}</button>` +

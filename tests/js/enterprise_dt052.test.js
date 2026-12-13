@@ -181,3 +181,19 @@ test("the map and script documents are generated from the script and up to date"
   }
   for (const s of PR.SEQ) assert.ok(DOCS["PRESENTATION_SCRIPT.md"].includes(s.note), s.id);
 });
+
+test("presenter notes stay scientifically precise (DT-05 closing review)", () => {
+  const notes = PR.SEQ.map((s) => s.note).join("\n");
+  // no absolute claims, no proven causes for transition windows, no guaranteed localisation or recovery
+  for (const bad of ["ne peut rien dire", "car la panne", "La fenêtre saine arrive", "l'hypothèse principale change.", "dans 100 % des cas"]) {
+    assert.ok(!notes.includes(bad), bad);
+  }
+  const N = (id) => PR.SEQ[PR.find(id)].note;
+  assert.match(N("premiere-alerte"), /Explication possible, non démontrée/);
+  assert.match(N("nouvelles-fenetres"), /pas un bon état démontré/);
+  assert.match(N("localisation"), /garanti à aucune fenêtre/);
+  assert.match(N("bilan"), /En DT-04, le départ était le début de l'application/);       // two methodologies kept apart
+  assert.match(N("perimetre"), /77 causes candidates du modèle figé/);
+  // a refused fullscreen is reported, not swallowed
+  assert.doesNotMatch(between(APP, "function presFullscreen", "async function presGo"), /requestFullscreen\(\)\.catch\(\(\) => \{\}\)/);
+});
