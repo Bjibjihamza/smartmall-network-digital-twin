@@ -118,19 +118,22 @@ class Timeline:
         if row.get("debut") or row.get("fin"):
             t = loc(row["t"])
             with self.lock:                              # a run boundary: no delay is measured across it
-                self.ops.append({"w": "debut" if row.get("debut") else "fin", "t": t, "u": 0.0, "scenario": None})
+                self.ops.append({"w": "debut" if row.get("debut") else "fin", "t": t, "t1": t, "err": 0.0, "u": 0.0, "scenario": None})
             if row.get("debut"):
                 return self.add("operateur", "debut", t, "Session démarrée · réseau émulé prêt", scenario=row.get("scenario"))
             return self.add("operateur", "fin", t, "Session arrêtée · réseau émulé démonté")
         elif "commande" in row:
+            # The VM logs when it started and when it finished applying the word (t_debut, t_fin). The change takes
+            # effect somewhere in between: the event is placed at t_debut, the delays count from t_fin (the change is
+            # then certainly in place) and carry the bounds of that interval plus the clock offset error.
             w, ok = row["commande"], bool(row.get("appliquee"))
             t0, t1 = loc(row.get("t_debut", row["t"])), loc(row.get("t_fin", row["t"]))
             text = OPERATOR.get(w, w) + ("" if ok else " · sans effet")
-            e = self.add("operateur", w, t0, text, applique=ok, scenario=row.get("scenario"),
+            e = self.add("operateur", w, t0, text, applique=ok, scenario=row.get("scenario"), t_fin_application=t1,
                          incertitude_s=round((t1 - t0) + err, 3), fenetre_en_cours=row.get("fenetre_en_cours"))
             if ok:
                 with self.lock:
-                    self.ops.append({"w": w, "t": t0, "u": (t1 - t0) + err, "scenario": row.get("scenario")})
+                    self.ops.append({"w": w, "t": t0, "t1": t1, "err": err, "u": (t1 - t0) + err, "scenario": row.get("scenario")})
             return e
         return None
 
@@ -189,13 +192,18 @@ class Timeline:
             # the windows that can answer this action: closed after it, opened before the next opposite action
             stop = next((p["t"] for p in ops[i + 1:] if p["w"] in ("panne", "retablir", "fin", "debut")), float("inf"))
             after = [w for w in wins if w["t_fin"] > o["t"] and w["t_debut"] < stop]
-            base = {"action": o["w"], "t_action": o["t"], "incertitude_s": round(o["u"], 3), "scenario": o["scenario"]}
+            base = {"action": o["w"], "t_action": o["t"], "t_applique": o["t1"], "application_s": round(o["t1"] - o["t"], 3),
+                    "incertitude_s": round(o["u"], 3), "scenario": o["scenario"]}
 
             def item(kind, w, why):
                 if w is None:
                     return base | {"mesure": kind, "disponible": False, "raison": why}
-                return base | {"mesure": kind, "disponible": True, "n": w["n"], "delai_s": round(w["t_recu"] - o["t"], 2),
-                               "fermeture_s": round(w["t_fin"] - o["t"], 2), "inference_ms": w["inference_ms"]}
+                # from the end of the application to the reception of the window; bounds: the change took effect
+                # between t_debut and t_fin of the journal, and the VM clock is known to within err
+                return base | {"mesure": kind, "disponible": True, "n": w["n"], "delai_s": round(w["t_recu"] - o["t1"], 2),
+                               "delai_min_s": round(w["t_recu"] - o["t1"] - o["err"], 3),
+                               "delai_max_s": round(w["t_recu"] - o["t"] + o["err"], 3),
+                               "fermeture_s": round(w["t_fin"] - o["t1"], 2), "inference_ms": w["inference_ms"]}
             if o["w"] == "panne":
                 al = next((w for w in after if w["kind"] in ALERT), None)
                 loc = next((w for w in after if o["scenario"] and (w["top"] == o["scenario"] or o["scenario"] in w["group"])), None)

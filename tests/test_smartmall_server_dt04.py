@@ -312,9 +312,12 @@ class TimelineAndDelays(unittest.TestCase):
         self.assertEqual(tl.events[1]["t"], 110.0)
         self.assertEqual(tl.events[5]["cause"]["cause"], "F-ACL-DSW-1")
         d = {x["mesure"]: x for x in tl.delays()}
-        self.assertEqual((d["alerte"]["n"], d["alerte"]["delai_s"], d["alerte"]["fermeture_s"]), (2, 7.5, 6.0))
-        self.assertEqual((d["localisation"]["n"], d["localisation"]["delai_s"]), (3, 23.5))
-        self.assertEqual((d["sans_alerte"]["n"], d["sans_alerte"]["delai_s"]), (5, 25.5))
+        # counted from the end of the application (t_fin of the journal, local 110.1), bounded by its start (110.0)
+        self.assertEqual((d["alerte"]["n"], d["alerte"]["delai_s"], d["alerte"]["fermeture_s"]), (2, 7.4, 5.9))
+        self.assertEqual((d["alerte"]["delai_min_s"], d["alerte"]["delai_max_s"]), (7.396, 7.504))
+        self.assertEqual((d["alerte"]["t_action"], d["alerte"]["t_applique"]), (110.0, 110.1))
+        self.assertEqual((d["localisation"]["n"], d["localisation"]["delai_s"]), (3, 23.4))
+        self.assertEqual((d["sans_alerte"]["n"], d["sans_alerte"]["delai_s"]), (5, 25.4))
         self.assertAlmostEqual(d["alerte"]["incertitude_s"], 0.104, places=3)     # apply duration + clock offset
         self.assertEqual(d["alerte"]["inference_ms"], 3.2)
 

@@ -591,8 +591,9 @@
           if (!r.width) continue;
           if (!keep(g) && !free(r)) g.classList.add("hid"); else taken.push(r);
         }
-        const near = this.svg.classList.contains("near");
-        if (!near) for (const g of this.svg.querySelectorAll(".alabel")) {
+        const near = this.svg.classList.contains("near"), diag = this.svg.classList.contains("diag");
+        // zone pills: in the general view, and during a diagnostic even close up (orientation), giving way to the causes
+        if (!near || diag) for (const g of this.svg.querySelectorAll(".alabel")) {
           g.classList.remove("hid");
           const r = g.getBoundingClientRect();
           if (r.width && !free(r)) g.classList.add("hid"); else if (r.width) taken.push(r);
@@ -625,6 +626,7 @@
         const pt = this.toSvg(ev.clientX, ev.clientY);
         const [x, y, w, h] = this.vb;
         const nw = Math.min(this.full[2] * 1.4, Math.max(60, w * f)), nh = nw * h / w;
+        this.manual = true;
         this.setVB([pt[0] - (pt[0] - x) * nw / w, pt[1] - (pt[1] - y) * nh / h, nw, nh]);
       }, { passive: false });
       let start = null;
@@ -632,7 +634,7 @@
       window.addEventListener("pointermove", (ev) => {
         if (!start) return;
         const dx = ev.clientX - start[0], dy = ev.clientY - start[1];
-        if (Math.abs(dx) + Math.abs(dy) > 4) this.dragged = true;
+        if (Math.abs(dx) + Math.abs(dy) > 4) { this.dragged = true; this.manual = true; }
         if (!this.dragged) return;
         const r = svg.getBoundingClientRect(), s = start[4] / r.width;
         this.setVB([start[2] - dx * s, start[3] - dy * s, start[4], start[5]]);
@@ -654,8 +656,18 @@
       const cx = x + w / 2, cy = y + h / 2;
       return [cx - (ins.l + aw / 2) / k, cy - (ins.t + ah / 2) / k, RW / k, RH / k];
     },
+    // manual: the user zoomed or panned by hand; automatic framing then leaves the view alone until reset by the app.
+    manual: false,
+    // Is the world rectangle r (metres) already well in view, in a view not much wider than the frame "room" would get?
+    shows(r, room) {
+      if (!this.vb || !r) return false;
+      const [x, y, w, h] = this.worldRect(r), [vx, vy, vw, vh] = this.vb, m = 0.08;
+      const inside = x >= vx + vw * m && y >= vy + vh * m && x + w <= vx + vw * (1 - m) && y + h <= vy + vh * (1 - m);
+      return inside && vw <= this.fit(this.worldRect(room))[2] * 1.8;
+    },
     zoomBy(f) {
       if (!this.vb) return;
+      this.manual = true;
       const [x, y, w, h] = this.vb, nw = Math.min(this.full[2] * 1.4, Math.max(60, w * f)), nh = nw * h / w;
       this.setVB([x + (w - nw) / 2, y + (h - nh) / 2, nw, nh]);
     },
@@ -698,6 +710,7 @@
     // highlight: {sel, related:Set, links:Set, showAll:bool, flows:[{name,path,cls}], physical:Set}
     render(h) {
       this.svg.classList.toggle("routing", !!h.route);
+      this.svg.classList.toggle("diag", !!(h.diag && h.diag.size));
       for (const g of this.svg.querySelectorAll(".dev")) {
         g.classList.toggle("sel", g.dataset.id === h.sel);
         g.classList.toggle("rel", h.related.has(g.dataset.id));

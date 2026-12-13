@@ -64,19 +64,66 @@
     sans_alerte: { name: "Rétablissement → fenêtre sans alerte", end: "la réception de la première fenêtre sans alerte" },
   };
   const dec = (x, d) => x.toFixed(d).replace(".", ",");
-  // Value with its uncertainty, rounded up to the tenth: never more precise than the clocks allow.
+  // The delay counts from the end of the application of the command on the VM (the change is then certainly in place)
+  // to the reception of the window. The change took effect somewhere between the start and the end of the application,
+  // and the VM clock is known to within a few ms: the true value lies in [delai_min_s, delai_max_s], shown as such,
+  // each bound to the nearest tenth (one value when both round alike). Older servers (no bounds): value ± uncertainty.
   function delayText(d) {
     if (!d.disponible) return "indisponible";
+    if (d.delai_min_s != null && d.delai_max_s != null) {
+      const lo = Math.round(d.delai_min_s * 10) / 10, hi = Math.round(d.delai_max_s * 10) / 10;
+      return lo === hi ? `${dec(lo, 1)} s` : `${dec(lo, 1)} – ${dec(hi, 1)} s`;
+    }
     const u = Math.max(0.1, Math.ceil(d.incertitude_s * 10) / 10);
     return `${dec(d.delai_s, 1)} s ± ${dec(u, 1)} s`;
   }
   function delayPoints(d) {
-    const m = MEASURES[d.mesure];
-    const start = d.action === "panne" ? "l'application de la panne sur la VM" : "l'application du rétablissement sur la VM";
-    let t = `De ${start} (journal du collecteur, horloge de la VM ramenée à celle du poste) à ${m.end} par le serveur local.`;
-    if (d.disponible) t += ` Fenêtre n° ${d.n}, fermée ${dec(d.fermeture_s, 1)} s après l'action ; inférence ${dec(d.inference_ms, 1)} ms, comprise dans le délai.`;
+    const m = MEASURES[d.mesure], what = d.action === "panne" ? "de la panne" : "du rétablissement";
+    let t = d.t_applique != null
+      ? `Départ : fin de l'application ${what} sur la VM (journal du collecteur, horloge de la VM ramenée à celle du poste) ; ` +
+        `l'application a duré ${dec((d.application_s || 0) * 1000, 0)} ms, l'intervalle en tient compte. Arrivée : ${m.end} par le serveur local.`
+      : `De l'application ${what} sur la VM (journal du collecteur) à ${m.end} par le serveur local.`;
+    if (d.disponible) t += ` Fenêtre n° ${d.n}, fermée ${dec(d.fermeture_s, 1)} s après le départ ; inférence ${dec(d.inference_ms, 1)} ms, comprise dans le délai.`;
     else t += ` ${d.raison[0].toUpperCase() + d.raison.slice(1)}.`;
     return t;
+  }
+
+  // ---- sessions and cycles of the timeline. A session starts at a "debut" event of the VM journal (collector started)
+  // and ends at the next one; events before the first "debut" form a session of their own (a collector the server found
+  // running). The delays of a session are those whose action falls inside it. Nothing is dropped: the earlier sessions
+  // stay available apart.
+  function sessions(chrono) {
+    const ev = chrono && chrono.evenements ? chrono.evenements : [], del = chrono && chrono.delais ? chrono.delais : [];
+    const runs = [];
+    let cur = { start: null, events: [] };
+    for (const e of ev) {
+      if (e.type === "debut") { if (cur.events.length) runs.push(cur); cur = { start: e.t, events: [] }; }
+      cur.events.push(e);
+    }
+    if (cur.events.length) runs.push(cur);
+    runs.forEach((r, i) => {
+      r.index = i + 1;
+      r.end = i + 1 < runs.length ? runs[i + 1].start : Infinity;
+      const from = r.start == null ? -Infinity : r.start;
+      r.delays = del.filter((d) => d.t_action >= from && d.t_action < r.end);
+      r.closed = r.events.some((e) => e.type === "fin");
+    });
+    return runs;
+  }
+  // Cycles of a session: one per injection, with the restoration that follows it. Each carries its own delays.
+  function cycles(delays) {
+    const out = [];
+    for (const d of delays || []) {
+      if (d.action === "panne") {
+        let c = out.find((x) => x.t === d.t_action);
+        if (!c) { c = { t: d.t_action, delays: [] }; out.push(c); }
+        c.delays.push(d);
+      } else if (d.action === "retablir") {                  // a restoration with no injection before it: a cycle of its own
+        if (out.length) out[out.length - 1].delays.push(d); else out.push({ t: d.t_action, delays: [d] });
+      }
+    }
+    out.forEach((c, i) => { c.index = i + 1; });
+    return out;
   }
 
   // ---- timeline: the last events, oldest first; categories kept as the server gave them
@@ -101,6 +148,6 @@
   const nextStep = (i, n) => (i + 1 < n ? i + 1 : null);
   const AUTO_MS = 4000;
 
-  return { PHASE, STARTUP, phaseOf, freshOf, sinceS, elapsed, MEASURES, delayText, delayPoints, lastEvents,
+  return { PHASE, STARTUP, phaseOf, freshOf, sinceS, elapsed, MEASURES, delayText, delayPoints, lastEvents, sessions, cycles,
            BLIND, blindLabel, blindKey, fromBlindKey, blindOrder, clampStep, nextStep, AUTO_MS };
 });

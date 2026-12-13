@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   const ROUTE = "/api/regie", ACTION = "/api/regie/action";
-  const R = { on: false, open: false, token: null, labels: {}, confirmer: [], ask: null, err: null };
+  const R = { on: false, open: false, mini: false, token: null, labels: {}, confirmer: [], ask: null, err: null };
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const icon = (n) => `<svg><use href="#i-${n}"/></svg>`;
   const hms = (t) => new Date(t * 1000).toLocaleTimeString("fr-FR");
@@ -40,12 +40,18 @@
     onChange();
   }
 
+  // Short labels for the buttons; the server's full label stays in the tooltip and in the confirmation.
+  const SHORT = { demarrer: "Démarrer la session", panne: "Injecter SW-SEC", retablir: "Rétablir", suspendre: "Suspendre",
+                  reprendre: "Reprendre", arreter: "Arrêter" };
   // The card. s: the session state pushed by the server every second (phase, injected, suspended, possible actions).
+  // Folded (R.mini), it keeps the state of the environment and the last action, without the buttons.
   function html(s) {
     if (!R.on || !R.open) return "";
     const ok = (a) => s && s.possibles && s.possibles[a];
     const why = (a) => (s && s.refus && s.refus[a]) || "";
-    const btn = (a, cls, ic) => `<button data-regie="${a}" class="${cls || ""}" ${ok(a) ? "" : "disabled"} title="${esc(ok(a) ? R.labels[a] : why(a))}">${ic ? icon(ic) : ""}${esc(R.labels[a])}</button>`;
+    const run = s && s.action && (s.action.etat === "en_cours" || s.action.etat === "envoyee") ? s.action.action : null;
+    const btn = (a, cls, ic) => `<button data-regie="${a}" class="${cls || ""}${run === a ? " run" : ""}" ${ok(a) ? "" : "disabled"} title="${esc(ok(a) ? R.labels[a] : why(a))}">` +
+      `${ic ? icon(ic) : ""}<span>${esc(SHORT[a] || R.labels[a])}</span></button>`;
     const flux = s && s.suspendu ? btn("reprendre", "", "play") : btn("suspendre", "", "pause");
     const a = s && s.action;
     const last = a ? `<p class="rlast ${a.etat}"><b>${esc(a.texte)}</b> · ${STATE[a.etat] || esc(a.etat)}${a.t_fin && a.etat === "appliquee" ? ` à ${hms(a.t_fin)}` : ""}${a.message ? `<small>${esc(a.message)}</small>` : ""}</p>` : "";
@@ -54,10 +60,14 @@
     const env = s ? `<div class="rstate"><span class="${s.injecte ? "on" : ""}">Panne SW-SEC : ${s.injecte ? "injectée" : "non injectée"}</span>
         <span class="${s.suspendu ? "on" : ""}">Flux : ${s.suspendu ? "suspendu" : "publié"}</span></div>` : "";
     const start = s && s.phase && ["arretee", "echec"].includes(s.phase) ? btn("demarrer", "primary", "play") : "";
-    return `<div class="rhead"><b>${icon("sliders")}Régie opérateur</b><button class="iconbtn" data-regie-close aria-label="Fermer la régie">${icon("x")}</button></div>
-      <p class="rnote">Agit sur le réseau émulé de la VM. Le modèle n'en reçoit rien : il n'observe que les mesures.</p>${env}
+    const head = `<div class="rhead"><b>${icon("sliders")}Régie opérateur</b><span>` +
+      `<button class="iconbtn" data-regie-mini aria-label="${R.mini ? "Déplier la régie" : "Replier la régie"}" title="${R.mini ? "Déplier" : "Replier"}"><svg style="${R.mini ? "" : "transform:rotate(180deg)"}"><use href="#i-min"/></svg></button>` +
+      `<button class="iconbtn" data-regie-close aria-label="Fermer la régie" title="Fermer">${icon("x")}</button></span></div>`;
+    const err = R.err ? `<p class="rlast echec"><b>Refusée</b><small>${esc(R.err)}</small></p>` : "";
+    if (R.mini && !R.ask) return head + env + last + err;
+    return head + `<p class="rnote">Agit sur le réseau émulé de la VM. Le modèle n'en reçoit rien.</p>${env}
       <div class="ractions">${start}${btn("panne", "danger", "pulse")}${btn("retablir", "", "redo")}${flux}${btn("arreter", "", "x")}</div>
-      ${ask}${last}${R.err ? `<p class="rlast echec"><b>Refusée</b><small>${esc(R.err)}</small></p>` : ""}`;
+      ${ask}${last}${err}`;
   }
 
   // Clicks inside the card; true when handled.
@@ -67,6 +77,7 @@
     if (d.regieOk) { send(d.regieOk, true, onChange); return true; }
     if ("regieCancel" in d) { R.ask = null; onChange(); return true; }
     if ("regieClose" in d) { R.open = false; R.ask = null; onChange(); return true; }
+    if ("regieMini" in d) { R.mini = !R.mini; onChange(); return true; }
     return false;
   }
 

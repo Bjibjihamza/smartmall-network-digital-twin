@@ -347,7 +347,6 @@ td.ok { color: #146c36; font-weight: 800; } td.ko { color: var(--d1); font-weigh
 #mall.routing .toplabels .dl { font-size: calc(var(--s) * 15px); stroke-width: calc(var(--s) * 5px); }
 #mall.routing .toplabels .dlabel.sel .dl { font-size: calc(var(--s) * 17px); }
 #mall.routing .dev:not(.sel):not(.rel):not(.d1):not(.d2):not(.d3) { opacity: .5; }
-#mall.routing .alabels { display: none; }
 /* Zone labels: white pills of constant screen size; hidden when they collide (label hierarchy by zoom). */
 #mall .alabels { pointer-events: none; }
 #mall .alabel .ali { transform: scale(var(--s)); }
@@ -566,6 +565,57 @@ button.danger:not(:disabled) { color: #b91c1c; }
 #net .link.dim { opacity: .22; }
 @media (min-width: 1700px) { :root { --pw: 424px; } }
 @media (min-width: 2200px) { :root { --pw: 468px; } }
+
+/* ---------------------------------------------------------------- DT-05: presentation mode and presentation fixes */
+/* Panels: each panel scrolls on its own, the summary of a diagnostic stays at its top, the equipment card below it. */
+#panels { overflow: hidden; }
+#panels .panel { min-height: 0; }
+#ctx { flex: 0 1 auto; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-top: 0; }
+#ctx > :first-child:not(.dtop) { margin-top: 16px; }
+#info { flex: 0 1 auto; overflow-y: auto; max-height: 46%; scrollbar-width: thin; }
+.dtop { position: sticky; top: 0; z-index: 2; margin: 0 -18px; padding: 16px 18px 10px; background: #fbfcfe;
+        border-bottom: 1px solid transparent; border-radius: var(--r-l) var(--r-l) 0 0; }
+.dtop .status { margin-bottom: 0; }
+.dtop + * { margin-top: 10px; }
+.dhead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.dhead h3 small { margin-left: 8px; font: 11px var(--mono); color: var(--muted); text-transform: none; letter-spacing: 0; }
+.cyc { display: inline-flex; gap: 3px; }
+.cyc button { min-width: 24px; height: 22px; padding: 0 6px; font-size: 12px; border-radius: 6px; justify-content: center; }
+.oldrun h4 { margin: 10px 0 4px; font-size: 12.5px; color: var(--ink-2); }
+.oldrun .delays { margin-top: 6px; }
+/* Zone labels stay during a diagnostic (dimmed, below the labels of the causes); hidden only on a route. */
+#mall.routing:not(.diag) .alabels { display: none; }
+#mall.diag .alabel { opacity: .82; }
+#mall.near.diag .alabels { opacity: 1; }
+/* Control room: compact, buttons within the card, state of the running action. */
+.regiecard { width: 312px; }
+.rhead > span { display: inline-flex; gap: 2px; }
+.rhead .iconbtn { border: 0; background: transparent; color: var(--muted); }
+.rhead .iconbtn:hover { background: #eef2f8; color: var(--ink); }
+.ractions button { min-width: 0; white-space: normal; line-height: 1.2; text-align: left; gap: 7px; }
+.ractions button span { min-width: 0; overflow-wrap: anywhere; }
+.ractions button svg { width: 16px; height: 16px; }
+.ractions button.run { position: relative; opacity: 1; border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent-2); }
+.ractions button.run::after { content: ""; position: absolute; right: 8px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%;
+                              border: 2px solid var(--accent-line); border-top-color: var(--accent-2); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+/* Presentation: the step bar above the dock. */
+#pres-open.on { background: var(--accent-soft); color: var(--accent-2); }
+.presbar { position: absolute; left: calc((100% - var(--rp)) / 2); bottom: calc(var(--dockh) + 30px); transform: translateX(-50%); z-index: 9;
+           display: flex; align-items: center; gap: 4px; padding: 5px; background: var(--glass-strong); border: 1px solid var(--line);
+           border-radius: 999px; box-shadow: var(--shadow); backdrop-filter: blur(10px); white-space: nowrap; }
+.presbar[hidden] { display: none; }
+.presbar ol { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.presbar ol button { border: 0; background: transparent; border-radius: 999px; padding: 5px 12px 5px 6px; gap: 7px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+.presbar ol button i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 12px; background: #eef1f6; color: var(--ink-2); }
+.presbar ol button:hover { background: #f1f4f9; }
+.presbar ol button.cur { background: var(--accent); color: #fff; }
+.presbar ol button.cur i { background: #fff; color: var(--accent-2); }
+.presbar .iconbtn { width: 32px; height: 32px; border: 0; background: transparent; border-radius: 50%; color: var(--ink-2); }
+.presbar .iconbtn:hover { background: #f1f4f9; }
+.presbar .sep { width: 1px; height: 20px; background: var(--line-2); margin: 0 3px; }
+body.present .legendbox { bottom: 16px; }
+@media (max-width: 1440px) { .presbar ol button:not(.cur) span { display: none; } .presbar ol button:not(.cur) { padding: 5px; } }
 
 @media (max-width: 1500px) {
   :root { --pw: 350px; }

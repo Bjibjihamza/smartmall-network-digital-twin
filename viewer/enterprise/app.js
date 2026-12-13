@@ -90,7 +90,7 @@
       d.classList.toggle("on", d.dataset.dock === dockOn);
       d.classList.toggle("mode", dg.on && d.dataset.dock === (dg.live ? "live" : "replay"));
     }
-    renderRegie();
+    renderRegie(); renderPres();
     const lg = $("#legend"); lg.hidden = !st.legend; if (st.legend && !lg.innerHTML) lg.innerHTML = legendHtml();
     const open = !$("#ctx").hidden || !$("#info").hidden;
     if (document.body.classList.contains("panel-open") !== open) document.body.classList.toggle("panel-open", open);
@@ -436,7 +436,7 @@
   const dg = { on: false, sc: null, i: 0, data: null, server: null, out: null, inf: null, rtt: null, err: null,
                busy: false, seq: 0, truth: null, auto: null, blind: false, revealed: false,
                live: false, es: null, timer: null, etat: null, lastEv: null, liveStart: 0, ev: null, hist: [], ifOwner: null,
-               session: null, sessionAt: 0, chrono: null, replayOk: null, replayCheck: 0 };
+               session: null, sessionAt: 0, chrono: null, replayOk: null, replayCheck: 0, cycle: null };
   const dgScen = () => (dg.data ? dg.data.scenarios.find((s) => s.id === dg.sc) : null);
   async function dgFetch(url, opt) {
     const r = await fetch(url, Object.assign({ cache: "no-store" }, opt || {}));
@@ -456,7 +456,7 @@
     if (op.sim) stopPayment(false);
     if (dg.live) stopLive();
     st.parcours = null; document.body.classList.remove("routing");
-    dg.on = true; dg.err = null; st.panel = "diag"; st.ctxMin = false;
+    dg.on = true; dg.err = null; st.panel = "diag"; st.ctxMin = false; M.manual = false;
     showLegendOnce();
     render();
     if (!dg.data) {
@@ -496,7 +496,7 @@
     Object.assign(dg, { on: true, live: true, etat: null, lastEv: null, liveStart: Date.now(), ev: null, hist: [], err: null, out: null,
                         session: null, chrono: null });
     checkReplay(true);
-    st.panel = "diag"; st.ctxMin = false;
+    st.panel = "diag"; st.ctxMin = false; M.manual = false;
     showLegendOnce();
     render(); reframe(true);
     const snapshot = (x) => {
@@ -549,7 +549,7 @@
     const before = key(dg.out);
     dg.ev = ev; dg.out = ev.diagnostic; dg.inf = ev.inference_ms; dg.rtt = null;
     render();
-    if (key(dg.out) !== before) frameDiag(true);
+    if (key(dg.out) !== before) frameDiag(true, true);
     if (!fresh || /capture=1/.test(location.hash)) return;           // screenshots (headless, virtual clock) do not report
     // once the window is drawn, tell the server when (delay from the close of the window to the browser update)
     const post = (t) => fetch(DG.API.live.shown, { method: "POST", headers: { "Content-Type": "application/json" },
@@ -574,30 +574,50 @@
                   sans_vm: ["Direct non lancé", "Le serveur tourne en rejeu seul. Direct : <code>.\\smartmall.ps1 -Mode direct</code>"],
                   vm_indisponible: ["VM indisponible", "Nouvel essai automatique toutes les 5 s."], echec: ["Démarrage impossible", ""],
                   arretee: ["Session arrêtée", "Aucune fenêtre reçue dans cette session."] }[p];
-      if (T) return head + line + `<div class="status ${p === "client" ? "busy" : "absent"}"><div class="si">${p === "client" ? "…" : "!"}</div><div><b>${T[0]}</b>${T[1] ? `<small>${T[1]}</small>` : ""}</div></div>` +
+      if (T) return `<div class="dtop">` + head + line + `</div>` + `<div class="status ${p === "client" ? "busy" : "absent"}"><div class="si">${p === "client" ? "…" : "!"}</div><div><b>${T[0]}</b>${T[1] ? `<small>${T[1]}</small>` : ""}</div></div>` +
         (p === "client" ? "" : toReplay) + liveTimeline();
       const k = SS.STARTUP.indexOf(p);
-      return head + line + `<div class="status wait"><div class="si">${icon("history")}</div><div><b>Démarrage du direct</b>
+      return `<div class="dtop">` + head + line + `</div>` + `<div class="status wait"><div class="si">${icon("history")}</div><div><b>Démarrage du direct</b>
         <ol>${SS.STARTUP.map((x, i) => `<li class="${i < k ? "done" : i === k ? "cur" : ""}">${SS.PHASE[x].tag}</li>`).join("")}</ol>
         <small>La première fenêtre de 16 s arrive en général 40 à 55 s après le lancement.</small></div></div>` + liveTimeline();
     }
     const hist = p === "arretee" || p === "serveur" || p === "echec";
     const staleNote = stale ? `<div class="stalebox ${f === "interrompu" ? "off" : ""}">${hist ? "Résultat historique" : "Dernier état connu"} · fenêtre n° ${ev.n}, ${DG.ago(now - ev.t_fin)}. Seule une nouvelle fenêtre valide le remplacera.</div>` : "";
-    return head + line + staleNote + `<div class="${stale ? "dold" : ""}">` + diagCard(kind, stale) + diagHyp() + `</div>` +
-      liveTimeline() + diagDetails(true) + (p === "serveur" ? toReplay : "") +
+    return `<div class="dtop">` + head + line + staleNote + `<div class="${stale ? "dold" : ""}">` + diagCard(kind, stale) + `</div></div>` +
+      (p === "serveur" ? toReplay : "") + `<div class="${stale ? "dold" : ""}">` + diagHyp() + `</div>` +
+      liveTimeline() + diagDetails(true) +
       `<div class="pfoot"><button data-act="tech">${icon("flask")}Détails techniques</button></div>`;
   }
-  // Timeline of the session: what the operator did on the VM (its journal) and what was observed (windows, stream),
-  // two categories that never mix, with the delays the server could measure between them.
+  // Timeline (DT-05): split into sessions of the collector (SMSession.sessions). The current session is shown, folded
+  // by default; earlier sessions stay available apart, whole. The delays shown are those of one injection cycle of the
+  // current session (the latest unless the presenter picks another), never those of another session.
   function liveTimeline() {
-    const c = dg.chrono;
-    if (!c || !c.evenements.length) return "";
-    const rows = SS.lastEvents(c, 14).map((e) => `<li class="${e.cat === "operateur" ? "op" : "ia"} t-${e.type}"><time>${hhmmss(e.t)}</time><i></i>` +
-      `<span>${esc(e.texte)}${e.cause ? ` · ${esc(DG.causeText(e.cause))}` : ""}${e.n != null ? ` <small>n° ${e.n}</small>` : ""}</span></li>`).join("");
-    const D = c.delais.slice(-6).map((d) => `<div class="dl${d.disponible ? "" : " na"}" title="${esc(SS.delayPoints(d))}"><span>${esc(SS.MEASURES[d.mesure].name)}<small>${hhmmss(d.t_action)}</small></span><b>${esc(SS.delayText(d))}</b></div>`).join("");
-    return `<details class="more" open><summary>Chronologie (${c.evenements.length})</summary>
+    const runs = SS.sessions(dg.chrono);
+    if (!runs.length) return "";
+    const cur = runs[runs.length - 1], old = runs.slice(0, -1);
+    return liveDelays(cur) + `<details class="more"><summary>Chronologie de la session (${cur.events.length})</summary>
       <div class="tlkey"><span class="op"><i></i>Action opérateur</span><span class="ia"><i></i>Observé</span></div>
-      <ol class="tline">${rows}</ol>${D ? `<h3>Délais mesurés</h3><div class="delays">${D}</div>` : ""}</details>`;
+      <ol class="tline">${tlRows(cur.events.slice(-30))}</ol></details>` +
+      (old.length ? `<details class="more"><summary>Sessions précédentes (${old.length})</summary>${old.slice().reverse().map((r) =>
+        `<div class="oldrun"><h4>Session ${r.index}${r.start != null ? ` · ${hhmmss(r.start)}` : ""}${r.closed ? "" : " · non close"}</h4>
+         <ol class="tline">${tlRows(r.events)}</ol>${r.delays.length ? `<div class="delays">${r.delays.map((d) => delayRow(d, false)).join("")}</div>` : ""}</div>`).join("")}</details>` : "");
+  }
+  const tlRows = (list) => list.map((e) => `<li class="${e.cat === "operateur" ? "op" : "ia"} t-${e.type}"><time>${hhmmss(e.t)}</time><i></i>` +
+    `<span>${esc(e.texte)}${e.cause ? ` · ${esc(DG.causeText(e.cause))}` : ""}${e.n != null ? ` <small>n° ${e.n}</small>` : ""}</span></li>`).join("");
+  function delayRow(d, waiting) {
+    const v = d.disponible ? SS.delayText(d) : waiting ? "pas encore observé" : "indisponible";
+    return `<div class="dl${d.disponible ? "" : " na"}" title="${esc(SS.delayPoints(d))}"><span>${esc(SS.MEASURES[d.mesure].name)}</span><b>${esc(v)}</b></div>`;
+  }
+  // Delays of one injection cycle of the session. While the session runs, a measure not yet observed is "en attente".
+  function liveDelays(run) {
+    const cy = SS.cycles(run.delays);
+    if (dg.cycleN !== cy.length) { dg.cycleN = cy.length; dg.cycle = null; }        // a new injection: back to the latest
+    if (!cy.length) return "";
+    const k = dg.cycle != null && cy[dg.cycle - 1] ? dg.cycle : cy.length, c = cy[k - 1];
+    const waiting = !run.closed && k === cy.length && !run.events.some((e) => e.type === "arreter");
+    const pick = cy.length > 1 ? `<span class="cyc">${cy.map((x) => `<button class="${x.index === k ? "on" : ""}" data-cycle="${x.index}" title="Cycle ${x.index} · injection à ${hhmmss(x.t)}">${x.index}</button>`).join("")}</span>` : "";
+    return `<div class="dhead"><h3>Délais mesurés · cycle ${k}<small>${hhmmss(c.t)}</small></h3>${pick}</div>
+      <div class="delays">${c.delays.map((d) => delayRow(d, waiting)).join("")}</div>`;
   }
   // Level 3 timings of the live window, for the technical space.
   function diagLiveTimes() {
@@ -646,21 +666,28 @@
     } catch (e) { if (seq === dg.seq) dg.err = String(e.message || e); }
     if (seq !== dg.seq) return;
     dg.busy = false;
-    render(); frameDiag(true);
+    render(); frameDiag(true, true);
     if (!$("#tech").hidden) renderTech();
   }
   // Frame the marked targets with room around them (the 3D view keeps the building readable around a cause).
+  // DT-05: at least about half of the building around the causes, so that the zones stay readable and the place of
+  // the equipment in the building is understood (the close-up hid the zone labels).
+  const ROOM = [44, 30];
   function roomy(rect) {
     if (!rect) return rect;
     let [x0, y0, x1, y1] = rect;
-    if (x1 - x0 < 30) { const c = (x0 + x1) / 2; x0 = c - 15; x1 = c + 15; }
-    if (y1 - y0 < 22) { const c = (y0 + y1) / 2; y0 = c - 11; y1 = c + 11; }
-    return [x0, y0, x1, y1];
+    if (x1 - x0 < ROOM[0]) { const c = (x0 + x1) / 2; x0 = c - ROOM[0] / 2; x1 = c + ROOM[0] / 2; }
+    if (y1 - y0 < ROOM[1]) { const c = (y0 + y1) / 2; y0 = c - ROOM[1] / 2; y1 = c + ROOM[1] / 2; }
+    const mx = (x1 - x0) * 0.1, my = (y1 - y0) * 0.1;               // a margin of context around the causes
+    return [x0 - mx, y0 - my, x1 + mx, y1 + my];
   }
-  function frameDiag(animate) {
+  // auto: a new window arrived (live) or the replay moved. The 3D view then moves only if the marked causes are not
+  // already in view, and never after the presenter has zoomed or panned by hand (until "recentrer" or a new step).
+  function frameDiag(animate, auto) {
     const ids = DG.frame(dg.out), rect = roomy(DG.worldRect(ids));
-    if (ids.length) { NET.frameIds(ids, st.mode === "duo", 30); if (st.mode !== "2d") M.zoomRect(rect, animate); }
-    else { NET.reset(); if (st.mode !== "2d") M.zoomTo("all", animate); }
+    const keep3d = auto && (M.manual || (ids.length && M.shows(DG.worldRect(ids), rect)));
+    if (ids.length) { NET.frameIds(ids, st.mode === "duo", 30); if (st.mode !== "2d" && !keep3d) M.zoomRect(rect, animate); }
+    else { NET.reset(); if (st.mode !== "2d" && !(auto && M.manual)) M.zoomTo("all", animate); }
   }
   function renderReplayPanel() {
     const head = phd("history", "Diagnostic IA", "Rejeu de fenêtres enregistrées", minbtn + xbtn("quit-replay", "Quitter le rejeu"));
@@ -678,12 +705,12 @@
       : `<button class="iconbtn" data-dg-auto="play" aria-label="Lecture automatique" title="Lecture : une fenêtre toutes les ${SS.AUTO_MS / 1000} s" ${n < 2 ? "disabled" : ""}>${icon("play")}</button>`;
     const blind = `<div class="blindrow"><label class="switch"><input type="checkbox" id="dg-blind" ${dg.blind ? "checked" : ""}><span>Diagnostic à l'aveugle</span></label>` +
       (dg.blind ? (dg.revealed ? `<span class="revealed">${esc(DG.scenarioName(s))}</span>` : `<button class="linkbtn" data-act="reveal">Révéler la situation</button>`) : "") + `</div>`;
-    return head + `<select id="dg-scen" aria-label="Scénario" style="width:100%">${opts}</select>${blind}
+    return `<div class="dtop">` + head + `<select id="dg-scen" aria-label="Scénario" style="width:100%">${opts}</select>${blind}
       <div class="timeline"><button class="iconbtn" data-dg-auto="restart" aria-label="Recommencer" title="Recommencer" ${dg.i === 0 && !dg.auto ? "disabled" : ""}>${icon("redo")}</button>
         <button class="iconbtn" data-dg-move="-1" aria-label="Fenêtre précédente" ${dg.i === 0 ? "disabled" : ""}><svg style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button>
         <div class="wins">${wins}</div>
         <button class="iconbtn" data-dg-move="1" aria-label="Fenêtre suivante" ${dg.i === n - 1 ? "disabled" : ""}>${icon("chev")}</button>${auto}</div>` +
-      diagCard(DG.kind(dg.out)) + diagHyp() + diagDetails(false) +
+      diagCard(DG.kind(dg.out)) + `</div>` + diagHyp() + diagDetails(false) +
       `<div class="pfoot"><button data-act="tech">${icon("flask")}Détails techniques</button></div>`;
   }
   function problems(list) { return `<ul>${list.map((p) => `<li>${esc(p.message)}</li>`).join("")}</ul>`; }
@@ -736,7 +763,7 @@
   function diagHistory() {
     if (!dg.hist.length) return "";
     const ev = dg.ev;
-    return `<details class="more" open><summary>Historique des fenêtres</summary><div class="hist">${dg.hist.slice(-16).map((h) =>
+    return `<details class="more"><summary>Historique des fenêtres</summary><div class="hist">${dg.hist.slice(-16).map((h) =>
       `<i class="h-${h.type}${ev && h.n === ev.n ? " cur" : ""}" title="n° ${h.n} · ${DG.HIST[h.type] || h.type}${h.cause ? " · " + esc(h.cause) : ""}">${h.n}</i>`).join("")}</div></details>`;
   }
 
@@ -818,9 +845,82 @@
         <span><kbd>←</kbd> <kbd>→</kbd></span><span>Fenêtre précédente ou suivante, étape d'un trajet</span>
         <span><kbd>Espace</kbd></span><span>Lecture ou pause du rejeu ou d'un service</span>
         <span><kbd>V</kbd></span><span>Vérité terrain du rejeu (espace technique)</span>
-        <span><kbd>?</kbd></span><span>Cette aide</span></div>
+        <span><kbd>?</kbd></span><span>Cette aide</span>
+        <span><kbd>P</kbd></span><span>Mode présentation (entrer ou quitter)</span>
+        <span><kbd>Page suiv.</kbd> <kbd>Page préc.</kbd></span><span>Étape suivante ou précédente de la présentation</span>
+        <span><kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>5</kbd></span><span>Aller à une étape de la présentation</span>
+        <span><kbd>F</kbd></span><span>Plein écran pendant la présentation</span></div>
       <p class="note">Les éléments en pointillés appartiennent à la conception seulement : ils ne sont pas émulés dans la VM et ne sont jamais observés.
       Un équipement non marqué par le diagnostic n'est pas déclaré sain : seule la fenêtre analysée est jugée, sur les mesures disponibles.</p></div></div>`;
+  }
+
+  // ---------------------------------------------------------------- presentation mode (DT-05)
+  // A layer over the application: a step bar above the dock and the presenter's keys. Each step arranges the screen with
+  // the existing functions (setMode, openDiag, openLive, the panels); the application stays fully interactive. No step
+  // sends anything to the control room: injecting, restoring, suspending and stopping stay the presenter's clicks.
+  // Entering keeps what runs (the entry step is the one that matches it); leaving keeps the screen as it is.
+  const PR = window.SMPresentation;
+  const pres = { on: false, step: 0 };
+  const PRES_INSET = 150, BASE_INSET = M.inset.b;                 // room for the step bar above the dock
+  function presEnter(step) {
+    const i = step != null ? PR.clamp(step) : PR.entryStep({ live: dg.on && dg.live, replay: dg.on && !dg.live, service: !!op.sim || st.panel === "services",
+                                                              route: !!st.parcours, mode: st.mode });
+    pres.on = true; pres.step = i;
+    document.body.classList.add("present"); M.inset.b = PRES_INSET;
+    presGo(i, true);
+  }
+  function presExit() {
+    pres.on = false;
+    document.body.classList.remove("present"); M.inset.b = BASE_INSET;
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    render(); reframe(false);
+  }
+  function presToggle() { pres.on ? presExit() : presEnter(); }
+  function presFullscreen() {
+    if (document.fullscreenElement) { if (document.exitFullscreen) document.exitFullscreen().catch(() => {}); }
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+  }
+  function presGo(i, entering) {
+    const to = PR.clamp(i), S = PR.STEPS[to], L = PR.leaving(entering ? to : pres.step, to);
+    pres.step = to;
+    stopAuto();
+    if (dg.on && ((dg.live && L.live) || (!dg.live && L.replay))) leaveDiag();     // the VM session itself goes on
+    if (L.service) { if (op.sim) stopPayment(false); if (st.parcours) { st.parcours = null; document.body.classList.remove("routing"); } }
+    if (L.selection) st.sel = null;
+    st.legend = S.legend; st.legendSeen = true; st.cables = false; M.manual = false;
+    if (S.source === "replay") {
+      if (st.mode !== S.mode) { st.mode = S.mode; document.body.dataset.mode = S.mode; }
+      if (dg.on && !dg.live) { st.panel = "diag"; st.ctxMin = false; render(); frameDiag(true); }
+      else openDiag(dg.sc || "parcours", dg.i || 0);
+    } else if (S.source === "live") {
+      if (st.mode !== S.mode) { st.mode = S.mode; document.body.dataset.mode = S.mode; }
+      if (RG.R.on) { RG.R.open = true; RG.R.mini = false; }
+      if (dg.on && dg.live) { st.panel = "diag"; st.ctxMin = false; render(); frameDiag(true); }
+      else openLive();
+    } else {
+      st.panel = S.panel === "services" ? (op.sim ? "op" : st.parcours ? "route" : "services") : null;
+      if (!(op.sim || st.parcours)) st.zoom = "all";
+      setMode(S.mode);
+    }
+    requestAnimationFrame(() => reframe(true));
+  }
+  function renderPres() {
+    const bar = $("#presbar");
+    $("#pres-open").classList.toggle("on", pres.on);
+    bar.hidden = !pres.on;
+    if (!pres.on) return;
+    const h = `<button class="iconbtn" data-pres-move="-1" aria-label="Étape précédente" title="Étape précédente (Page préc.)" ${pres.step === 0 ? "disabled" : ""}><svg style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button>` +
+      `<ol>${PR.STEPS.map((x, i) => `<li><button class="${i === pres.step ? "cur" : ""}" data-pres-go="${i}" title="${esc(x.name)} (Alt+${i + 1})" aria-current="${i === pres.step ? "step" : "false"}"><i>${i + 1}</i><span>${esc(x.short)}</span></button></li>`).join("")}</ol>` +
+      `<button class="iconbtn" data-pres-move="1" aria-label="Étape suivante" title="Étape suivante (Page suiv.)" ${pres.step === PR.STEPS.length - 1 ? "disabled" : ""}>${icon("chev")}</button>` +
+      `<span class="sep"></span><button class="iconbtn" data-pres-fs aria-label="Plein écran" title="Plein écran (F)">${icon("expand")}</button>` +
+      `<button class="iconbtn" data-pres-quit aria-label="Quitter la présentation" title="Quitter la présentation (P)">${icon("x")}</button>`;
+    if (bar.dataset.k !== h) { bar.innerHTML = h; bar.dataset.k = h; }
+  }
+  function presKey(k) {
+    if (k.type === "toggle") presToggle();
+    else if (k.type === "fullscreen") presFullscreen();
+    else if (k.type === "move") { const i = PR.clamp(pres.step + k.by); if (i !== pres.step) presGo(i); }
+    else if (k.type === "go") { if (k.step !== pres.step) presGo(k.step); }
   }
 
   // ---------------------------------------------------------------- actions
@@ -837,7 +937,6 @@
     }
     if (!dg.on) frame2d(); else if (id && st.mode !== "3d") NET.center(e2node(id));
     render();
-    if (dg.on && id) requestAnimationFrame(() => $("#info").scrollIntoView({ block: "nearest", behavior: "smooth" }));
   }
   function frame2d() {
     if (dg.on) { frameDiag(false); return; }
@@ -868,7 +967,7 @@
   function goGeneral() {
     if (op.sim) stopPayment(false);
     if (st.parcours) { st.parcours = null; document.body.classList.remove("routing"); if (st.panel === "route") st.panel = null; }
-    st.sel = null; st.zoom = "all";
+    st.sel = null; st.zoom = "all"; M.manual = false;
     if (dg.on) { render(); frameDiag(true); return; }
     M.zoomTo("all", true); NET.reset(); render();
   }
@@ -885,6 +984,10 @@
   }
   function togglePanel(name) { st.panel = st.panel === name ? null : name; if (name !== "diag") st.ctxMin = dg.on; render(); }
   function dockAction(name) {
+    // In the presentation, the replay and the live diagnostic are steps: opening one from the dock goes to its step,
+    // so that the step bar always says which source is on screen.
+    if (pres.on && name === "replay" && !(dg.on && !dg.live)) { presGo(3); return; }
+    if (pres.on && name === "live" && !(dg.on && dg.live)) { presGo(4); return; }
     if (name === "live") { if (dg.on && dg.live) { st.ctxMin = st.panel === "diag" ? !st.ctxMin : false; st.panel = "diag"; render(); } else openLive(); return; }
     if (name === "replay") { if (dg.on && !dg.live) { st.ctxMin = st.panel === "diag" ? !st.ctxMin : false; st.panel = "diag"; render(); } else openDiag(dg.sc || "parcours", 0); return; }
     if (name === "services" && (st.panel === "route" || st.panel === "op")) { st.panel = "services"; render(); return; }
@@ -929,6 +1032,7 @@
       q.set("fen", String(dg.i + 1));
     }
     if (st.panel && st.panel !== "diag" && st.panel !== "route" && st.panel !== "op") q.set("panneau", st.panel);
+    if (pres.on) q.set("presentation", String(pres.step + 1));
     const h = "#" + q.toString();
     if (location.hash !== h) { writing = true; history.replaceState(null, "", h); writing = false; }
   }
@@ -940,6 +1044,7 @@
     st.live = q.has("direct");
     st.blind = q.get("aveugle") === "1";
     st.panelReq = ["infra", "services"].includes(q.get("panneau")) ? q.get("panneau") : null;
+    st.presReq = q.has("presentation") ? PR.clamp((Number(q.get("presentation")) || 1) - 1) : null;
     const pr = q.get("parcours");
     if (pr && I.PARCOURS.some((p) => p.id === pr)) {
       const p = I.PARCOURS.find((x) => x.id === pr);
@@ -974,6 +1079,12 @@
     if (d.pick) { pick(d.pick); return; }
     if (d.quit) { if (d.quit === "op") stopPayment(false); else if (d.quit === "route") endRoute(); else closeDiag(); return; }
     if (d.dock) { dockAction(d.dock); return; }
+    if (t.id === "pres-open") { presToggle(); return; }
+    if (d.presGo) { const i = Number(d.presGo); if (i !== pres.step) presGo(i); return; }
+    if (d.presMove) { presKey({ type: "move", by: Number(d.presMove) }); return; }
+    if ("presFs" in d) { presFullscreen(); return; }
+    if ("presQuit" in d) { presExit(); return; }
+    if (d.cycle) { dg.cycle = Number(d.cycle); renderCtx(); return; }
     if (t.id === "regie-open") { toggleRegie(); return; }
     if (t.closest("#regie") && RG.click(t, renderRegie)) return;
     if (d.dgAuto) { if (d.dgAuto === "restart") { const was = !!dg.auto; stopAuto(); diagGo(0).then(() => { if (was) autoPlay(true); }); } else autoPlay(d.dgAuto === "play"); return; }
@@ -1021,7 +1132,7 @@
     if (d.tg) { st[d.tg] = !st[d.tg]; render(); return; }
     if (d.stepMove) { goStep(st.step + Number(d.stepMove)); return; }
     if (d.step) { goStep(Number(d.step)); return; }
-    if (t.id === "home") { goGeneral(); return; }
+    if (t.id === "home") { M.manual = false; goGeneral(); return; }
     if (t.id === "tg-cables") { st.cables = !st.cables; render(); return; }
   }
   // Frame one cause of the list in both views and open its card, without leaving the diagnostic.
@@ -1059,11 +1170,12 @@
     render();
     if (st.parcours) goStep(st.step, false); else { M.zoomTo(st.zoom, false); frame2d(); }
     if (st.live) openLive(); else if (st.diag) { dg.blind = st.blind; openDiag(st.diag[0], st.diag[1]); }
-    RG.init(() => { $("#regie-open").hidden = !RG.R.on; renderRegie(); });
+    RG.init(() => { $("#regie-open").hidden = !RG.R.on; if (pres.on && PR.STEPS[pres.step].regie && dg.live) RG.R.open = true; renderRegie(); });
+    if (st.presReq != null) presEnter(st.presReq);
     document.addEventListener("click", onClick);
     document.addEventListener("change", (ev) => {
       if (ev.target.id === "goto" && ev.target.value) { goZone(ev.target.value); ev.target.blur(); }
-      if (ev.target.id === "dg-scen") { stopAuto(); dg.sc = ev.target.value; dg.revealed = false; diagGo(0); }
+      if (ev.target.id === "dg-scen") { stopAuto(); dg.sc = ev.target.value; dg.revealed = false; M.manual = false; diagGo(0); }
       if (ev.target.id === "dg-blind") { dg.blind = ev.target.checked; dg.revealed = false; renderCtx(); renderChrome(); writeHash(); }
     });
     const sx = $("#search");
@@ -1079,12 +1191,14 @@
       if (op.proof >= 0) { if (ev.key === "Escape") closeProof(); return; }
       const modal = [...document.querySelectorAll(".modal")].find((x) => !x.hidden);
       if (modal) { if (ev.key === "Escape") modal.hidden = true; return; }
+      const pk = PR.key({ key: ev.key, code: ev.code, altKey: ev.altKey, ctrlKey: ev.ctrlKey, metaKey: ev.metaKey, targetTag: ev.target.tagName }, pres.on);
+      if (pk) { ev.preventDefault(); presKey(pk); return; }
       if (ev.key === "?") { $("#help").hidden = false; return; }
       if (dg.on && !dg.live && (ev.key === "ArrowRight" || ev.key === "ArrowLeft")) { stopAuto(); diagGo(dg.i + (ev.key === "ArrowRight" ? 1 : -1)); return; }
       if (dg.on && !dg.live && ev.key === " ") { ev.preventDefault(); autoPlay(!dg.auto); return; }
       if (dg.on && !dg.live && (ev.key === "v" || ev.key === "V")) { openTech("verite"); return; }
-      if (ev.key === "d" || ev.key === "D") { dg.on && !dg.live ? closeDiag() : openDiag(dg.sc || "parcours", 0); return; }
-      if (ev.key === "l" || ev.key === "L") { dg.on && dg.live ? closeDiag() : openLive(); return; }
+      if (ev.key === "d" || ev.key === "D") { dg.on && !dg.live ? closeDiag() : pres.on ? presGo(3) : openDiag(dg.sc || "parcours", 0); return; }
+      if (ev.key === "l" || ev.key === "L") { dg.on && dg.live ? closeDiag() : pres.on ? presGo(4) : openLive(); return; }
       if (op.sim && ev.key === " ") { ev.preventDefault(); op.playing ? pause() : play(); }
       else if (op.sim && ev.key === "ArrowRight") opNext();
       else if (ev.key === "Escape") {
@@ -1103,7 +1217,10 @@
     new ResizeObserver(() => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => reframe(false)); }).observe($(".views"));
     window.addEventListener("hashchange", () => {
       if (writing) return;
-      readHash(); setMode(st.mode);
+      readHash();
+      if (st.presReq == null && pres.on) { presExit(); return; }
+      if (st.presReq != null && !pres.on) { presEnter(st.presReq); return; }
+      setMode(st.mode);
       if (st.live) { if (!dg.live) openLive(); }
       else if (st.diag) { dg.blind = st.blind; openDiag(st.diag[0], st.diag[1]); }
       else if (dg.on) closeDiag();                                  // the address no longer names a diagnostic: leave it
@@ -1111,5 +1228,5 @@
     });
   }
   window.addEventListener("DOMContentLoaded", start);
-  window.SMApp = { st, op, select, startRoute, goStep, goGeneral, setMode, startPayment, startRecorded, startCamera, startParking, stopPayment, play, pause, opNext, opReplay, opGoStep, setPace, openProof, closeProof, opState, dg, openDiag, closeDiag, diagGo, openLive, liveFresh, livePhase, openTech, dockAction, searchFor, autoPlay, toggleRegie };
+  window.SMApp = { pres, presEnter, presExit, presGo, st, op, select, startRoute, goStep, goGeneral, setMode, startPayment, startRecorded, startCamera, startParking, stopPayment, play, pause, opNext, opReplay, opGoStep, setPace, openProof, closeProof, opState, dg, openDiag, closeDiag, diagGo, openLive, liveFresh, livePhase, openTech, dockAction, searchFor, autoPlay, toggleRegie };
 })();
