@@ -5,6 +5,7 @@
 (function () {
   "use strict";
   const I = window.SMInventory;
+  const PER = window.SMPerimeter || { emulated: () => true };   // presentation only (DT-03)
   const NS = "http://www.w3.org/2000/svg";
   const K = 10;                                    // svg units per metre
   const CO = Math.cos(Math.PI / 6), SI = 0.5;
@@ -490,7 +491,7 @@
     const lbl = `<g class="dlabel" transform="translate(${X.toFixed(1)},${(Y - 4).toFixed(1)})">` +
                 `<text class="dl" dx="${dx}em" dy="${dy}em" style="text-anchor:${anchor}">${esc(e.id)}</text></g>`;
     LABELS[e.id] = lbl;
-    return `<g class="dev${local ? " local" : ""}" data-id="${e.id}">` +
+    return `<g class="dev${local ? " local" : ""}${PER.emulated(e.id) ? "" : " design"}" data-id="${e.id}">` +
            `<ellipse class="halo" cx="${FX.toFixed(1)}" cy="${FY.toFixed(1)}" rx="13" ry="7.5"/>` +
            deviceSvg(e) +
            `<circle class="hit" cx="${X.toFixed(1)}" cy="${(Y + 4).toFixed(1)}" r="9"/>` + lbl + `</g>`;
@@ -507,10 +508,10 @@
       const A = topOf(a), B = topOf(b);
       const [x1, y1] = P(A[0], A[1], A[2]), [x2, y2] = P(B[0], B[1], B[2]);
       const mx = (x1 + x2) / 2, my = Math.min(y1, y2) - 40;
-      return `<path class="cable k-local ${cls}" data-link="${l.id}" d="M${x1},${y1} Q${mx},${my} ${x2},${y2}"/>`;
+      return `<path class="cable k-local ${cls}${PER.emulated(l.id) ? "" : " design"}" data-link="${l.id}" d="M${x1},${y1} Q${mx},${my} ${x2},${y2}"/>`;
     }
     const off = (offBase || 0) + (idx % 9) * 0.07;
-    return `<polyline class="cable k-${l.kind} ${cls}" data-link="${l.id}" points="${pts(route(a, b, off))}"/>`;
+    return `<polyline class="cable k-${l.kind} ${cls}${PER.emulated(l.id) ? "" : " design"}" data-link="${l.id}" points="${pts(route(a, b, off))}"/>`;
   }
 
   // ------------------------------------------------------------------ public API
@@ -540,6 +541,7 @@
       const x0 = Math.min(...all.map((b) => b.x)), y0 = Math.min(...all.map((b) => b.y));
       const x1 = Math.max(...all.map((b) => b.x + b.width)), y1 = Math.max(...all.map((b) => b.y + b.height));
       this.full = [x0, y0, x1 - x0, y1 - y0];
+      this.sizeLabels();
       this.bindEvents();
       this.renderCables([]);
     },
@@ -550,14 +552,61 @@
       s += `<g transform="translate(${X},${Y - 18})" opacity="0.9"><path d="M-30,10 a12,12 0 0 1 10,-16 a16,16 0 0 1 28,-4 a12,12 0 0 1 20,8 a10,10 0 0 1 -2,18 z" fill="#ffffff" stroke="#9fb3c8"/></g>`;
       return s;
     },
+    // Zone labels: white pills of constant screen size, in priority order (first kept when two collide).
     areaLabels() {
       const L = [
-        ["Galerie nord", 37, 8.5, 2.2, "#c2185b"], ["Galerie sud", 37, 27.5, 2.2, "#e07b24"], ["Entrée", 37, 36.0, 5.6, "#7a3b1d"],
-        ["Salle serveurs", 62.5, 8.0, 3.4, "#2e6f95"], ["Exploitation", 53, 10.5, 2.2, "#6a4c93"], ["Administration", 18.5, 9.0, 2.4, "#5b7db1"],
-        ["Poste de sécurité", 18.5, 31.5, 2.4, "#b23a48"], ["Restauration", 58.5, 30.0, 3.4, "#0f8b8d"], ["Parking", 40, 44.0, 1.5, "#444"],
-        ["Local IoT", 16.5, 16.0, 2.6, "#6b8f23"], ["Internet simulé", 79, -7.5, 3.8, "#5c6f82"],
+        ["Salle serveurs", 62.5, 8.0, 3.4, "#2e6f95"], ["Poste de sécurité", 18.5, 31.5, 2.4, "#b23a48"], ["Entrée", 37, 36.0, 5.6, "#7a3b1d"],
+        ["Galerie nord", 37, 8.5, 2.2, "#c2185b"], ["Galerie sud", 37, 27.5, 2.2, "#e07b24"], ["Restauration", 58.5, 30.0, 3.4, "#0f8b8d"],
+        ["Administration", 18.5, 7.5, 2.4, "#5b7db1"], ["Exploitation", 53, 10.5, 2.2, "#6a4c93"], ["Parking", 40, 44.0, 1.5, "#475569"],
+        ["Local IoT", 16.5, 18.0, 2.6, "#6b8f23"], ["Internet simulé", 79, -7.5, 3.8, "#5c6f82"],
       ];
-      return L.map(([t, x, y, z, c]) => { const [X, Y] = P(x, y, z); return `<g class="alabel" transform="translate(${X.toFixed(1)},${Y.toFixed(1)})"><text class="al" style="--c:${c}">${esc(t)}</text></g>`; }).join("");
+      return L.map(([t, x, y, z, c], k) => { const [X, Y] = P(x, y, z);
+        return `<g class="alabel" data-prio="${k}" transform="translate(${X.toFixed(1)},${Y.toFixed(1)})"><g class="ali" style="--c:${c}">` +
+               `<rect rx="15" ry="15" height="30" y="-15"/><circle r="4.5"/><text>${esc(t)}</text></g></g>`; }).join("");
+    },
+    // Size each pill to its text once the labels are in the document.
+    sizeLabels() {
+      for (const g of this.svg.querySelectorAll(".alabel")) {
+        const t = g.querySelector("text"), w = t.getComputedTextLength() || t.textContent.length * 8;
+        const W = w + 40;
+        g.querySelector("rect").setAttribute("x", -W / 2); g.querySelector("rect").setAttribute("width", W);
+        g.querySelector("circle").setAttribute("cx", -W / 2 + 15);
+        t.setAttribute("x", -W / 2 + 26);
+      }
+    },
+    // Label hierarchy: zone pills in the general view, device labels close up; a label that would overlap a label
+    // of higher priority is hidden (selection and diagnostic labels are in the top layer and always win).
+    declutter() {
+      cancelAnimationFrame(this.dcl);
+      this.dcl = requestAnimationFrame(() => {
+        const taken = [];
+        const free = (r) => !taken.some((q) => r.left < q.right + 4 && r.right > q.left - 4 && r.top < q.bottom + 2 && r.bottom > q.top - 2);
+        // top layer: the selection and the diagnostic targets always keep their label; the related devices give way
+        const tops = [...this.svg.querySelectorAll(".toplabels .dlabel")];
+        const keep = (g) => g.classList.contains("sel") || g.classList.contains("dg");
+        tops.sort((a, b) => (keep(b) ? 1 : 0) - (keep(a) ? 1 : 0));
+        for (const g of tops) {
+          g.classList.remove("hid");
+          const r = g.getBoundingClientRect();
+          if (!r.width) continue;
+          if (!keep(g) && !free(r)) g.classList.add("hid"); else taken.push(r);
+        }
+        const near = this.svg.classList.contains("near");
+        if (!near) for (const g of this.svg.querySelectorAll(".alabel")) {
+          g.classList.remove("hid");
+          const r = g.getBoundingClientRect();
+          if (r.width && !free(r)) g.classList.add("hid"); else if (r.width) taken.push(r);
+        }
+        const devs = [...this.svg.querySelectorAll(".solids .dev")];
+        devs.sort((a, b) => (b.classList.contains("design") ? 0 : 1) - (a.classList.contains("design") ? 0 : 1));
+        for (const d of devs) {
+          const g = d.querySelector(".dlabel"); if (!g) continue;
+          g.classList.remove("hid");
+          if (!near) continue;
+          const r = g.getBoundingClientRect();
+          if (r.width && !free(r)) g.classList.add("hid"); else if (r.width) taken.push(r);
+        }
+      });
     },
     bindEvents() {
       const svg = this.svg;
@@ -594,14 +643,21 @@
       const r = this.svg.getBoundingClientRect(), [x, y, w, h] = this.vb;
       return [x + (cx - r.left) / r.width * w, y + (cy - r.top) / r.height * h];
     },
+    inset: { t: 64, b: 96, l: 16, r: 16 },          // screen px kept free for the floating controls and the dock
     fit(rect) {
-      const r = this.svg.getBoundingClientRect();
-      const asp = (r.width || 1600) / (r.height || 900);
+      const r = this.svg.getBoundingClientRect(), RW = r.width || 1600, RH = r.height || 900, ins = this.inset;
       let [x, y, w, h] = rect;
-      const pad = 0.04;
+      const pad = 0.03;
       x -= w * pad; y -= h * pad; w *= 1 + 2 * pad; h *= 1 + 2 * pad;
-      if (w / h > asp) { const nh = w / asp; y -= (nh - h) / 2; h = nh; } else { const nw = h * asp; x -= (nw - w) / 2; w = nw; }
-      return [x, y, w, h];
+      const aw = Math.max(120, RW - ins.l - ins.r), ah = Math.max(120, RH - ins.t - ins.b);
+      const k = Math.min(aw / w, ah / h);                         // screen px per svg unit
+      const cx = x + w / 2, cy = y + h / 2;
+      return [cx - (ins.l + aw / 2) / k, cy - (ins.t + ah / 2) / k, RW / k, RH / k];
+    },
+    zoomBy(f) {
+      if (!this.vb) return;
+      const [x, y, w, h] = this.vb, nw = Math.min(this.full[2] * 1.4, Math.max(60, w * f)), nh = nw * h / w;
+      this.setVB([x + (w - nw) / 2, y + (h - nh) / 2, nw, nh]);
     },
     worldRect(rect) {
       const [x0, y0, x1, y1] = rect;
@@ -636,6 +692,7 @@
       this.svg.style.setProperty("--s", (1 / scale).toFixed(4));
       this.svg.classList.toggle("near", vb[2] < this.full[2] * 0.42);
       if (this.onZoom) this.onZoom(vb[2] / this.full[2]);
+      this.declutter();
     },
     resize() { if (this.vb) this.setVB(this.fit([this.vb[0], this.vb[1], this.vb[2], this.vb[3]])); },
     // highlight: {sel, related:Set, links:Set, showAll:bool, flows:[{name,path,cls}], physical:Set}
@@ -652,7 +709,8 @@
       // Labels of the selection and its related devices go above walls, cables and paths.
       const top = [...h.related].filter((id) => LABELS[id]);
       if (h.sel && LABELS[h.sel]) top.push(h.sel);
-      this.labelLayer.innerHTML = top.map((id) => LABELS[id].replace('class="dlabel"', `class="dlabel${id === h.sel ? " sel" : ""}"`)).join("");
+      this.labelLayer.innerHTML = top.map((id) => LABELS[id].replace('class="dlabel"', `class="dlabel${id === h.sel ? " sel" : ""}${h.diag && h.diag.has(id) ? " dg" : ""}"`)).join("");
+      this.declutter();
       const ids = new Set(h.links);
       const list = h.showAll ? I.allLinks() : I.allLinks().filter((l) => ids.has(l.id));
       this.renderCables(list, ids, h.showAll);

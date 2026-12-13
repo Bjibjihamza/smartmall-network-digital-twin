@@ -5,11 +5,12 @@
 (function () {
   "use strict";
   const I = window.SMInventory;
+  const PER = window.SMPerimeter || { emulated: () => true };   // presentation only (DT-03)
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const W = 1700, H = 1000;
-  const CW = 176, CH = 50, HW = 160, HH = 46, LW = 168, LH = 40;
+  const CW = 176, CH = 50, HW = 168, HH = 56, LW = 172, LH = 44;
   const COLX = (i) => 172 + i * 198;
-  const Y = { ext: 58, isp: 140, edge: 222, core: 332, acc: 492, host: 600, hostStep: 64, local: 720, localStep: 50 };
+  const Y = { ext: 58, isp: 140, edge: 222, core: 332, acc: 492, host: 604, hostStep: 70, local: 732, localStep: 52 };
   const ICON = { router: "⇄", l3switch: "◆", switch: "▤", pc: "▭", pos: "€", server: "▥", ap: "((·))", camera: "◉",
                  printer: "⎙", gateway: "⌂", cloudsrv: "☁", badge: "▣", barrier: "━", sensor: "◎", smoke: "◌", siren: "♪" };
 
@@ -28,16 +29,25 @@
     I.LOCALS.forEach((d, k) => { pos[d.id] = { x: gw.x + 4, y: Y.local + k * Y.localStep, w: LW, h: LH }; });
   }
 
+  // Split a subtitle on a word boundary into at most two lines of `n` characters.
+  function lines2(t, n) {
+    if (t.length <= n) return [t];
+    let i = t.lastIndexOf(" ", n);
+    if (i < n * 0.5) i = n;
+    const a = t.slice(0, i).trim(), b = t.slice(i).trim();
+    return [a, b.length > n ? b.slice(0, n - 1) + "…" : b];
+  }
   function card(e, local) {
     const p = pos[e.id], z = I.ZONES[e.zone || "IOT"];
     const x = p.x - p.w / 2, y = p.y - p.h / 2;
-    const sub = e.label;
-    return `<g class="node${local ? " local" : ""}${e.candidate === false ? " outside" : ""}" data-id="${e.id}">` +
-      `<rect class="card" x="${x}" y="${y}" width="${p.w}" height="${p.h}" rx="7"/>` +
-      `<rect x="${x}" y="${y}" width="7" height="${p.h}" rx="3" fill="${z.color}"/>` +
-      `<text class="ic" x="${x + 22}" y="${p.y + 6}">${ICON[e.kind] || "•"}</text>` +
-      `<text class="nid" x="${x + 40}" y="${p.y - 3}">${esc(e.id)}</text>` +
-      `<text class="nsub" x="${x + 40}" y="${p.y + 14}">${esc(sub.length > 26 ? sub.slice(0, 25) + "…" : sub)}</text>` +
+    const sub = lines2(e.label, p.w > 170 ? 24 : 22);
+    const y0 = sub.length > 1 ? p.y - 9 : p.y - 3;
+    return `<g class="node${local ? " local" : ""}${e.candidate === false ? " outside" : ""}${PER.emulated(e.id) ? "" : " design"}" data-id="${e.id}">` +
+      `<rect class="card" x="${x}" y="${y}" width="${p.w}" height="${p.h}" rx="9"/>` +
+      `<rect class="zbar" x="${x}" y="${y}" width="6" height="${p.h}" rx="3" fill="${z.color}"/>` +
+      `<text class="ic" x="${x + 21}" y="${p.y + 5}">${ICON[e.kind] || "•"}</text>` +
+      `<text class="nid" x="${x + 38}" y="${y0}">${esc(e.id)}</text>` +
+      sub.map((t, k) => `<text class="nsub" x="${x + 38}" y="${y0 + 16 + k * 14}">${esc(t)}</text>`).join("") +
       `</g>`;
   }
 
@@ -90,18 +100,19 @@
       const tier = (t, y) => `<text class="tier" x="8" y="${y}">${t}</text>`;
       s += tier("Internet simulé", Y.ext + 5) + tier("Bordure", Y.edge + 5) + tier("Cœur", Y.core + 5) +
            tier("Accès", Y.acc + 5) + tier("Équipements", Y.host - 40);
-      // Zone captions above each access switch.
-      I.ACCESS_SWITCHES.forEach((sw, i) => {
-        const z = I.ZONES[I.get(sw).zone];
-        s += `<text class="zcap" x="${COLX(i)}" y="${Y.acc - 34}" fill="${z.color}" text-anchor="middle">${esc(z.name)}</text>`;
-      });
       // Local devices box under IOT-GW.
       const gw = pos["IOT-GW"], last = pos[I.LOCALS[I.LOCALS.length - 1].id];
-      s += `<rect class="localbox" x="${gw.x - LW / 2 - 14}" y="${Y.local - 46}" width="${LW + 50}" height="${last.y - Y.local + 76}" rx="10"/>` +
+      s += `<rect class="localbox" x="${gw.x - LW / 2 - 14}" y="${Y.local - 46}" width="${LW + 50}" height="${last.y - Y.local + 78}" rx="12"/>` +
            `<text class="localcap" x="${gw.x - LW / 2 - 4}" y="${Y.local - 28}">Local à IOT-GW (hors réseau)</text>`;
       s += `<g class="links">` + I.allLinks().map((l) =>
-        `<g class="link k-${l.kind}${l.candidate === false ? " outside" : ""}" data-link="${l.id}">` +
+        `<g class="link k-${l.kind}${l.candidate === false ? " outside" : ""}${PER.emulated(l.id) ? "" : " design"}" data-link="${l.id}">` +
         `<polyline class="hitl" points="${ptsOf(geom(l))}"/><polyline class="ln" points="${ptsOf(geom(l))}"/></g>`).join("") + `</g>`;
+      // Zone captions above each access switch, drawn over the uplinks with a halo so no line crosses them.
+      s += `<g class="zcaps">` + I.ACCESS_SWITCHES.map((sw, i) => {
+        const z = I.ZONES[I.get(sw).zone];
+        return `<text class="zcap" x="${COLX(i)}" y="${Y.acc - 36}" fill="${z.color}" text-anchor="middle">${esc(z.name)}</text>`;
+      }).join("") + `</g>`;
+      s += `<g class="flows2d"></g>`;
       s += `<g class="nodes">` + I.NODES.map((n) => card(n, false)).join("") + I.LOCALS.map((d) => card(d, true)).join("") + `</g>`;
       // Two usage badges on the simulated external server.
       const ex = pos["SRV-EXTERNAL"];
@@ -109,7 +120,7 @@
            `<text x="12" y="16">Usage 1 : ${esc(I.USAGES.PAY.name)}</text></g>` +
            `<g transform="translate(${ex.x + ex.w / 2 + 16},${ex.y + 4})"><rect class="ubadge web" width="210" height="22" rx="11"/>` +
            `<text x="12" y="16">Usage 2 : ${esc(I.USAGES.WEB.name)}</text></g></g>`;
-      s += `<g class="flows2d"></g><g class="diaglayer"></g><g class="oplayer"></g>`;
+      s += `<g class="diaglayer"></g><g class="oplayer"></g>`;
       svg.innerHTML = s;
       this.flowLayer = svg.querySelector(".flows2d");
       this.opLayer = svg.querySelector(".oplayer");
@@ -147,14 +158,29 @@
       });
       window.addEventListener("pointerup", () => { start = null; setTimeout(() => { this.dragged = false; }, 0); });
     },
+    inset: { t: 60, b: 70, l: 12, r: 12 },
     fit(rect) {
-      const r = this.svg.getBoundingClientRect();
-      const asp = (r.width || 1600) / (r.height || 900);
-      let [x, y, w, h] = rect;
-      if (w / h > asp) { const nh = w / asp; y -= (nh - h) / 2; h = nh; } else { const nw = h * asp; x -= (nw - w) / 2; w = nw; }
-      return [x, y, w, h];
+      const r = this.svg.getBoundingClientRect(), RW = r.width || 1600, RH = r.height || 900, ins = this.inset;
+      const [x, y, w, h] = rect;
+      const aw = Math.max(120, RW - ins.l - ins.r), ah = Math.max(120, RH - ins.t - ins.b);
+      const k = Math.min(aw / w, ah / h);
+      const cx = x + w / 2, cy = y + h / 2;
+      return [cx - (ins.l + aw / 2) / k, cy - (ins.t + ah / 2) / k, RW / k, RH / k];
     },
-    reset() { this.setVB(this.fit(this.full)); },
+    zoomBy(f) {
+      if (!this.vb) return;
+      const [x, y, w, h] = this.vb, nw = Math.min(this.full[2] * 1.3, Math.max(300, w * f)), nh = nw * h / w;
+      this.setVB([x + (w - nw) / 2, y + (h - nh) / 2, nw, nh]);
+    },
+    // General view: the whole network when its text stays readable; otherwise (narrow pane) the core and the access
+    // layer at a readable scale, the rest reached by panning or zooming (level of detail rather than tiny text).
+    reset() {
+      const r = this.svg.getBoundingClientRect(), RW = r.width || 1600, kmin = 0.66;
+      const vb = this.fit(this.full), k = RW / vb[2];
+      if (k >= kmin) { this.setVB(vb); return; }
+      const w = (RW - this.inset.l - this.inset.r) / kmin;
+      this.setVB(this.fit([W / 2 - w / 2, 0, w, 860]));
+    },
     // Neighbourhood of a device, from the core down: used when the 2D pane is narrow (side-by-side mode).
     focus(id) {
       const p = pos[id];
@@ -164,20 +190,28 @@
       this.setVB(this.fit([x, y0, w, Math.min(H, y1) - y0]));
     },
     // Frame a set of devices (a route step): their bounding box with room for the cards, never tighter than 640 wide.
-    frameIds(ids, narrow, pad) {
+    frameIds(ids, narrow, pad, padX, kmin) {
       const ps = ids.map((id) => pos[id]).filter(Boolean);
       if (!ps.length) { this.reset(); return; }
-      let x0 = Math.min(...ps.map((p) => p.x)) - 120, x1 = Math.max(...ps.map((p) => p.x)) + 120;
+      let x0 = Math.min(...ps.map((p) => p.x)) - 120 - (padX || 0), x1 = Math.max(...ps.map((p) => p.x)) + 120 + (padX || 0);
       let y0 = Math.min(...ps.map((p) => p.y)) - 80 - (pad || 0), y1 = Math.max(...ps.map((p) => p.y)) + 80 + (pad || 0);
       const mw = narrow ? 560 : 640;
       if (x1 - x0 < mw) { const c = (x0 + x1) / 2; x0 = c - mw / 2; x1 = c + mw / 2; }
       if (y1 - y0 < 360) { const c = (y0 + y1) / 2; y0 = c - 180; y1 = c + 180; }
-      this.setVB(this.fit([x0, y0, x1 - x0, y1 - y0]));
+      // never below a readable scale: a narrow pane shows the centre of the set, the rest is reached by panning
+      const r = this.svg.getBoundingClientRect(), RW = r.width || 1600, RH = r.height || 900;
+      kmin = kmin || 0.62;
+      const vb = this.fit([x0, y0, x1 - x0, y1 - y0]);
+      if (RW / vb[2] >= kmin) { this.setVB(vb); return; }
+      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, ins = this.inset;
+      this.setVB([cx - (ins.l + (RW - ins.l - ins.r) / 2) / kmin, cy - (ins.t + (RH - ins.t - ins.b) / 2) / kmin, RW / kmin, RH / kmin]);
     },
     setVB(vb) {
       this.vb = vb; this.svg.setAttribute("viewBox", vb.map((v) => v.toFixed(1)).join(" "));
       const r = this.svg.getBoundingClientRect();
       this.svg.style.setProperty("--s", (vb[2] / (r.width || 1600)).toFixed(4));   // svg units per screen px
+      // level of detail: identifiers only when the schema is drawn small
+      this.svg.classList.toggle("compact", (r.width || 1600) / vb[2] < 0.5);
     },
     // Test payment overlay (SMPayment.draw) on the drawn cables: outbound on one side, return on the other.
     renderOp(v) {
@@ -192,6 +226,7 @@
         },
         anchor: (id) => [pos[id].x, pos[id].y],
         callout: {},
+        statuses: document.body.dataset.mode !== "duo",   // combined view: statuses only in the 3D pane, no duplicate
       };
       // Callouts sit beside the cards; their offset is in screen px, so convert the card half-width.
       const r = this.svg.getBoundingClientRect(), s = this.vb[2] / (r.width || 1600);
@@ -199,7 +234,7 @@
       G.callout["SRV-EXTERNAL"] = [-pos["SRV-EXTERNAL"].w / 2 / s - 10, 0, "end"];
       // Camera replay: PC-SEC and CAM-ENTREE are stacked under SW-SEC, so their callouts go left, one up, one down.
       if (pos["NVR"]) {
-        G.statuses = document.body.dataset.mode !== "duo";            // side by side: device statuses stay on the 3D pane
+        // side by side: device statuses stay on the 3D pane
         G.callout["NVR"] = [-pos["NVR"].w / 2 / s - 10, 0, "end"];
         G.callout["PC-SEC"] = [-pos["PC-SEC"].w / 2 / s - 10, -26, "end"];
         G.callout["CAM-ENTREE"] = [-pos["CAM-ENTREE"].w / 2 / s - 10, 26, "end"];

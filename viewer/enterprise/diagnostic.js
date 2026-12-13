@@ -156,6 +156,21 @@
   const HIST = { sain: "pas d'alerte", alerte: "alerte", paire: "alerte (paire)", insuffisante: "entrée insuffisante",
                  invalide: "entrée invalide", manquante: "fenêtre manquante" };
 
-  return { CONTRACT, API, SOURCES, causeText, groupText, kind, hypotheses, unmeasured, marks, frame, worldRect, detectionText, num,
+  // ---- presentation names (DT-03). Functional names of the four replay scenarios, chosen from what each recorded
+  // window shows; the scenario id comes from the replay file, never from the diagnostic output.
+  const SCENARIO_NAMES = {
+    parcours: "Défaillance du switch de sécurité",
+    paire: "Caisse ou liaison d'accès",
+    insuffisante: "Mesures insuffisantes",
+    cible_reservee: "Panne du service Web sur une cible inédite",
+  };
+  function scenarioName(s) { return SCENARIO_NAMES[s.id] || s.titre; }
+  // Failure family of a hypothesis, in words.
+  const FAMILY = { EXTINCTION: "extinction", COUPURE: "coupure de câble", PERTE: "pertes de paquets", TROU_NOIR: "trou noir",
+                   ACL: "règle de filtrage", NAT: "traduction d'adresses", ROUTE: "route absente", SERVICE: "service arrêté",
+                   SVI: "interface VLAN arrêtée", VLAN_TRUNK: "VLAN retiré du trunk", DELAI: "délai", DEBIT: "débit" };
+  function familyText(f) { return FAMILY[f] || String(f).toLowerCase().replace("_", " "); }
+
+  return { CONTRACT, API, SOURCES, SCENARIO_NAMES, scenarioName, familyText, causeText, groupText, kind, hypotheses, unmeasured, marks, frame, worldRect, detectionText, num,
            SILENT_MS, FRESH, liveFreshness, ago, HIST };
 });

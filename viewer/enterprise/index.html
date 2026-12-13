@@ -3,49 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SmartMall Enterprise · maquette interactive</title>
+<title>SmartMall · Jumeau numérique réseau</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-mode="3d">
-<header>
-  <div class="brand"><b>SmartMall Enterprise</b><span>topologie de conception v1 · diagnostic en rejeu et en direct</span></div>
-  <div class="modes">
-    <button data-mode="3d" title="Touche 1">Bâtiment 3D</button>
-    <button data-mode="2d" title="Touche 2">Réseau 2D</button>
-    <button data-mode="duo" title="Touche 3">Côte à côte</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.8 20.5 7.5v9L12 21.2 3.5 16.5v-9Z M3.8 7.6 12 12l8.2-4.4 M12 12v9"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M12 7.2v4.3M12 11.5 5.8 17M12 11.5l6.2 5.5"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M12 4.5v15"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 20.5V8.5l8-5 8 5v12 M2.5 20.5h19 M9 20.5v-5h6v5 M8 11h.01M12 11h.01M16 11h.01"/></symbol>
+  <symbol id="i-services" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2.5 12h4l2.5-6 4 12 2.5-6h6"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1 M3.5 4.5v4h4 M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1 1-1.1 1.7v.6 M12 16.9h.01"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3h5 M10.5 3v5.5L5 18.5a1.8 1.8 0 0 0 1.6 2.5h10.8a1.8 1.8 0 0 0 1.6-2.5L13.5 8.5V3 M7.5 14.5h9"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5Z M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-min" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 5.5v13l9-6.5Z M18 5.5v13"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7 M20 4.5v4h-4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 3h7.5l4.5 4.5V21h-12Z M13.5 3v5h5 M9 13h6M9 16.5h6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6 M12 7.5h.01"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="brand" aria-label="SmartMall"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 9.5v13L16 29 4 22.5v-13Z" fill="#2563eb"/><path d="M4 9.5 16 16l12-6.5L16 3Z" fill="#6f9bff"/><path d="M16 16v13l12-6.5v-13Z" fill="#1d4ed8"/></svg>
+    <b>SmartMall</b><span>Jumeau numérique réseau</span></div>
+  <div class="searchbox">
+    <svg class="ic"><use href="#i-search"/></svg>
+    <input id="search" placeholder="Rechercher un équipement (ex. SW-SEC, caisse)" autocomplete="off" spellcheck="false" aria-label="Rechercher un équipement" aria-controls="results">
+    <ul id="results" role="listbox" hidden></ul>
   </div>
-  <div class="tools">
-    <input id="search" list="ids" placeholder="Rechercher un identifiant (ex. POS-A)" autocomplete="off">
-    <datalist id="ids"></datalist>
-    <button id="diag-open" title="Touche D : rejeu du diagnostic sur des fenêtres enregistrées">Diagnostic · rejeu</button>
-    <button id="live-open" title="Touche L : diagnostic en direct des fenêtres du collecteur de la VM">Direct · VM</button>
-    <button id="tg-cables" title="Touche C">Tous les câbles</button>
-    <button id="home" title="Échap">⌂ Vue générale</button>
+  <div class="hright">
+    <div id="modechip" class="chip" hidden></div>
+    <button id="help-open" class="iconbtn" aria-label="Aide et raccourcis" title="Aide (?)"><svg><use href="#i-help"/></svg></button>
+    <button id="tech-open" class="iconbtn" aria-label="Espace technique" title="Espace technique"><svg><use href="#i-flask"/></svg></button>
   </div>
 </header>
-<nav class="bar">
-  <span class="lbl">Parcours guidés</span><span id="parcours"></span>
-  <span class="lbl sep">Aller à</span><span id="zones"></span>
-  <select id="goto" aria-label="Aller à une zone"></select>
-</nav>
-<main>
+
+<main id="stage">
   <section class="views">
-    <div class="pane p3d"><div class="cap">Où est-il ? <small>bâtiment, toit ouvert</small></div><svg id="mall" role="img" aria-label="Maquette 3D du centre commercial"></svg></div>
-    <div class="pane p2d"><div class="cap">À quoi est-il relié ? <small>réseau</small></div><svg id="net" role="img" aria-label="Schéma réseau"></svg></div>
-    <div class="opbanner">Simulation illustrative · trajet prévu</div>
-    <div class="diagbanner" aria-live="polite"></div>
-    <div class="legend">
-      <span><i class="lg acc"></i>Accès</span><span><i class="lg up"></i>Uplink, chemin principal prévu</span>
-      <span><i class="lg bk"></i>Uplink, liaison de secours prévue</span><span><i class="lg tr"></i>Trunk</span>
-      <span><i class="lg lo"></i>Locale IoT</span>
-      <span class="lgf"><i class="lg fl"></i>Trafic prévu</span>
-      <span class="keys">Molette : zoom · glisser : déplacer · Échap : vue générale</span>
-    </div>
+    <div class="pane p3d"><svg id="mall" role="img" aria-label="Bâtiment 3D du centre commercial"></svg></div>
+    <div class="splitter" role="separator" aria-orientation="vertical" aria-label="Partage des vues" tabindex="0"></div>
+    <div class="pane p2d"><svg id="net" role="img" aria-label="Topologie réseau 2D"></svg></div>
   </section>
-  <aside><div id="diag" hidden></div><div id="op" hidden></div><div id="route" hidden></div><div id="info"></div></aside>
+
+  <div class="viewctl" role="toolbar" aria-label="Contrôles de la vue">
+    <div class="seg" role="group" aria-label="Vue">
+      <button data-mode="3d" aria-keyshortcuts="1"><svg><use href="#i-cube"/></svg>3D</button>
+      <button data-mode="2d" aria-keyshortcuts="2"><svg><use href="#i-net"/></svg>2D</button>
+      <button data-mode="duo" aria-keyshortcuts="3"><svg><use href="#i-split"/></svg>Combinée</button>
+    </div>
+    <div class="tools">
+      <button id="zoom-in" class="iconbtn" aria-label="Zoomer"><svg><use href="#i-plus"/></svg></button>
+      <button id="zoom-out" class="iconbtn" aria-label="Dézoomer"><svg><use href="#i-minus"/></svg></button>
+      <button id="home" class="iconbtn" aria-label="Recentrer sur la vue générale" aria-keyshortcuts="Escape"><svg><use href="#i-target"/></svg></button>
+      <button id="tg-cables" class="iconbtn" aria-label="Afficher toutes les connexions" aria-keyshortcuts="C"><svg><use href="#i-link"/></svg></button>
+      <button id="tg-legend" class="iconbtn" aria-label="Légende"><svg><use href="#i-layers"/></svg></button>
+      <select id="goto" aria-label="Aller à une zone"></select>
+    </div>
+  </div>
+
+  <div id="legend" class="legendbox" hidden></div>
+  <div class="scenebanner" aria-live="polite"></div>
+
+  <aside id="panels" aria-label="Panneaux">
+    <div id="ctx" class="panel" hidden></div>
+    <div id="info" class="panel" hidden></div>
+  </aside>
+
+  <nav class="dock" aria-label="Fonctions principales">
+    <button data-dock="infra"><svg><use href="#i-building"/></svg><span>Infrastructure</span></button>
+    <button data-dock="services"><svg><use href="#i-services"/></svg><span>Services</span></button>
+    <button data-dock="live" aria-keyshortcuts="L"><svg><use href="#i-pulse"/></svg><span>Diagnostic IA</span></button>
+    <button data-dock="replay" aria-keyshortcuts="D"><svg><use href="#i-history"/></svg><span>Rejeu</span></button>
+  </nav>
 </main>
-<div id="proof" hidden></div>
+
+<div id="proof" class="modal" hidden></div>
+<div id="tech" class="modal" hidden></div>
+<div id="help" class="modal" hidden></div>
 <script src="inventory.js"></script>
+<script src="perimeter.js"></script>
 <script src="payment.js"></script>
 <script src="recorded_payment.js"></script>
 <script src="camera.js"></script>

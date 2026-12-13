@@ -129,11 +129,11 @@
       out += `<polyline class="ophop ${m.dir}" points="${pts(p)}"/>` + chevrons(p, s, m.dir);
       [x, y, a] = along(p, ease(m.t));
     } else [x, y] = G.anchor(m.from);
-    // Status callouts on the till and on the service.
+    // Status callouts on the till and on the service (not repeated in the 2D pane of the combined view).
     const pa = G.anchor(POS), sa = G.anchor(SERVICE);
-    out += pill(pa[0], pa[1], [{ t: "Caisse POS-A", c: "k" }, { t: v.posText, big: true }, { t: v.posRef, mono: true }],
+    if (G.statuses !== false) out += pill(pa[0], pa[1], [{ t: "Caisse POS-A", c: "k" }, { t: v.posText, big: true }, { t: v.posRef, mono: true }],
                 "pos " + v.pos, G.callout[POS]);
-    out += pill(sa[0], sa[1], [{ t: "Service de paiement · SRV-EXTERNAL", c: "k" }, { t: v.srvText, big: true },
+    if (G.statuses !== false) out += pill(sa[0], sa[1], [{ t: "Service de paiement · SRV-EXTERNAL", c: "k" }, { t: v.srvText, big: true },
                                { t: v.srvRef || "—", mono: true }], "srv " + v.srv, G.callout[SERVICE]);
     // The moving message: a dot with an arrow in the direction of travel, and its label.
     const lab = (m.type === "demande" ? "Demande " : "Réponse ") + m.ref + (m.dir === "aller" ? " →" : " ←");
