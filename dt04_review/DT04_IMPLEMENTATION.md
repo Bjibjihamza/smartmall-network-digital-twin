@@ -219,4 +219,6 @@ Les captures sont authentiques, prises sur le viewer réel (VM réelle pour 01�
 ## 10. Commits
 
 - Tag `dt03-approved` : c33133c, version DT-03 de référence.
-- Commits DT-04 : voir `git log dt03-approved..HEAD`.
+- `f33d35b` : lanceur, serveur unifié, régie, chronologie, rejeu, services, inventaire, retouches, tests.
+- `540e308` : ce rapport, les mesures brutes des deux cycles et les captures.
+- `SmartMall_DT04_Review.zip` (ignoré par Git) : rapport, mesures et captures.
