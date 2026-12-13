@@ -491,6 +491,82 @@ body.live[data-flux="perime"] .views .pane svg { filter: saturate(.3); opacity: 
 body.live[data-flux="interrompu"] .views .pane svg { filter: grayscale(1); opacity: .55; }
 
 /* ---------------------------------------------------------------- projection sizes */
+
+/* ---------------------------------------------------------------- DT-04: session, timeline, control room, replay */
+.fresh span small { display: block; font-size: 12px; color: var(--muted); }
+.fresh.wait i { background: #94a3b8; animation: blink 1.4s infinite; } .fresh.off i { background: #94a3b8; }
+.fresh.a_jour b { color: #146c36; } .fresh.perime b { color: #9a4d00; } .fresh.interrompu b { color: var(--off); }
+.smsg { margin: -4px 0 10px; font-size: 12.5px; color: var(--muted); }
+.status.wait { background: #f8fafc; }
+.status ol { margin: 6px 0 2px; padding-left: 18px; font-size: 13px; color: var(--muted); }
+.status ol li.done { color: #146c36; } .status ol li.cur { color: var(--ink); font-weight: 650; }
+.status code { font: 12px var(--mono); background: #eef1f6; padding: 1px 5px; border-radius: 5px; }
+.tlkey { display: flex; gap: 14px; font-size: 11.5px; color: var(--muted); margin: 2px 0 6px; }
+.tlkey i, .tline i { display: inline-block; width: 8px; height: 8px; margin-right: 5px; vertical-align: 1px; }
+.tlkey .op i, .tline .op i { background: var(--off); border-radius: 2px; }
+.tlkey .ia i, .tline .ia i { background: var(--accent); border-radius: 50%; }
+.tline { list-style: none; margin: 0; padding: 0; max-height: 236px; overflow: auto; font-size: 13px; }
+.tline li { display: grid; grid-template-columns: 62px 14px 1fr; align-items: baseline; padding: 3px 0; border-bottom: 1px solid #f0f2f6; }
+.tline time { font: 11.5px var(--mono); color: var(--muted); }
+.tline li small { color: var(--muted); font-size: 11.5px; }
+.tline li.op span { font-weight: 650; }
+.tline li.t-alerte span, .tline li.t-hypothese span { color: #b91c1c; } .tline li.t-sain span { color: #146c36; }
+.tline li.t-perime span, .tline li.t-interrompu span, .tline li.t-manquante span { color: #9a4d00; }
+.delays { display: grid; gap: 4px; }
+.delays .dl { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 5px 8px; border-radius: 8px; background: #f5f7fb; cursor: help; }
+.delays .dl span small { margin-left: 6px; font: 11px var(--mono); color: var(--muted); }
+.delays .dl b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.delays .dl.na b { color: var(--muted); font-weight: 500; }
+.blindrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 0; font-size: 13px; min-height: 26px; }
+.switch { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; color: var(--ink-2); }
+.switch input { width: 16px; height: 16px; accent-color: var(--accent); margin: 0; }
+.linkbtn { border: 0; background: none; padding: 2px 0; color: var(--accent-2); font-size: 13px; font-weight: 600; cursor: pointer; }
+.linkbtn:hover { text-decoration: underline; }
+.revealed { font-size: 12.5px; font-weight: 600; color: var(--ink-2); text-align: right; }
+.timeline .iconbtn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+#regie-open[hidden] { display: none; }
+.svcswitch { display: flex; gap: 4px; padding: 3px; margin: 2px 0 10px; background: #eef1f6; border-radius: 11px; }
+.svcswitch button { flex: 1; justify-content: center; border: 0; background: transparent; padding: 6px 4px; font-size: 12.5px; font-weight: 600; color: var(--ink-2); border-radius: 8px; }
+.svcswitch button.on, .svcswitch button.on:disabled { background: #fff; color: var(--accent-2); opacity: 1; box-shadow: var(--shadow-s); }
+#net .node.client .card { stroke-dasharray: 2 3; }
+#net .link.k-wifi .ln { stroke: #0e8a8a; stroke-dasharray: 1 5; stroke-width: 2.2; stroke-linecap: round; }
+#regie-open.on { background: var(--accent-soft); color: var(--accent-2); }
+.regiecard { position: absolute; top: 126px; left: 16px; z-index: 8; width: 300px; padding: 12px 14px; background: var(--glass-strong);
+             border: 1px solid var(--line); border-radius: var(--r-l); box-shadow: var(--shadow); backdrop-filter: blur(10px); font-size: 13.5px; }
+.regiecard[hidden] { display: none; }
+.rhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.rhead b { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; }
+.rhead b svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
+.rhead .iconbtn { width: 30px; height: 30px; }
+.rnote { margin: 0 0 8px; font-size: 12px; color: var(--muted); }
+.rstate { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.rstate span { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: #eef1f6; color: var(--ink-2); }
+.rstate span.on { background: #fde8e8; color: #b91c1c; font-weight: 650; }
+.ractions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ractions button { justify-content: flex-start; font-size: 13px; padding: 7px 9px; }
+.ractions button.primary { grid-column: 1 / -1; }
+.ractions button.danger:not(:disabled) { color: #b91c1c; border-color: #f2c4c4; }
+button.danger:not(:disabled) { color: #b91c1c; }
+.rask { margin-top: 8px; padding: 8px 10px; border-radius: var(--r-s); background: var(--warn-soft); }
+.rask b { display: block; } .rask span { display: block; font-size: 12.5px; color: var(--ink-2); }
+.rask .btnrow { margin-top: 8px; }
+.rlast { margin: 8px 0 0; font-size: 12.5px; color: var(--ink-2); }
+.rlast small { display: block; color: var(--muted); }
+.rlast.appliquee b { color: #146c36; } .rlast.echec b, .rlast.non_confirmee b { color: #b91c1c; }
+
+/* DT-04 targeted adjustments: stronger dock, wider panels on large screens, compact legend, softer dimming */
+:root { --dockh: 84px; }
+.dock { padding: 7px; gap: 6px; border-radius: 22px; border-color: #d6deea; box-shadow: 0 16px 40px rgba(23,32,51,.16), 0 3px 10px rgba(23,32,51,.08); }
+.dock button { min-width: 116px; padding: 9px 18px; font-size: 14px; }
+.dock button svg { width: 24px; height: 24px; }
+.legendbox { width: 226px; padding: 9px 11px; font-size: 12px; }
+.legendbox h4 { font-size: 10.5px; margin: 0 0 3px; }
+.legendbox .lrow { margin: 2px 0; gap: 7px; }
+#net .node.dim { opacity: .46; }
+#net .link.dim { opacity: .22; }
+@media (min-width: 1700px) { :root { --pw: 424px; } }
+@media (min-width: 2200px) { :root { --pw: 468px; } }
+
 @media (max-width: 1500px) {
   :root { --pw: 350px; }
   body { font-size: 15px; }

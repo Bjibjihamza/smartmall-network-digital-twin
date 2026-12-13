@@ -14,6 +14,7 @@
   <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 20.5V8.5l8-5 8 5v12 M2.5 20.5h19 M9 20.5v-5h6v5 M8 11h.01M12 11h.01M16 11h.01"/></symbol>
   <symbol id="i-services" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></symbol>
   <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2.5 12h4l2.5-6 4 12 2.5-6h6"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9 M17 6h3 M4 12h3 M11 12h9 M4 18h11 M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
   <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1 M3.5 4.5v4h4 M12 7.5V12l3 2"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
   <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1.1 1-1.1 1.7v.6 M12 16.9h.01"/></symbol>
@@ -44,6 +45,7 @@
   </div>
   <div class="hright">
     <div id="modechip" class="chip" hidden></div>
+    <button id="regie-open" class="iconbtn" hidden aria-label="Régie opérateur" title="Régie opérateur"><svg><use href="#i-sliders"/></svg></button>
     <button id="help-open" class="iconbtn" aria-label="Aide et raccourcis" title="Aide (?)"><svg><use href="#i-help"/></svg></button>
     <button id="tech-open" class="iconbtn" aria-label="Espace technique" title="Espace technique"><svg><use href="#i-flask"/></svg></button>
   </div>
@@ -73,6 +75,7 @@
   </div>
 
   <div id="legend" class="legendbox" hidden></div>
+  <section id="regie" class="regiecard" hidden aria-label="Régie opérateur"></section>
   <div class="scenebanner" aria-live="polite"></div>
 
   <aside id="panels" aria-label="Panneaux">
@@ -100,6 +103,8 @@
 <script src="parking.js"></script>
 <script src="recorded_parking.js"></script>
 <script src="diagnostic.js"></script>
+<script src="session.js"></script>
+<script src="regie.js"></script>
 <script src="mall3d.js"></script>
 <script src="net2d.js"></script>
 <script src="app.js"></script>

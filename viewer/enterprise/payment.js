@@ -139,7 +139,7 @@
     const lab = (m.type === "demande" ? "Demande " : "Réponse ") + m.ref + (m.dir === "aller" ? " →" : " ←");
     out += `<g class="opmark ${m.dir}" ${scr(x, y)}><circle r="11"/>` +
            (m.still ? "" : `<path d="M-4,-6 L6,0 L-4,6 Z" transform="rotate(${a.toFixed(1)})"/>`) + `</g>`;
-    out += pill(x, y, m.note ? [{ t: lab, mono: true }, { t: m.note, c: "obs" }] : [{ t: lab, mono: true }], "msg " + m.dir,
+    if (G.message !== false) out += pill(x, y, m.note ? [{ t: lab, mono: true }, { t: m.note, c: "obs" }] : [{ t: lab, mono: true }], "msg " + m.dir,
                 m.still && m.from === POS ? [0, 24, "middle"] : [0, -20, "middle"]);   // below the till, clear of its callout
     return out;
   }

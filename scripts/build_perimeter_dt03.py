@@ -41,7 +41,8 @@ def _load(name: str):
 
 def inventory() -> dict:
     js = ("const I=require('./viewer/enterprise/inventory.js');"
-          "console.log(JSON.stringify({nodes:I.NODES.map(n=>n.id),locals:I.LOCALS.map(n=>n.id),links:I.allLinks().map(l=>l.id)}))")
+          "console.log(JSON.stringify({nodes:I.NODES.map(n=>n.id),locals:I.LOCALS.map(n=>n.id),links:I.allLinks().map(l=>l.id),"
+          "clients:I.CLIENTS.map(c=>c.id)}))")
     return json.loads(subprocess.run(["node", "-e", js], cwd=REPO, capture_output=True, text=True, check=True).stdout)
 
 
@@ -54,13 +55,16 @@ def perimeter() -> dict:
     simulated = set(re.findall(r'objet="([A-Z0-9-]+)"', park))
     nodes = sorted(n for n in inv["nodes"] if n in built)
     locals_ = sorted(n for n in inv["locals"] if n in simulated)
+    clients = sorted(c for c in inv["clients"] if c in built)
     links = sorted(l for l in inv["links"] if l in cables or (l.startswith("LOC-") and l[4:] in locals_))
+    links += ["WIFI-" + c for c in clients]                      # their veth to the bridge of the access point
     return {
         "source": "scripts/enterprise_integrated_trial.py (NS, BR, VETH) et scripts/enterprise_parking_trial.py (objets locaux)",
         "noeuds": nodes,
         "locaux": locals_,
+        "clients": clients,
         "liens": links,
-        "hors_inventaire": sorted(built - set(inv["nodes"])),
+        "hors_inventaire": sorted(built - set(inv["nodes"]) - set(clients)),
         "absents_de_la_vm": sorted(set(inv["nodes"]) - built),
     }
 
@@ -71,7 +75,7 @@ def render(p: dict) -> str:
             " * topology the VM really builds; do not edit. Presentation only: never read by the diagnostic or by\n"
             " * SMDiagnostic.marks() / frame(). Exposes window.SMPerimeter and module.exports. */\n"
             "(function (root, data) {\n"
-            "  const nodes = new Set(data.noeuds.concat(data.locaux)), links = new Set(data.liens);\n"
+            "  const nodes = new Set(data.noeuds.concat(data.locaux, data.clients || [])), links = new Set(data.liens);\n"
             "  const P = Object.assign({ emulated: (id) => nodes.has(id) || links.has(id) }, data);\n"
             "  if (typeof module === \"object\" && module.exports) module.exports = P; else root.SMPerimeter = P;\n"
             f"}})(typeof self !== \"undefined\" ? self : this, {body});\n")
@@ -88,7 +92,8 @@ def main(argv=None) -> int:
         return 0 if ok else 1
     OUT.write_text(text, encoding="utf-8", newline="\n")
     p = perimeter()
-    print(f"{OUT.relative_to(REPO)} : {len(p['noeuds'])} nœuds, {len(p['locaux'])} objets locaux, {len(p['liens'])} liens émulés")
+    print(f"{OUT.relative_to(REPO)} : {len(p['noeuds'])} nœuds, {len(p['locaux'])} objets locaux, {len(p['clients'])} clients Wi-Fi, "
+          f"{len(p['liens'])} liens émulés")
     return 0
 
 

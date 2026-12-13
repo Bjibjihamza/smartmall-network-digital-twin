@@ -643,11 +643,11 @@
       const r = this.svg.getBoundingClientRect(), [x, y, w, h] = this.vb;
       return [x + (cx - r.left) / r.width * w, y + (cy - r.top) / r.height * h];
     },
-    inset: { t: 64, b: 96, l: 16, r: 16 },          // screen px kept free for the floating controls and the dock
+    inset: { t: 58, b: 92, l: 12, r: 12 },          // screen px kept free for the floating controls and the dock
     fit(rect) {
       const r = this.svg.getBoundingClientRect(), RW = r.width || 1600, RH = r.height || 900, ins = this.inset;
       let [x, y, w, h] = rect;
-      const pad = 0.03;
+      const pad = 0.015;
       x -= w * pad; y -= h * pad; w *= 1 + 2 * pad; h *= 1 + 2 * pad;
       const aw = Math.max(120, RW - ins.l - ins.r), ah = Math.max(120, RH - ins.t - ins.b);
       const k = Math.min(aw / w, ah / h);                         // screen px per svg unit

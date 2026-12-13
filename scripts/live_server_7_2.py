@@ -387,9 +387,14 @@ def start_collector(vm: str, key: str | None, repo: str = REMOTE_REPO, remote_di
     return "lancé"
 
 
+def command_text(word: str, repo: str = REMOTE_REPO, remote_dir: str = REMOTE_DIR) -> str:
+    """The shell line, run on the VM, that hands one operator word to the collector (DIR/commande)."""
+    return (f"cd {repo} && sudo -n python3 -B scripts/live_vm_7_2.py commande {shlex.quote(word)} "
+            f"--dir {shlex.quote(remote_dir)}")
+
+
 def command(vm: str, key: str | None, word: str, repo: str = REMOTE_REPO, remote_dir: str = REMOTE_DIR) -> int:
-    r = remote(ssh_base(vm, key), f"cd {repo} && sudo -n python3 -B scripts/live_vm_7_2.py commande {shlex.quote(word)} "
-                                  f"--dir {shlex.quote(remote_dir)}")
+    r = remote(ssh_base(vm, key), command_text(word, repo, remote_dir))
     sys.stdout.write(r.stdout); sys.stderr.write(r.stderr)
     return r.returncode
 

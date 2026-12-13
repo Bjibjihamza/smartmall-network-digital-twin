@@ -39,3 +39,7 @@ data/raw/
 data/campaigns/
 data/audits/
 docs/history/
+
+# SmartMall launcher: local VM connection and server logs (never committed)
+smartmall.local.json
+.smartmall/

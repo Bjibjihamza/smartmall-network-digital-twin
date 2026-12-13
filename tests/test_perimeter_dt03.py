@@ -35,7 +35,11 @@ class Perimeter(unittest.TestCase):
         cables = {c for *_, c in IT.VETH if c}
         self.assertTrue(set(self.P["noeuds"]) <= built)
         for link in self.P["liens"]:
-            self.assertTrue(link in cables or link.startswith("LOC-"), link)
+            self.assertTrue(link in cables or link.startswith("LOC-") or link.startswith("WIFI-"), link)
+            if link.startswith("WIFI-"):                     # DT-04: the veth of a Wi-Fi test client to its access point
+                ap = {"GUEST-1": "AP-GUEST-A", "STAFF-1": "AP-STAFF"}[link[5:]]
+                self.assertTrue(any(v[1] == ("ns", IT.NS[link[5:]]) and v[3][:2] == ("br", IT.BR[ap]) for v in IT.VETH), link)
+        self.assertEqual(sorted(self.P["clients"]), ["GUEST-1", "STAFF-1"])
         self.assertFalse(set(self.P["noeuds"]) & set(self.P["absents_de_la_vm"]))
 
     def test_the_diagnostic_and_its_servers_never_read_the_perimeter(self):

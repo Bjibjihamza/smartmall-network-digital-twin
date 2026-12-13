@@ -16,7 +16,8 @@ test("the emulated perimeter names only inventory elements, and the known design
   for (const id of ["SW-SEC", "POS-A", "DSW-1", "R-EDGE", "UP1-SW-SEC", "ACC-POS-A", "EDGE-1", "BADGE-PARKING"]) assert.ok(PER.emulated(id), id);
   for (const id of ["DSW-2", "POS-B", "SW-COM-S", "AP-GUEST-B", "PC-IT", "UP2-SW-SEC", "EDGE-2", "TRUNK", "SMOKE-1", "SIREN-1"]) assert.ok(!PER.emulated(id), id);
   assert.equal(PER.noeuds.length, 19);
-  assert.deepEqual(PER.hors_inventaire, ["GUEST-1", "STAFF-1"]);
+  assert.deepEqual(PER.hors_inventaire, []);                       // DT-04: the two Wi-Fi test clients joined the inventory
+  assert.deepEqual(PER.clients, ["GUEST-1", "STAFF-1"]);
 });
 
 test("the perimeter is presentation only: the diagnostic model never reads it", () => {

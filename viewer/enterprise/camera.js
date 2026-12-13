@@ -147,7 +147,7 @@
     out += `<g class="opmark ${m.dir}" ${H.scr(x, y)}><circle r="11"/>` +
            (m.still ? "" : `<path d="M-4,-6 L6,0 L-4,6 Z" transform="rotate(${a.toFixed(1)})"/>`) + `</g>`;
     const lab = m.label + (m.still ? "" : m.dir === "aller" ? " →" : " ←");
-    out += H.pill(x, y, m.note ? [{ t: lab, mono: true }, { t: m.note, c: "obs" }] : [{ t: lab, mono: true }], "msg " + m.dir,
+    if (G.message !== false) out += H.pill(x, y, m.note ? [{ t: lab, mono: true }, { t: m.note, c: "obs" }] : [{ t: lab, mono: true }], "msg " + m.dir,
                   m.still && m.from !== PC ? [0, -20, "middle"] : m.still ? [0, 24, "middle"] : [0, -20, "middle"]);   // clear of the device callouts
     return out;
   }

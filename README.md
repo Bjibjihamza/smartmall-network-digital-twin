@@ -57,6 +57,24 @@ data/validation/            evidence of the Enterprise trials (logs, captures, v
 tests/                      Python unittest suite and Node tests (tests/js/)
 ```
 
+## Launching SmartMall (DT-04)
+
+One command starts the local server and opens the viewer: [`smartmall.ps1`](smartmall.ps1) (Windows PowerShell 5.1 or later).
+
+```powershell
+.\smartmall.ps1                  # live if the VM answers over SSH, otherwise replay only
+.\smartmall.ps1 -Regie           # live with the operator control room (inject SW-SEC, restore, suspend, resume, stop)
+.\smartmall.ps1 -Mode rejeu      # replay only, no VM
+.\smartmall.ps1 -Etat            # server and session state
+.\smartmall.ps1 -Arreter         # stop the VM session cleanly, then the server
+```
+
+- **VM connection:** `SMARTMALL_VM` and `SMARTMALL_VM_CLE`, or a local `smartmall.local.json`, copied from [`smartmall.example.json`](smartmall.example.json). That file is never committed.
+- **Python:** `SMARTMALL_PYTHON` or `"python"` in the same file; it needs numpy, scikit-learn and joblib.
+- **Checks:** the launcher checks Python and its packages, ssh, the key and the VM, and whether a SmartMall server already runs. If so it reuses it; if another program holds the port, it moves to the next free port.
+- **Server:** [`scripts/smartmall_server.py`](scripts/smartmall_server.py), on 127.0.0.1 only. It serves the replay, the live session and, with `--regie`, the control room. Log: `.smartmall/serveur.log`.
+- **Details:** [`dt04_review/DT04_IMPLEMENTATION.md`](dt04_review/DT04_IMPLEMENTATION.md).
+
 ## Quick start
 
 ```powershell

@@ -11,7 +11,7 @@
   const CW = 176, CH = 50, HW = 168, HH = 56, LW = 172, LH = 44;
   const COLX = (i) => 172 + i * 198;
   const Y = { ext: 58, isp: 140, edge: 222, core: 332, acc: 492, host: 604, hostStep: 70, local: 732, localStep: 52 };
-  const ICON = { router: "⇄", l3switch: "◆", switch: "▤", pc: "▭", pos: "€", server: "▥", ap: "((·))", camera: "◉",
+  const ICON = { client: "⌁", router: "⇄", l3switch: "◆", switch: "▤", pc: "▭", pos: "€", server: "▥", ap: "((·))", camera: "◉",
                  printer: "⎙", gateway: "⌂", cloudsrv: "☁", badge: "▣", barrier: "━", sensor: "◎", smoke: "◌", siren: "♪" };
 
   const pos = {};                                    // id -> {x, y, w, h}
@@ -27,6 +27,11 @@
     });
     const gw = pos["IOT-GW"];
     I.LOCALS.forEach((d, k) => { pos[d.id] = { x: gw.x + 4, y: Y.local + k * Y.localStep, w: LW, h: LH }; });
+    // Wi-Fi test clients of the VM: under the last device of their access point's column.
+    for (const c of I.CLIENTS) {
+      const sw = I.ACCESS_SWITCHES.find((s) => I.ACCESS_OF[s].includes(c.ap)), col = I.ACCESS_OF[sw];
+      pos[c.id] = { x: pos[c.ap].x + 10, y: Y.host + col.length * Y.hostStep + 6, w: HW - 20, h: LH };
+    }
   }
 
   // Split a subtitle on a word boundary into at most two lines of `n` characters.
@@ -57,6 +62,10 @@
     if (l.kind === "access") {
       const sw = pos[l.b], h = pos[l.a], x = sw.x - sw.w / 2 + 14;
       return [[x, sw.y + sw.h / 2], [x, h.y], [h.x - h.w / 2, h.y]];
+    }
+    if (l.kind === "wifi") {
+      const ap = pos[l.b], c = pos[l.a], x = c.x - c.w / 2 - 10;
+      return [[c.x - c.w / 2, c.y], [x, c.y], [x, ap.y + ap.h / 2 - 8], [ap.x - ap.w / 2, ap.y + ap.h / 2 - 8]];
     }
     if (l.kind === "local") {
       const gw = pos[l.b], d = pos[l.a], x = gw.x + gw.w / 2 + 12;
@@ -112,8 +121,12 @@
         const z = I.ZONES[I.get(sw).zone];
         return `<text class="zcap" x="${COLX(i)}" y="${Y.acc - 36}" fill="${z.color}" text-anchor="middle">${esc(z.name)}</text>`;
       }).join("") + `</g>`;
+      s += `<g class="links clients">` + I.CLIENT_LINKS.map((l) =>
+        `<g class="link k-wifi outside${PER.emulated(l.id) ? "" : " design"}" data-link="${l.id}">` +
+        `<polyline class="hitl" points="${ptsOf(geom(l))}"/><polyline class="ln" points="${ptsOf(geom(l))}"/></g>`).join("") + `</g>`;
       s += `<g class="flows2d"></g>`;
-      s += `<g class="nodes">` + I.NODES.map((n) => card(n, false)).join("") + I.LOCALS.map((d) => card(d, true)).join("") + `</g>`;
+      s += `<g class="nodes">` + I.NODES.map((n) => card(n, false)).join("") + I.LOCALS.map((d) => card(d, true)).join("") +
+        I.CLIENTS.map((c) => card(c, true).replace('class="node local', 'class="node local client')).join("") + `</g>`;
       // Two usage badges on the simulated external server.
       const ex = pos["SRV-EXTERNAL"];
       s += `<g class="usages"><g transform="translate(${ex.x + ex.w / 2 + 16},${ex.y - 22})"><rect class="ubadge pay" width="210" height="22" rx="11"/>` +
@@ -227,6 +240,7 @@
         anchor: (id) => [pos[id].x, pos[id].y],
         callout: {},
         statuses: document.body.dataset.mode !== "duo",   // combined view: statuses only in the 3D pane, no duplicate
+        message: document.body.dataset.mode !== "duo",    // nor the label of the moving message: the marker is enough here
       };
       // Callouts sit beside the cards; their offset is in screen px, so convert the card half-width.
       const r = this.svg.getBoundingClientRect(), s = this.vb[2] / (r.width || 1600);

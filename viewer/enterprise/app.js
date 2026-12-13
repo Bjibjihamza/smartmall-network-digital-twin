@@ -40,7 +40,7 @@
     } else if (st.sel) {
       const e = I.get(st.sel);
       if (e && e.type === "link") { related.add(e.a); related.add(e.b); links.add(e.id); }
-      else if (e) for (const l of I.linksOf(e.id)) { links.add(l.id); related.add(I.other(l, e.id)); }
+      else if (e) for (const l of I.linksAround(e.id)) { links.add(l.id); related.add(I.other(l, e.id)); }
     }
     related.delete(st.sel);
     return { sel: st.sel, related, links, flows, showAll: st.cables, focus: !!(st.sel || p || op.sim), route: !!(p || op.sim) };
@@ -67,17 +67,16 @@
     if (op.sim) {
       const rec = !!op.rec, name = opName();
       c = { cls: "op" + (rec ? " rec" : ""), html: `<i></i>${rec ? "Essai enregistré" : "Simulation illustrative"} · ${esc(name)}${quit("op")}` };
-      b = { cls: rec ? "rec" : "sim", text: rec ? `Essai enregistré · ${name} · rejeu des preuves de l'essai` : "Simulation illustrative · trajet prévu, référence fictive" };
     } else if (st.parcours) {
       c = { cls: "", html: `<i></i>Trajet prévu · ${esc(route().name)}${quit("route")}` };
     } else if (dg.on && dg.live) {
-      const f = liveFresh(), F = DG.FRESH[f];
-      c = { cls: "f-" + f, html: `<i></i>Direct · ${esc(cap(F.tag))}${quit("live")}` };
-      if (f === "perime" || f === "interrompu") b = { cls: f, text: `${F.tag} · le diagnostic affiché n'est plus garanti` };
+      const p = livePhase(), f = liveFresh(), tag = SS.PHASE[p].tag;
+      c = { cls: "f-" + f, html: `<i></i>${/^Direct/.test(tag) ? "" : "Direct · "}${esc(tag)}${quit("live")}` };
+      if (dg.ev && (p === "perime" || p === "interrompu" || p === "serveur" || p === "arretee"))
+        b = { cls: f, text: `${SS.PHASE[p].tag} · le diagnostic affiché n'est plus garanti` };
     } else if (dg.on) {
       const s = dgScen();
-      c = { cls: "replay", html: `<i></i>Rejeu${s ? ` · fenêtre ${dg.i + 1}/${s.etapes.length}` : ""}${quit("replay")}` };
-      b = { cls: "", text: `Rejeu · fenêtre enregistrée${s ? ` ${dg.i + 1}/${s.etapes.length}` : ""}, pas le réseau en direct` };
+      c = { cls: "replay", html: `<i></i>Rejeu${dg.blind ? " à l'aveugle" : ""}${s ? ` · fenêtre ${dg.i + 1}/${s.etapes.length}` : ""}${quit("replay")}` };
     }
     const k = dg.on && !dg.busy ? DG.kind(dg.out) : null;
     if (!op.sim && (k === "insuffisante" || k === "invalide")) b = { cls: "insuffisante", text: "Diagnostic impossible sur cette fenêtre : rien n'est surligné" };
@@ -91,11 +90,23 @@
       d.classList.toggle("on", d.dataset.dock === dockOn);
       d.classList.toggle("mode", dg.on && d.dataset.dock === (dg.live ? "live" : "replay"));
     }
+    renderRegie();
     const lg = $("#legend"); lg.hidden = !st.legend; if (st.legend && !lg.innerHTML) lg.innerHTML = legendHtml();
     const open = !$("#ctx").hidden || !$("#info").hidden;
     if (document.body.classList.contains("panel-open") !== open) document.body.classList.toggle("panel-open", open);
   }
-  const cap = (t) => t.charAt(0) + t.slice(1).toLowerCase();
+  // Control room card (only when the server offers it, see regie.js).
+  function renderRegie() {
+    const box = $("#regie"), h = RG.html(dg.on && dg.live ? dg.session : null);
+    box.hidden = !h;
+    if (box.dataset.k !== h) { box.innerHTML = h; box.dataset.k = h; }
+    $("#regie-open").classList.toggle("on", RG.R.open);
+  }
+  function toggleRegie() {
+    RG.R.open = !RG.R.open;
+    if (RG.R.open) { st.legend = false; if (!(dg.on && dg.live)) { openLive(); return; } }
+    render();
+  }
   function legendHtml() {
     return `<h4>Périmètre</h4><div>
         <div class="lrow"><span class="sw emu"></span><span>Émulé dans la VM <small>(${PER.noeuds.length} équipements, ${PER.locaux.length} objets IoT)</small></span></div>
@@ -158,7 +169,8 @@
     const svc = (ic, name, who, acts) => `<div class="svc"><div class="sh"><div class="pic" style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-2)">${icon(ic)}</div>
         <div><b>${name}</b><small>${who}</small></div></div><div class="acts">${acts}</div></div>`;
     const act = (data, label, tag, on) => `<button ${data} class="${on ? "on" : ""}"><span>${label}</span>${tag}</button>`;
-    const T = { plan: `<span class="tag">Trajet prévu</span>`, sim: `<span class="tag sim">Illustratif</span>`, rec: `<span class="tag rec">Essai enregistré</span>` };
+    const T = { plan: `<span class="tag" title="Chemin prévu par la conception, illustratif">Trajet prévu</span>`, sim: `<span class="tag sim" title="Simulation illustrative, référence fictive">Illustratif</span>`,
+                rec: `<span class="tag rec" title="Rejeu d'un essai réel dans la VM, avec ses preuves ; pas une opération en direct">Essai enregistré</span>` };
     const isOp = (m) => op.sim && op.mode === m, isR = (r) => st.parcours === r;
     return phd("services", "Services", "Usages métier du centre", xbtn("close", "Fermer")) +
       svc("doc", "Paiement", "Caisse POS-A vers le service de paiement externe",
@@ -170,8 +182,19 @@
         (RCAM ? act('data-op="cam"', "Rejouer l'essai", T.rec, isOp("cam")) : "")) +
       svc("building", "Parking", "Barrière, badge et capteur pilotés par IOT-GW",
         act('data-route="parking"', "Parcourir le trajet", T.plan, isR("parking")) +
-        (RPARK ? act('data-op="park"', "Rejouer l'essai", T.rec, isOp("park")) : "")) +
-      `<p class="note">Trajet prévu et simulation : illustration de la conception. Essai enregistré : rejeu d'un essai réel dans la VM, avec ses preuves.</p>`;
+        (RPARK ? act('data-op="park"', "Rejouer l'essai", T.rec, isOp("park")) : ""));
+  }
+
+  // One switch per service between its planned path, its recorded trial and, for the payment, the illustrative simulation.
+  const SVC = { payment: { route: "caisse", rec: "rec", sim: "start" }, camera: { route: "camera", rec: "cam" }, parking: { route: "parking", rec: "park" } };
+  const svcOfRoute = (id) => Object.keys(SVC).find((k) => SVC[k].route === id);
+  const svcOfOp = (mode) => (mode === "cam" ? "camera" : mode === "park" ? "parking" : "payment");
+  function svcSwitch(name, cur) {
+    const S = SVC[name], has = name === "payment" ? REC : name === "camera" ? RCAM : RPARK;
+    const b = (data, label, on, tip) => `<button ${on ? "disabled" : data} class="${on ? "on" : ""}" title="${tip}">${label}</button>`;
+    return `<div class="svcswitch">${b(`data-route="${S.route}"`, "Trajet prévu", cur === "route", "Chemin prévu par la conception, illustratif")}` +
+      (has ? b(`data-op="${S.rec}"`, "Essai enregistré", cur === "rec", "Rejeu d'un essai réel dans la VM, avec ses preuves") : "") +
+      (S.sim ? b(`data-op="${S.sim}"`, "Simulation", cur === "sim", "Simulation illustrative, référence fictive") : "") + `</div>`;
   }
 
   // ---------------------------------------------------------------- equipment card
@@ -185,10 +208,10 @@
     const k = DG.kind(dg.out);
     if (k === "insuffisante" || k === "invalide") return `<p class="small"><b>Diagnostic impossible</b> sur cette fenêtre.</p>`;
     const m = DG.marks(dg.out).marks.get(id);
-    if (!m && !PER.emulated(id)) return `<p class="small"><b>Hors périmètre émulé</b> : aucune mesure, état inconnu.</p>`;
+    if (!m && !PER.emulated(id)) return `<p class="small" title="Pas émulé dans la VM : aucune mesure, rien ne peut être dit de son état."><b>Non observé</b> · hors périmètre émulé</p>`;
     if (m) return `<p class="small" style="color:var(--d1)"><b>Cause suspectée</b> · ${m.group ? "paire indiscernable" : `rang${m.ranks.length > 1 ? "s" : ""} ${m.ranks.join(" et ")}`}</p>`;
-    if (DG.unmeasured(dg.out, dg.live ? dg.ifOwner : dg.data && dg.data.interfaces).has(id)) return `<p class="small"><b>Mesures indisponibles</b> dans cette fenêtre.</p>`;
-    return `<p class="small muted">Non cité par le modèle dans cette fenêtre (ce n'est pas une preuve de bon fonctionnement).</p>`;
+    if (DG.unmeasured(dg.out, dg.live ? dg.ifOwner : dg.data && dg.data.interfaces).has(id)) return `<p class="small"><b>Mesures indisponibles</b> · état non confirmé</p>`;
+    return `<p class="small muted" title="Non cité par le modèle dans cette fenêtre : ce n'est pas une preuve de bon fonctionnement.">Non suspecté · État non confirmé</p>`;
   }
 
   function renderInfo() {
@@ -201,10 +224,12 @@
         `<div class="chips">${perTag(e.id)} ${zoneTag(e.zone)}</div>${diagLine(e.id)}
         <dl class="kv"><dt>Relie</dt><dd>${idLink(e.a)} ↔ ${idLink(e.b)}</dd><dt>Rôle</dt><dd>${esc(e.state)}</dd></dl>`;
     } else {
-      const where = e.area ? AREA[e.area].name : "";
+      const where = e.area ? AREA[e.area].name : e.type === "client" ? "Aucun : client de test émulé, sans place physique" : "";
       const rows = [["Emplacement", esc(where)], ["VLAN", e.vlan], ["Gestion", e.mgmt && esc(e.mgmt)],
                     ["Usages", e.usages && e.usages.map((u) => esc(I.USAGES[u].name)).join("<br>")],
-                    ["Diagnostic", e.type === "local" ? "Objet local à IOT-GW" : e.candidate ? "Cible du modèle" : "Hors cibles (Internet simulé)"]]
+                    ["Borne", e.ap && idLink(e.ap)],
+                    ["Diagnostic", e.type === "local" ? "Objet local à IOT-GW" : e.type === "client" ? "Hors cibles du modèle · aucune mesure"
+                      : e.candidate ? "Cible du modèle" : "Hors cibles (Internet simulé)"]]
         .filter((r) => r[1]).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
       const conn = I.connection(e.id).map((c) => `<li class="c-${c.kind}${PER.emulated(c.link) ? "" : " design"}"><i></i>` +
         `<span>${esc(I.LINK_LABEL[c.kind])} vers ${idLink(c.peer)}</span></li>`).join("");
@@ -228,8 +253,9 @@
     const flows = s.flows.map((i) => { const f = p.functional[i];
       return `<div class="small" title="${esc(f.path.join(" → "))}"><i style="display:inline-block;width:16px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px;background:${FLOW_COLORS[i]}"></i>${esc(f.name)}</div>`; }).join("");
     const dots = p.steps.map((q, i) => `<button class="${i === st.step ? "cur" : i < st.step ? "done" : ""}" data-step="${i}" title="${esc(q.title)}">${i + 1}</button>`).join("");
+    const sv = svcOfRoute(p.id);
     return phd("services", `Trajet ${esc(p.name.toLowerCase())}`, `<span class="tag">Trajet prévu · illustratif</span>`, xbtn("close-route", "Quitter le trajet")) +
-      `<div class="steps">${dots}</div>
+      (sv ? svcSwitch(sv, "route") : "") + `<div class="steps">${dots}</div>
       <div class="stitle">Étape ${st.step + 1} / ${n} · ${esc(s.title)}</div>
       <p class="stext">${esc(s.text)}</p>${flows}
       <div class="navrow"><button data-step-move="-1" ${st.step === 0 ? "disabled" : ""}>Précédent</button>
@@ -341,7 +367,7 @@
     const stat = `<div class="ostat"><div class="${v.pos}"><small>Caisse POS-A</small><b>${esc(v.posText)}</b></div>
         <div class="${v.srv}"><small>Service de paiement</small><b>${esc(v.srvText)}</b></div></div>`;
     return phd("doc", "Paiement", `<span class="tag sim">Simulation illustrative</span>`, xbtn("close-op", "Terminer")) +
-      `<div class="steps">${ms}</div><div class="stitle">Étape ${op.k + 1} / ${n} · ${esc(e.title)}</div>
+      svcSwitch("payment", "sim") + `<div class="steps">${ms}</div><div class="stitle">Étape ${op.k + 1} / ${n} · ${esc(e.title)}</div>
       <p class="stext">${esc(e.text)}</p>${stat}<p class="oref">Référence fictive <code>${esc(op.sim.ref)}</code></p>${nav}`;
   }
   function recPanel(v, nav) {
@@ -349,7 +375,8 @@
     const dots = R.steps.map((q, j) => `<button class="${j === i ? "cur" : j < i ? "done" : ""}" data-rstep="${j}" title="${esc(q.title)}">${j + 1}</button>`).join("");
     const now = e.kind === "hop" ? `Passage ${e.from} → ${e.to} · ${e.capture} observé` : esc(e.title);
     const paces = Object.entries(PACES).map(([id, p]) => `<button data-pace="${id}" class="${op.pace === id ? "on" : ""}">${p.name}</button>`).join("");
-    const head = phd(op.mode === "cam" ? "target" : op.mode === "park" ? "building" : "doc", esc(opName()), `<span class="tag rec">Essai enregistré</span>`, xbtn("close-op", "Terminer"));
+    const head = phd(op.mode === "cam" ? "target" : op.mode === "park" ? "building" : "doc", esc(opName()),
+      `<span class="tag rec" title="Rejeu d'un essai réel dans la VM ; pas une opération en direct">Essai enregistré${R.rec && R.rec.date ? ` · ${esc(R.rec.date)}` : ""}</span>`, xbtn("close-op", "Terminer")) + svcSwitch(svcOfOp(op.mode), "rec");
     const proof = `<button data-proof="${i}">${icon("doc")}Voir la preuve</button>`;
     if (v.received) return head + `<div class="steps">${dots}</div><div class="stitle">Étape ${i + 1} / ${R.steps.length} · ${esc(s.title)}</div>
       ${receivedCard(v.received)}<div class="btnrow">${proof}</div>${nav}`;
@@ -405,10 +432,11 @@
   // server, which runs Diagnostician() loaded once. The answer alone drives the marks of both views
   // (SMDiagnostic.marks). The ground truth is fetched from its own route, only when the technical space shows it,
   // and is never read by highlight() or by the framing.
-  const DG = window.SMDiagnostic;
+  const DG = window.SMDiagnostic, SS = window.SMSession, RG = window.SMRegie;
   const dg = { on: false, sc: null, i: 0, data: null, server: null, out: null, inf: null, rtt: null, err: null,
-               busy: false, seq: 0, truth: null,
-               live: false, es: null, timer: null, etat: null, lastEv: null, liveStart: 0, ev: null, hist: [], ifOwner: null };
+               busy: false, seq: 0, truth: null, auto: null, blind: false, revealed: false,
+               live: false, es: null, timer: null, etat: null, lastEv: null, liveStart: 0, ev: null, hist: [], ifOwner: null,
+               session: null, sessionAt: 0, chrono: null, replayOk: null, replayCheck: 0 };
   const dgScen = () => (dg.data ? dg.data.scenarios.find((s) => s.id === dg.sc) : null);
   async function dgFetch(url, opt) {
     const r = await fetch(url, Object.assign({ cache: "no-store" }, opt || {}));
@@ -436,10 +464,11 @@
       catch (e) { dg.err = String(e.message || e); render(); return; }
     }
     if (!dg.on || dg.live) return;
-    dg.sc = (dg.data.scenarios.find((s) => s.id === sc) || dg.data.scenarios[0]).id;
+    const ids = dg.data.scenarios.map((s) => s.id);
+    dg.sc = (dg.data.scenarios.find((s) => s.id === (ids.includes(sc) ? sc : SS.fromBlindKey(sc, ids))) || dg.data.scenarios[0]).id;
     diagGo(i || 0);
   }
-  function leaveDiag() { stopLive(); dg.on = false; dg.seq++; dg.out = null; dg.ev = null; dg.busy = false; if (st.panel === "diag") st.panel = null; st.ctxMin = false; }
+  function leaveDiag() { stopAuto(); stopLive(); dg.on = false; dg.seq++; dg.out = null; dg.ev = null; dg.busy = false; if (st.panel === "diag") st.panel = null; st.ctxMin = false; }
   function closeDiag() { leaveDiag(); render(); reframe(true); }
   // The legend opens by itself once, at the first diagnostic, when the screen leaves room for it.
   function showLegendOnce() { if (!st.legendSeen && window.innerWidth >= 1400) { st.legend = true; st.legendSeen = true; } }
@@ -450,21 +479,30 @@
   // the marks, as in the replay. Freshness comes from the server every second; if the server itself falls silent the
   // browser says so. A stale screen never turns healthy by itself: only a new window does. Folding the panel away
   // does not stop the stream; only an explicit "Quitter" does.
-  function liveFresh() {
-    if (dg.lastEv == null && Date.now() - dg.liveStart > DG.SILENT_MS) return "interrompu";
-    return DG.liveFreshness(dg.etat, dg.lastEv, Date.now());
+  // Phase of the session (DT-04): the server's word from real events, or the browser's own when the server is silent.
+  function livePhase() { return SS.phaseOf(dg.session, dg.etat, dg.lastEv, Date.now(), DG.SILENT_MS, dg.liveStart); }
+  // Stale look only over a diagnosis actually shown; with nothing received yet there is nothing to grey out.
+  function liveFresh() { const f = SS.freshOf(livePhase()); return !dg.ev && f === "interrompu" ? "attente" : f; }
+  // The replay is offered as a way out only when its server actually answers.
+  function checkReplay(force) {
+    if (!force && Date.now() - dg.replayCheck < 5000) return;
+    dg.replayCheck = Date.now();
+    fetch(DG.API.replays, { cache: "no-store" }).then((r) => { dg.replayOk = r.ok; }).catch(() => { dg.replayOk = false; });
   }
   function openLive() {
     if (op.sim) stopPayment(false);
     leaveDiag();
     st.parcours = null; document.body.classList.remove("routing");
-    Object.assign(dg, { on: true, live: true, etat: null, lastEv: null, liveStart: Date.now(), ev: null, hist: [], err: null, out: null });
+    Object.assign(dg, { on: true, live: true, etat: null, lastEv: null, liveStart: Date.now(), ev: null, hist: [], err: null, out: null,
+                        session: null, chrono: null });
+    checkReplay(true);
     st.panel = "diag"; st.ctxMin = false;
     showLegendOnce();
     render(); reframe(true);
     const snapshot = (x) => {
       dg.lastEv = Date.now();
       dg.etat = x.etat; dg.hist = x.historique || []; dg.ifOwner = x.interfaces; dg.server = x.serveur; dg.clock = x.horloge;
+      dg.session = x.session || null; dg.sessionAt = Date.now(); dg.chrono = x.chronologie || null;
       // a new server (restarted) may have no window yet: forget what the previous one showed
       if (x.derniere) liveWindow(x.derniere, false); else { dg.ev = null; dg.out = null; render(); }
     };
@@ -486,12 +524,22 @@
       liveWindow(x, true);
     });
     es.addEventListener("etat", (m) => {
-      seen(); const before = liveFresh(); dg.etat = JSON.parse(m.data);
-      if (liveFresh() !== before) render(); else { renderCtx(); renderChrome(); }
+      seen(); const before = livePhase(); dg.etat = JSON.parse(m.data);
+      if (livePhase() !== before) render(); else { renderCtx(); renderChrome(); }
     });
-    dg.timer = setInterval(() => { if (dg.live) { renderCtx(); renderChrome(); } }, 1000);
+    es.addEventListener("session", (m) => {
+      seen(); const before = livePhase(); dg.session = JSON.parse(m.data); dg.sessionAt = Date.now();
+      if (livePhase() !== before) render(); else { renderCtx(); renderChrome(); }
+    });
+    es.addEventListener("chronologie", (m) => { seen(); dg.chrono = JSON.parse(m.data); renderCtx(); });
+    dg.timer = setInterval(() => {
+      if (!dg.live) return;
+      if (livePhase() === "serveur") checkReplay();
+      renderCtx(); renderChrome();
+    }, 1000);
   }
   function stopLive() {
+    if (dg.live && RG.R.open) RG.R.open = false;
     if (dg.es) dg.es.close();
     if (dg.timer) clearInterval(dg.timer);
     dg.es = null; dg.timer = null; dg.live = false;
@@ -509,33 +557,47 @@
     if (document.hidden) post(Date.now()); else requestAnimationFrame(() => post(Date.now()));
   }
   const hhmmss = (t) => new Date(t * 1000).toLocaleTimeString("fr-FR");
-  const WAIT_STEPS = ["Connexion au serveur direct", "Collecteur de la VM lancé, réseau émulé en cours de montage", "Première fenêtre de 16 s fermée et diagnostiquée"];
+  // Live panel: the phase of the session, the last diagnosis (marked as history when it is no longer current), the
+  // timeline. Every state shown comes from an event the server saw; no progress bar, no countdown.
   function renderLivePanel() {
-    const f = liveFresh(), F = DG.FRESH[f], ev = dg.ev, kind = DG.kind(dg.out), now = Date.now() / 1000;
+    const p = livePhase(), P = SS.PHASE[p], f = liveFresh(), ev = dg.ev, kind = DG.kind(dg.out), now = Date.now() / 1000;
     const stale = f !== "a_jour";
     document.body.dataset.flux = f;
-    const age = ev ? DG.ago(now - ev.t_fin) : "";
     const head = phd("pulse", "Diagnostic IA", "Direct · VM SmartMall", minbtn + xbtn("quit-live", "Quitter le direct"));
-    const fresh = `<div class="fresh ${f}"><i></i><span><b>${esc(cap(F.tag))}</b>${ev ? ` · fenêtre n° ${ev.n} fermée à ${hhmmss(ev.t_fin)} (${age})` : ""}</span></div>`;
+    // a silent server: time since its last message; otherwise the server's own time in its phase
+    const since = !P.elapsed ? null : p === "serveur" ? (dg.lastEv ? (Date.now() - dg.lastEv) / 1000 : null) : SS.sinceS(dg.session, dg.sessionAt, Date.now());
+    const line = `<div class="fresh ${P.cls}"><i></i><span><b>${esc(P.tag)}</b>${since != null ? ` · depuis ${SS.elapsed(since)}` : ""}${ev ? `<small>fenêtre n° ${ev.n} · ${hhmmss(ev.t_fin)}</small>` : ""}</span></div>` +
+      (dg.session && dg.session.message && !P.current && p !== "serveur" && p !== "client" ? `<p class="smsg">${esc(dg.session.message)}</p>` : "");
+    const toReplay = dg.replayOk ? `<div class="pfoot"><button data-dock="replay">${icon("history")}Ouvrir le rejeu</button></div>` : "";
     if (!ev) {
-      const none = dg.lastEv == null && f === "interrompu";
-      if (none) {
-        const served = /^https?:/.test(location.protocol);
-        return head + fresh + `<div class="status absent"><div class="si">!</div><div><b>Serveur direct non joint</b>
-          <span>Le direct a besoin du serveur local qui suit le collecteur de la VM :</span>
-          <small><code>python scripts/live_server_7_2.py --vm &lt;utilisateur@vm&gt; --cle &lt;clé SSH&gt; --deployer --demarrer</code></small>
-          <small>puis ouvrir <code>http://127.0.0.1:8767/#direct</code>.</small></div></div>` +
-          (served ? `<div class="pfoot"><button data-dock="replay">${icon("history")}Ouvrir le rejeu</button></div>` : "");
-      }
-      const el = Math.round((Date.now() - dg.liveStart) / 1000), k = dg.lastEv == null ? 0 : 1;
-      return head + fresh + `<div class="status wait"><div class="si">${icon("history")}</div><div><b>En attente de la première fenêtre</b>
-        <span>Au démarrage, la première fenêtre arrive en général après 40 à 55 s. Depuis ${el} s.</span>
-        <ol>${WAIT_STEPS.map((t, i) => `<li class="${i < k ? "done" : ""}">${t}</li>`).join("")}</ol></div></div>` +
-        (f === "interrompu" ? `<div class="stalebox off">Plus rien ne parvient du collecteur de la VM.</div>` : "") + diagHistory();
+      const T = { client: ["Connexion au serveur…", ""], serveur: ["Serveur SmartMall injoignable", "Le relancer : <code>.\\smartmall.ps1</code>"],
+                  sans_vm: ["Direct non lancé", "Le serveur tourne en rejeu seul. Direct : <code>.\\smartmall.ps1 -Mode direct</code>"],
+                  vm_indisponible: ["VM indisponible", "Nouvel essai automatique toutes les 5 s."], echec: ["Démarrage impossible", ""],
+                  arretee: ["Session arrêtée", "Aucune fenêtre reçue dans cette session."] }[p];
+      if (T) return head + line + `<div class="status ${p === "client" ? "busy" : "absent"}"><div class="si">${p === "client" ? "…" : "!"}</div><div><b>${T[0]}</b>${T[1] ? `<small>${T[1]}</small>` : ""}</div></div>` +
+        (p === "client" ? "" : toReplay) + liveTimeline();
+      const k = SS.STARTUP.indexOf(p);
+      return head + line + `<div class="status wait"><div class="si">${icon("history")}</div><div><b>Démarrage du direct</b>
+        <ol>${SS.STARTUP.map((x, i) => `<li class="${i < k ? "done" : i === k ? "cur" : ""}">${SS.PHASE[x].tag}</li>`).join("")}</ol>
+        <small>La première fenêtre de 16 s arrive en général 40 à 55 s après le lancement.</small></div></div>` + liveTimeline();
     }
-    const staleNote = stale ? `<div class="stalebox ${f === "interrompu" ? "off" : ""}">Fenêtre n° ${ev.n}, fermée ${age} : dernier état connu, plus garanti. Il ne sera remplacé que par une nouvelle fenêtre valide.</div>` : "";
-    return head + fresh + staleNote + `<div class="${stale ? "dold" : ""}">` + diagCard(kind, stale) + diagHyp() + `</div>` +
-      diagDetails(true) + `<div class="pfoot"><button data-act="tech">${icon("flask")}Détails techniques</button></div>`;
+    const hist = p === "arretee" || p === "serveur" || p === "echec";
+    const staleNote = stale ? `<div class="stalebox ${f === "interrompu" ? "off" : ""}">${hist ? "Résultat historique" : "Dernier état connu"} · fenêtre n° ${ev.n}, ${DG.ago(now - ev.t_fin)}. Seule une nouvelle fenêtre valide le remplacera.</div>` : "";
+    return head + line + staleNote + `<div class="${stale ? "dold" : ""}">` + diagCard(kind, stale) + diagHyp() + `</div>` +
+      liveTimeline() + diagDetails(true) + (p === "serveur" ? toReplay : "") +
+      `<div class="pfoot"><button data-act="tech">${icon("flask")}Détails techniques</button></div>`;
+  }
+  // Timeline of the session: what the operator did on the VM (its journal) and what was observed (windows, stream),
+  // two categories that never mix, with the delays the server could measure between them.
+  function liveTimeline() {
+    const c = dg.chrono;
+    if (!c || !c.evenements.length) return "";
+    const rows = SS.lastEvents(c, 14).map((e) => `<li class="${e.cat === "operateur" ? "op" : "ia"} t-${e.type}"><time>${hhmmss(e.t)}</time><i></i>` +
+      `<span>${esc(e.texte)}${e.cause ? ` · ${esc(DG.causeText(e.cause))}` : ""}${e.n != null ? ` <small>n° ${e.n}</small>` : ""}</span></li>`).join("");
+    const D = c.delais.slice(-6).map((d) => `<div class="dl${d.disponible ? "" : " na"}" title="${esc(SS.delayPoints(d))}"><span>${esc(SS.MEASURES[d.mesure].name)}<small>${hhmmss(d.t_action)}</small></span><b>${esc(SS.delayText(d))}</b></div>`).join("");
+    return `<details class="more" open><summary>Chronologie (${c.evenements.length})</summary>
+      <div class="tlkey"><span class="op"><i></i>Action opérateur</span><span class="ia"><i></i>Observé</span></div>
+      <ol class="tline">${rows}</ol>${D ? `<h3>Délais mesurés</h3><div class="delays">${D}</div>` : ""}</details>`;
   }
   // Level 3 timings of the live window, for the technical space.
   function diagLiveTimes() {
@@ -548,10 +610,29 @@
       <tr><th>Inférence</th><td>${DG.num(ev.inference_ms, 1)} ms</td></tr>
       ${dg.clock ? `<tr><th>Horloges VM − poste</th><td>${DG.num(dg.clock.decalage_vm_moins_local_s, 3)} s (± ${DG.num((dg.clock.incertitude_s || 0) * 1000, 1)} ms), déjà corrigé</td></tr>` : ""}`;
   }
+  // Automatic reading: the next recorded window every AUTO_MS, stopping at the last one. No window in between.
+  function stopAuto() { clearTimeout(dg.auto); dg.auto = null; }
+  function autoPlay(on) {
+    stopAuto();
+    if (on) {
+      const s = dgScen();
+      if (!s) return;
+      if (dg.i === s.etapes.length - 1) diagGo(0);
+      dg.auto = setTimeout(autoStep, SS.AUTO_MS);
+    }
+    renderCtx();
+  }
+  async function autoStep() {
+    const s = dgScen(), nx = s && SS.nextStep(dg.i, s.etapes.length);
+    if (nx == null) { dg.auto = null; renderCtx(); return; }
+    await diagGo(nx);
+    if (!dg.auto) return;
+    if (SS.nextStep(dg.i, s.etapes.length) == null) { dg.auto = null; renderCtx(); } else dg.auto = setTimeout(autoStep, SS.AUTO_MS);
+  }
   async function diagGo(i) {
     const s = dgScen();
     if (!s) return;
-    dg.i = Math.max(0, Math.min(s.etapes.length - 1, i));
+    dg.i = SS.clampStep(i, s.etapes.length);
     const step = s.etapes[dg.i], seq = ++dg.seq;
     dg.busy = true; dg.out = null; dg.err = null;
     render();
@@ -588,12 +669,20 @@
         <small>puis ouvrir <code>http://127.0.0.1:8767/</code>.</small></div></div><div class="pfoot"><button data-act="retry">Réessayer</button></div>`;
     const s = dgScen();
     if (!s) return head + `<div class="status busy"><div class="si">…</div><div><b>Chargement des scénarios</b></div></div>`;
-    const opts = dg.data.scenarios.map((x) => `<option value="${x.id}" ${x.id === dg.sc ? "selected" : ""}>${esc(DG.scenarioName(x))}</option>`).join("");
+    const ids = dg.data.scenarios.map((x) => x.id), n = s.etapes.length;
+    const list = dg.blind ? SS.blindOrder(ids).map((id) => dg.data.scenarios.find((x) => x.id === id)) : dg.data.scenarios;
+    const name = (x) => (dg.blind ? SS.blindLabel(x.id, ids) : DG.scenarioName(x));
+    const opts = list.map((x) => `<option value="${x.id}" ${x.id === dg.sc ? "selected" : ""}>${esc(name(x))}</option>`).join("");
     const wins = s.etapes.map((q, j) => `<button class="${j === dg.i ? "cur" : ""}" data-dg-step="${j}" aria-label="Fenêtre ${j + 1}">${j + 1}</button>`).join("");
-    return head + `<select id="dg-scen" aria-label="Scénario" style="width:100%">${opts}</select>
-      <div class="timeline"><button class="iconbtn" data-dg-move="-1" aria-label="Fenêtre précédente" ${dg.i === 0 ? "disabled" : ""}><svg style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button>
+    const auto = dg.auto ? `<button class="iconbtn on" data-dg-auto="pause" aria-label="Pause" title="Pause">${icon("pause")}</button>`
+      : `<button class="iconbtn" data-dg-auto="play" aria-label="Lecture automatique" title="Lecture : une fenêtre toutes les ${SS.AUTO_MS / 1000} s" ${n < 2 ? "disabled" : ""}>${icon("play")}</button>`;
+    const blind = `<div class="blindrow"><label class="switch"><input type="checkbox" id="dg-blind" ${dg.blind ? "checked" : ""}><span>Diagnostic à l'aveugle</span></label>` +
+      (dg.blind ? (dg.revealed ? `<span class="revealed">${esc(DG.scenarioName(s))}</span>` : `<button class="linkbtn" data-act="reveal">Révéler la situation</button>`) : "") + `</div>`;
+    return head + `<select id="dg-scen" aria-label="Scénario" style="width:100%">${opts}</select>${blind}
+      <div class="timeline"><button class="iconbtn" data-dg-auto="restart" aria-label="Recommencer" title="Recommencer" ${dg.i === 0 && !dg.auto ? "disabled" : ""}>${icon("redo")}</button>
+        <button class="iconbtn" data-dg-move="-1" aria-label="Fenêtre précédente" ${dg.i === 0 ? "disabled" : ""}><svg style="transform:rotate(180deg)"><use href="#i-chev"/></svg></button>
         <div class="wins">${wins}</div>
-        <button class="iconbtn" data-dg-move="1" aria-label="Fenêtre suivante" ${dg.i === s.etapes.length - 1 ? "disabled" : ""}>${icon("chev")}</button></div>` +
+        <button class="iconbtn" data-dg-move="1" aria-label="Fenêtre suivante" ${dg.i === n - 1 ? "disabled" : ""}>${icon("chev")}</button>${auto}</div>` +
       diagCard(DG.kind(dg.out)) + diagHyp() + diagDetails(false) +
       `<div class="pfoot"><button data-act="tech">${icon("flask")}Détails techniques</button></div>`;
   }
@@ -727,7 +816,7 @@
         <span><kbd>L</kbd></span><span>Diagnostic IA en direct (ouvrir ou quitter)</span>
         <span><kbd>D</kbd></span><span>Rejeu de fenêtres enregistrées (ouvrir ou quitter)</span>
         <span><kbd>←</kbd> <kbd>→</kbd></span><span>Fenêtre précédente ou suivante, étape d'un trajet</span>
-        <span><kbd>Espace</kbd></span><span>Lecture ou pause d'un service</span>
+        <span><kbd>Espace</kbd></span><span>Lecture ou pause du rejeu ou d'un service</span>
         <span><kbd>V</kbd></span><span>Vérité terrain du rejeu (espace technique)</span>
         <span><kbd>?</kbd></span><span>Cette aide</span></div>
       <p class="note">Les éléments en pointillés appartiennent à la conception seulement : ils ne sont pas émulés dans la VM et ne sont jamais observés.
@@ -743,7 +832,7 @@
     // During a diagnostic the selection only adds the equipment card: the marks, the stream and the framing stay.
     if (id && !dg.on && st.mode !== "2d" && opts.zoom !== false) {
       const e = I.get(id);
-      const target = e.type === "link" ? M.viewForDevice(e.a === "DSW-1" || e.a === "DSW-2" ? e.b : e.a) : M.viewForDevice(id);
+      const target = e.type === "link" ? M.viewForDevice(e.a === "DSW-1" || e.a === "DSW-2" ? e.b : e.a) : M.viewForDevice(e.type === "client" ? e.ap : id);
       st.zoom = target; M.zoomTo(target, true);
     }
     if (!dg.on) frame2d(); else if (id && st.mode !== "3d") NET.center(e2node(id));
@@ -804,7 +893,7 @@
 
   // ---------------------------------------------------------------- search: identifiers and names, with feedback
   const norm = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-  const INDEX = [...I.NODES, ...I.LOCALS].map((n) => ({ id: n.id, name: n.label, key: norm(n.id + " " + n.label + " " + (n.func || "")) }))
+  const INDEX = [...I.NODES, ...I.LOCALS, ...I.CLIENTS].map((n) => ({ id: n.id, name: n.label, key: norm(n.id + " " + n.label + " " + (n.func || "")) }))
     .concat(I.allLinks().map((l) => ({ id: l.id, name: `${I.LINK_LABEL[l.kind]} ${l.a} – ${l.b}`, key: norm(l.id + " " + I.LINK_LABEL[l.kind] + " " + l.a + " " + l.b) })));
   const srch = { list: [], cur: 0 };
   function searchFor(q) {
@@ -834,7 +923,11 @@
     if (st.zoom !== "all" && !st.parcours && !dg.on) q.set("zone", st.zoom);
     if (st.cables) q.set("cables", "1");
     if (dg.on && dg.live) { q.set("direct", "1"); if (/capture=1/.test(location.hash)) q.set("capture", "1"); }
-    else if (dg.on) { q.set("diag", dg.sc || "parcours"); q.set("fen", String(dg.i + 1)); }
+    else if (dg.on) {
+      const sc = dg.sc || (st.diag && st.diag[0]) || "parcours";
+      if (dg.blind) { q.set("aveugle", "1"); q.set("diag", dg.data ? SS.blindKey(sc, dg.data.scenarios.map((x) => x.id)) : sc); } else q.set("diag", sc);
+      q.set("fen", String(dg.i + 1));
+    }
     if (st.panel && st.panel !== "diag" && st.panel !== "route" && st.panel !== "op") q.set("panneau", st.panel);
     const h = "#" + q.toString();
     if (location.hash !== h) { writing = true; history.replaceState(null, "", h); writing = false; }
@@ -845,6 +938,7 @@
     st.cables = q.get("cables") === "1";
     st.diag = q.get("diag") ? [q.get("diag"), Math.max(0, (Number(q.get("fen")) || 1) - 1)] : null;
     st.live = q.has("direct");
+    st.blind = q.get("aveugle") === "1";
     st.panelReq = ["infra", "services"].includes(q.get("panneau")) ? q.get("panneau") : null;
     const pr = q.get("parcours");
     if (pr && I.PARCOURS.some((p) => p.id === pr)) {
@@ -880,6 +974,9 @@
     if (d.pick) { pick(d.pick); return; }
     if (d.quit) { if (d.quit === "op") stopPayment(false); else if (d.quit === "route") endRoute(); else closeDiag(); return; }
     if (d.dock) { dockAction(d.dock); return; }
+    if (t.id === "regie-open") { toggleRegie(); return; }
+    if (t.closest("#regie") && RG.click(t, renderRegie)) return;
+    if (d.dgAuto) { if (d.dgAuto === "restart") { const was = !!dg.auto; stopAuto(); diagGo(0).then(() => { if (was) autoPlay(true); }); } else autoPlay(d.dgAuto === "play"); return; }
     if (d.act) {
       const a = d.act;
       if (a === "close") { st.panel = null; render(); }
@@ -896,6 +993,7 @@
       else if (a === "help-close") $("#help").hidden = true;
       else if (a === "proof-close") closeProof();
       else if (a === "retry") { dg.err = null; openDiag(dg.sc || "parcours", dg.i); }
+      else if (a === "reveal") { dg.revealed = true; renderCtx(); openTech("verite"); }
       return;
     }
     if (d.op) {
@@ -911,8 +1009,8 @@
     if (t.id === "zoom-in") { zoomBy(1 / 1.3); return; }
     if (t.id === "zoom-out") { zoomBy(1.3); return; }
     if (t.id === "tg-legend") { st.legend = !st.legend; st.legendSeen = true; render(); return; }
-    if (d.dgStep) { diagGo(Number(d.dgStep)); return; }
-    if (d.dgMove) { diagGo(dg.i + Number(d.dgMove)); return; }
+    if (d.dgStep) { stopAuto(); diagGo(Number(d.dgStep)); return; }
+    if (d.dgMove) { stopAuto(); diagGo(dg.i + Number(d.dgMove)); return; }
     if (d.dgGoto) { ev.preventDefault(); focusCause(d.dgGoto); return; }
     if (d.pace) { setPace(d.pace); return; }
     if (d.rstep) { opGoStep(Number(d.rstep)); return; }
@@ -960,11 +1058,13 @@
     bindSplitter();
     render();
     if (st.parcours) goStep(st.step, false); else { M.zoomTo(st.zoom, false); frame2d(); }
-    if (st.live) openLive(); else if (st.diag) openDiag(st.diag[0], st.diag[1]);
+    if (st.live) openLive(); else if (st.diag) { dg.blind = st.blind; openDiag(st.diag[0], st.diag[1]); }
+    RG.init(() => { $("#regie-open").hidden = !RG.R.on; renderRegie(); });
     document.addEventListener("click", onClick);
     document.addEventListener("change", (ev) => {
       if (ev.target.id === "goto" && ev.target.value) { goZone(ev.target.value); ev.target.blur(); }
-      if (ev.target.id === "dg-scen") { dg.sc = ev.target.value; diagGo(0); }
+      if (ev.target.id === "dg-scen") { stopAuto(); dg.sc = ev.target.value; dg.revealed = false; diagGo(0); }
+      if (ev.target.id === "dg-blind") { dg.blind = ev.target.checked; dg.revealed = false; renderCtx(); renderChrome(); writeHash(); }
     });
     const sx = $("#search");
     sx.addEventListener("input", () => { srch.cur = 0; renderResults(); });
@@ -980,7 +1080,8 @@
       const modal = [...document.querySelectorAll(".modal")].find((x) => !x.hidden);
       if (modal) { if (ev.key === "Escape") modal.hidden = true; return; }
       if (ev.key === "?") { $("#help").hidden = false; return; }
-      if (dg.on && !dg.live && (ev.key === "ArrowRight" || ev.key === "ArrowLeft")) { diagGo(dg.i + (ev.key === "ArrowRight" ? 1 : -1)); return; }
+      if (dg.on && !dg.live && (ev.key === "ArrowRight" || ev.key === "ArrowLeft")) { stopAuto(); diagGo(dg.i + (ev.key === "ArrowRight" ? 1 : -1)); return; }
+      if (dg.on && !dg.live && ev.key === " ") { ev.preventDefault(); autoPlay(!dg.auto); return; }
       if (dg.on && !dg.live && (ev.key === "v" || ev.key === "V")) { openTech("verite"); return; }
       if (ev.key === "d" || ev.key === "D") { dg.on && !dg.live ? closeDiag() : openDiag(dg.sc || "parcours", 0); return; }
       if (ev.key === "l" || ev.key === "L") { dg.on && dg.live ? closeDiag() : openLive(); return; }
@@ -1004,11 +1105,11 @@
       if (writing) return;
       readHash(); setMode(st.mode);
       if (st.live) { if (!dg.live) openLive(); }
-      else if (st.diag) openDiag(st.diag[0], st.diag[1]);
+      else if (st.diag) { dg.blind = st.blind; openDiag(st.diag[0], st.diag[1]); }
       else if (dg.on) closeDiag();                                  // the address no longer names a diagnostic: leave it
       else render();
     });
   }
   window.addEventListener("DOMContentLoaded", start);
-  window.SMApp = { st, op, select, startRoute, goStep, goGeneral, setMode, startPayment, startRecorded, startCamera, startParking, stopPayment, play, pause, opNext, opReplay, opGoStep, setPace, openProof, closeProof, opState, dg, openDiag, closeDiag, diagGo, openLive, liveFresh, openTech, dockAction, searchFor };
+  window.SMApp = { st, op, select, startRoute, goStep, goGeneral, setMode, startPayment, startRecorded, startCamera, startParking, stopPayment, play, pause, opNext, opReplay, opGoStep, setPace, openProof, closeProof, opState, dg, openDiag, closeDiag, diagGo, openLive, liveFresh, livePhase, openTech, dockAction, searchFor, autoPlay, toggleRegie };
 })();

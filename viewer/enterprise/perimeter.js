@@ -2,7 +2,7 @@
  * topology the VM really builds; do not edit. Presentation only: never read by the diagnostic or by
  * SMDiagnostic.marks() / frame(). Exposes window.SMPerimeter and module.exports. */
 (function (root, data) {
-  const nodes = new Set(data.noeuds.concat(data.locaux)), links = new Set(data.liens);
+  const nodes = new Set(data.noeuds.concat(data.locaux, data.clients || [])), links = new Set(data.liens);
   const P = Object.assign({ emulated: (id) => nodes.has(id) || links.has(id) }, data);
   if (typeof module === "object" && module.exports) module.exports = P; else root.SMPerimeter = P;
 })(typeof self !== "undefined" ? self : this, {
@@ -33,6 +33,10 @@
   "CAPTEUR-PARKING",
   "DOOR-PARKING"
  ],
+ "clients": [
+  "GUEST-1",
+  "STAFF-1"
+ ],
  "liens": [
   "ACC-AP-GUEST-A",
   "ACC-AP-STAFF",
@@ -54,12 +58,11 @@
   "UP1-SW-SEC",
   "UP1-SW-SRV",
   "UP1-SW-WIFI",
-  "WAN"
+  "WAN",
+  "WIFI-GUEST-1",
+  "WIFI-STAFF-1"
  ],
- "hors_inventaire": [
-  "GUEST-1",
-  "STAFF-1"
- ],
+ "hors_inventaire": [],
  "absents_de_la_vm": [
   "AP-GUEST-B",
   "CAM-GALERIE",

@@ -167,6 +167,20 @@
   for (const n of NODES) if (n.candidate === undefined) n.candidate = true;
   for (const l of LINKS) if (l.candidate === undefined) l.candidate = true;
 
+  // Test clients of the VM (scripts/enterprise_integrated_trial.py, NS and VETH): namespaces attached to the bridge of a
+  // Wi-Fi access point. Established: their access point, their VLAN, what the trial makes them do. Not established, so
+  // not given: a physical place (not in the 3D view), a measure, a state, a diagnostic target. Not counted as nodes.
+  const CLIENTS = [
+    { id: "GUEST-1", kind: "client", label: "Client Wi-Fi visiteur (test)", ap: "AP-GUEST-A", vlan: 50,
+      func: "Client de test de la VM : demande son adresse (DHCP), le DNS puis une page externe ; l'intranet lui est refusé par DSW-1.",
+      src: "VM : scripts/enterprise_integrated_trial.py" },
+    { id: "STAFF-1", kind: "client", label: "Client Wi-Fi du personnel (test)", ap: "AP-STAFF", vlan: 55,
+      func: "Client de test de la VM : demande son adresse (DHCP), le DNS, puis obtient la page de l'intranet.",
+      src: "VM : scripts/enterprise_integrated_trial.py" },
+  ];
+  const CLIENT_LINKS = CLIENTS.map((c) => ({ id: "WIFI-" + c.id, a: c.id, b: c.ap, kind: "wifi",
+    state: "Association Wi-Fi émulée (veth vers le bridge de la borne), hors cibles du modèle" }));
+
   const LOCAL_LINKS = LOCALS.map((d) => ({ id: "LOC-" + d.id, a: d.id, b: d.controller, kind: "local",
     state: "Liaison locale au contrôleur, hors réseau (non comptée)" }));
 
@@ -180,11 +194,12 @@
     pos: "Caisse", server: "Serveur", ap: "Borne Wi-Fi", camera: "Caméra", printer: "Imprimante",
     gateway: "Passerelle IoT", cloudsrv: "Serveur externe simulé", badge: "Lecteur de badge (local)",
     barrier: "Barrière (locale)", sensor: "Capteur (local)", smoke: "Détecteur (local)", siren: "Sirène (locale)",
+    client: "Client Wi-Fi de test",
   };
   const LINK_LABEL = {
     external: "Lien Internet simulé", wan: "Lien WAN", edge: "Lien de bordure actif", "edge-backup": "Lien de bordure de secours",
     trunk: "Trunk entre distributions", uplink: "Uplink principal", "uplink-backup": "Uplink de secours", access: "Câble d'accès",
-    local: "Liaison locale (hors réseau)",
+    local: "Liaison locale (hors réseau)", wifi: "Association Wi-Fi",
   };
 
   // Guided routes. `physical`: every cable the route shows; `functional`: ordered node paths of the planned traffic.
@@ -266,10 +281,14 @@
   for (const d of LOCALS) byId[d.id] = Object.assign({ type: "local", zone: "IOT", candidate: false }, d);
   for (const l of LINKS) byId[l.id] = Object.assign({ type: "link" }, l);
   for (const l of LOCAL_LINKS) byId[l.id] = Object.assign({ type: "link", zone: "IOT", candidate: false }, l);
+  for (const c of CLIENTS) byId[c.id] = Object.assign({ type: "client", zone: byId[c.ap].zone, candidate: false }, c);
+  for (const l of CLIENT_LINKS) byId[l.id] = Object.assign({ type: "link", zone: byId[l.b].zone, candidate: false }, l);
 
   function get(id) { return byId[id] || null; }
   function allLinks() { return LINKS.concat(LOCAL_LINKS); }
   function linksOf(id) { return allLinks().filter((l) => l.a === id || l.b === id); }
+  // Wired links plus the Wi-Fi associations of the VM test clients (for the equipment card and the highlight).
+  function linksAround(id) { return allLinks().concat(CLIENT_LINKS).filter((l) => l.a === id || l.b === id); }
   function other(l, id) { return l.a === id ? l.b : l.a; }
   function linkBetween(a, b) { return allLinks().find((l) => (l.a === a && l.b === b) || (l.a === b && l.b === a)) || null; }
 
@@ -289,7 +308,7 @@
     const e = get(id);
     if (!e) return [];
     if (e.type === "link") return [{ text: LINK_LABEL[e.kind] + " entre " + e.a + " et " + e.b, link: e.id }];
-    return linksOf(id).map((l) => ({ link: l.id, peer: other(l, id), kind: l.kind,
+    return linksAround(id).map((l) => ({ link: l.id, peer: other(l, id), kind: l.kind,
       text: LINK_LABEL[l.kind] + " vers " + other(l, id) }));
   }
 
@@ -300,6 +319,6 @@
     return { nodes, links, elements: nodes + links, candidates, uplinks, locals: LOCALS.length };
   }
 
-  return { ZONES, AREAS, VIEWS, NODES, LOCALS, LINKS, LOCAL_LINKS, USAGES, KIND_LABEL, LINK_LABEL, PARCOURS,
-           ACCESS_OF, ACCESS_SWITCHES, get, allLinks, linksOf, other, linkBetween, pathLinks, connection, counts };
+  return { ZONES, AREAS, VIEWS, NODES, LOCALS, CLIENTS, CLIENT_LINKS, LINKS, LOCAL_LINKS, USAGES, KIND_LABEL, LINK_LABEL, PARCOURS,
+           ACCESS_OF, ACCESS_SWITCHES, get, allLinks, linksOf, linksAround, other, linkBetween, pathLinks, connection, counts };
 });

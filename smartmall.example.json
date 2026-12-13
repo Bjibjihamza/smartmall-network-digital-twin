@@ -1,0 +1,5 @@
+{
+  "vm": "utilisateur@adresse-de-la-vm",
+  "cle": "C:/chemin/vers/cle_ssh_ed25519",
+  "python": "C:/chemin/vers/python.exe"
+}
