@@ -1,0 +1,4 @@
+140570 bash -c pgrep -af "live_vm|tcpdump|socat|nc -l" ; echo NETNS=$(ip netns list | wc -l) OVS=$(sudo -n ovs-vsctl list-br 2>/dev/null | wc -l) VETH=$(ip -br link | grep -c -E "veth|@") ; tail -5 /tmp/sml_72.log; tail -2 /tmp/sml_72/direct/journal.jsonl
+NETNS=0 OVS=0 VETH=0
+{"t": 1797198363.410292, "fenetre": 296, "publiee": true, "t_fin_fenetre": 1797198362.1447494}
+{"t": 1797198363.411587, "fin": true}

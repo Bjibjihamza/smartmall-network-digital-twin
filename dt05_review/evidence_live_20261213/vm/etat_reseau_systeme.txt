@@ -1,0 +1,449 @@
++ ip netns list
+smi-coll (id: 13)
+smi-ext (id: 12)
+smi-risp (id: 11)
+smi-redge (id: 10)
+smi-dsw1 (id: 9)
+smi-app (id: 5)
+smi-infra (id: 4)
+smi-staff1 (id: 8)
+smi-guest1 (id: 7)
+smi-iotgw (id: 3)
+smi-nvr (id: 6)
+smi-pcsec (id: 2)
+smi-cam (id: 1)
+smi-posa (id: 0)
++ sudo -n ovs-vsctl show
+1a7f3545-f738-4e3d-8764-b771671dfcfe
+    Bridge smi-dsw1
+        fail_mode: standalone
+        Port d1-svi31b
+            tag: 31
+            Interface d1-svi31b
+        Port d1-dadm
+            tag: 999
+            trunks: [55, 999]
+            Interface d1-dadm
+        Port d1-svi55b
+            tag: 55
+            Interface d1-svi55b
+        Port d1-svi50b
+            tag: 50
+            Interface d1-svi50b
+        Port d1-diot
+            tag: 999
+            trunks: [70, 999]
+            Interface d1-diot
+        Port d1-dsec
+            tag: 999
+            trunks: [80, 81, 999]
+            Interface d1-dsec
+        Port d1-svi80b
+            tag: 80
+            Interface d1-svi80b
+        Port d1-dsrv
+            tag: 999
+            trunks: [60, 80, 999]
+            Interface d1-dsrv
+        Port d1-svi70b
+            tag: 70
+            Interface d1-svi70b
+        Port d1-svi81b
+            tag: 81
+            Interface d1-svi81b
+        Port d1-dwifi
+            tag: 999
+            trunks: [50, 999]
+            Interface d1-dwifi
+        Port d1-svi60b
+            tag: 60
+            Interface d1-svi60b
+        Port smi-dsw1
+            Interface smi-dsw1
+                type: internal
+        Port d1-dn1
+            tag: 999
+            trunks: [31, 999]
+            Interface d1-dn1
+    Bridge smi-apst
+        fail_mode: standalone
+        Port apst-p1
+            Interface apst-p1
+        Port apst-up
+            Interface apst-up
+        Port smi-apst
+            Interface smi-apst
+                type: internal
+    Bridge smi-swwifi
+        fail_mode: standalone
+        Port smi-swwifi
+            Interface smi-swwifi
+                type: internal
+        Port swwf-p1
+            tag: 50
+            Interface swwf-p1
+        Port swwf-up1
+            tag: 999
+            trunks: [50, 999]
+            Interface swwf-up1
+    Bridge smi-swiot
+        fail_mode: standalone
+        Port siot-up1
+            tag: 999
+            trunks: [70, 999]
+            Interface siot-up1
+        Port siot-p1
+            tag: 70
+            Interface siot-p1
+        Port smi-swiot
+            Interface smi-swiot
+                type: internal
+    Bridge smi-apga
+        fail_mode: standalone
+        Port smi-apga
+            Interface smi-apga
+                type: internal
+        Port apga-up
+            Interface apga-up
+        Port apga-p1
+            Interface apga-p1
+    Bridge smi-swadm
+        fail_mode: standalone
+        Port sadm-up1
+            tag: 999
+            trunks: [55, 999]
+            Interface sadm-up1
+        Port smi-swadm
+            Interface smi-swadm
+                type: internal
+        Port sadm-p1
+            tag: 55
+            Interface sadm-p1
+    Bridge smi-swsec
+        fail_mode: standalone
+        Port ssec-p1
+            tag: 80
+            Interface ssec-p1
+        Port ssec-up1
+            tag: 999
+            trunks: [80, 81, 999]
+            Interface ssec-up1
+        Port ssec-p2
+            tag: 81
+            Interface ssec-p2
+        Port smi-swsec
+            Interface smi-swsec
+                type: internal
+    Bridge smi-mgmt
+        fail_mode: standalone
+        Port coll-mgmtp
+            Interface coll-mgmtp
+        Port mgmt-rootp
+            Interface mgmt-rootp
+        Port smi-mgmt
+            Interface smi-mgmt
+                type: internal
+    Bridge smi-swsrv
+        fail_mode: standalone
+        Port ssrv-p4
+            tag: 60
+            Interface ssrv-p4
+        Port ssrv-p3
+            tag: 80
+            Interface ssrv-p3
+        Port ssrv-up1
+            tag: 999
+            trunks: [60, 80, 999]
+            Interface ssrv-up1
+        Port smi-swsrv
+            Interface smi-swsrv
+                type: internal
+        Port ssrv-p1
+            tag: 60
+            Interface ssrv-p1
+        Port ssrv-p2
+            tag: 60
+            Interface ssrv-p2
+    Bridge smi-swcomn
+        fail_mode: standalone
+        Port smi-swcomn
+            Interface smi-swcomn
+                type: internal
+        Port swn-p1
+            tag: 31
+            Interface swn-p1
+        Port swn-up1
+            tag: 999
+            trunks: [31, 999]
+            Interface swn-up1
+    ovs_version: "3.7.1"
+++ ip netns list
+++ cut '-d ' -f1
++ for n in $(ip netns list | cut -d" " -f1)
++ echo '== smi-coll'
+== smi-coll
++ sudo -n ip netns exec smi-coll ip -br addr
+lo               UNKNOWN        127.0.0.1/8 
+coll-eth0@if351  UP             10.20.60.20/27 
+coll-mgmt@if356  UP             10.99.0.20/24 
++ sudo -n ip netns exec smi-coll ip route
+default via 10.20.60.1 dev coll-eth0 
+10.20.60.0/27 dev coll-eth0 proto kernel scope link src 10.20.60.20 
+10.99.0.0/24 dev coll-mgmt proto kernel scope link src 10.99.0.20 
++ for n in $(ip netns list | cut -d" " -f1)
++ echo '== smi-ext'
+== smi-ext
++ sudo -n ip netns exec smi-ext ip -br addr
+lo               UNKNOWN        127.0.0.1/8 
+srv-eth0@if340   UP             203.0.113.10/24 
++ sudo -n ip netns exec smi-ext ip route
+default via 203.0.113.1 dev srv-eth0 
+203.0.113.0/24 dev srv-eth0 proto kernel scope link src 203.0.113.10 
++ for n in $(ip netns list | cut -d" " -f1)
++ echo '== smi-risp'
+== smi-risp
++ sudo -n ip netns exec smi-risp ip -br addr
+lo               UNKNOWN        127.0.0.1/8 
+isp-cust@if338   UP             198.51.100.1/30 
+isp-srv@if339    UP             203.0.113.1/24 
++ sudo -n ip netns exec smi-risp ip route
+198.51.100.0/30 dev isp-cust proto kernel scope link src 198.51.100.1 
+203.0.113.0/24 dev isp-srv proto kernel scope link src 203.0.113.1 
++ for n in $(ip netns list | cut -d" " -f1)
++ echo '== smi-redge'
+== smi-redge
++ sudo -n ip netns exec smi-redge ip -br addr
+lo               UNKNOWN        127.0.0.1/8 
+re-gi01@if336    UP             10.255.0.1/30 
+re-wan@if337     UP             198.51.100.2/30 
++ sudo -n ip netns exec smi-redge ip route
+default via 198.51.100.1 dev re-wan 
+10.20.0.0/16 via 10.255.0.2 dev re-gi01 
+10.255.0.0/30 dev re-gi01 proto kernel scope link src 10.255.0.1 
+198.51.100.0/30 dev re-wan proto kernel scope link src 198.51.100.2 
++ for n in $(ip netns list | cut -d" " -f1)
++ echo '== smi-dsw1'
+== smi-dsw1
++ sudo -n ip netns exec smi-dsw1 ip -br addr
+lo               UNKNOWN        127.0.0.1/8 
+d1-svi31@if321   UP             10.20.31.2/28 10.20.31.1/28 
+d1-svi50@if323   UP             10.20.50.2/24 10.20.50.1/24 
+d1-svi55@if325   UP             10.20.55.2/27 10.20.55.1/27 
+d1-svi60@if327   UP             10.20.60.2/27 10.20.60.1/27 
+d1-svi70@if329   UP             10.20.70.2/27 10.20.70.1/27 
+d1-svi80@if331   UP             10.20.80.2/27 10.20.80.1/27 
+d1-svi81@if333   UP             10.20.81.2/27 10.20.81.1/27 
+d1-gi01@if335    UP             10.255.0.2/30 
++ sudo -n ip netns exec smi-dsw1 ip route
+default via 10.255.0.1 dev d1-gi01 
+10.20.31.0/28 dev d1-svi31 proto kernel scope link src 10.20.31.2 
+10.20.50.0/24 dev d1-svi50 proto kernel scope link src 10.20.50.2 
+10.20.55.0/27 dev d1-svi55 proto kernel scope link src 10.20.55.2 
+10.20.60.0/27 dev d1-svi60 proto kernel scope link src 10.20.60.2 
+10.20.70.0/27 dev d1-svi70 proto kernel scope link src 10.20.70.2 
+10.20.80.0/27 dev d1-svi80 proto kernel scope link src 10.20.80.2 
+10.20.81.0/27 dev d1-svi81 proto kernel scope link src 10.20.81.2 
+10.255.0.0/30 dev d1-gi01 proto kernel scope link src 10.255.0.2 
++ for n in $(ip netns list | cut -d" " -f1)
++ echo '== smi-app'
+== smi-app
++ sudo -n ip netns exec smi-app ip -br addr
+lo               UNKNOWN        127.0.0.1/8 
+app-eth0@if303   UP             10.20.60.10/27 
++ sudo -n ip netns exec smi-app ip route
+default via 10.20.60.1 dev app-eth0 
+10.20.60.0/27 dev app-eth0 proto kernel scope link src 10.20.60.10 
++ for n in $(ip netns list | cut -d" " -f1)
++ echo '== smi-infra'
+== smi-infra
++ sudo -n ip netns exec smi-infra ip -br addr
+lo               UNKNOWN        127.0.0.1/8 
+infra-eth0@if301 UP             10.20.60.11/27 
++ sudo -n ip netns exec smi-infra ip route
+default via 10.20.60.1 dev infra-eth0 
+10.20.60.0/27 dev infra-eth0 proto kernel scope link src 10.20.60.11 
++ for n in $(ip netns list | cut -d" " -f1)
++ echo '== smi-staff1'
+== smi-staff1
++ sudo -n ip netns exec smi-staff1 ip -br addr
+lo               UNKNOWN        127.0.0.1/8 
+staff1-eth0@if315 UP             10.20.55.25/27 
++ sudo -n ip netns exec smi-staff1 ip route
+default via 10.20.55.1 dev staff1-eth0 
+10.20.55.0/27 dev staff1-eth0 proto kernel scope link src 10.20.55.25 
++ for n in $(ip netns list | cut -d" " -f1)
++ echo '== smi-guest1'
+== smi-guest1
++ sudo -n ip netns exec smi-guest1 ip -br addr
+lo               UNKNOWN        127.0.0.1/8 
+guest1-eth0@if309 UP             10.20.50.133/24 
++ sudo -n ip netns exec smi-guest1 ip route
+default via 10.20.50.1 dev guest1-eth0 
+10.20.50.0/24 dev guest1-eth0 proto kernel scope link src 10.20.50.133 
++ for n in $(ip netns list | cut -d" " -f1)
++ echo '== smi-iotgw'
+== smi-iotgw
++ sudo -n ip netns exec smi-iotgw ip -br addr
+lo               UNKNOWN        127.0.0.1/8 
+iotgw-eth0@if297 UP             10.20.70.10/27 
++ sudo -n ip netns exec smi-iotgw ip route
+default via 10.20.70.1 dev iotgw-eth0 
+10.20.70.0/27 dev iotgw-eth0 proto kernel scope link src 10.20.70.10 
++ for n in $(ip netns list | cut -d" " -f1)
++ echo '== smi-nvr'
+== smi-nvr
++ sudo -n ip netns exec smi-nvr ip -br addr
+lo               UNKNOWN        127.0.0.1/8 
+nvr-eth0@if305   UP             10.20.80.20/27 
++ sudo -n ip netns exec smi-nvr ip route
+default via 10.20.80.1 dev nvr-eth0 
+10.20.80.0/27 dev nvr-eth0 proto kernel scope link src 10.20.80.20 
+== smi-pcsec
++ for n in $(ip netns list | cut -d" " -f1)
++ echo '== smi-pcsec'
++ sudo -n ip netns exec smi-pcsec ip -br addr
+lo               UNKNOWN        127.0.0.1/8 
+pcsec-eth0@if293 UP             10.20.81.10/27 
++ sudo -n ip netns exec smi-pcsec ip route
+default via 10.20.81.1 dev pcsec-eth0 
+10.20.81.0/27 dev pcsec-eth0 proto kernel scope link src 10.20.81.10 
++ for n in $(ip netns list | cut -d" " -f1)
++ echo '== smi-cam'
+== smi-cam
++ sudo -n ip netns exec smi-cam ip -br addr
+lo               UNKNOWN        127.0.0.1/8 
+cam-eth0@if291   UP             10.20.80.10/27 
++ sudo -n ip netns exec smi-cam ip route
+default via 10.20.80.1 dev cam-eth0 
+10.20.80.0/27 dev cam-eth0 proto kernel scope link src 10.20.80.10 
++ for n in $(ip netns list | cut -d" " -f1)
++ echo '== smi-posa'
+== smi-posa
++ sudo -n ip netns exec smi-posa ip -br addr
+lo               UNKNOWN        127.0.0.1/8 
+posa-eth0@if287  UP             10.20.31.10/28 
++ sudo -n ip netns exec smi-posa ip route
+default via 10.20.31.1 dev posa-eth0 
+10.20.31.0/28 dev posa-eth0 proto kernel scope link src 10.20.31.10 
++ timedatectl
+               Local time: Sun 2026-12-13 21:44:36 GMT
+           Universal time: Sun 2026-12-13 21:44:36 UTC
+                 RTC time: Sun 2026-12-13 21:44:36
+                Time zone: Africa/Nouakchott (GMT, +0000)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
++ chronyc tracking
+Reference ID    : B97DBE7A (ntp-nts-2.ps5.canonical.com)
+Stratum         : 3
+Ref time (UTC)  : Sun Dec 13 21:34:12 2026
+System time     : 0.000788694 seconds slow of NTP time
+Last offset     : -0.000799205 seconds
+RMS offset      : 0.002406927 seconds
+Frequency       : 1.940 ppm slow
+Residual freq   : -0.003 ppm
+Skew            : 0.049 ppm
+Root delay      : 0.061076004 seconds
+Root dispersion : 0.001438025 seconds
+Update interval : 7255.8 seconds
+Leap status     : Normal
++ free -m
+               total        used        free      shared  buff/cache   available
+Mem:           15428        2237       10670         126        2851       13191
+Swap:           4095           0        4095
++ df -h /tmp
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           7.6G   82M  7.5G   2% /tmp
++ sudo -n dmesg -T
++ tail -80
+[Sun Dec 13 20:10:08 2026] ssrv-p2: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] ssrv-up1: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] swn-up1: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] smi-swcomn: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] swn-p1: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] smi-apga: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] apga-p1: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] apga-up: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] smi-apst: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] apst-p1: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] apst-up: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] smi-swadm: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] sadm-up1: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] sadm-p1: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] swwf-up1: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] smi-swwifi: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] swwf-p1: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] smi-swsec: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] ssec-p1: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] ssec-p2: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] ssec-up1: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] smi-mgmt: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] mgmt-rootp: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] coll-mgmtp: left promiscuous mode
+[Sun Dec 13 20:10:08 2026] ovs-system: left promiscuous mode
+[Sun Dec 13 20:26:45 2026] ovs-system: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] No such timeout policy "ovs_test_tp"
+[Sun Dec 13 20:26:45 2026] swn-up1: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] smi-swcomn: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] swn-p1: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] ssec-p2: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] ssec-p1: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] ssec-up1: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] smi-swsec: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] smi-swiot: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] siot-up1: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] siot-p1: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] ssrv-p1: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] ssrv-p2: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] smi-swsrv: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] ssrv-up1: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] ssrv-p3: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] swwf-up1: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] smi-swwifi: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] swwf-p1: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] sadm-p1: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] sadm-up1: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] smi-swadm: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] apga-p1: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] smi-apga: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] apga-up: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] smi-apst: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] apst-p1: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] apst-up: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] d1-dwifi: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] d1-svi55b: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] d1-dsec: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] d1-svi80b: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] d1-diot: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] d1-dsrv: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] d1-dn1: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] smi-dsw1: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] d1-svi60b: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] d1-svi81b: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] d1-svi70b: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] d1-svi50b: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] d1-dadm: entered promiscuous mode
+[Sun Dec 13 20:26:45 2026] d1-svi31b: entered promiscuous mode
+[Sun Dec 13 20:26:54 2026] ssrv-p4: entered promiscuous mode
+[Sun Dec 13 20:26:54 2026] smi-mgmt: entered promiscuous mode
+[Sun Dec 13 20:26:55 2026] mgmt-rootp: entered promiscuous mode
+[Sun Dec 13 20:26:55 2026] coll-mgmtp: entered promiscuous mode
+[Sun Dec 13 20:27:03 2026] workqueue: psi_avgs_work hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+[Sun Dec 13 20:28:16 2026] workqueue: psi_avgs_work hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+[Sun Dec 13 20:33:21 2026] workqueue: psi_avgs_work hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+[Sun Dec 13 20:52:19 2026] workqueue: e1000_watchdog [e1000] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+[Sun Dec 13 20:59:26 2026] workqueue: psi_avgs_work hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+[Sun Dec 13 21:00:41 2026] audit: type=1400 audit(1797195640.966:352): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=87792 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+[Sun Dec 13 21:06:10 2026] workqueue: e1000_watchdog [e1000] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+[Sun Dec 13 21:08:42 2026] workqueue: blk_mq_run_work_fn hogged CPU for >10000us 19 times, consider switching to WQ_UNBOUND
++ sudo -n journalctl --since '2026-12-13 20:20' -p warning --no-pager
++ tail -100
+Dec 13 20:26:41 lover localsearch-3[4458]: Could not ask extractor to update: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/Tracker3/Extract”
+Dec 13 20:27:02 lover kernel: workqueue: psi_avgs_work hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 13 20:28:16 lover kernel: workqueue: psi_avgs_work hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 13 20:33:20 lover kernel: workqueue: psi_avgs_work hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 13 20:52:18 lover kernel: workqueue: e1000_watchdog [e1000] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 13 20:59:26 lover kernel: workqueue: psi_avgs_work hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+Dec 13 21:06:10 lover kernel: workqueue: e1000_watchdog [e1000] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 13 21:06:19 lover update-notifier[4329]: g_object_get_data: assertion 'G_IS_OBJECT (object)' failed
+Dec 13 21:08:41 lover kernel: workqueue: blk_mq_run_work_fn hogged CPU for >10000us 19 times, consider switching to WQ_UNBOUND

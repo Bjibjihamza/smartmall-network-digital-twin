@@ -40,7 +40,7 @@ Chaque switch d'accès a deux uplinks : vers DSW-1, chemin principal, et vers DS
 
 **2.5 · Conception et périmètre émulé**
 
-Trait plein : émulé dans la VM, 19 équipements et 3 objets IoT. Pointillés : conception seulement, jamais observés. Le modèle ne peut rien dire de l'état d'un équipement non émulé.
+Trait plein : émulé dans la VM, 19 équipements et 3 objets IoT. Pointillés : conception seulement, aucune mesure n'en provient. Les 77 causes candidates du modèle figé sont définies sur le périmètre émulé ; ce que la conception montre au-delà n'est pas mesuré.
 
 **2.6 · Du schéma au bâtiment**
 
@@ -164,7 +164,7 @@ Fenêtre suivante du même essai : le détecteur dépasse son seuil. Sur les tes
 
 **4.4 · Première hypothèse et Top-3**
 
-Le modèle classe les causes : SW-SEC éteint en premier. Top-1 de 78 % au test A et 79 % au test B, et la vraie cause est dans le Top-3 dans 100 % des cas.
+Le modèle classe les causes : SW-SEC éteint en premier. Top-1 de 78 % au test A et 79 % au test B, et la vraie cause est dans le Top-3 pour toutes les fenêtres en panne des tests A et B.
 
 **4.5 · Équipements concernés**
 
@@ -184,7 +184,7 @@ Révélation : une fenêtre du test B, sur une cible jamais vue à l'entraîneme
 
 **4.9 · Retour sans alerte**
 
-Après le rétablissement, la fenêtre suivante ne donne plus d'alerte.
+Dans cet enregistrement, la fenêtre qui suit le rétablissement ne donne plus d'alerte : aucune panne détectée sur les mesures disponibles, ce qui ne démontre pas à lui seul le bon état de chaque équipement.
 
 ## 5. Diagnostic en direct
 
@@ -202,15 +202,15 @@ J'éteins SW-SEC depuis la régie. La présentation ne le fait jamais à ma plac
 
 **5.4 · La première alerte**
 
-L'alerte arrive à la fin de la fenêtre en cours. Sa première hypothèse peut être fausse : en DT-04, la fenêtre de première alerte plaçait le NAT de R-EDGE en tête, car la panne ne couvrait qu'une partie de la fenêtre.
+L'alerte arrive à la fin de la fenêtre en cours. Sa première hypothèse peut être fausse : en DT-04, la fenêtre de première alerte plaçait le NAT de R-EDGE en tête. Explication possible, non démontrée : la panne ne couvrait qu'une partie de cette fenêtre.
 
 **5.5 · Évolution du diagnostic**
 
-Fenêtre suivante, entièrement en panne : l'hypothèse principale change. Rien n'est filtré ni retardé.
+La fenêtre suivante peut couvrir entièrement la panne, et l'hypothèse principale peut alors changer, sans garantie. Rien n'est filtré ni retardé : chaque fenêtre est montrée telle que le modèle la classe.
 
 **5.6 · Localisation de la cause**
 
-SW-SEC au rang 1. En DT-04 : environ 6 s de l'injection à la première alerte, 22 s jusqu'à SW-SEC en tête. Ces délais dépendent du moment où la panne tombe dans la fenêtre.
+Quand SW-SEC passe au rang 1, la barre l'indique avec son délai. Ce n'est garanti à aucune fenêtre précise : cela dépend notamment du moment où la panne tombe dans la fenêtre de 16 s.
 
 **5.7 · Rétablissement** · *régie : Rétablir*
 
@@ -218,8 +218,8 @@ Je rallume SW-SEC depuis la régie.
 
 **5.8 · Les fenêtres suivantes**
 
-Une alerte transitoire peut suivre le rétablissement : la fenêtre mêle encore la panne et le retour. La fenêtre saine arrive ensuite.
+Une alerte peut encore suivre le rétablissement ; explication possible : la fenêtre mêle la panne et le retour. Une fenêtre sans alerte suit en général, sans délai garanti. Sans alerte veut dire aucune panne détectée sur les mesures disponibles, pas un bon état démontré.
 
 **5.9 · Bilan des délais mesurés**
 
-Les délais de ce cycle, mesurés maintenant : de la fin de l'application de la commande sur la VM à la réception de la fenêtre. Arrêter la session depuis la régie à la fin.
+Les délais de ce cycle partent de la fin de l'application de la commande sur la VM et s'arrêtent à la réception de la fenêtre ; l'intervalle couvre la durée d'application et l'incertitude d'horloge. En DT-04, le départ était le début de l'application : environ 5,7–5,9 s jusqu'à la première alerte et 21,8–21,9 s jusqu'à SW-SEC en tête. Les deux séries ne se comparent pas directement, et quelques cycles ne font pas une distribution. Arrêter la session depuis la régie à la fin.

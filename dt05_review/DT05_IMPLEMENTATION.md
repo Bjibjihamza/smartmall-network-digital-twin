@@ -130,11 +130,74 @@ Aucune erreur dans la console.
 - Rejeu seul : l'étape 5 affiche « Direct non lancé » et « Ouvrir le rejeu ».
 - VM injoignable (adresse de test 192.0.2.1) : « VM indisponible », nouvel essai automatique, « Ouvrir le rejeu », régie visible avec toutes ses actions désactivées.
 
-## 6. Cycle direct sur la VM
+## 6. Cycle direct sur la VM (clôture DT-05, 13/12/2026)
 
-Le cycle n'est pas encore fait. Pendant ce travail, une session en direct lancée en dehors de mes essais occupait la VM : serveur DT-04 démarré à 20:26 avec la régie. Je ne l'ai ni arrêtée ni pilotée. Le cycle sera ajouté ici dès que la VM sera libre.
+### 6.1 Session précédente conservée, puis arrêtée
 
-Dans la chronologie de cette session, j'ai relevé deux alertes sans injection préalable, à 20:44:11 et 20:50:35, chacune suivie d'une fenêtre saine (20:44:43, 20:52:11). Elles sont signalées sans être analysées ici.
+Avec l'accord de l'utilisateur, la session en direct lancée à 20:26 a été conservée, puis arrêtée. Rien n'a été analysé ni modifié dans la chaîne scientifique ; les preuves sont gardées pour DT-06.
+
+- **Preuves** (`evidence_live_20261213/`, index `README.md`, empreintes `SHA256SUMS`) :
+  - état du serveur avant l'arrêt (session, état du direct, mesures de toutes les fenêtres) ;
+  - journaux du lanceur ;
+  - archive complète du dossier du collecteur sur la VM, avant et après l'arrêt : flux brut de chaque fenêtre, journal, sondages, battements, mesures par usage, vérité terrain ;
+  - état réseau et système de la VM : namespaces, OVS, routes, règles et compteurs, horloge, dmesg, journal système.
+- **Constats conservés, non analysés.**
+  - 296 fenêtres en tout.
+  - Alertes sans injection en cours : fenêtres 64 (20:44), 88 (20:50), 118 (20:58) et 138 (21:03), chacune suivie de fenêtres saines.
+  - À partir de 21:04 : alerte continue sur 151 fenêtres. Cause en tête : flux vidéo de CAM-ENTREE 112 fois, ACL 81→80 sur DSW-1 36 fois, NAT de R-EDGE 3 fois. Elle change 35 fois d'une fenêtre à la suivante.
+  - Le serveur ne garde que la cause en tête de chaque fenêtre. Les entrées brutes permettent de recalculer le Top-3 avec le modèle figé en DT-06.
+- **Arrêt** par `.\smartmall.ps1 -Arreter` à 21:46. Le collecteur était arrêté et il restait 0 namespace, 0 bridge OVS et 0 veth.
+- **Hors Git.** Les archives `.tgz` (14 Mo) et les journaux du lanceur, qui contiennent des chemins locaux, restent dans le dossier. Leurs empreintes sont versionnées.
+
+### 6.2 Chapitre 5 sur la VM réelle
+
+Relance par `.\smartmall.ps1 -Regie` (version DT-05.2), puis déroulé du chapitre 5 dans le navigateur de l'application à 1920 × 1080, avec Suivant / Précédent. Les seules actions envoyées à la VM sont les trois clics du présentateur dans la régie. Données brutes : `live_ch5_20261213/`.
+
+| Heure (UTC) | Séquence | Événement réel |
+|---|---|---|
+| 21:47:08 | 5.1 | Début du collecteur ; première fenêtre à 21:47:25, sans alerte |
+| — | 5.1 → 5.3, retour en 5.2, puis 5.3 | Aucune action enregistrée par le serveur ; la barre affiche « Dans la régie : Injecter SW-SEC » et le bouton porte son anneau |
+| 21:48:22 | 5.3 | **Clic Injecter SW-SEC** |
+| 21:48:29 | 5.4 | Première alerte, fenêtre 5 : NAT de R-EDGE en tête (comme en DT-04) |
+| 21:48:46 | 5.5 – 5.6 | Fenêtre 6 : SW-SEC éteint au rang 1, puis SW-SEC en tête jusqu'à la fenêtre 10 |
+| — | 5.6 → 5.3 → 5.6 | Retour par-dessus la séquence d'injection, puis retour avant : aucune nouvelle injection |
+| 21:49:58 | 5.7 | **Clic Rétablir** |
+| 21:50:06 | 5.8 | Fenêtre 11, de transition : service d'enregistrement du NVR en tête |
+| 21:50:22 | 5.8 | Fenêtre 12 sans alerte ; fenêtres 13 à 28 sans alerte |
+| 21:54:30 | 5.9 | **Clic Arrêter**, avec confirmation ; fin du journal à 21:54:38 |
+
+- **Délais du cycle** (méthode DT-05 : départ à la fin de l'application de la commande, intervalle qui couvre l'application et l'incertitude d'horloge) :
+  - injection → première alerte : **7,0–7,1 s** ;
+  - injection → SW-SEC au rang 1 : **23,2 s** ;
+  - rétablissement → fenêtre sans alerte : **23,3–23,4 s**.
+- **Comparaison avec DT-04.** DT-04 mesurait depuis le début de l'application (5,7–5,9 s, 21,8–21,9 s, 23,9–24,9 s). Les deux séries ne se comparent pas directement, et chacune dépend de la position de l'action dans la fenêtre de 16 s.
+- **Statuts de la barre.** Chaque statut correspond à la chronologie du serveur : « Fait à … », « Première alerte à 21:48:29 · n° 5 », « Fenêtre saine à … », « 3 délais mesurés sur ce cycle ».
+- **Après l'arrêt**, la VM est propre : collecteur absent, 0 namespace, 0 bridge OVS, 0 veth.
+- **Aucune alerte spontanée** pendant ce cycle : les 17 fenêtres 12 à 28, après le rétablissement, sont sans alerte.
+- **Erreur 428 dans la console.** Elle apparaît au premier clic sur Arrêter : c'est le serveur qui demande la confirmation prévue. La journalisation du navigateur n'est pas masquée.
+- **Au lancement**, le serveur relit l'ancien journal des opérateurs de la VM. Il le classe en « Sessions précédentes », sans mélange avec la session en cours, comme prévu en DT-04.
+
+### 6.3 Plein écran
+
+- **Navigateur de l'application** (vue intégrée) : la demande de plein écran reste sans réponse. Ce n'est pas vérifiable là.
+- **Edge en fenêtre**, piloté avec de vraies touches :
+  - `F` passe en plein écran (`document.fullscreenElement` présent, fenêtre 1536 × 864 pixels CSS = écran entier ; capture 46) ;
+  - `F` en sort ;
+  - la séquence 5.9 est conservée.
+- **Fenêtre sans focus.** Si la fenêtre n'a pas le focus, le navigateur refuse. Le refus était ignoré en silence ; il est maintenant signalé dans la barre (« Plein écran refusé par le navigateur : touche F11 ») et dans la console.
+
+### 6.4 Relecture des notes du présentateur
+
+Huit notes ont été reprises. Un test bloque le retour des formulations absolues.
+
+- **Absence de détection et état sain** : 4.9 et 5.8 disent « aucune panne détectée sur les mesures disponibles », sans démontrer l'état de chaque équipement. 4.2 le disait déjà.
+- **Cibles non émulées.** La note 2.5 affirmait que le modèle « ne peut rien dire » d'un équipement non émulé. Elle reprend maintenant un fait vérifiable : les 77 causes candidates du manifeste figé (`data/results/enterprise_6_3/fige/manifeste.json`) sont définies sur le périmètre émulé.
+  - La vérification montre qu'aucune de ces causes ne vise un équipement « conception seulement ». La remarque des rapports précédents sur PC-IT (« cible candidate du modèle ») ne se vérifie donc pas dans le manifeste. Elle vient probablement du drapeau `candidate` de l'inventaire du viewer, vrai pour tous les équipements.
+  - La fiche affiche donc « Cible du modèle » pour des équipements que le modèle ne classe pas. Ce libellé n'a pas été modifié ; il est signalé pour décision.
+- **Fenêtres de transition** : 5.4 et 5.8 présentent la fenêtre partielle comme une explication possible, non démontrée.
+- **Pas de garantie** : 5.5 et 5.6 ne promettent ni changement d'hypothèse ni localisation à une fenêtre donnée ; 5.8 ne promet pas de délai de retour.
+- **Méthodes de mesure** : 5.9 sépare la méthode DT-05 (fin de l'application, intervalle) de celle de DT-04 (début de l'application). Les chiffres DT-04 ne sont plus présentés comme des délais du direct en cours.
+- **Documents** : `PRESENTATION_SCRIPT.md` et `PRESENTATION_MAP.md` sont régénérés depuis le script.
 
 ## 7. Captures (`screenshots/`)
 
@@ -219,17 +282,18 @@ La présentation en cinq étapes (§1) devient une présentation guidée à deux
 | 34–35 | Carte de la présentation (1920, 1280) |
 | 36 | Exploration libre : « Reprendre » dans la barre et panneau de notes ouvert |
 | 37 | Fenêtre présentateur jointe |
+| 38–45 | Chapitre 5 sur la VM réelle : injection attendue, première alerte, évolution en 3D, localisation, rétablissement attendu, fenêtres suivantes, bilan des délais (1920 et 1280) |
+| 46 | Plein écran dans Edge en fenêtre |
 
 **Limites DT-05.2**
-- **Chapitre 5.** Il n'a pas été déroulé avec la VM, qui était occupée par la session en direct de l'utilisateur (§6). Les statuts en direct sont vérifiés par des tests sur des chronologies construites, et l'affichage sur un serveur dont la VM est injoignable.
+- **Chapitre 5** : déroulé sur la VM réelle à la clôture (§6.2).
 - **Fenêtre présentateur.** Elle suppose le même navigateur que la fenêtre principale (`BroadcastChannel`).
 
 ## 8. Limites
 
-- **Cycle direct sur la VM** : non réalisé pour l'instant (§6).
-- **Plein écran** : la touche `F` appelle l'API Fullscreen du navigateur. Un navigateur headless ne permet pas de capturer le plein écran ; le basculement a été vérifié par le code, pas par une capture.
+- **Plein écran** : vérifié dans Edge en fenêtre (§6.3). Il ne fonctionne pas dans la vue intégrée de l'application Claude, ni dans une fenêtre sans focus ; dans ce cas, la barre le signale.
 - **Vue combinée à 1024 px** : la vue 3D y reste petite. La touche `1` passe en 3D seule sans quitter l'étape.
-- **Cohérence de PC-IT** : PC-IT est classé « conception seulement » mais reste une cible candidate du modèle. Non traité, car cela touche les cibles du modèle.
+- **Libellé « Cible du modèle »** : il est affiché sur la fiche de 17 équipements « conception seulement » qu'aucune des 77 causes candidates ne vise (§6.4). À trancher.
 - **Avertissement scikit-learn** : toujours présent ; il relève de DT-06.
 
 ## 9. Commits

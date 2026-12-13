@@ -18,7 +18,7 @@ Pour le présentateur. Il n'est pas affiché dans l'interface. Les séquences et
 | `M` | Carte de la présentation : chapitres, séquences, position ; un clic va à une séquence |
 | `R` | Reprendre la séquence en cours après une exploration libre (bouton « Reprendre » dans la barre) |
 | `N` | Notes du présentateur, sur l'écran principal (masquées par défaut) |
-| `F` | Plein écran |
+| `F` | Plein écran (la fenêtre du navigateur doit avoir le focus ; si le navigateur refuse, la barre le dit : utiliser `F11`) |
 | `P` | Quitter (l'écran reste tel quel) |
 | `1` `2` `3`, clic, molette, `Échap` | Exploration libre, à tout moment |
 

@@ -1,0 +1,26 @@
+2026-12-13T21:44:25+00:00
+ 21:44:25 up  3:42,  5 users,  load average: 0.28, 0.27, 0.32
+/tmp/sml_72:
+total 524
+drwxr-xr-x  6 root root    180 Dec 13 20:34 .
+drwxrwxrwt 18 root root    420 Dec 13 20:00 ..
+drwxr-xr-x  2 root root    100 Dec 13 20:26 collecte
+-rw-r--r--  1 root root 517725 Dec 13 20:10 commandes.json
+drwxr-xr-x  2 root root     80 Dec 13 18:08 direct
+drwxr-xr-x  7 root root    160 Dec 13 20:26 mesures
+-rw-r--r--  1 root root      5 Dec 13 20:26 pid
+-rw-r--r--  1 root root  11659 Dec 13 20:34 verite_terrain.json
+drwxr-xr-x  2 root root     40 Dec 13 21:44 vues
+
+/tmp/sml_72/direct:
+total 2324
+drwxr-xr-x 2 root root      80 Dec 13 18:08 .
+drwxr-xr-x 6 root root     180 Dec 13 20:34 ..
+-rw-r--r-- 1 root root 2350935 Dec 13 21:44 flux.jsonl
+-rw-r--r-- 1 root root   27895 Dec 13 21:44 journal.jsonl
+-rw-rw-r-- 1 hamza hamza 0 Dec 13 20:26 /tmp/sml_72.log
+44742 sudo -n nohup python3 -B scripts/live_vm_7_2.py marche --dir /tmp/sml_72
+44745 python3 -B scripts/live_vm_7_2.py marche --dir /tmp/sml_72
+137610 bash -c date -Is; uptime; ls -la /tmp/sml_72 /tmp/sml_72/direct 2>&1; ls -la /tmp/sml_72.log; pgrep -af live_vm_7_2; echo NETNS $(ip netns list | wc -l); sudo -n ovs-vsctl list-br 2>/dev/null | wc -l
+NETNS 14
+10
