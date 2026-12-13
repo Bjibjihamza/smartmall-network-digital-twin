@@ -1,4 +1,4 @@
-# DT-05 — Expérience de présentation
+# DT-05 — Expérience de présentation (DT-05 et DT-05.2)
 
 Ajout d'un mode présentation facultatif, construit sur l'application réelle, et correction des défauts relevés pendant l'essai de DT-04.
 
@@ -11,6 +11,8 @@ git diff dt04-approved -- models data scripts/diagnostic_6_4.py scripts/replay_s
 Référence DT-04 : tag `dt04-approved` (98d0f60).
 
 ## 1. Mode présentation
+
+> DT-05.2 a remplacé les cinq étapes par 5 chapitres et 53 séquences (§7 bis). L'accès, la gestion des états et l'absence d'action opérateur décrits ici restent valables.
 
 **Accès**
 - Un bouton discret dans l'en-tête (icône écran, à côté de l'aide), ou la touche `P`. Le dock n'est pas modifié.
@@ -146,6 +148,81 @@ Dans la chronologie de cette session, j'ai relevé deux alertes sans injection p
 | 10 | Étape 4, mode aveugle sur une paire indiscernable, à 1024 px |
 | 11–12 | Étape 5, VM indisponible : régie compacte et accès au rejeu, à 1600 px et 1024 px |
 | 13 | Étape 5, serveur en rejeu seul : « Direct non lancé » et accès au rejeu |
+
+## 7 bis. DT-05.2 — présentation guidée
+
+La présentation en cinq étapes (§1) devient une présentation guidée à deux niveaux : 5 chapitres, 53 séquences. Le présentateur déroule la soutenance avec Précédent et Suivant, et garde la main sur le jumeau à tout moment.
+
+**Script déclaratif** (`viewer/enterprise/presentation_script.js`)
+- Chaque séquence déclare seulement ce qu'elle montre :
+  - vue, cadrage (zone 3D ou équipements 2D), équipement sélectionné, panneau, câblage, légende ;
+  - étape d'un trajet prévu, étape d'un essai enregistré ;
+  - scénario et fenêtre de rejeu, mode aveugle, onglet technique ;
+  - action attendue dans la régie, état observé en direct ;
+  - note du présentateur.
+- Le moteur (`app.js`, section « presentation mode (DT-05.2) ») applique la séquence avec les fonctions existantes : `goStep`, `openOp` et l'avance pas à pas de l'essai, `openDiag` / `diagGo`, `openTech`, `openLive`, la sélection, les panneaux, `frame3d` / `frame2d`. Aucune logique n'est dupliquée.
+- `presentation.js` reste pur : navigation, adresse `#presentation=c.s`, touches, états quittés, lecture de l'état en direct. Il est testé sous Node.
+
+**Navigation**
+- Suivant passe à la séquence suivante et franchit les chapitres. `Alt+1…5` va au début d'un chapitre.
+- La carte (`M`, ou un clic sur le titre dans la barre) liste les chapitres et les séquences, avec la position. Les séquences qui attendent la régie y sont marquées.
+- Dans un même usage, le trajet ou l'essai reste ouvert et Suivant fait seulement avancer son étape. L'essai est lu une étape à la fois (rythme « pas à pas »).
+- Les cadrages 2D glissent (550 ms, uniquement en présentation) au lieu de sauter. Le cadrage 3D garde l'animation existante.
+
+**Exploration libre et reprise**
+- Un instantané de l'état (vue, sélection, panneau, trajet, essai, rejeu) est pris après chaque séquence.
+- Si le présentateur change l'état, zoome ou déplace la vue à la main, la barre affiche « Reprendre ». `R` réapplique la séquence et son cadrage.
+
+**Notes**
+- Les notes sont masquées par défaut. Elles s'affichent sur demande dans un panneau (`N`), ou dans une fenêtre présentateur distincte (`presenter.html`).
+- Cette fenêtre reçoit la séquence courante par `BroadcastChannel` et renvoie seulement Précédent, Suivant ou Reprendre. Elle n'a aucun accès à la régie ni au serveur.
+- Les notes s'appuient sur les sources du projet (6.3, essais enregistrés, DT-04). `PRESENTATION_SCRIPT.md` et `PRESENTATION_MAP.md` sont générés depuis le script par `node scripts/build_presentation_docs.js`, et un test vérifie qu'ils sont à jour.
+
+**Intégrité**
+- **Aucune action opérateur.** Les séquences 5.3 « Injection » et 5.7 « Rétablissement » posent seulement `RG.R.expect` : un message dans la barre et un anneau sur le bouton de la régie, s'il est utilisable. Le moteur, le script et la fenêtre présentateur ne contiennent ni `RG.send`, ni `fetch`, ni clic simulé (vérifié par test).
+- **Direct.** Les séquences du chapitre 5 lisent la chronologie réelle de la session (`liveStatus`), par exemple « Pas encore d'alerte depuis l'injection ».
+  - Une alerte antérieure à l'injection ne compte pas comme première alerte.
+  - Le rétablissement n'est marqué fait qu'une fois confirmé par le serveur.
+  - Le statut ne modifie jamais ce qu'il lit.
+- **Rejeu.** Les fenêtres et les hypothèses sont celles du modèle.
+  - Le cas à l'aveugle est l'enregistrement B, où la cause injectée est classée 2ᵉ, et non un cas favorable.
+  - La séquence à l'aveugle ne sélectionne ni ne cadre rien elle-même, et son titre et sa note ne nomment pas la panne (vérifié par test).
+  - La vérité terrain est ouverte à la séquence suivante.
+- La chaîne de diagnostic est inchangée : `git diff --name-only dt04-approved` ne touche ni `models/` ni `data/`, et les 302 tests Python passent, dont la reproduction des 609 prédictions et les empreintes des artefacts.
+
+**Vérifications DT-05.2**
+- **Déroulé complet.** 52 appuis sur `Page suiv.` de 1.1 à 5.9, à 1280 × 720, avec l'état relevé après chaque séquence. Résultats :
+  - les trajets parking / caisse / caméra avancent étape par étape ;
+  - les essais `park`, `rec` et `cam` sont ouverts au bon pas ;
+  - le rejeu suit les fenêtres `parcours` 1→2, puis `paire`, puis `cible_reservee` à l'aveugle, puis la vérité, puis `parcours` 3 ;
+  - le direct est ouvert sur tout le chapitre 5 ;
+  - aucune dérive n'est signalée et la console n'a aucune erreur.
+- **Retour en arrière et accès direct.** 4.1 → 3.25 rouvre l'essai caméra ; `Alt+5` va en 5.1 ; 5.1 → 4.9 ; la carte va en 1.3.
+- **Exploration et reprise.**
+  - Sélection de PC-SEC et passage en vue combinée : « Reprendre » apparaît, et `R` rétablit SW-SEC en 3D.
+  - Molette : « Reprendre » apparaît.
+- **Fenêtre présentateur** jointe à une instance réelle de l'application : Suivant fait passer 3.16 → 3.17, l'exploration y est signalée, et Reprendre rétablit la sélection.
+- **Écrans.** 1920 × 1080 et 1280 × 720 (captures 20 à 37).
+- **Direct sans VM.** Sur un serveur de test pointant vers une adresse injoignable : la séquence 5.3 affiche « Dans la régie : Injecter SW-SEC », et les boutons restent désactivés.
+- **Tests.** JS : 78/78, dont 10 nouveaux tests DT-05.2 (`tests/js/enterprise_dt052.test.js`). Python : 302 OK (1 ignoré).
+
+**Captures DT-05.2** (`screenshots/20` à `37`)
+
+| N° | Contenu |
+|---|---|
+| 20–21 | 1.1 vue générale (1920) ; 1.4 emplacement et connexions (1280) |
+| 22–23 | 2.3 bordure / distribution / accès cadrés (1920) ; 2.5 conception et périmètre émulé (1280) |
+| 24–25 | 3.4 parking, fonctionnement local (1920) ; 3.11 essai parking, résultat (1280) |
+| 26–27 | 3.17 essai paiement, NAT sur R-EDGE (1920) ; 3.25 essai vidéo, résultat (1920) |
+| 28–31 | 4.4 Top-3 en 3D ; 4.6 paire indiscernable ; 4.7 à l'aveugle ; 4.8 vérité terrain |
+| 32–33 | 5.3 injection attendue dans la régie, VM indisponible (1920, 1280) |
+| 34–35 | Carte de la présentation (1920, 1280) |
+| 36 | Exploration libre : « Reprendre » dans la barre et panneau de notes ouvert |
+| 37 | Fenêtre présentateur jointe |
+
+**Limites DT-05.2**
+- **Chapitre 5.** Il n'a pas été déroulé avec la VM, qui était occupée par la session en direct de l'utilisateur (§6). Les statuts en direct sont vérifiés par des tests sur des chronologies construites, et l'affichage sur un serveur dont la VM est injoignable.
+- **Fenêtre présentateur.** Elle suppose le même navigateur que la fenêtre principale (`BroadcastChannel`).
 
 ## 8. Limites
 
