@@ -1,0 +1,81 @@
+[
+ {
+  "cycle": 1,
+  "injection": "01:20:12",
+  "phase_dans_fenetre_s": 10.1,
+  "premiere_alerte": 171,
+  "alerte_s": 7.2,
+  "cause_premiere_alerte": "F-NAT-R-EDGE-NAT_SRV-INFRA",
+  "sw_sec_rang1": 172,
+  "localisation_s": 23.2,
+  "fenetres_en_panne": 6,
+  "sw_sec_rang1_en_panne": 4,
+  "rang1_en_panne": [
+   "F-NAT-R-EDGE-NAT_SRV-INFRA",
+   "F-OFF-SW-SEC",
+   "F-OFF-SW-SEC",
+   "F-OFF-SW-SEC",
+   "F-OFF-SW-SEC",
+   "F-ACL-DSW-1-ACL_81_vers_70"
+  ],
+  "retablissement": "01:21:25",
+  "fenetre_saine": 177,
+  "retour_s": 30.7,
+  "alertes_apres_retour": [
+   181
+  ]
+ },
+ {
+  "cycle": 2,
+  "injection": "01:22:45",
+  "phase_dans_fenetre_s": 3.2,
+  "premiere_alerte": 181,
+  "alerte_s": 14.0,
+  "cause_premiere_alerte": "F-SVC-CAM-ENTREE-flux_vidéo",
+  "sw_sec_rang1": 182,
+  "localisation_s": 30.1,
+  "fenetres_en_panne": 6,
+  "sw_sec_rang1_en_panne": 4,
+  "rang1_en_panne": [
+   "F-SVC-CAM-ENTREE-flux_vidéo",
+   "F-OFF-SW-SEC",
+   "F-OFF-SW-SEC",
+   "F-OFF-SW-SEC",
+   "F-OFF-SW-SEC",
+   "F-ACL-DSW-1-ACL_81_vers_70"
+  ],
+  "retablissement": "01:24:06",
+  "fenetre_saine": 187,
+  "retour_s": 29.5,
+  "alertes_apres_retour": [
+   188,
+   189,
+   190,
+   191
+  ]
+ },
+ {
+  "cycle": 3,
+  "injection": "01:25:57",
+  "phase_dans_fenetre_s": 2.7,
+  "premiere_alerte": 193,
+  "alerte_s": 14.5,
+  "cause_premiere_alerte": "F-SVC-CAM-ENTREE-flux_vidéo",
+  "sw_sec_rang1": 194,
+  "localisation_s": 30.6,
+  "fenetres_en_panne": 6,
+  "sw_sec_rang1_en_panne": 4,
+  "rang1_en_panne": [
+   "F-SVC-CAM-ENTREE-flux_vidéo",
+   "F-OFF-SW-SEC",
+   "F-OFF-SW-SEC",
+   "F-OFF-SW-SEC",
+   "F-OFF-SW-SEC",
+   "F-ACL-DSW-1-ACL_81_vers_80"
+  ],
+  "retablissement": "01:27:18",
+  "fenetre_saine": 199,
+  "retour_s": 29.8,
+  "alertes_apres_retour": []
+ }
+]

@@ -110,7 +110,7 @@ Seuil figé : 0,001641. Les 296 fenêtres ont toutes été publiées, sans fenê
 
 ### Vérification sur la VM (session corrigée)
 
-*Résultats à la section 6.*
+La caméra dépasse 4 000 images (6 406 à l'arrêt) et il n'y a plus d'alerte persistante : section 6.
 
 ## 4. Alertes isolées : faits, hypothèses, limites
 
@@ -156,6 +156,52 @@ Seuil figé : 0,001641. Les 296 fenêtres ont toutes été publiées, sans fenê
   - l'absence de réinitialisation entre fenêtres.
 - **Processus, fichiers temporaires, ressources.** Rien d'accumulé : nombre de processus stable (390–411), `vues/` vidé après chaque fenêtre, `/tmp` à 2 %, mémoire stable.
 
-## 6. Session corrigée et cycles de panne
+## 6. Session corrigée et cycles de panne (14/12/2026, 00:34 → 01:31 UTC)
 
-*Complété après la session ; voir plus bas.*
+Collecteur corrigé, redéployé par la préparation de session. Le déroulé est scripté par `scripts/cycles_dt06.py`, qui envoie les commandes par le même chemin que la régie :
+- 45 minutes sans injection ;
+- trois cycles d'injection puis de rétablissement de SW-SEC ;
+- une suspension et une reprise.
+
+Contrôles indépendants toutes les 5 minutes. Diagnostics rejoués depuis l'archive de la VM (`cycles/analyse/`). Délais calculés selon la méthode DT-05 : de l'application de la commande, dans le journal du collecteur, à la publication de la fenêtre concernée (`cycles/delais.json`).
+
+**Caméra.**
+- Image 4 000 vers 01:08, puis la caméra continue : 4 267 images à 01:10, 6 406 à 01:31, processus présent jusqu'à l'arrêt.
+- Plus aucune alerte persistante.
+- **Correction vérifiée.**
+
+**Fenêtres.**
+- 206 fenêtres publiées.
+- Les deux fenêtres absentes (203, 204) tombent exactement pendant la suspension demandée.
+- Aucune fenêtre refusée. Aucune mesure indisponible hors des fenêtres en panne.
+
+**Sans injection** (fenêtres hors panne, 186 fenêtres) :
+- 6 alertes marginales : fenêtres 4 et 148 (score 0,0019 et 0,0017), puis 188 à 191 (de 0,0025 à 0,0038). Première hypothèse NAT R-EDGE, tous les flux en état normal.
+- Les fenêtres 188 à 190 coïncident avec la baisse du port d'IOT-GW à 88/51 paquets, comme dans la session de référence. Cette baisse ne s'est produite ici que deux fois (fenêtre 44, sans alerte, et 188–190), sans la périodicité de 35 fenêtres vue la veille.
+- Taux d'alertes hors panne : 3,2 % ici, contre 17,7 % avant l'arrêt de la caméra dans la session de référence. **L'écart entre les deux sessions n'est pas expliqué.**
+
+**Cycles SW-SEC** (tous les résultats, y compris les hypothèses transitoires) :
+
+| Cycle | Injection | Position dans la fenêtre | 1ʳᵉ alerte | Délai | 1ʳᵉ hypothèse de cette fenêtre | SW-SEC au rang 1 | Délai | Fenêtres en panne avec SW-SEC au rang 1 | Rétablissement → fenêtre sans alerte |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 01:20:12 | 10,1 s | 171 | 7,2 s | NAT R-EDGE | 172 | 23,2 s | 4 / 6 | 30,7 s (177) |
+| 2 | 01:22:45 | 3,2 s | 181 | 14,0 s | flux vidéo CAM-ENTREE | 182 | 30,1 s | 4 / 6 | 29,5 s (187) |
+| 3 | 01:25:57 | 2,7 s | 193 | 14,5 s | flux vidéo CAM-ENTREE | 194 | 30,6 s | 4 / 6 | 29,8 s (199) |
+
+- **Première fenêtre en alerte : SW-SEC n'est pas en tête.** La fenêtre mêle une partie saine et une partie en panne ; ces hypothèses sont conservées telles quelles.
+- **Dernière fenêtre en panne** (celle du rétablissement) : la première hypothèse est une ACL de DSW-1.
+- **Comparaison avec DT-05** : les délais sont dans les plages mesurées (alerte 10,1–17,6 s et localisation 17,6–26,3 s en 7.3 ; 13,5–14,0 s et 29,5–29,9 s en 7.2 ; localisation 23,2 s au chapitre 5). Ils dépendent de la position de l'injection dans la fenêtre de 16 s.
+- **Rétablissement** : à chaque cycle, la première fenêtre entièrement après le rétablissement est sans alerte. Pour le cycle 2, les fenêtres 188 à 191 qui suivent sont les alertes marginales décrites plus haut, sans flux en échec.
+
+**Suspension et reprise.**
+- Suspension à 01:28:37 : le serveur affiche « flux interrompu » 6 s plus tard.
+- Reprise à 01:29:13 : nouvelle fenêtre (205, sans alerte) publiée 10,6 s plus tard.
+
+**Rattachement.**
+- Le serveur seul a été arrêté de force, sans arrêter la session, puis relancé par `smartmall.ps1 -Regie`.
+- Il s'est rattaché au collecteur en marche (« collecteur déjà en marche »), sans redémarrer le collecteur ni la caméra : fenêtre 212 à jour, état « non injectée, non suspendue » correct.
+
+**Arrêt propre** (`smartmall.ps1 -Arreter`) :
+- collecteur arrêté, 0 namespace, 0 bridge OVS, 0 veth, 0 processus SmartMall ;
+- `/tmp` à 1 %, mémoire libre 13,5 Go ;
+- serveur arrêté.

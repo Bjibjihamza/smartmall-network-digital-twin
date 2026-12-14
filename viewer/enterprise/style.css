@@ -632,6 +632,18 @@ button.danger:not(:disabled) { color: #b91c1c; }
 .pmap { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .pmap section:nth-child(3) { grid-column: span 2; }
 .pmap section:nth-child(3) ol { grid-template-columns: 1fr 1fr; column-gap: 8px; }
+/* short screens (1280×720, 1024×768, projectors): the 25 service sequences on three columns, the whole map without scrolling */
+@media (max-height: 820px) {
+  .pmap { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+  .pmap section:nth-child(3) { grid-column: span 3; }
+  .pmap section:nth-child(3) ol { grid-template-columns: 1fr 1fr 1fr; }
+  .pmap ol button { padding: 3px 6px; font-size: 12px; }
+  .presmap { padding: 8px 14px; max-height: calc(100% - var(--dockh) - 98px); }
+  .presmap .mhead { margin-bottom: 2px; }
+  .pmap ol { gap: 0; }
+  .pmap h4 { margin-bottom: 3px; }
+  .pmfoot { margin-top: 6px; }
+}
 .pmap h4 { margin: 0 0 6px; font-size: 13px; display: flex; gap: 7px; align-items: center; }
 .pmap h4 i { width: 20px; height: 20px; flex: none; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px; background: var(--accent); color: #fff; }
 .pmap ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }

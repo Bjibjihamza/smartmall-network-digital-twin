@@ -1,0 +1,28 @@
+{"etape": "observation", "duree_s": 2700.0, "fenetre": 1, "t_local": 1797208511.7311418}
+{"etape": "cycle", "numero": 1, "t_local": 1797211211.732689}
+{"etape": "attente_ok", "quoi": "fenêtre sans alerte avant l'injection", "apres_s": 0.0, "fenetre": {"n": 170, "type": "sain", "cause": null}, "t_local": 1797211211.7519176}
+{"etape": "commande", "mot": "panne", "code": 0, "t_local": 1797211212.2331107}
+{"etape": "attente_ok", "quoi": "première alerte", "apres_s": 8.1, "fenetre": {"n": 171, "type": "alerte", "cause": "F-NAT-R-EDGE-NAT_SRV-INFRA"}, "t_local": 1797211220.3179464}
+{"etape": "attente_ok", "quoi": "SW-SEC au rang 1", "apres_s": 16.2, "fenetre": {"n": 172, "type": "alerte", "cause": "F-OFF-SW-SEC"}, "t_local": 1797211236.5091386}
+{"etape": "commande", "mot": "retablir", "code": 0, "t_local": 1797211284.9153535}
+{"etape": "attente_ok", "quoi": "fenêtre sans alerte après le rétablissement", "apres_s": 32.3, "fenetre": {"n": 177, "type": "sain", "cause": null}, "t_local": 1797211317.2298527}
+{"etape": "cycle", "numero": 2, "t_local": 1797211365.2310221}
+{"etape": "attente_ok", "quoi": "fenêtre sans alerte avant l'injection", "apres_s": 0.0, "fenetre": {"n": 180, "type": "sain", "cause": null}, "t_local": 1797211365.2487774}
+{"etape": "commande", "mot": "panne", "code": 0, "t_local": 1797211365.7091424}
+{"etape": "attente_ok", "quoi": "première alerte", "apres_s": 16.2, "fenetre": {"n": 181, "type": "alerte", "cause": "F-SVC-CAM-ENTREE-flux_vidéo"}, "t_local": 1797211381.9004538}
+{"etape": "attente_ok", "quoi": "SW-SEC au rang 1", "apres_s": 16.1, "fenetre": {"n": 182, "type": "alerte", "cause": "F-OFF-SW-SEC"}, "t_local": 1797211398.034637}
+{"etape": "commande", "mot": "retablir", "code": 0, "t_local": 1797211446.537265}
+{"etape": "attente_ok", "quoi": "fenêtre sans alerte après le rétablissement", "apres_s": 30.2, "fenetre": {"n": 187, "type": "sain", "cause": null}, "t_local": 1797211476.7872844}
+{"etape": "cycle", "numero": 3, "t_local": 1797211524.7880733}
+{"etape": "attente_ok", "quoi": "fenêtre sans alerte avant l'injection", "apres_s": 32.3, "fenetre": {"n": 192, "type": "sain", "cause": null}, "t_local": 1797211557.1223233}
+{"etape": "commande", "mot": "panne", "code": 0, "t_local": 1797211557.5597832}
+{"etape": "attente_ok", "quoi": "première alerte", "apres_s": 16.2, "fenetre": {"n": 193, "type": "alerte", "cause": "F-SVC-CAM-ENTREE-flux_vidéo"}, "t_local": 1797211573.7466397}
+{"etape": "attente_ok", "quoi": "SW-SEC au rang 1", "apres_s": 16.1, "fenetre": {"n": 194, "type": "alerte", "cause": "F-OFF-SW-SEC"}, "t_local": 1797211589.8888724}
+{"etape": "commande", "mot": "retablir", "code": 0, "t_local": 1797211638.49412}
+{"etape": "attente_ok", "quoi": "fenêtre sans alerte après le rétablissement", "apres_s": 30.3, "fenetre": {"n": 199, "type": "sain", "cause": null}, "t_local": 1797211668.8318112}
+{"etape": "suspension", "t_local": 1797211716.832387}
+{"etape": "commande", "mot": "suspendre", "code": 0, "t_local": 1797211717.224141}
+{"etape": "attente_ok", "quoi": "flux interrompu vu par le serveur", "apres_s": 6.1, "fenetre": {"n": 202, "type": "sain", "cause": null}, "t_local": 1797211723.3039117}
+{"etape": "commande", "mot": "reprendre", "code": 0, "t_local": 1797211753.7491462}
+{"etape": "attente_ok", "quoi": "nouvelle fenêtre après la reprise", "apres_s": 12.1, "fenetre": {"n": 205, "type": "sain", "cause": null}, "t_local": 1797211765.8903134}
+{"etape": "fin", "t_local": 1797211765.890763}
