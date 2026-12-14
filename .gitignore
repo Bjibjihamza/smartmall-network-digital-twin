@@ -21,24 +21,26 @@ venv/
 # Notebooks
 .ipynb_checkpoints/
 
-# OS and editor files
+# OS, editor and assistant files
 .DS_Store
 Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+.claude/
 
 # Transient local outputs (smoke tests, scratch).
 data/interim/
 tmp/
 
-# Experimental evidence lives in the external archive (../smartmall-data-archive, or $SMARTMALL_ARCHIVE).
-# The repository keeps only results: data/processed/, data/catalog/ and the reports in docs/.
-# New collections still write here and stay local until archived.
+# Local experimental working folders (never committed). Raw VM archives and review packages live in the
+# external archive (../smartmall-data-archive); the repository keeps the results and their checksums.
 data/raw/
 data/campaigns/
 data/audits/
-docs/history/
+data/results/live_sessions/**/*.tgz
+data/results/live_sessions/**/local/
+*.zip
 
 # SmartMall launcher: local VM connection and server logs (never committed)
 smartmall.local.json

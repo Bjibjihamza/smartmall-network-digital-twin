@@ -11,7 +11,7 @@ section 6 doit être validée, puis notée dans [`DECISIONS.md`](DECISIONS.md).
 | Cahier des charges technique Cisco (CDC) | 3.0, 21 novembre 2026 | hors dépôt | Exigences, inventaire, plan de ports, plan VLAN/IP, flux et protections |
 | Maquette Packet Tracer `Centre_Commercial_v3_Working.pkt` | Packet Tracer 9.0.1 | fichier local hors dépôt, décodé en lecture seule | Équipements, câbles, VLAN, trunks, STP, SVI, HSRP, routes, NAT, état des services |
 | Compte rendu de suivi Cisco | 3 décembre 2026 | hors dépôt | État d'avancement (P1 à P5 faits) et état STP mesuré |
-| Code de l'émulateur | `main` au moment de l'étude | dépôt | `src/smartmall/{topology,emulation,forwarding,l2safety,scenarios,probes,collector,experiment}.py` |
+| Code de l'émulateur | `main` au moment de l'étude (moteur générique de l'époque, retiré de `main` et conservé au tag `pre-release-restructure`) | dépôt | `src/smartmall/{topology,emulation,forwarding,l2safety,scenarios,probes,collector,experiment}.py` |
 | Environnement de production | VMware `smartmallVX` | dépôt | [`LINUX_ENVIRONMENT_VALIDATION.md`](https://github.com/Bjibjihamza/smartmall-network-digital-twin/blob/archive/pre-enterprise-cleanup/docs/environment/LINUX_ENVIRONMENT_VALIDATION.md) : Mininet 2.3.0, Open vSwitch 3.7.1, iproute2, iputils, iperf3 3.22.1 |
 
 **Règle de confidentialité.** Ce dépôt est public. On ne reprend de la maquette que des éléments de

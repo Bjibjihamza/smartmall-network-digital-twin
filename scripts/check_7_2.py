@@ -35,7 +35,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 OUT = REPO / "data" / "results" / "enterprise_7_2"
-SCREENS = REPO / "viewer" / "enterprise" / "screens"
+SCREENS = REPO / "data" / "interim" / "screens"  # local captures, git-ignored
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 
 _spec = importlib.util.spec_from_file_location("live_server_7_2", HERE / "live_server_7_2.py")
@@ -90,6 +90,7 @@ class Run:
     def shot(self, name: str, view: str = "duo"):
         if not Path(EDGE).exists():
             return
+        SCREENS.mkdir(parents=True, exist_ok=True)
         f = SCREENS / f"{name}.png"
         url = f"{self.base}/#vue={view}&direct=1&capture=1"
         subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--screenshot={f}",

@@ -1,28 +1,19 @@
-[build-system]
-requires = ["setuptools>=61"]
-build-backend = "setuptools.build_meta"
-
 [project]
 name = "smartmall-digital-twin"
-version = "0.3.0"
-description = "SmartMall Network Digital Twin: emulated SmartMall Enterprise network, healthy-operation trials and offline viewer, for network fault detection and localization research"
+version = "1.0.0rc1"
+description = "SmartMall: network digital twin of a shopping-mall enterprise network with a frozen AI fault-diagnosis pipeline"
 readme = "README.md"
 requires-python = ">=3.10"
-# The core library (src/smartmall) and all offline tools use only the standard library.
+# The tools under scripts/ are run directly (python scripts/<tool>.py); there is no installable package.
+# The diagnostic, the servers and the model tests need the exact frozen-model environment:
+#   pip install -r requirements-models.txt          (Python 3.13.2, numpy 2.2.3, scikit-learn 1.9.0, joblib 1.5.3)
+# The emulation scripts run on the Linux VM as root and need openvswitch-switch, iproute2, iptables, tcpdump,
+# dnsmasq, busybox (udhcpc) and bind9-dnsutils (dig); they are not pip-installable.
 dependencies = []
 
 [project.optional-dependencies]
-# scripts/validate_topology.py and scripts/visualize_topology.py
-topology-tools = ["networkx>=3.0", "matplotlib>=3.5"]
-# scripts/train_6_1.py, train_6_2.py, gnn_6_2.py, model_6_3.py and diagnostic_6_4.py (phase 6 models; the GNN uses numpy only, joblib comes with scikit-learn)
-models = ["numpy>=2.0", "scikit-learn>=1.5"]
-# The Enterprise trials additionally need, on the Linux VM: openvswitch-switch, iproute2, iptables,
-# tcpdump, dnsmasq, busybox (udhcpc) and bind9-dnsutils (dig); they are not pip-installable here.
+models = ["numpy==2.2.3", "scikit-learn==1.9.0", "joblib==1.5.3"]
 
-[tool.setuptools.packages.find]
-where = ["src"]
-
-# Tests use the standard library only:  python -m unittest discover -s tests
-# (pytest, if installed later, discovers the same tests.)
+# Tests:  python -m unittest discover -s tests     and     node --test tests/js/
 [tool.pytest.ini_options]
 testpaths = ["tests"]

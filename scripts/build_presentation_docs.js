@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Builds dt05_review/PRESENTATION_MAP.md and PRESENTATION_SCRIPT.md from viewer/enterprise/presentation_script.js, so
+/* Builds docs/presentation/PRESENTATION_MAP.md and PRESENTATION_SCRIPT.md from viewer/enterprise/presentation_script.js, so
  * that the documents never drift from what the viewer plays. --check: exit 1 when a document is out of date.
  */
 "use strict";
@@ -8,7 +8,7 @@ const path = require("node:path");
 const ROOT = path.join(__dirname, "..");
 const PR = require(path.join(ROOT, "viewer/enterprise/presentation.js"));
 const I = require(path.join(ROOT, "viewer/enterprise/inventory.js"));
-const OUT = path.join(ROOT, "dt05_review");
+const OUT = path.join(ROOT, "docs", "presentation");
 
 const TRIAL = { park: "Parking", rec: "Paiement", cam: "Vidéosurveillance" };
 const SC = { parcours: "Parcours complet", paire: "Paire indiscernable", cible_reservee: "Cible jamais vue (test B)", insuffisante: "Entrée insuffisante" };

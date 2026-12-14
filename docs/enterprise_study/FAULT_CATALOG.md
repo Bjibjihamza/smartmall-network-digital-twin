@@ -10,7 +10,7 @@
 - l'essai intégré `5aa8bf5`, qui fixe ce que la VM construit aujourd'hui
   ([`HEALTHY_OPERATION_TRIAL_INTEGRATED.md`](HEALTHY_OPERATION_TRIAL_INTEGRATED.md)) ;
 - la revue des campagnes `a1224a7`, qui fournit les limites à corriger
-  ([`PHASE4_CAMPAIGN_REVIEW.md`](PHASE4_CAMPAIGN_REVIEW.md)).
+  ([`PHASE4_CAMPAIGN_REVIEW.md`](https://github.com/Bjibjihamza/smartmall-network-digital-twin/tree/pre-release-restructure/docs/enterprise_study/PHASE4_CAMPAIGN_REVIEW.md), conservée dans l'historique Git).
 
 **Livrables de l'étape :**
 

@@ -57,7 +57,7 @@ Les 77 candidats comptent 34 nœuds (R-EDGE, 2 distributions, 8 switches d'accè
 ## 3. Comment lire les tableaux par rôle
 
 **Familles de pannes**
-- **Disponibles aujourd'hui [F]** (`src/smartmall/scenarios.py`) :
+- **Disponibles aujourd'hui [F]** (`src/smartmall/scenarios.py`, moteur générique de l'époque, retiré de `main` et conservé au tag `pre-release-restructure`) :
   - liens : coupure, délai, perte et débit (`LINK_FAILURE`, `LINK_DELAY`, `LINK_LOSS`,
     `LINK_BANDWIDTH`) ;
   - nœuds : `NODE_FAILURE` ;

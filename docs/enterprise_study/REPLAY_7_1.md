@@ -110,18 +110,7 @@ python scripts/build_replay_7_1.py --check
   - l'essai et le test.
 - **Modèle :** version, commit du gel, seuil, paires ; temps d'inférence de la fenêtre ; temps de chargement.
 
-| Fenêtre 1 : sain | Fenêtre 2 : panne, cause en tête | Fenêtre 3 : rétabli |
-|---|---|---|
-| ![](../../viewer/enterprise/screens/21_diag_sain.png) | ![](../../viewer/enterprise/screens/22_diag_panne.png) | ![](../../viewer/enterprise/screens/23_diag_retabli.png) |
-
-| Paire indiscernable, vérité affichée | Entrée insuffisante | Cible du test B, vérité affichée |
-|---|---|---|
-| ![](../../viewer/enterprise/screens/24_diag_paire.png) | ![](../../viewer/enterprise/screens/25_diag_insuffisante.png) | ![](../../viewer/enterprise/screens/26_diag_cible_reservee.png) |
-
-![Paire indiscernable dans le bâtiment 3D](../../viewer/enterprise/screens/27_diag_paire_3d.png)
-
-Les captures sont faites à 1280 × 720, et à 1280 × 1080 quand l'encadré de vérité est ouvert. Elles ont été prises par
-Edge sans fenêtre, à partir des adresses de rejeu, avec le serveur lancé.
+Les captures de cette étape montraient une version antérieure de l'interface. Elles restent dans l'historique Git, au tag [`pre-release-restructure`](https://github.com/Bjibjihamza/smartmall-network-digital-twin/tree/pre-release-restructure/viewer/enterprise/screens) (`viewer/enterprise/screens/21_*` à `27_*`). Les captures de la version finale sont dans le [README](../../README.md).
 
 ## Vérifications
 
@@ -266,4 +255,3 @@ Python de la 7.1 prennent 2 s ; la suite complète, 254 tests Python et 40 tests
 | [`viewer/enterprise/app.js`](../../viewer/enterprise/app.js), [`net2d.js`](../../viewer/enterprise/net2d.js), [`mall3d.js`](../../viewer/enterprise/mall3d.js), [`style.css`](../../viewer/enterprise/style.css), [`index.html`](../../viewer/enterprise/index.html) | intégration : panneau, bannière, badges et surlignage dans les deux vues |
 | [`scripts/check_7_1.py`](../../scripts/check_7_1.py), [`data/results/enterprise_7_1/mesures.json`](../../data/results/enterprise_7_1/mesures.json) | mesure des temps par la vraie commande |
 | [`tests/test_replay_7_1.py`](../../tests/test_replay_7_1.py), [`tests/js/enterprise_diagnostic.test.js`](../../tests/js/enterprise_diagnostic.test.js) | tests |
-| [`viewer/enterprise/screens/21_…` à `27_…`](../../viewer/enterprise/screens/) | captures |

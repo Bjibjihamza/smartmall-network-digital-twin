@@ -130,17 +130,7 @@ Le parcours a été joué deux fois avec `check_7_2.py`, sur la VM relancée, av
 Le premier parcours a donné exactement la même suite (fenêtres 13 à 26), avec les mêmes causes en tête et les mêmes
 transitions d'état.
 
-| Réseau sain | SW-SEC éteint, cause en tête | Même fenêtre, vue réseau 2D |
-|---|---|---|
-| ![](../../viewer/enterprise/screens/31_direct_sain.png) | ![](../../viewer/enterprise/screens/32_direct_panne_sw_sec.png) | ![](../../viewer/enterprise/screens/33_direct_panne_sw_sec_2d.png) |
-
-| Rétabli | Fenêtre manquante : données périmées | Fenêtre suivante : à jour |
-|---|---|---|
-| ![](../../viewer/enterprise/screens/34_direct_retabli.png) | ![](../../viewer/enterprise/screens/35_direct_fenetre_manquante.png) | ![](../../viewer/enterprise/screens/36_direct_apres_manquante.png) |
-
-| Flux interrompu | Retour avec une nouvelle fenêtre |
-|---|---|
-| ![](../../viewer/enterprise/screens/37_direct_flux_interrompu.png) | ![](../../viewer/enterprise/screens/38_direct_retour.png) |
+Les captures de cette étape montraient une version antérieure de l'interface. Elles restent dans l'historique Git, au tag [`pre-release-restructure`](https://github.com/Bjibjihamza/smartmall-network-digital-twin/tree/pre-release-restructure/viewer/enterprise/screens) (`viewer/enterprise/screens/31_*` à `38_*`). Les captures de la version finale sont dans le [README](../../README.md).
 
 ## Délais mesurés
 
@@ -233,4 +223,3 @@ Les deux parcours de vérification ont duré 3 min 18 s et 3 min 15 s.
 | [`viewer/enterprise/app.js`](../../viewer/enterprise/app.js), [`diagnostic.js`](../../viewer/enterprise/diagnostic.js), [`style.css`](../../viewer/enterprise/style.css), [`index.html`](../../viewer/enterprise/index.html) | Mode « Direct · VM » |
 | [`tests/test_live_7_2.py`](../../tests/test_live_7_2.py), [`tests/js/enterprise_live.test.js`](../../tests/js/enterprise_live.test.js) | 19 tests Python, 4 tests JS |
 | [`data/results/enterprise_7_2/`](../../data/results/enterprise_7_2/) | Mesures des deux parcours |
-| `viewer/enterprise/screens/31_*.png` à `38_*.png` | Captures du second parcours |

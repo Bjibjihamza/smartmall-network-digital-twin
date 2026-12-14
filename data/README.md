@@ -1,23 +1,17 @@
-# `data/`: evidence of the SmartMall Enterprise trials
+# Data
 
-| Path | Content | Written by |
+| Path | Content | Produced by |
 |---|---|---|
-| `validation/enterprise_payment_trial/<run>/` | Test payment POS-A → SRV-EXTERNAL through the NAT: till and service logs, NAT counters, captures | `scripts/run_enterprise_payment_trials.sh` |
-| `validation/enterprise_camera_trial/<run>/` | CAM-ENTREE recorded by the NVR, latest image viewed from PC-SEC: logs, images, hashes, captures | `scripts/run_enterprise_camera_trials.sh` |
-| `validation/enterprise_parking_trial/<run>/` | Parking barrier, local badge and remote command: controller and PC-SEC logs, captures | `scripts/run_enterprise_parking_trials.sh` |
-| `validation/enterprise_wifi_trial/<run>/` | Visitor and staff Wi-Fi: DHCP leases, DNS answers, HTTP results, access-rule counters, captures | `scripts/run_enterprise_wifi_trials.sh` |
-| `validation/enterprise_integrated_trial/<run>/` | The four usages at once on one topology: per-usage folders, 18 captures, common chronology | `scripts/run_enterprise_integrated_trials.sh` |
-| `validation/enterprise_diagnostic_inputs/<run>/` | Phase 4.4: model inputs of the 4.3 pilots (`entrees.jsonl`, no label), their ground truth (`verite.jsonl`), the evaluation of detection and localisation | `scripts/enterprise_diagnostic_inputs.py export / evaluate` |
-| `validation/enterprise_loss_sweep/<run>/P7-A..C/` | Phase 4.4: loss sweeps 1, 3, 5 % against healthy windows (calibration on UP1-SW-SRV, validation on UP1-SW-SRV and UP1-SW-SEC); `sweep_<run>.json`, `evaluation_<run>.json` | `scripts/enterprise_fault_pilots.py pilot P7-A` |
-| `validation/enterprise_fault_pilots/<run>/P1..P8/` | Fault pilots of phase 4.3: `verite_terrain.json` (prediction, injections, window labels, configuration snapshots) apart from `mesures/` (usage and service logs, G2 interface counters, NAT and access-rule counters, unlabelled windows); `analyse.json` | `scripts/run_enterprise_fault_pilots.sh` |
+| [`datasets/enterprise_5_2/`](datasets/enterprise_5_2/) | The SmartMall dataset: 522 trials, 1,566 windows. Inputs and ground truth in separate files, plus one raw archive per trial | `scripts/run_campaign.py` (on the VM), `scripts/dataset_5_2.py` |
+| [`results/enterprise_6_3/fige/`](results/enterprise_6_3/fige/) | **The frozen diagnostic models** and their integrity manifest | `scripts/model_6_3.py freeze` (once; never re-run) |
+| `results/enterprise_6_1/`, `enterprise_6_2/`, `enterprise_6_3/` | Model-selection results and the reference evaluation on tests A and B (`resultats.json`, `predictions.jsonl.gz`) | `scripts/train_6_1.py`, `train_6_2.py`, `gnn_6_2.py`, `model_6_3.py evaluate` |
+| `results/enterprise_6_4/` | Check of the diagnostic entry point against the 609 frozen predictions, and latency | `scripts/check_6_4.py` |
+| `results/enterprise_7_1/`, `enterprise_7_2/`, `enterprise_7_3/` | Replay timings, live end-to-end measurements and demo measurements | `scripts/check_7_1.py`, `check_7_2.py`, `check_7_3.py` |
+| [`results/live_sessions/`](results/live_sessions/) | Evidence of the long live sessions and SW-SEC cycles | see its README |
+| `replay/enterprise_7_1/` | Recorded test windows replayed by the viewer (`rejeux.json`), with their ground truth kept apart (`verite.json`) | `scripts/build_replay_7_1.py` |
+| `examples/diagnostic_6_4/` | Three input/output examples of the diagnostic contract | `scripts/check_6_4.py` |
+| `validation/enterprise_*_trial/` | Evidence of the healthy-operation trials: payment, camera, parking, Wi-Fi, integrated. Each has two runs from a clean state, with logs, captures and verdicts | `scripts/run_enterprise_*_trials.sh` |
+| `validation/enterprise_fault_pilots/`, `enterprise_loss_sweep/`, `enterprise_diagnostic_inputs/`, `enterprise_preproduction/` | Fault pilots, loss sweep, protocol inputs and pre-production trials. Ground truth is kept apart from the measurements | `scripts/enterprise_fault_pilots.py`, `enterprise_diagnostic_inputs.py`, `enterprise_campaign.py` |
 
-Each run holds `trial1/` and `trial2/` and the clean-state checks of the series. The viewer's replay data
-(`viewer/enterprise/recorded_*.js`) is generated from these folders by `scripts/build_recorded_*.py`.
-The tests re-run each trial's analysis on this evidence.
-
-`data/raw/`, `data/campaigns/`, `data/audits/` and `data/interim/` are git-ignored. They held the local
-measurements of the earlier SMALL and LARGE campaigns; the committed results of that work are in the Git
-tag `archive/pre-enterprise-cleanup`, and its raw evidence in the external archive described there.
-
-`review/archived_campaigns/` holds the phase 4 recount of those campaigns, read from the tag by
-`scripts/review_archived_campaigns.py` (`summary.json`, `sources.json`; `flows_from_raw.json` from local raw data).
+- **Generated viewer data.** The viewer's recorded-trial replays (`viewer/enterprise/recorded_*.js`) are generated from `validation/` by `scripts/build_recorded_*.py`. The tests re-run each trial's analysis on this evidence.
+- **Ignored folders.** `raw/`, `campaigns/`, `audits/` and `interim/` are git-ignored local working folders.

@@ -52,7 +52,7 @@ ip_only = IT.ip_only
 # Images the camera of an essai sends before it stops (scripts/enterprise_camera_trial.py, CAMERA_CODE). A campaign essai
 # lasts three windows and never reaches 4000. The continuous live collector (phase 7.2) reused the same bound: after about
 # 37.6 min the camera stopped by itself, which is the "flux vidéo arrêté" fault of the catalogue (DT-06,
-# dt06_review/LIVE_RELIABILITY_ANALYSIS.md). In live mode the camera runs until the session stops.
+# docs/LIVE_EVALUATION.md). In live mode the camera runs until the session stops.
 CAMERA_IMAGES = 4000
 CAMERA_IMAGES_LIVE = 10_000_000
 

@@ -5,7 +5,7 @@ Sources:
   - viewer/enterprise/inventory.js   the 80 elements of topology v1 (77 candidates), read through Node;
   - docs/enterprise_study/TARGET_CATALOG.md   roles, possible families, comparables, observation channels;
   - scripts/enterprise_integrated_trial.py (commit 5aa8bf5)   what the VM builds today (cables and hosts);
-  - docs/enterprise_study/PHASE4_CAMPAIGN_REVIEW.md (commit a1224a7)   limits of SMALL and LARGE.
+  - PHASE4_CAMPAIGN_REVIEW.md (commit a1224a7, in Git history)   limits of SMALL and LARGE.
 
 Every scenario keeps the injected ground truth (`verite_terrain`) apart from the measures a diagnosis may
 use (`diagnostic`). The rules below are written per role and expanded over the exact targets of the
