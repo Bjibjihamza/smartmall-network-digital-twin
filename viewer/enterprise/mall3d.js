@@ -581,6 +581,11 @@
       this.dcl = requestAnimationFrame(() => {
         const taken = [];
         const free = (r) => !taken.some((q) => r.left < q.right + 4 && r.right > q.left - 4 && r.top < q.bottom + 2 && r.bottom > q.top - 2);
+        // what is drawn above every label: the diagnostic rank badges and the callouts of a trial; labels give way to them
+        for (const g of this.svg.querySelectorAll(".diaglayer .dbadge, .oplayer .oppill")) {
+          const r = g.getBoundingClientRect();
+          if (r.width) taken.push(r);
+        }
         // top layer: the selection and the diagnostic targets always keep their label; the related devices give way
         const tops = [...this.svg.querySelectorAll(".toplabels .dlabel")];
         const keep = (g) => g.classList.contains("sel") || g.classList.contains("dg");
@@ -773,7 +778,7 @@
     // Test payment overlay (SMPayment.draw): outbound and return messages ride two lanes above the cable tray.
     renderOp(v) {
       if (!this.opLayer) return;
-      if (!v || !window.SMPayment) { this.opLayer.innerHTML = ""; return; }
+      if (!v || !window.SMPayment) { this.opLayer.innerHTML = ""; if (this.opKey) { this.opKey = ""; this.declutter(); } return; }
       const G = {
         hop: (a, b, dir) => {
           const l = I.linkBetween(a, b);
@@ -794,6 +799,9 @@
       // Narrow pane (side by side): the camera replay groups its device statuses in the bottom-left corner.
       if (document.body.dataset.mode === "duo") { const k = this.vb[2] / (r.width || 1600); G.legend = [this.vb[0] + 12 * k, this.vb[1] + this.vb[3] - 40 * k]; }
       this.opLayer.innerHTML = (v.drawWith || window.SMPayment.draw)(v, G, this.vb[2] / (r.width || 1600));
+      // labels give way to the callouts (declutter): again only when the callouts themselves change
+      const k = [...this.opLayer.querySelectorAll(".oppill")].map((g) => g.textContent).join("|");
+      if (k !== this.opKey) { this.opKey = k; this.declutter(); }
     },
     viewForArea(areaId) {
       const map = { admin: "admin", shopA: "nord", closetN: "nord", atriumN: "nord", shopC: "nord", ops: "serveurs", srvroom: "serveurs",

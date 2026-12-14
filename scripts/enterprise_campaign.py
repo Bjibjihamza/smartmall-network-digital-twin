@@ -49,6 +49,16 @@ IT = FP.IT
 PAY, CAM, PARK, WIFI = IT.PAY, IT.CAM, IT.PARK, IT.WIFI
 NS, BR, ADDR, RUN = IT.NS, IT.BR, IT.ADDR, IT.RUN
 ip_only = IT.ip_only
+# Images the camera of an essai sends before it stops (scripts/enterprise_camera_trial.py, CAMERA_CODE). A campaign essai
+# lasts three windows and never reaches 4000. The continuous live collector (phase 7.2) reused the same bound: after about
+# 37.6 min the camera stopped by itself, which is the "flux vidéo arrêté" fault of the catalogue (DT-06,
+# dt06_review/LIVE_RELIABILITY_ANALYSIS.md). In live mode the camera runs until the session stops.
+CAMERA_IMAGES = 4000
+CAMERA_IMAGES_LIVE = 10_000_000
+
+
+def camera_images(live) -> int:
+    return CAMERA_IMAGES if live is None else CAMERA_IMAGES_LIVE
 
 WINDOW_MIN_S = 16.0
 QUIET_S = 1.0                 # nothing starts in the first second of a window and nothing runs in its last second
@@ -798,7 +808,7 @@ def essai(sid: str, profil: str, out: Path, live=None) -> int:
         for node in SHIPPED:
             forwarder(node)
         start("camera", nsx("CAM-ENTREE", sys.executable, "-B", str(RUN / "cam_camera.py"), F["camera"],
-                            f"http://{ip_only(ADDR['NVR']['ip'])}:{CAM.PORT}/images/{CAM.CAMERA}", CAM.CAMERA, 4000,
+                            f"http://{ip_only(ADDR['NVR']['ip'])}:{CAM.PORT}/images/{CAM.CAMERA}", CAM.CAMERA, camera_images(live),
                             IT.IMAGE_INTERVAL_S, RUN / "camera_images"))
         time.sleep(2 * PARK.PERIOD_S)
         routes_snapshot()

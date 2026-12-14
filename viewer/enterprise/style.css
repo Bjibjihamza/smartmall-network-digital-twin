@@ -415,7 +415,7 @@ td.ok { color: #146c36; font-weight: 800; } td.ko { color: var(--d1); font-weigh
    constant readable screen size; subtitles, icons and tier captions go. */
 #net.compact .nsub, #net.compact .ic, #net.compact .tier, #net.compact .usages, #net.compact .localcap { display: none; }
 #net.compact .nid { font-size: calc(var(--s) * 12px); }
-#net.compact .zcap { font-size: calc(var(--s) * 12px); stroke-width: calc(var(--s) * 4px); }
+#net.compact .zcap { font-size: min(calc(var(--s) * 12px), 15px); stroke-width: min(calc(var(--s) * 4px), 5px); }   /* never wider than its column (DT-06) */
 
 /* ---------------------------------------------------------------- usage overlays (payment, camera, parking) */
 .optrail { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; opacity: .75; pointer-events: none; }

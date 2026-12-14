@@ -57,47 +57,83 @@ data/validation/            evidence of the Enterprise trials (logs, captures, v
 tests/                      Python unittest suite and Node tests (tests/js/)
 ```
 
-## Launching SmartMall (DT-04)
+## Using SmartMall (final version, DT-06)
 
-One command starts the local server and opens the viewer: [`smartmall.ps1`](smartmall.ps1) (Windows PowerShell 5.1 or later).
+### Install once
 
 ```powershell
-.\smartmall.ps1                  # live if the VM answers over SSH, otherwise replay only
-.\smartmall.ps1 -Regie           # live with the operator control room (inject SW-SEC, restore, suspend, resume, stop)
-.\smartmall.ps1 -Mode rejeu      # replay only, no VM
-.\smartmall.ps1 -Etat            # server and session state
-.\smartmall.ps1 -Arreter         # stop the VM session cleanly, then the server
+py -3.13 -m venv .venv                                    # Python 3.13.2, as in the frozen model's manifest
+.venv\Scripts\python -m pip install -r requirements-models.txt
+Copy-Item smartmall.example.json smartmall.local.json      # then fill in "vm" and "cle" (never committed)
 ```
 
-- **VM connection:** `SMARTMALL_VM` and `SMARTMALL_VM_CLE`, or a local `smartmall.local.json`, copied from [`smartmall.example.json`](smartmall.example.json). That file is never committed.
-- **Python:** `SMARTMALL_PYTHON` or `"python"` in the same file; it needs numpy, scikit-learn and joblib.
-- **Checks:** the launcher checks Python and its packages, ssh, the key and the VM, and whether a SmartMall server already runs. If so it reuses it; if another program holds the port, it moves to the next free port.
-- **Server:** [`scripts/smartmall_server.py`](scripts/smartmall_server.py), on 127.0.0.1 only. It serves the replay, the live session and, with `--regie`, the control room. Log: `.smartmall/serveur.log`.
-- **Details:** [`dt04_review/DT04_IMPLEMENTATION.md`](dt04_review/DT04_IMPLEMENTATION.md).
+- [`requirements-models.txt`](requirements-models.txt) pins the versions the frozen artefacts were serialised with
+  (numpy 2.2.3, scikit-learn 1.9.0, joblib 1.5.3). With other versions scikit-learn warns when it loads them; the
+  launcher says so instead of hiding it.
+- The launcher uses, in order: `SMARTMALL_PYTHON`, `"python"` in `smartmall.local.json`, `.venv`, then `python` from the PATH.
+- The VM (Ubuntu, Open vSwitch, dnsmasq, BusyBox, passwordless `sudo -n`) is only needed for the live mode.
 
-## Quick start
+### Start, use, stop
 
 ```powershell
-# Tests (Windows or Linux, standard library only; Node 18+ for the JS tests)
-python -m unittest discover -s tests
-node --test tests/js/*.test.js
-# Replay data is up to date with the committed evidence
-python scripts/build_recorded_payment.py --check
-python scripts/build_recorded_camera.py --check
-python scripts/build_recorded_parking.py --check
-# Plan of the integrated trial, without root and without any network change
-python scripts/enterprise_integrated_trial.py plan
-# Viewer, offline
-Start-Process viewer\enterprise\index.html
-# Viewer with the diagnostic replay (frozen model loaded once), then open http://127.0.0.1:8767/#diag=parcours
-python scripts/replay_server_7_1.py
-# Live diagnostic of the VM collector, then open http://127.0.0.1:8767/#direct
-python scripts/live_server_7_2.py --vm <user>@<vm-address> --cle <ssh-key> --deployer --demarrer
-# Presentation script and fallback: docs/enterprise_study/DEMO_7_3.md
+.\smartmall.ps1 -Regie          # live on the VM with the operator control room (otherwise replay only)
+.\smartmall.ps1 -Mode rejeu     # replay only, without the VM
+.\smartmall.ps1 -Etat           # state of the server and of the VM session
+.\smartmall.ps1 -Arreter        # stop the VM session cleanly (the emulated network is torn down), then the server
+```
+
+The viewer opens at `http://127.0.0.1:8767/`. The server listens on 127.0.0.1 only.
+
+| Where | What |
+|---|---|
+| Views | 3D building, 2D network, combined view (`1` `2` `3`); click an element for its card |
+| Infrastructure | zones, devices, links, emulated perimeter vs design only |
+| Services | payment, video and parking: planned route, recorded trial (dated, with its evidence), illustrative simulation |
+| Diagnostic IA | live diagnosis of each 16 s window of the VM, with its freshness; the control room injects or restores the SW-SEC fault, suspends, resumes or stops |
+| Replay | recorded windows diagnosed by the frozen model, blind mode, ground truth shown apart |
+
+Every diagnosis comes from the frozen 6.3 model: detection threshold 0.001641, 77 candidate causes on 34 elements,
+14 indistinguishable pairs. "Not suspected" never means healthy; an unmeasured element is said to be unmeasured.
+
+### Present
+
+`P` starts the guided presentation: 5 chapters, 53 sequences, played with Next / Previous (`Page suiv.` / `Page préc.`,
+the keys of presentation remotes). `M` opens the map of the sequences, `N` the presenter notes (hidden by default), `R`
+resumes the current sequence after free exploration, `F` switches to full screen. A presenter window (from the map)
+shows the notes and the next sequence on a second screen. No sequence ever acts on the VM: injection, restoration
+and stop are clicks in the control room only.
+
+- Guide for the presenter: [`dt05_review/GUIDE_DEMONSTRATION.md`](dt05_review/GUIDE_DEMONSTRATION.md)
+- Map and script of the 53 sequences: [`PRESENTATION_MAP.md`](dt05_review/PRESENTATION_MAP.md), [`PRESENTATION_SCRIPT.md`](dt05_review/PRESENTATION_SCRIPT.md)
+- If the VM is unavailable, chapters 1 to 4 run on the replay alone.
+
+### Check
+
+```powershell
+.venv\Scripts\python -m unittest discover -s tests        # 300+ tests, including the 609 reference predictions
+node --test tests/js/*.test.js                            # viewer, presentation, model targets
+node scripts/build_presentation_docs.js --check           # presentation documents up to date with the script
+.venv\Scripts\python scripts/build_model_targets.py --check  # model targets up to date with the frozen manifest
+```
+
+### Development history
+
+| Phase | Report |
+|---|---|
+| DT-01 audit, DT-03 interface, DT-04 workflows, DT-05 presentation | [`dt04_review/`](dt04_review/DT04_IMPLEMENTATION.md), [`dt05_review/`](dt05_review/DT05_IMPLEMENTATION.md) |
+| DT-06 quality, reliability, live alerts investigation | [`dt06_review/DT06_IMPLEMENTATION.md`](dt06_review/DT06_IMPLEMENTATION.md), [`LIVE_RELIABILITY_ANALYSIS.md`](dt06_review/LIVE_RELIABILITY_ANALYSIS.md) |
+
+### Lower-level commands
+
+```powershell
+python scripts/replay_server_7_1.py                        # diagnostic replay alone (http://127.0.0.1:8767/#diag=parcours)
+python scripts/live_server_7_2.py --vm <user>@<vm> --cle <key> --deployer --demarrer   # live alone
+python scripts/build_recorded_payment.py --check           # replay data of the trials (also camera, parking)
+python scripts/enterprise_integrated_trial.py plan         # plan of the integrated trial, no root, no network change
 ```
 
 ```bash
-# On the experiment VM (Ubuntu, Open vSwitch, dnsmasq, BusyBox), from the repository copy
+# On the experiment VM, from the repository copy
 sudo bash scripts/run_enterprise_integrated_trials.sh
 ```
 
@@ -105,6 +141,7 @@ sudo bash scripts/run_enterprise_integrated_trials.sh
 
 | Use | Environment |
 |---|---|
+| Viewer server, diagnostic, model tests | Python 3.13.2 with `requirements-models.txt` (frozen versions) |
 | Tests, analyses, replay generators | Python ≥ 3.10, standard library only; Node.js 18+ for `tests/js/` |
 | Trials | Linux VM with Open vSwitch, iproute2, iptables, tcpdump, dnsmasq, BusyBox `udhcpc`, `dig`, and root |
 | Topology figures | `networkx` and `matplotlib` (`pip install .[topology-tools]`) |

@@ -1,0 +1,12 @@
+7999:{"horodatage": "2026-12-13T22:53:52.109+00:00", "evenement": "image_produite", "camera": "CAM-ENTREE", "sequence": 4000, "produit_a": "2026-12-13T22:53:52.107+00:00", "sha256": "0d943f8d285e3f8fbfdcbb6c6d77212bbe19e4b19941a6920f0d90715e72e406", "octets": 462}
+8000:{"horodatage": "2026-12-13T22:53:52.110+00:00", "evenement": "image_envoyee", "camera": "CAM-ENTREE", "sequence": 4000, "statut_http": 201, "accuse": {"camera": "CAM-ENTREE", "sequence": 4000, "sha256": "0d943f8d285e3f8fbfdcbb6c6d77212bbe19e4b19941a6920f0d90715e72e406", "octets": 462, "produit_a": "2026-12-13T22:53:52.107+00:00", "enregistre_a": "2026-12-13T22:53:52.110+00:00", "fichier": "CAM-ENTREE/004000.png"}, "accuse_conforme": true}
+00", "evenement": "image_envoyee", "camera": "CAM-ENTREE", "sequence": 4000, "statut_http": 201, "accuse": {"camera": "CAM-ENTREE", "sequence": 4000, "sha256": "0d943f8d285e3f8fbfdcbb6c6d77212bbe19e4b19941a6920f0d90715e72e406", "octets": 462, "produit_a": "2026-12-13T22:53:52.107+00:00", "enregistre_a": "2026-12-13T22:53:52.110+00:00", "fichier": "CAM-ENTREE/004000.png"}, "accuse_conforme": true}
+
+2026-12-14T00:31:12+00:00
+ 00:31:12 up  6:29,  5 users,  load average: 0.48, 0.60, 0.79
+               total        used        free      shared  buff/cache   available
+Mem:           15428        2232       10622         159        2926       13196
+Swap:           4095           0        4095
+Filesystem     1M-blocks  Used Available Use% Mounted on
+tmpfs               7715   121      7594   2% /tmp
+411

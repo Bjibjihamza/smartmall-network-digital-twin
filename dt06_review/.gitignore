@@ -1,0 +1,3 @@
+# Raw VM archives stay outside Git (hashes are in SHA256SUMS)
+*.zip
+*.tgz
