@@ -11,6 +11,11 @@ The work covers the whole chain: a fault catalogue, an instrumented collection c
 ![SmartMall digital twin: 3D view of the mall with its functional zones](docs/assets/screenshots/overview_3d.webp)
 *The final application: the 3D building with its functional zones. The interface is in French.*
 
+**Academic deliverables**
+
+- [Academic report (PDF, French)](report/Rapport_SmartMall_BJIBJI_ELBOOK.pdf)
+- [Cisco Packet Tracer model](network/SmartMall.pkt)
+
 ## Contents
 
 - [Key capabilities](#key-capabilities)
@@ -74,7 +79,14 @@ Details: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Network infrastructure
 
-**Designed infrastructure.** The reference design comes from the Cisco Packet Tracer mock-up and the specification. It counts 80 wired elements (36 nodes and 44 links) across 8 zones:
+**Cisco Packet Tracer model.** [`network/SmartMall.pkt`](network/SmartMall.pkt) implements the enterprise network with 34 devices:
+
+- two Catalyst distribution switches, five access switches with dual uplinks, and thirteen VLANs;
+- Rapid-PVST+, HSRP, NAT/PAT, WPA2 and inter-VLAN ACLs.
+
+Its design and validation tests are described in the [academic report](report/Rapport_SmartMall_BJIBJI_ELBOOK.pdf).
+
+**Designed infrastructure of the digital twin.** The digital twin's topology (v1) is derived from that model and its specification, with traced extensions. It counts 80 wired elements (36 nodes and 44 links) across 8 zones:
 
 - administration, north and south galleries, operations and the server room;
 - visitor Wi-Fi, security, and building/IoT;
@@ -252,6 +264,8 @@ node --test tests/js/                                       # viewer, presentati
 ## Repository structure
 
 ```
+report/                       academic report (PDF)
+network/                      Cisco Packet Tracer model (.pkt)
 smartmall.ps1                 launcher: start (replay or live), state, clean stop
 requirements-models.txt       exact versions of the frozen model environment
 scripts/                      all executable code, in pipeline order:
@@ -291,7 +305,9 @@ Some file names carry an experimental-stage number (`_5_2`, `_6_3`, `_7_2`). The
 
 ## Contributors
 
-- Design, implementation and experimentation: [Bjibjihamza](https://github.com/Bjibjihamza).
-- This repository is the engineering deliverable of an academic project. The institutional context and acknowledgements are given in the final academic report.
+- **Hamza BJIBJI**
+- **Abderrahmane ELBOOK**
 
-No open-source licence has been chosen yet. Until one is added, all rights are reserved by the author.
+The project was carried out at ENSA Tétouan, in the Big Data and Artificial Intelligence programme, under the academic supervision of **Pr. Ikhlass BOUKROUH**.
+
+No open-source licence has been chosen yet. Until one is added, all rights are reserved by the authors.

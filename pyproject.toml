@@ -1,6 +1,6 @@
 [project]
 name = "smartmall-digital-twin"
-version = "1.0.0rc1"
+version = "1.0.0"
 description = "SmartMall: network digital twin of a shopping-mall enterprise network with a frozen AI fault-diagnosis pipeline"
 readme = "README.md"
 requires-python = ">=3.10"

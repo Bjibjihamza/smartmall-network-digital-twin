@@ -14,4 +14,4 @@ These are records of the digital twin running against the live VM collector. Ana
 - `analysis/fenetres.jsonl.gz` is the gzip-compressed output of `scripts/analyse_live_session.py`. It has one line per window: score, alert, Top-3, flow states, unavailable measurements and variable contributions.
 - `analysis/resume.json` gives the archive it was computed from, with that archive's SHA-256, the model and the versions used.
 
-**Raw archives.** The raw VM archives (`vm/*.tgz`, `chapter5/vm_journal_mesures.tgz`) and the local server logs are not committed. `SHA256SUMS` lists their hashes, and they are kept in the project's external archive under the same paths.
+**Raw archives.** The raw VM archives (`vm/*.tgz`, `chapter5/vm_journal_mesures.tgz`) are not committed. They are published as assets of release v1.0.0, and each `SHA256SUMS` lists their hashes. Download and verification are explained in [`docs/REPRODUCIBILITY.md`](../../../docs/REPRODUCIBILITY.md) §5. The local server logs listed in `2026-12-13_presentation/SHA256SUMS` are not published.

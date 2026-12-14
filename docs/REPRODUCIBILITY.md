@@ -127,9 +127,33 @@ node scripts/build_presentation_docs.js --check
 - the scripted operator log and the independent checks;
 - the per-window offline re-diagnosis (`analysis/fenetres.jsonl.gz`).
 
-**Raw archives.** The raw VM archives (`sml_72_*.tgz`, about 31 MB in total) and the server logs are kept outside Git, in the project's external archive, with the same layout.
+**Raw archives.** The raw VM archives (`/tmp/sml_72` of each session) are published as assets of [release v1.0.0](https://github.com/Bjibjihamza/smartmall-network-digital-twin/releases/tag/v1.0.0), 31 MB in total. They are not in Git.
 
-- Each session's `SHA256SUMS` lists their expected hashes.
-- `scripts/analyse_live_session.py <archive.tgz> --depuis <epoch> --sortie <dir>` recomputes the window analysis from such an archive.
+| Asset | Destination folder |
+|---|---|
+| `sml_72_complet.tgz`, `sml_72_apres_arret.tgz` | `data/results/live_sessions/2026-12-13_presentation/vm/` |
+| `vm_journal_mesures.tgz` | `data/results/live_sessions/2026-12-13_presentation/chapter5/` |
+| `sml_72_reference.tgz`, `sml_72_reference_fin_journal.tgz` | `data/results/live_sessions/2026-12-13_reference_no_fault/vm/` |
+| `sml_72_cycles.tgz` | `data/results/live_sessions/2026-12-14_sw_sec_cycles/vm/` |
 
-Without the archive, the committed analyses are the reference. Publishing the archive as a release asset is planned for the stable release.
+Download them and place each one in its folder. These paths are git-ignored:
+
+```bash
+gh release download v1.0.0 --repo Bjibjihamza/smartmall-network-digital-twin --pattern "*.tgz" --pattern "SHA256SUMS-live-sessions.txt" --dir raw
+(cd raw && sha256sum -c SHA256SUMS-live-sessions.txt)
+L=data/results/live_sessions
+mv raw/sml_72_complet.tgz raw/sml_72_apres_arret.tgz $L/2026-12-13_presentation/vm/
+mv raw/vm_journal_mesures.tgz $L/2026-12-13_presentation/chapter5/
+mv raw/sml_72_reference.tgz raw/sml_72_reference_fin_journal.tgz $L/2026-12-13_reference_no_fault/vm/
+mv raw/sml_72_cycles.tgz $L/2026-12-14_sw_sec_cycles/vm/
+```
+
+Without `gh`, each asset is at `https://github.com/Bjibjihamza/smartmall-network-digital-twin/releases/download/v1.0.0/<asset>`.
+
+**Checking the archives.**
+
+- Each session folder's committed `SHA256SUMS` lists the same hashes. For example, in `2026-12-14_sw_sec_cycles/`, run `sha256sum -c SHA256SUMS`.
+- The presentation session's local server logs are listed there too, but they are not published, so `sha256sum -c --ignore-missing` skips them.
+- On Windows, `Get-FileHash <file> -Algorithm SHA256` gives the same value.
+
+**Recomputing a window analysis.** Run `scripts/analyse_live_session.py <archive.tgz> --depuis <epoch> --sortie <dir>`, using the `depuis` value of that session's `analysis/resume.json`.

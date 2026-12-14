@@ -1,6 +1,6 @@
 # Experimental methodology
 
-This document summarises how the SmartMall results were obtained, step by step. Each step names the record that holds its full details (in French, under [`enterprise_study/`](enterprise_study/)) and the committed data it produced. The final academic report gives the complete scientific discussion.
+This document summarises how the SmartMall results were obtained, step by step. Each step names the record that holds its full details (in French, under [`enterprise_study/`](enterprise_study/)) and the committed data it produced. The [academic report](../report/Rapport_SmartMall_BJIBJI_ELBOOK.pdf) gives the complete scientific discussion.
 
 The experimental stages are numbered 4 to 7. File names such as `dataset_5_2.py` or `model_6_3.py` refer to them.
 
