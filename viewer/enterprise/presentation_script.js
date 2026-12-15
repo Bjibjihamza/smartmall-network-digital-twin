@@ -155,5 +155,83 @@
       note: "Les délais de ce cycle partent de la fin de l'application de la commande sur la VM et s'arrêtent à la réception de la fenêtre ; l'intervalle couvre la durée d'application et l'incertitude d'horloge. En DT-04, le départ était le début de l'application : environ 5,7–5,9 s jusqu'à la première alerte et 21,8–21,9 s jusqu'à SW-SEC en tête. Les deux séries ne se comparent pas directement, et quelques cycles ne font pas une distribution. Arrêter la session depuis la régie à la fin." },
   ];
 
-  return { CHAPTERS, SEQUENCES };
+  // ================================================================== Soutenance (defense demonstration)
+  // The short demonstration played between the last two slides of the defense. Same fields as above, plus:
+  //   code      short step code shown to the presenter (D01…, R1…)
+  //   say       what to say, two or three short sentences (presenter window only, never on the projected screen)
+  //   do        what the presenter does on this step
+  //   fallback  what to do when the step does not go as expected (live steps)
+  //   unav      show, under the live verdict, the usages whose measures did not arrive (never as a service down)
+  // The fallback chapter replays the recorded windows of the same SW-SEC fault, announced as a replay.
+  const DEFENSE_CHAPTERS = [
+    { id: "jumeau", name: "Le jumeau numérique", short: "Jumeau" },
+    { id: "services", name: "Services métier", short: "Services" },
+    { id: "direct", name: "Diagnostic en direct", short: "Direct" },
+    { id: "secours", name: "Secours : rejeu enregistré", short: "Secours" },
+  ];
+  // The 2D framing of SW-SEC and its hosts (the security post and the three cameras), before any alert.
+  const SEC = ["SW-SEC", "PC-SEC", "CAM-ENTREE", "CAM-PARKING", "CAM-GALERIE"];
+  const DEFENSE_SEQUENCES = [
+    { id: "d-centre", code: "D01", chapter: "jumeau", title: "Le centre commercial", view: "3d", frame: { zone: "all" },
+      say: "Voici le jumeau numérique du centre commercial que nous avons conçu : le bâtiment, ses zones et son accès Internet simulé. C'est la même infrastructure que dans Packet Tracer, vue comme un bâtiment.",
+      do: "Laisser la vue ; au besoin, montrer une zone à la souris." },
+    { id: "d-reseau", code: "D02", chapter: "jumeau", title: "Du bâtiment au réseau", view: "duo", sel: "SW-SEC", frame: { ids: SEC },
+      say: "Un même équipement existe dans les deux vues : SW-SEC, le switch du poste de sécurité, ici dans le bâtiment et là dans la topologie. Trait plein : émulé et mesuré dans la VM ; pointillé : conception seulement, jamais vu par le modèle. Retenez SW-SEC.",
+      do: "Montrer SW-SEC à gauche puis à droite." },
+    { id: "d-paiement-nat", code: "D03", chapter: "services", title: "Paiement : traduction d'adresse", view: "3d", trial: { mode: "rec", step: 2 },
+      say: "Essai enregistré le 5 décembre, rejoué avec ses captures. La transaction de la caisse POS-A sort par R-EDGE : avant le routeur, l'adresse source est 10.20.31.10 ; après, 198.51.100.2. Le compteur de la règle NAT passe de 0 à 1.",
+      do: "Laisser l'étape se jouer ; « Voir la preuve » seulement si on vous la demande." },
+    { id: "d-paiement-ok", code: "D04", chapter: "services", title: "Paiement confirmé", view: "3d", trial: { mode: "rec", step: 3 },
+      say: "Suite du même essai enregistré : le service de paiement externe reçoit la requête depuis l'adresse traduite, l'accepte, et la caisse confirme avec la même référence. Le service fonctionne de bout en bout.",
+      do: "Laisser l'étape se jouer." },
+    { id: "d-parking", code: "D05", chapter: "services", title: "Parking : réseau coupé", view: "3d", trial: { mode: "park", step: 1 },
+      say: "Essai enregistré : la liaison du parking vers le réseau est coupée. PC-SEC ne joint plus la passerelle IoT, mais un badge autorisé ouvre quand même la barrière : l'automatisme est local. La supervision à distance revient avec le réseau.",
+      do: "Laisser l'étape se jouer." },
+    { id: "d-video", code: "D06", chapter: "services", title: "Vidéosurveillance", view: "3d", trial: { mode: "cam", step: 4 },
+      say: "Essai enregistré : l'image de la caméra d'entrée passe par SW-SEC, la distribution et la salle serveurs jusqu'à l'enregistreur, puis le poste de sécurité la consulte. Même empreinte à la caméra, au NVR et à PC-SEC. Ce chemin passe par SW-SEC : c'est lui que nous allons arrêter, en direct.",
+      do: "Laisser l'étape se jouer ; l'empreinte reste dans « Voir la preuve »." },
+    { id: "d-direct", code: "D07", chapter: "direct", title: "Le réseau en direct", view: "duo", live: true, observe: "a_jour", frame: { zone: "all", ids: SEC },
+      say: "À partir d'ici, c'est le direct. Toutes les 16 secondes, la VM envoie une fenêtre de mesures et le modèle la diagnostique. Il ne voit que ces mesures, jamais mes clics dans la régie. Aucune panne détectée pour l'instant, sur les mesures disponibles.",
+      do: "Vérifier « Données à jour » et une fenêtre sans alerte avant de continuer.",
+      fallback: "Données périmées, flux interrompu ou alerte en cours : attendre une fenêtre ; si rien ne vient, passer au rejeu de secours (Alt+4)." },
+    { id: "d-injection", code: "D08", chapter: "direct", title: "Injection de panne", view: "duo", live: true, action: "panne", frame: { zone: "all", ids: SEC },
+      say: "J'éteins SW-SEC depuis la régie. C'est mon clic qui le fait, la présentation ne le fera jamais à ma place.",
+      do: "Cliquer « Injecter SW-SEC » dans la régie, puis attendre « appliquée ».",
+      fallback: "Refusée ou non confirmée : lire le message de la régie ; sans confirmation, ne pas conclure et passer au rejeu (Alt+4)." },
+    { id: "d-detection", code: "D09", chapter: "direct", title: "Détection", view: "duo", live: true, observe: "alerte", frame: { zone: "all", ids: SEC },
+      say: "Une fenêtre est jugée anormale : c'est la détection. Identifier la cause est une autre tâche. La première hypothèse peut viser autre chose que SW-SEC ; explication possible, non démontrée : la panne ne couvre qu'une partie de cette fenêtre. On la lit telle quelle.",
+      do: "Attendre la première alerte ; lire les hypothèses telles qu'elles sont.",
+      fallback: "Pas d'alerte après deux fenêtres à jour : le dire, attendre une fenêtre de plus, puis rétablir et passer au rejeu." },
+    { id: "d-localisation", code: "D10", chapter: "direct", title: "Localisation et impact", view: "duo", live: true, observe: "localisation", unav: true, frame: { zone: "all", ids: SEC },
+      say: "Le modèle classe les causes candidates. Lire le rang de SW-SEC tel qu'il est affiché. Les mesures qui n'arrivent plus, vidéo et consultation par exemple, sont cohérentes avec la panne, mais une mesure absente ne prouve pas à elle seule qu'un service est tombé.",
+      do: "Lire le Top-3 et les mesures indisponibles ; ne pas annoncer de rang avant qu'il s'affiche.",
+      fallback: "SW-SEC pas au rang 1 : le dire, montrer où il est classé, rappeler que le modèle classe sans certitude, puis rétablir." },
+    { id: "d-retablissement", code: "D11", chapter: "direct", title: "Rétablissement", view: "duo", live: true, action: "retablir", frame: { zone: "all", ids: SEC },
+      say: "Je rallume SW-SEC. La fenêtre qui contient le rétablissement peut encore donner une alerte ; on attend les suivantes.",
+      do: "Cliquer « Rétablir » dans la régie, puis suivre les fenêtres suivantes.",
+      fallback: "Rétablissement non confirmé : cliquer de nouveau « Rétablir » ; s'il reste non confirmé, « Arrêter » démonte le réseau émulé." },
+    { id: "d-bilan", code: "D12", chapter: "direct", title: "Bilan du cycle", view: "duo", live: true, observe: "bilan", frame: { zone: "all", ids: SEC },
+      say: "Aucune panne détectée à nouveau, sur les mesures disponibles. Voici les délais mesurés de ce cycle, de l'injection à la détection et à la localisation. Je reviens à la présentation pour conclure.",
+      do: "Montrer les délais du cycle, puis revenir au diaporama (Alt+Tab).",
+      fallback: "Encore une alerte : attendre la fenêtre suivante ; si elle persiste, le dire tel quel." },
+    // ------------------------------------------------------------------ fallback: the recorded windows of the same fault
+    { id: "r-avant", code: "R1", chapter: "secours", title: "Rejeu : avant la panne", view: "duo", replay: { sc: "parcours", fen: 1 },
+      say: "Le direct n'est pas disponible : je montre le même scénario enregistré sur la VM pendant la campagne d'essais. Le modèle tourne maintenant sur ces fenêtres, mais le réseau, lui, ne tourne pas. Première fenêtre : pas d'alerte.",
+      do: "Annoncer clairement le rejeu." },
+    { id: "r-panne", code: "R2", chapter: "secours", title: "Rejeu : la panne", view: "duo", replay: { sc: "parcours", fen: 2 },
+      say: "Fenêtre enregistrée pendant la panne de SW-SEC : alerte, puis les hypothèses classées par le modèle.",
+      do: "Lire les hypothèses affichées." },
+    { id: "r-apres", code: "R3", chapter: "secours", title: "Rejeu : après le rétablissement", view: "duo", replay: { sc: "parcours", fen: 3 },
+      say: "Fenêtre enregistrée après le rétablissement : plus d'alerte, sur les mesures disponibles. Fin du rejeu, retour à la présentation.",
+      do: "Revenir au diaporama." },
+  ];
+  // For the questions: sequences of the complete tour, reached from the defense map.
+  const DEFENSE_QUESTIONS = [
+    { id: "perimetre", label: "Périmètre émulé" }, { id: "paiement-essai-vlan", label: "Paiement : VLAN sur le trunk" },
+    { id: "parking-essai-distant", label: "Parking : commande distante" }, { id: "camera-essai-routage", label: "Vidéo : routage par DSW-1" },
+    { id: "paire", label: "Causes indiscernables" }, { id: "aveugle", label: "Diagnostic à l'aveugle" },
+    { id: "verite", label: "La vérité terrain" }, { id: "modele", label: "Le modèle" },
+  ];
+
+  return { CHAPTERS, SEQUENCES, DEFENSE: { CHAPTERS: DEFENSE_CHAPTERS, SEQUENCES: DEFENSE_SEQUENCES, QUESTIONS: DEFENSE_QUESTIONS } };
 });

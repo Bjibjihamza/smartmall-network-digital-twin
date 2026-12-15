@@ -1,12 +1,14 @@
 # SmartMall — guide de démonstration
 
+Guide de la **visite complète** (53 séquences). Pour la démonstration de soutenance, que la touche `P` ouvre par défaut, voir [`GUIDE_SOUTENANCE.md`](GUIDE_SOUTENANCE.md). La visite complète s'ouvre depuis la carte de la soutenance (`M`, bouton « Visite complète ») ou par l'adresse `#presentation=visite`.
+
 Pour le présentateur. Il n'est pas affiché dans l'interface. Les séquences et leur ordre sont dans `PRESENTATION_MAP.md`, et le texte oral de chaque séquence dans `PRESENTATION_SCRIPT.md`. Ces deux fichiers sont générés depuis le script de la présentation.
 
 ## Avant la séance
 
 1. Démarrer la VM, puis lancer `.\smartmall.ps1 -Regie`. Attendre « serveur prêt ». La première fenêtre arrive en 40 à 55 s.
 2. Si la VM ne répond pas, le lanceur passe en rejeu seul et le dit. Les chapitres 1 à 4 restent entièrement jouables.
-3. Appuyer sur `P` pour entrer en mode présentation, puis sur `F` pour le plein écran.
+3. Appuyer sur `P`, ouvrir la carte (`M`) et choisir « Visite complète », puis appuyer sur `F` pour le plein écran.
 4. Facultatif, avec deux écrans : la fenêtre présentateur (bouton dans la carte, `M`) s'ouvre sur l'écran du portable. Elle affiche la note, la séquence suivante et les boutons Précédent, Suivant et Reprendre. L'écran projeté n'affiche aucune note.
 
 ## Commandes
@@ -34,7 +36,7 @@ Le présentateur enchaîne avec Suivant. La barre affiche le chapitre, la positi
    - **Parking** : zone, lecteur de badge, barrière et capteur, fonctionnement local, passerelle IoT, commande distante et retour de position prévus, puis l'essai « réseau coupé ».
    - **Paiement** : POS-A, sa connexion, la distribution, le trajet prévu, puis l'essai (VLAN 31 sur le trunk, NAT sur R-EDGE, résultat).
    - **Vidéo** : CAM-ENTREE, SW-SEC, le trajet vers le NVR, la consultation, puis l'essai (image, routage par DSW-1, résultat).
-4. **Diagnostic IA en rejeu** (9) : modèle, fenêtre saine, apparition de la panne, Top-3, équipements, paire indiscernable, diagnostic à l'aveugle, vérité terrain, retour sans alerte.
+4. **Diagnostic IA en rejeu** (9) : modèle, fenêtre sans alerte, apparition de la panne, Top-3, équipements, paire indiscernable, diagnostic à l'aveugle, vérité terrain, retour sans alerte.
    - Les fenêtres sont des enregistrements authentiques, et les hypothèses sont celles du modèle, sans retouche.
    - La séquence « Diagnostic à l'aveugle » ne nomme pas la panne. Le cas choisi est l'enregistrement B, où la cause injectée est classée 2ᵉ, une limite réelle du modèle.
    - La vérité terrain n'apparaît qu'à la séquence suivante.

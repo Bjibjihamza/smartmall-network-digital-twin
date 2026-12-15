@@ -163,7 +163,7 @@ class Timeline:
         elif k in ALERT and top and self.prev_top and top.get("cause") != self.prev_top:
             self.add("observe", "hypothese", t, "Nouvelle hypothèse principale", n=n, cause=_cause(top))
         elif k == "sain" and self.prev_kind in ALERT:
-            self.add("observe", "sain", t, "Fenêtre saine", n=n)
+            self.add("observe", "sain", t, "Fenêtre sans alerte", n=n)
         elif k in ("insuffisante", "invalide") and self.prev_kind != k:
             self.add("observe", k, t, "Diagnostic impossible · " + ("mesures insuffisantes" if k == "insuffisante" else "entrée invalide"), n=n)
         with self.lock:

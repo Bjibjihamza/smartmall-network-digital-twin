@@ -6,29 +6,50 @@
 <title>SmartMall · fenêtre présentateur</title>
 <link rel="stylesheet" href="style.css">
 <style>
-  /* The presenter's own window (laptop screen); the projected window shows no note. */
-  body.presenter { display: block; height: auto; min-height: 100vh; overflow: auto; background: var(--stage); padding: 18px; }
-  .pv { max-width: 620px; margin: 0 auto; display: grid; gap: 12px; }
-  .pv .card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-l); box-shadow: var(--shadow-s); padding: 14px 16px; }
+  /* The presenter's own window (laptop screen); the projected window shows no note during the defense. */
+  body.presenter { display: block; height: auto; min-height: 100vh; overflow: auto; background: var(--stage); padding: 16px; }
+  .pv { max-width: 640px; margin: 0 auto; display: grid; gap: 10px; }
+  .pv .card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-l); box-shadow: var(--shadow-s); padding: 12px 16px; }
   .pv h1 { margin: 2px 0 0; font-size: 22px; line-height: 1.25; }
-  .pv .chap { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .pv h1 code { font: 700 16px var(--mono); color: var(--accent-2); margin-right: 8px; }
+  .pv .chap { font-size: 13px; color: var(--muted); font-weight: 600; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .pv .kind { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: #eef1f6; color: var(--ink-2); }
+  .pv .kind.k-rejeu { background: var(--warn-soft); color: #9a4d00; font-weight: 700; }
+  .pv .kind.k-direct { background: #fde8e8; color: #b91c1c; font-weight: 700; }
   .pv .note { font-size: 17px; line-height: 1.5; margin: 0; color: var(--ink); }
-  .pv .live { font-size: 14px; font-weight: 600; padding: 6px 10px; border-radius: 10px; background: #eef1f6; }
+  .pv .do { font-size: 15px; margin: 8px 0 0; color: var(--ink-2); } .pv .do b { color: var(--ink); }
+  .pv .live { font-size: 15px; font-weight: 600; padding: 8px 12px; border-radius: 10px; background: #eef1f6; }
   .pv .live.done { background: var(--ok-soft); color: #146c36; } .pv .live.act { background: var(--warn-soft); color: #9a4d00; }
+  .pv .live.warn { background: #fde8e8; color: #b91c1c; }
+  .pv .live small { display: block; font-weight: 500; color: var(--ink-2); margin-top: 2px; }
+  .pv .fb { font-size: 14px; padding: 8px 12px; border-radius: 10px; background: #fff7ed; border: 1px solid #fed7aa; color: #7c2d12; }
+  .pv .fb b { display: block; margin-bottom: 2px; }
   .pv .next { font-size: 14px; color: var(--ink-2); }
   .pv .nav { display: flex; gap: 8px; }
   .pv .nav button { flex: 1; justify-content: center; padding: 12px; font-size: 15px; }
+  .pv .pf { font-size: 13px; }
+  .pv .pf summary { cursor: pointer; font-weight: 650; }
+  .pv .pf ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+  .pv .pf li { display: grid; grid-template-columns: 22px 170px 1fr; gap: 6px; align-items: baseline; }
+  .pv .pf li i { font-style: normal; font-weight: 800; text-align: center; border-radius: 6px; }
+  .pv .pf .ok i { color: #146c36; } .pv .pf .ko i { color: #b91c1c; } .pv .pf .warn i { color: #9a4d00; } .pv .pf .unknown i { color: var(--muted); }
+  .pv .pf li span { color: var(--muted); }
   .pv .off { color: var(--muted); }
 </style>
 </head>
 <body class="presenter">
 <main class="pv">
-  <div id="state" class="card off">Fenêtre principale non jointe : ouvrir SmartMall dans le même navigateur, puis le mode présentation (P).</div>
+  <div id="state" class="card off">Fenêtre principale non jointe : ouvrir SmartMall dans le même navigateur, puis la présentation (P).</div>
   <div class="card joined" hidden><div id="chap" class="chap"></div><h1 id="title"></h1></div>
   <div id="live" class="live" hidden></div>
-  <div class="card joined" hidden><p id="note" class="note"></p></div>
+  <div id="inj" class="fb" hidden><b>La panne SW-SEC est encore injectée sur la VM.</b>Cliquer « Rétablir » dans la régie de la fenêtre principale ; si le rétablissement reste non confirmé, « Arrêter » démonte le réseau émulé.</div>
+  <div class="card joined" hidden><p id="note" class="note"></p><p id="do" class="do" hidden></p></div>
+  <div id="fb" class="fb" hidden></div>
   <div id="next" class="next"></div>
-  <div class="nav"><button id="prev">Précédent</button><button id="resume">Reprendre la séquence</button><button id="fwd" class="primary">Suivant</button></div>
+  <div class="nav"><button id="prev">Précédent</button><button id="resume">Reprendre l'étape</button><button id="fwd" class="primary">Suivant</button></div>
+  <div class="nav"><button id="secours" hidden>Passer au rejeu de secours</button></div>
+  <details id="pf" class="card pf" hidden><summary id="pfsum">Vérifications avant le direct</summary><ul id="pflist"></ul>
+    <p class="small muted">Lu sur le serveur local toutes les 4 s, sans rien modifier. « ? » : pas encore vérifié.</p></details>
   <p class="small muted">Les actions sur la VM (injecter, rétablir, arrêter) se font uniquement dans la régie de la fenêtre principale.</p>
 </main>
 <script src="presentation_script.js"></script>
@@ -38,17 +59,55 @@
   "use strict";
   const PR = window.SMPresentation, $ = (s) => document.querySelector(s);
   const ch = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("smartmall-presentation") : null;
+  const MARK = { ok: "✓", ko: "✕", warn: "!", unknown: "?" };
+  let shown = null;
   function show(m) {
     $("#state").hidden = !!(m && m.on);
     for (const e of document.querySelectorAll(".joined")) e.hidden = !(m && m.on);
-    if (!m) return;
-    const S = PR.SEQ[PR.clamp(m.i)], C = PR.CHAPTERS[S.ci], nx = PR.SEQ[S.index + 1];
-    $("#chap").textContent = `Chapitre ${S.ci + 1} · ${C.name} · séquence ${S.pos + 1}/${PR.inChapter(S.ci).length} · ${S.index + 1}/${PR.N}${m.drift ? " · exploration libre" : ""}`;
-    $("#title").textContent = S.title;
-    $("#note").textContent = S.note;
-    $("#next").textContent = nx ? `Ensuite : ${nx.title}` : "Dernière séquence.";
+    if (!m || !m.on) { for (const id of ["#live", "#fb", "#inj", "#pf", "#secours"]) $(id).hidden = true; return; }
+    const D = PR.deck(m.deck), S = D.SEQ[D.clamp(m.i)], C = D.CHAPTERS[S.ci], nx = D.SEQ[S.index + 1], def = D.id === "soutenance";
+    const kind = PR.contentKind(S), spare = def && C.id === "secours";
+    const main = def ? D.SEQ.filter((x) => D.CHAPTERS[x.ci].id !== "secours").length : D.N;
+    $("#chap").innerHTML = "";
+    const where = def ? `${spare ? "Rejeu de secours" : "Soutenance"} · ${C.name} · ${spare ? `${S.pos + 1}/${D.inChapter(S.ci).length}` : `${S.index + 1}/${main}`}`
+      : `Visite complète · chapitre ${S.ci + 1} · ${C.name} · ${S.pos + 1}/${D.inChapter(S.ci).length} · ${S.index + 1}/${D.N}`;
+    $("#chap").append(where + (m.drift ? " · exploration libre" : ""));
+    const k = document.createElement("span"); k.className = "kind k-" + kind.id; k.textContent = kind.id === "rejeu" ? "REJEU : annoncer que ce n'est pas le direct" : kind.text;
+    $("#chap").append(k);
+    $("#title").innerHTML = ""; if (def) { const c = document.createElement("code"); c.textContent = S.code; $("#title").append(c); }
+    $("#title").append(S.title);
+    $("#note").textContent = def ? S.say : S.note;
+    $("#do").hidden = !(def && S.do); if (def && S.do) { $("#do").innerHTML = "<b>À faire : </b>"; $("#do").append(S.do); }
+    const last = def && !spare && S.index === main - 1;
+    $("#next").textContent = last ? "Dernière étape : revenir au diaporama." : nx ? `Ensuite : ${def ? nx.code + " · " : ""}${nx.title}` : "Dernière séquence.";
     const l = $("#live");
-    l.hidden = !m.live; if (m.live) { l.textContent = m.live.text; l.className = "live " + (m.live.done ? "done" : S.action ? "act" : ""); }
+    l.hidden = !m.live;
+    if (m.live) {
+      l.className = "live " + (m.live.warn ? "warn" : m.live.done ? "done" : S.action ? "act" : "");
+      l.textContent = (S.action && !m.live.done ? "À vous : " : "") + m.live.text;
+      if (m.due) { const d = document.createElement("small"); d.textContent = m.due; l.append(d); }
+    }
+    // the fallback instruction: always at hand on the live steps of the defense, highlighted when something is wrong
+    const fb = $("#fb");
+    fb.hidden = !(def && S.fallback);
+    if (def && S.fallback) { fb.innerHTML = `<b>${m.live && (m.live.warn || m.late) ? "Ça ne se passe pas comme prévu" : "Si besoin"}</b>`; fb.append(S.fallback); }
+    $("#inj").hidden = !m.injected;
+    $("#secours").hidden = !def || spare;
+    const pf = $("#pf");
+    pf.hidden = !(def && m.pf);
+    if (def && m.pf) {
+      const ok = m.pf.filter((x) => x.state === "ok").length;
+      $("#pfsum").textContent = `Vérifications avant le direct : ${ok}/${m.pf.length} vérifiées`;
+      $("#pflist").innerHTML = "";
+      for (const x of m.pf) {
+        const li = document.createElement("li"); li.className = x.state;
+        li.innerHTML = `<i>${MARK[x.state]}</i><b></b><span></span>`;
+        li.querySelector("b").textContent = x.label; li.querySelector("span").textContent = x.detail;
+        $("#pflist").append(li);
+      }
+      if (shown !== m.i) pf.open = !spare && S.index < D.find("d-injection");
+    }
+    shown = m.i;
   }
   if (ch) {
     ch.onmessage = (e) => { if (e.data && "i" in e.data) show(e.data); };
@@ -57,6 +116,7 @@
   $("#prev").onclick = () => ch && ch.postMessage({ cmd: "move", by: -1 });
   $("#fwd").onclick = () => ch && ch.postMessage({ cmd: "move", by: 1 });
   $("#resume").onclick = () => ch && ch.postMessage({ cmd: "resume" });
+  $("#secours").onclick = () => ch && ch.postMessage({ cmd: "secours" });
   document.addEventListener("keydown", (ev) => {
     if (ev.key === "PageDown" || ev.key === "ArrowRight") { ch && ch.postMessage({ cmd: "move", by: 1 }); ev.preventDefault(); }
     if (ev.key === "PageUp" || ev.key === "ArrowLeft") { ch && ch.postMessage({ cmd: "move", by: -1 }); ev.preventDefault(); }

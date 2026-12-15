@@ -65,7 +65,7 @@ py -3.13 -m venv .venv
 | `F` | full screen |
 | `Page Up` / `Page Down` | previous or next sequence |
 
-**Presentation documents.** The presenter guide is [`presentation/GUIDE_DEMONSTRATION.md`](presentation/GUIDE_DEMONSTRATION.md). The map and the spoken script are generated from `viewer/enterprise/presentation_script.js` by `node scripts/build_presentation_docs.js`.
+**Presentation documents.** The defense guide is [`presentation/GUIDE_SOUTENANCE.md`](presentation/GUIDE_SOUTENANCE.md); the complete tour's guide is [`presentation/GUIDE_DEMONSTRATION.md`](presentation/GUIDE_DEMONSTRATION.md). The maps and spoken scripts of both (`PRESENTATION_MAP.md`, `PRESENTATION_SCRIPT.md`, `SOUTENANCE_SCRIPT.md`) are generated from `viewer/enterprise/presentation_script.js` by `node scripts/build_presentation_docs.js`.
 
 **If the VM is unavailable**, the launcher falls back to replay and says so; chapters 1 to 4 of the presentation remain fully playable.
 

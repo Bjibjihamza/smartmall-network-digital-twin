@@ -99,7 +99,10 @@
   }
   // Control room card (only when the server offers it, see regie.js).
   function renderRegie() {
-    const box = $("#regie"), h = RG.html(dg.on && dg.live ? dg.session : null);
+    // outside the live display, the state read by the pre-flight check (so a restoration done there shows as confirmed)
+    const strip = pres.on, s = dg.on && dg.live ? dg.session : pres.on ? pres.vm : null, h = RG.html(s, { strip });
+    const box = $("#regie");
+    box.classList.toggle("strip", strip && !RG.R.full && !RG.R.ask);
     box.hidden = !h;
     if (box.dataset.k !== h) { box.innerHTML = h; box.dataset.k = h; }
     $("#regie-open").classList.toggle("on", RG.R.open);
@@ -516,7 +519,7 @@
     render(); reframe(true);
     const snapshot = (x) => {
       dg.lastEv = Date.now();
-      dg.etat = x.etat; dg.hist = x.historique || []; dg.ifOwner = x.interfaces; dg.server = x.serveur; dg.clock = x.horloge;
+      dg.etat = x.etat; dg.etatAt = Date.now(); dg.hist = x.historique || []; dg.ifOwner = x.interfaces; dg.server = x.serveur; dg.clock = x.horloge;
       dg.session = x.session || null; dg.sessionAt = Date.now(); dg.chrono = x.chronologie || null;
       // a new server (restarted) may have no window yet: forget what the previous one showed
       if (x.derniere) liveWindow(x.derniere, false); else { dg.ev = null; dg.out = null; render(); }
@@ -539,7 +542,7 @@
       liveWindow(x, true);
     });
     es.addEventListener("etat", (m) => {
-      seen(); const before = livePhase(); dg.etat = JSON.parse(m.data);
+      seen(); const before = livePhase(); dg.etat = JSON.parse(m.data); dg.etatAt = Date.now();
       if (livePhase() !== before) render(); else { renderCtx(); renderChrome(); }
     });
     es.addEventListener("session", (m) => {
@@ -598,7 +601,7 @@
     }
     const hist = p === "arretee" || p === "serveur" || p === "echec";
     const staleNote = stale ? `<div class="stalebox ${f === "interrompu" ? "off" : ""}">${hist ? "Résultat historique" : "Dernier état connu"} · fenêtre n° ${ev.n}, ${DG.ago(now - ev.t_fin)}. Seule une nouvelle fenêtre valide le remplacera.</div>` : "";
-    return `<div class="dtop">` + head + line + staleNote + `<div class="${stale ? "dold" : ""}">` + diagCard(kind, stale) + `</div></div>` +
+    return `<div class="dtop">` + head + line + staleNote + `<div class="${stale ? "dold" : ""}">` + diagCard(kind, stale) + presUnavLine(stale) + `</div></div>` +
       (p === "serveur" ? toReplay : "") + `<div class="${stale ? "dold" : ""}">` + diagHyp() + `</div>` +
       liveTimeline() + diagDetails(true) +
       `<div class="pfoot"><button data-act="tech">${icon("flask")}Détails techniques</button></div>`;
@@ -702,7 +705,11 @@
     const ids = DG.frame(dg.out), rect = roomy(DG.worldRect(ids));
     const keep3d = auto && (M.manual || (ids.length && M.shows(DG.worldRect(ids), rect)));
     if (ids.length) { NET.frameIds(ids, st.mode === "duo", 30); if (st.mode !== "2d" && !keep3d) M.zoomRect(rect, animate); }
-    else { NET.reset(); if (st.mode !== "2d" && !(auto && M.manual)) M.zoomTo("all", animate); }
+    else {
+      const pf = presLiveFrame();
+      if (pf) { if (!(auto && NET.manual)) { if (pf.ids) NET.frameIds(pf.ids, st.mode === "duo", 30, 0, 0.8); else NET.reset(); } if (st.mode !== "2d" && !(auto && M.manual)) M.zoomTo(pf.zone || "all", animate); }
+      else { NET.reset(); if (st.mode !== "2d" && !(auto && M.manual)) M.zoomTo("all", animate); }
+    }
   }
   function renderReplayPanel() {
     const head = phd("history", "Diagnostic IA", "Rejeu de fenêtres enregistrées", minbtn + xbtn("quit-replay", "Quitter le rejeu"));
@@ -861,38 +868,50 @@
         <span><kbd>Espace</kbd></span><span>Lecture ou pause du rejeu ou d'un service</span>
         <span><kbd>V</kbd></span><span>Vérité terrain du rejeu (espace technique)</span>
         <span><kbd>?</kbd></span><span>Cette aide</span>
-        <span><kbd>P</kbd></span><span>Mode présentation (entrer ou quitter)</span>
-        <span><kbd>Page suiv.</kbd> <kbd>Page préc.</kbd></span><span>Séquence suivante ou précédente de la présentation</span>
-        <span><kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>5</kbd></span><span>Début d'un chapitre de la présentation</span>
-        <span><kbd>M</kbd> · <kbd>N</kbd> · <kbd>R</kbd></span><span>Carte, notes du présentateur, retour à la séquence</span>
+        <span><kbd>P</kbd></span><span>Présentation de soutenance (entrer ou quitter) ; la visite complète depuis la carte</span>
+        <span><kbd>Page suiv.</kbd> <kbd>Page préc.</kbd></span><span>Étape suivante ou précédente de la présentation</span>
+        <span><kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>4</kbd></span><span>Soutenance : jumeau, services, direct, rejeu de secours (visite : chapitres 1 à 5)</span>
+        <span><kbd>M</kbd> · <kbd>N</kbd> · <kbd>R</kbd></span><span>Carte, fenêtre présentateur (soutenance) ou notes (visite), retour à l'étape</span>
         <span><kbd>F</kbd></span><span>Plein écran pendant la présentation</span></div>
       <p class="note">Les éléments en pointillés appartiennent à la conception seulement : ils ne sont pas émulés dans la VM et ne sont jamais observés.
       Un équipement non marqué par le diagnostic n'est pas déclaré sain : seule la fenêtre analysée est jugée, sur les mesures disponibles.</p></div></div>`;
   }
 
-  // ---------------------------------------------------------------- presentation mode (DT-05.2)
-  // A guided presentation over the application: chapters and their sequences, written in presentation_script.js.
-  // Each sequence arranges the screen with the existing functions (views, selection, guided routes, recorded trials,
-  // diagnostic replay, live diagnostic); the application stays fully interactive. No sequence sends anything to the
-  // control room: a sequence that expects an action only names it, the presenter clicks it. Entering keeps what runs
-  // (the entry sequence matches it); leaving keeps the screen as it is; going back repeats nothing.
-  const PR = window.SMPresentation;
-  const pres = { on: false, i: 0, tok: 0, snap: null, view: null, map: false, notes: false, chan: null };
-  const PRES_INSET = 150, BASE_INSET = M.inset.b, NET_BASE_INSET = NET.inset.b;   // room for the bar above the dock
-  function presEnter(i) {
-    const to = i != null ? PR.clamp(i) : PR.entryIndex({ live: dg.on && dg.live, replay: dg.on && !dg.live, service: !!op.sim,
-                                                          route: !!st.parcours, mode: st.mode });
-    pres.on = true; pres.i = to;
-    document.body.classList.add("present"); M.inset.b = PRES_INSET; NET.inset.b = PRES_INSET; NET.smooth = true;
+  // ---------------------------------------------------------------- presentation mode (DT-05.2, defense mode)
+  // A guided presentation over the application: two decks written in presentation_script.js, "soutenance" (the short
+  // defense demonstration, the default) and "visite" (the complete tour). Each sequence arranges the screen with the
+  // existing functions (views, selection, recorded trials, diagnostic replay, live diagnostic); the application stays
+  // fully interactive. No sequence sends anything to the control room: a sequence that expects an action only names
+  // it, the presenter clicks it. Leaving keeps the screen as it is; going back repeats nothing.
+  const PR = window.SMPresentation, PF = window.SMPreflight;
+  const pres = { on: false, i: 0, tok: 0, snap: null, view: null, map: false, notes: false, chan: null, deck: "soutenance", last: {}, cur: null, vm: null, pf: null };
+  const DK = () => PR.deck(pres.deck);
+  const PRES_INSET = 86, BASE_INSET = M.inset.b, NET_BASE_INSET = NET.inset.b;   // room for the bar (the dock is hidden)
+  function presEnter(i, deckId) {
+    pres.deck = deckId || "soutenance";
+    const D = DK();
+    const to = i != null ? D.clamp(i) : D.entryIndex({ last: pres.last[pres.deck], live: dg.on && dg.live, replay: dg.on && !dg.live,
+                                                       service: !!op.sim, route: !!st.parcours, mode: st.mode });
+    pres.on = true; pres.i = to; pres.cur = null;
+    document.body.classList.add("present"); document.body.dataset.deck = pres.deck;
+    M.inset.b = PRES_INSET; NET.inset.b = PRES_INSET; NET.smooth = true;
+    if (PF) PF.start(presPreflight, () => RG.R.on);
     presGo(to, true);
   }
   function presExit() {
-    pres.on = false; pres.map = false; pres.notes = false; pres.view = null; RG.R.expect = null;
-    document.body.classList.remove("present"); M.inset.b = BASE_INSET; NET.inset.b = NET_BASE_INSET; NET.smooth = false;
+    pres.on = false; pres.map = false; pres.notes = false; pres.view = null; RG.R.expect = null; RG.R.full = false;
+    pres.cur = null; pres.vm = null; pres.pf = null; if (PF) PF.stop();
+    document.body.classList.remove("present"); delete document.body.dataset.deck;
+    M.inset.b = BASE_INSET; NET.inset.b = NET_BASE_INSET; NET.smooth = false;
     if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
     render(); reframe(false); presBroadcast();
   }
   function presToggle() { pres.on ? presExit() : presEnter(); }
+  // Change of deck (map): the new deck starts at the given sequence, the screen is rearranged by it.
+  function presSwitch(deckId, i) {
+    pres.last[pres.deck] = pres.i; pres.deck = deckId; document.body.dataset.deck = deckId;
+    presGo(i != null ? i : DK().entryIndex({ last: pres.last[deckId] }));
+  }
   function presFullscreen() {
     if (document.fullscreenElement) { if (document.exitFullscreen) document.exitFullscreen().catch(() => {}); }
     else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch((e) => {
@@ -902,8 +921,10 @@
     });
   }
   async function presGo(i, entering) {
-    const to = PR.clamp(i), S = PR.SEQ[to], L = PR.leaving(entering ? to : pres.i, to), tok = ++pres.tok;
-    pres.i = to; pres.map = false; pres.view = null; pres.snap = null;
+    const D = DK(), to = D.clamp(i), S = D.SEQ[to], from = pres.cur || S, tok = ++pres.tok;
+    // what to leave: view states only, never the VM (see SMPresentation.leaving)
+    const L = { replay: PR.source(S) !== "replay", live: PR.source(S) !== "live", usage: PR.usage(from) !== PR.usage(S) };
+    pres.i = to; pres.cur = S; pres.last[pres.deck] = to; pres.map = false; pres.view = null; pres.snap = null;
     stopAuto(); closeTech(); $("#help").hidden = true; if (op.proof >= 0) closeProof();
     if (dg.on && ((dg.live && L.live) || (!dg.live && L.replay))) leaveDiag();     // the VM session itself goes on
     if (L.usage) { if (op.sim) stopPayment(false); if (st.parcours) { st.parcours = null; document.body.classList.remove("routing"); } }
@@ -941,62 +962,116 @@
       requestAnimationFrame(() => { if (tok === pres.tok) { presSnap(); renderPres(); presBroadcast(); } });
     });
   }
+  // The framing of a live step while the diagnosis marks nothing (before the fault, after the restoration): the
+  // element the step is about stays in view. As soon as the model marks causes, their framing takes over.
+  function presLiveFrame() {
+    const S = pres.on ? DK().SEQ[pres.i] : null;
+    return S && S.live && S.frame ? S.frame : null;
+  }
   // What the sequence put on screen; any difference afterwards is the presenter exploring (zoom, selection, view…).
   const presState = () => ({ mode: st.mode, sel: st.sel, panel: st.panel, parcours: st.parcours, step: st.step,
                              op: op.sim ? op.mode : null, on: dg.on, live: dg.live, sc: dg.sc, i: dg.i, blind: dg.blind });
   function presSnap() { pres.snap = JSON.stringify(presState()); M.manual = false; NET.manual = false; }
   function presDrift() { return !!pres.snap && (pres.snap !== JSON.stringify(presState()) || M.manual || NET.manual); }
   function presResume() { presGo(pres.i); }
-  function presMove(by) { const i = PR.clamp(pres.i + by); if (i !== pres.i) presGo(i); }
-  // Live sequences: what really happened in the current session (never made to happen).
+  function presMove(by) {
+    const D = DK(), i = D.clamp(pres.i + by), spare = (k) => D.CHAPTERS[D.SEQ[k].ci].id === "secours";
+    if (i === pres.i || (D.id === "soutenance" && spare(i) !== spare(pres.i))) return;   // the fallback is entered on purpose only
+    presGo(i);
+  }
+  // Live sequences: what really happened in the current session (never made to happen), and how fresh it is.
+  function presLatest() {
+    const h = dg.hist.filter((x) => x.type !== "manquante");
+    return h.length ? h[h.length - 1] : null;
+  }
   function presLive(S) {
     if (!S.live || !(dg.on && dg.live)) return null;
     const runs = SS.sessions(dg.chrono), run = runs[runs.length - 1] || null, cy = run ? SS.cycles(run.delays) : [];
-    return PR.liveStatus(S, run, cy[cy.length - 1] || null, dg.session, hhmmss);
+    const s = PR.liveStatus(S, run, cy[cy.length - 1] || null, dg.session, hhmmss, presLatest());
+    const warn = PR.freshness(livePhase());
+    return warn && !(s && s.warn) ? { done: false, warn: true, text: warn } : s;
   }
+  // Estimated deadline of the next window, from the server's own figure; shown only while a live step waits.
+  function presDue(S, live) {
+    if (!S.live || !PR.waiting(S, live) || !dg.etat || !dg.etatAt) return null;
+    return PR.deadline(dg.etat, dg.etat.maintenant + (Date.now() - dg.etatAt) / 1000);
+  }
+  // State of the VM read by the pre-flight check (read-only polling, preflight.js), used outside the live steps: a
+  // fault still injected while the screen shows something else is said, and the control room stays at hand.
+  function presPreflight(r) {
+    pres.pf = r; pres.vm = r && r.session && r.session.regie ? r.session : null;
+    if (pres.on && pres.vm && pres.vm.injecte && RG.R.on && !(dg.on && dg.live)) RG.R.open = true;
+    renderRegie(); renderPres(); presBroadcast();
+  }
+  // Localisation step of the defense: the usages whose measures did not arrive in the window, under the verdict,
+  // worded as what they are (absent measures), never as a service declared down.
+  function presUnavLine(stale) {
+    const S = pres.on ? DK().SEQ[pres.i] : null, u = dg.out && dg.out.mesures_indisponibles;
+    if (!S || !S.unav || !u || !u.sources.length) return "";
+    return `<div class="unavline${stale ? " dold" : ""}"><b>Mesures non reçues dans cette fenêtre</b><span>${u.sources.map((x) => esc(DG.SOURCES[x] || x)).join(" · ")}</span>` +
+      `<small>Cohérent avec la panne ; une mesure absente ne prouve pas à elle seule l'arrêt d'un service.</small></div>`;
+  }
+  const presStillInjected = () => !!(pres.on && pres.vm && pres.vm.injecte && !(dg.on && dg.live));
   function renderPres() {
     const bar = $("#presbar");
     $("#pres-open").classList.toggle("on", pres.on);
     bar.hidden = !pres.on;
     renderPresMap(); renderPresNotes();
     if (!pres.on) return;
-    const S = PR.SEQ[pres.i], C = PR.CHAPTERS[S.ci], n = PR.inChapter(S.ci).length, live = presLive(S), drift = presDrift();
+    const D = DK(), S = D.SEQ[pres.i], C = D.CHAPTERS[S.ci], live = presLive(S), drift = presDrift(), due = presDue(S, live);
+    const def = D.id === "soutenance", spare = def && C.id === "secours", kind = PR.contentKind(S);
+    const main = def ? D.SEQ.filter((x) => D.CHAPTERS[x.ci].id !== "secours") : D.SEQ;
+    const where = def ? (spare ? `Secours · ${S.code} · ${S.pos + 1}/${D.inChapter(S.ci).length}` : `Soutenance · ${S.code} · ${S.index + 1}/${main.length}`)
+      : `${S.ci + 1} · ${esc(C.name)} <span>${S.pos + 1}/${D.inChapter(S.ci).length}</span>`;
     const chev = (r) => `<svg style="${r ? "transform:rotate(180deg)" : ""}"><use href="#i-chev"/></svg>`;
+    const stat = live ? `<span class="pstat ${live.warn ? "warn" : live.done ? "done" : S.action ? "act" : "wait"}" title="${S.action ? "Action à faire par le présentateur dans la régie : la présentation ne l'envoie jamais" : "Observé dans la session en cours"}">${live.done ? "✓ " : ""}${esc(live.text)}</span>` : "";
+    const kchip = !S.live && kind.id !== "jumeau" ? `<span class="pkind k-${kind.id}">${esc(kind.text)}${kind.id === "rejeu" ? " · pas le direct" : ""}</span>` : "";
+    const vmchip = presStillInjected() ? `<span class="pstat warn" title="État lu sur le serveur">SW-SEC encore injectée : Rétablir dans la régie</span>` : "";
     const h = `<button class="iconbtn" data-pres-move="-1" aria-label="Séquence précédente" title="Précédent (Page préc.)" ${pres.i === 0 ? "disabled" : ""}>${chev(true)}</button>` +
-      `<button class="ptitle" data-pres-map title="Carte de la présentation (M)"><small>${S.ci + 1} · ${esc(C.name)} <span>${S.pos + 1}/${n}</span></small><b>${esc(S.title)}</b></button>` +
+      `<button class="ptitle" data-pres-map title="Carte de la présentation (M)"><small>${where}</small><b>${esc(S.title)}</b></button>` +
       (pres.fsErr ? `<span class="pstat act">Plein écran refusé par le navigateur : touche F11</span>` : "") +
-      (live ? `<span class="pstat ${live.done ? "done" : S.action ? "act" : "wait"}" title="${S.action ? "Action à faire par le présentateur dans la régie : la présentation ne l'envoie jamais" : "Observé dans la session en cours"}">${live.done ? "✓ " : ""}${esc(live.text)}</span>` : "") +
-      `<span class="ppos">${pres.i + 1} / ${PR.N}</span>` +
-      `<button class="iconbtn" data-pres-move="1" aria-label="Séquence suivante" title="Suivant (Page suiv.)" ${pres.i === PR.N - 1 ? "disabled" : ""}>${chev(false)}</button>` +
+      kchip + stat + (due ? `<span class="pdue${due.late ? " late" : ""}" title="Estimation du serveur : fin de la dernière fenêtre + une période + délai de publication">${esc(due.text)}</span>` : "") + vmchip +
+      (def ? "" : `<span class="ppos">${pres.i + 1} / ${D.N}</span>`) +
+      `<button class="iconbtn" data-pres-move="1" aria-label="Séquence suivante" title="Suivant (Page suiv.)" ${pres.i === D.N - 1 || (def && !spare && S.index === main.length - 1) ? "disabled" : ""}>${chev(false)}</button>` +
       `<span class="sep"></span>` +
       (drift ? `<button class="resume" data-pres-resume title="Revenir au cadrage de la séquence (R)">${icon("target")}Reprendre</button>` : "") +
       `<button class="iconbtn${pres.map ? " on" : ""}" data-pres-map aria-label="Carte de la présentation" title="Carte (M)">${icon("map")}</button>` +
-      `<button class="iconbtn${pres.notes ? " on" : ""}" data-pres-notes aria-label="Notes du présentateur" title="Notes (N)">${icon("doc")}</button>` +
+      (def ? `<button class="iconbtn" data-pres-window aria-label="Fenêtre présentateur" title="Fenêtre présentateur (N)">${icon("present")}</button>`
+        : `<button class="iconbtn${pres.notes ? " on" : ""}" data-pres-notes aria-label="Notes du présentateur" title="Notes (N)">${icon("doc")}</button>`) +
       `<button class="iconbtn" data-pres-fs aria-label="Plein écran" title="Plein écran (F)">${icon("expand")}</button>` +
       `<button class="iconbtn" data-pres-quit aria-label="Quitter la présentation" title="Quitter (P)">${icon("x")}</button>`;
     if (bar.dataset.k !== h) { bar.innerHTML = h; bar.dataset.k = h; presBroadcast(); }
   }
-  // Presentation map: a temporary floating card with every chapter and sequence; the current one is marked.
+  // Presentation map: a temporary floating card. Defense: its steps, the fallback replay, links to the complete tour
+  // for the questions, and the pre-flight check. Tour: every chapter and sequence. The current one is marked.
   function renderPresMap() {
     const box = $("#presmap");
     box.hidden = !(pres.on && pres.map);
     if (box.hidden) { box.innerHTML = ""; box.dataset.k = ""; return; }
-    const h = `<div class="mhead"><b>Carte de la présentation <small>· ${PR.N} séquences</small></b>${xbtn("pres-map-close", "Fermer")}</div>
-      <div class="pmap">${PR.CHAPTERS.map((c, ci) => `<section><h4><i>${ci + 1}</i>${esc(c.name)}</h4><ol>${PR.inChapter(ci).map((s) =>
-        `<li><button class="${s.index === pres.i ? "cur" : s.index < pres.i ? "done" : ""}" data-pres-seq="${s.index}">${s.live && s.action ? `<em>régie</em>` : ""}${esc(s.title)}</button></li>`).join("")}</ol></section>`).join("")}</div>
-      <div class="pmfoot"><button data-pres-resume>${icon("target")}Reprendre la séquence en cours</button><button data-pres-window>${icon("present")}Fenêtre présentateur</button></div>`;
+    const D = DK(), def = D.id === "soutenance";
+    const li = (s) => `<li><button class="${s.index === pres.i ? "cur" : s.index < pres.i ? "done" : ""}" data-pres-seq="${s.index}">${def ? `<code>${s.code}</code>` : ""}${s.live && s.action ? `<em>régie</em>` : ""}${esc(s.title)}</button></li>`;
+    const sections = D.CHAPTERS.map((c, ci) => `<section><h4><i>${ci + 1}</i>${esc(c.name)}</h4><ol>${D.inChapter(ci).map(li).join("")}</ol></section>`).join("");
+    const questions = def ? `<section class="pq"><h4><i>?</i>Pour les questions <small>· visite complète</small></h4><ol>${D.QUESTIONS.map((q) =>
+      `<li><button data-pres-tour="${q.index}">${esc(q.label)}</button></li>`).join("")}</ol></section>` : "";
+    const pf = def && pres.pf ? `<div class="pmpf">${pres.pf.items.map((x) => `<span class="pf-${x.state}" title="${esc(x.detail || "")}">${x.state === "ok" ? "✓" : x.state === "ko" ? "✕" : x.state === "warn" ? "!" : "?"} ${esc(x.label)}</span>`).join("")}</div>` : "";
+    const h = `<div class="mhead"><b>${def ? "Soutenance" : "Visite complète"} <small>· ${def ? `${D.SEQ.filter((x) => D.CHAPTERS[x.ci].id !== "secours").length} étapes, rejeu de secours` : `${D.N} séquences`}</small></b>${xbtn("pres-map-close", "Fermer")}</div>
+      <div class="pmap ${def ? "def" : ""}">${sections}${questions}</div>${pf}
+      <div class="pmfoot"><button data-pres-deck="${def ? "visite" : "soutenance"}">${icon(def ? "map" : "present")}${def ? `Visite complète (${PR.DECKS.visite.N} séquences)` : "Soutenance"}</button>
+        <button data-pres-resume>${icon("target")}Reprendre la séquence en cours</button><button data-pres-window>${icon("present")}Fenêtre présentateur</button></div>`;
     if (box.dataset.k !== h) { box.innerHTML = h; box.dataset.k = h; }
   }
-  // Presenter notes: never shown by default; on demand here, or in the separate presenter window (presenter.html).
+  // Presenter notes: never shown by default. Tour: on demand here, or in the presenter window. Defense: in the
+  // presenter window only, never on the projected screen.
   function renderPresNotes() {
     const box = $("#presnotes");
-    box.hidden = !(pres.on && pres.notes);
+    box.hidden = !(pres.on && pres.notes && pres.deck === "visite");
     if (box.hidden) { box.innerHTML = ""; box.dataset.k = ""; return; }
-    const S = PR.SEQ[pres.i], nx = PR.SEQ[pres.i + 1];
+    const D = DK(), S = D.SEQ[pres.i], nx = D.SEQ[pres.i + 1];
     const h = `<div class="rhead"><b>${icon("doc")}Notes</b><button class="iconbtn" data-pres-notes aria-label="Masquer les notes">${icon("x")}</button></div>
       <p>${esc(S.note)}</p>${nx ? `<small>Ensuite : ${esc(nx.title)}</small>` : ""}`;
     if (box.dataset.k !== h) { box.innerHTML = h; box.dataset.k = h; }
   }
+  function presWindow() { presChannel(); window.open("presenter.html", "smartmall-presentateur", "width=560,height=760"); }
   // The presenter window and this one share the position over a BroadcastChannel (same origin, no server).
   function presChannel() {
     if (pres.chan || typeof BroadcastChannel === "undefined") return;
@@ -1007,11 +1082,14 @@
       else if (pres.on && c === "move") presMove(Number(m.data.by) || 0);
       else if (pres.on && c === "seq") presGo(Number(m.data.i));
       else if (pres.on && c === "resume") presResume();
+      else if (pres.on && c === "secours" && pres.deck === "soutenance") presGo(DK().replayIndex());
     };
   }
   function presBroadcast() {
     if (!pres.chan) return;
-    const S = PR.SEQ[pres.i], live = pres.on ? presLive(S) : null, m = { on: pres.on, i: pres.i, drift: presDrift(), live };
+    const S = pres.on ? DK().SEQ[pres.i] : null, live = S ? presLive(S) : null, due = S ? presDue(S, live) : null;
+    const m = { on: pres.on, deck: pres.deck, i: pres.i, drift: presDrift(), live, due: due && due.text, late: !!(due && due.late),
+                injected: presStillInjected(), pf: pres.pf ? pres.pf.items : null };
     const k = JSON.stringify(m);
     if (k !== pres.sent) { pres.sent = k; pres.chan.postMessage(m); }
   }
@@ -1019,9 +1097,10 @@
     if (k.type === "toggle") presToggle();
     else if (k.type === "fullscreen") presFullscreen();
     else if (k.type === "move") presMove(k.by);
-    else if (k.type === "chapter") { const i = PR.firstOf(k.chapter); if (i !== pres.i) presGo(i); }
+    else if (k.type === "chapter") { const i = DK().firstOf(k.chapter); if (i !== pres.i) presGo(i); }
     else if (k.type === "map") { pres.map = !pres.map; renderPres(); }
     else if (k.type === "notes") { pres.notes = !pres.notes; renderPres(); }
+    else if (k.type === "presenter") presWindow();
     else if (k.type === "resume") presResume();
   }
 
@@ -1089,8 +1168,8 @@
   function dockAction(name) {
     // In the presentation, the replay and the live diagnostic are steps: opening one from the dock goes to its step,
     // so that the step bar always says which source is on screen.
-    if (pres.on && name === "replay" && !(dg.on && !dg.live)) { presGo(PR.find("sans-alerte")); return; }
-    if (pres.on && name === "live" && !(dg.on && dg.live)) { presGo(PR.firstOf(4)); return; }
+    if (pres.on && name === "replay" && !(dg.on && !dg.live)) { presGo(DK().replayIndex()); return; }
+    if (pres.on && name === "live" && !(dg.on && dg.live)) { presGo(DK().liveIndex()); return; }
     if (name === "live") { if (dg.on && dg.live) { st.ctxMin = st.panel === "diag" ? !st.ctxMin : false; st.panel = "diag"; render(); } else openLive(); return; }
     if (name === "replay") { if (dg.on && !dg.live) { st.ctxMin = st.panel === "diag" ? !st.ctxMin : false; st.panel = "diag"; render(); } else openDiag(dg.sc || "parcours", 0); return; }
     if (name === "services" && (st.panel === "route" || st.panel === "op")) { st.panel = "services"; render(); return; }
@@ -1135,7 +1214,7 @@
       q.set("fen", String(dg.i + 1));
     }
     if (st.panel && st.panel !== "diag" && st.panel !== "route" && st.panel !== "op") q.set("panneau", st.panel);
-    if (pres.on) q.set("presentation", PR.hashOf(pres.i));
+    if (pres.on) q.set("presentation", PR.deckHash(pres.deck, pres.i));
     const h = "#" + q.toString();
     if (location.hash !== h) { writing = true; history.replaceState(null, "", h); writing = false; }
   }
@@ -1147,7 +1226,7 @@
     st.live = q.has("direct");
     st.blind = q.get("aveugle") === "1";
     st.panelReq = ["infra", "services"].includes(q.get("panneau")) ? q.get("panneau") : null;
-    st.presReq = q.has("presentation") ? PR.fromHash(q.get("presentation")) : null;
+    st.presReq = q.has("presentation") ? PR.parseHash(q.get("presentation")) : null;
     const pr = q.get("parcours");
     if (pr && I.PARCOURS.some((p) => p.id === pr)) {
       const p = I.PARCOURS.find((x) => x.id === pr);
@@ -1184,10 +1263,12 @@
     if (d.dock) { dockAction(d.dock); return; }
     if (t.id === "pres-open") { presToggle(); return; }
     if (d.presSeq) { const i = Number(d.presSeq); pres.map = false; if (i !== pres.i) presGo(i); else renderPres(); return; }
+    if (d.presDeck) { pres.map = false; presSwitch(d.presDeck); return; }
+    if (d.presTour) { pres.map = false; presSwitch("visite", Number(d.presTour)); return; }
     if ("presMap" in d) { pres.map = !pres.map; renderPres(); return; }
     if ("presNotes" in d) { pres.notes = !pres.notes; renderPres(); return; }
     if ("presResume" in d) { presResume(); return; }
-    if ("presWindow" in d) { presChannel(); window.open("presenter.html", "smartmall-presentateur", "width=520,height=640"); return; }
+    if ("presWindow" in d) { presWindow(); return; }
     if (d.presMove) { presKey({ type: "move", by: Number(d.presMove) }); return; }
     if ("presFs" in d) { presFullscreen(); return; }
     if ("presQuit" in d) { presExit(); return; }
@@ -1280,9 +1361,9 @@
     render();
     if (st.parcours) goStep(st.step, false); else { M.zoomTo(st.zoom, false); frame2d(); }
     if (st.live) openLive(); else if (st.diag) { dg.blind = st.blind; openDiag(st.diag[0], st.diag[1]); }
-    RG.init(() => { $("#regie-open").hidden = !RG.R.on; if (pres.on && PR.SEQ[pres.i].live && dg.live) RG.R.open = true; renderRegie(); });
+    RG.init(() => { $("#regie-open").hidden = !RG.R.on; if (pres.on && DK().SEQ[pres.i].live && dg.live) RG.R.open = true; renderRegie(); });
     presChannel();
-    if (st.presReq != null) presEnter(st.presReq);
+    if (st.presReq != null) presEnter(st.presReq.i, st.presReq.deck);
     document.addEventListener("click", onClick);
     document.addEventListener("change", (ev) => {
       if (ev.target.id === "goto" && ev.target.value) { goZone(ev.target.value); ev.target.blur(); }
@@ -1300,7 +1381,7 @@
     document.addEventListener("keydown", (ev) => {
       if (ev.target.tagName === "INPUT" || ev.target.tagName === "SELECT") return;
       // presenter keys first: a sequence may have opened a technical tab or a proof, and the next one closes it
-      const pk = PR.key({ key: ev.key, code: ev.code, altKey: ev.altKey, ctrlKey: ev.ctrlKey, metaKey: ev.metaKey, targetTag: ev.target.tagName }, pres.on);
+      const pk = PR.key({ key: ev.key, code: ev.code, altKey: ev.altKey, ctrlKey: ev.ctrlKey, metaKey: ev.metaKey, targetTag: ev.target.tagName }, pres.on, pres.deck);
       if (pk) { ev.preventDefault(); presKey(pk); return; }
       if (op.proof >= 0) { if (ev.key === "Escape") closeProof(); return; }
       const modal = [...document.querySelectorAll(".modal")].find((x) => !x.hidden);
@@ -1310,8 +1391,8 @@
       if (dg.on && !dg.live && (ev.key === "ArrowRight" || ev.key === "ArrowLeft")) { stopAuto(); diagGo(dg.i + (ev.key === "ArrowRight" ? 1 : -1)); return; }
       if (dg.on && !dg.live && ev.key === " ") { ev.preventDefault(); autoPlay(!dg.auto); return; }
       if (dg.on && !dg.live && (ev.key === "v" || ev.key === "V")) { openTech("verite"); return; }
-      if (ev.key === "d" || ev.key === "D") { dg.on && !dg.live ? closeDiag() : pres.on ? presGo(PR.find("sans-alerte")) : openDiag(dg.sc || "parcours", 0); return; }
-      if (ev.key === "l" || ev.key === "L") { dg.on && dg.live ? closeDiag() : pres.on ? presGo(PR.firstOf(4)) : openLive(); return; }
+      if (ev.key === "d" || ev.key === "D") { dg.on && !dg.live ? closeDiag() : pres.on ? presGo(DK().replayIndex()) : openDiag(dg.sc || "parcours", 0); return; }
+      if (ev.key === "l" || ev.key === "L") { dg.on && dg.live ? closeDiag() : pres.on ? presGo(DK().liveIndex()) : openLive(); return; }
       if (op.sim && ev.key === " ") { ev.preventDefault(); op.playing ? pause() : play(); }
       else if (op.sim && ev.key === "ArrowRight") opNext();
       else if (ev.key === "Escape") {
@@ -1332,7 +1413,7 @@
       if (writing) return;
       readHash();
       if (st.presReq == null && pres.on) { presExit(); return; }
-      if (st.presReq != null && !pres.on) { presEnter(st.presReq); return; }
+      if (st.presReq != null && !pres.on) { presEnter(st.presReq.i, st.presReq.deck); return; }
       setMode(st.mode);
       if (st.live) { if (!dg.live) openLive(); }
       else if (st.diag) { dg.blind = st.blind; openDiag(st.diag[0], st.diag[1]); }

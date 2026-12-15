@@ -79,5 +79,5 @@ Une séquence marquée **régie** attend un clic du présentateur dans la régie
 | 5.5 | Évolution du diagnostic | 3D | direct | observé : changement d'hypothèse principale |
 | 5.6 | Localisation de la cause | combinée | direct | observé : cause injectée au rang 1 |
 | 5.7 | Rétablissement | combinée | direct | **régie** : Rétablir |
-| 5.8 | Les fenêtres suivantes | combinée | direct | observé : fenêtre saine après le rétablissement |
+| 5.8 | Les fenêtres suivantes | combinée | direct | observé : fenêtre sans alerte après le rétablissement |
 | 5.9 | Bilan des délais mesurés | combinée | direct | observé : délais du cycle |

@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   const ROUTE = "/api/regie", ACTION = "/api/regie/action";
-  const R = { on: false, open: false, mini: false, expect: null, token: null, labels: {}, confirmer: [], ask: null, err: null };
+  const R = { on: false, open: false, mini: false, full: false, expect: null, token: null, labels: {}, confirmer: [], ask: null, err: null };
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const icon = (n) => `<svg><use href="#i-${n}"/></svg>`;
   const hms = (t) => new Date(t * 1000).toLocaleTimeString("fr-FR");
@@ -45,7 +45,9 @@
                   reprendre: "Reprendre", arreter: "Arrêter" };
   // The card. s: the session state pushed by the server every second (phase, injected, suspended, possible actions).
   // Folded (R.mini), it keeps the state of the environment and the last action, without the buttons.
-  function html(s) {
+  // o.strip (presentation): one compact line with the two actions of the demonstration and the last action's state;
+  // the full card (suspend, stop, confirmations) one click away.
+  function html(s, o) {
     if (!R.on || !R.open) return "";
     const ok = (a) => s && s.possibles && s.possibles[a];
     const why = (a) => (s && s.refus && s.refus[a]) || "";
@@ -64,6 +66,13 @@
       `<button class="iconbtn" data-regie-mini aria-label="${R.mini ? "Déplier la régie" : "Replier la régie"}" title="${R.mini ? "Déplier" : "Replier"}"><svg style="${R.mini ? "" : "transform:rotate(180deg)"}"><use href="#i-min"/></svg></button>` +
       `<button class="iconbtn" data-regie-close aria-label="Fermer la régie" title="Fermer">${icon("x")}</button></span></div>`;
     const err = R.err ? `<p class="rlast echec"><b>Refusée</b><small>${esc(R.err)}</small></p>` : "";
+    if (o && o.strip && !R.full && !R.ask) {
+      const lt = a ? `<span class="rslast ${a.etat}" title="${esc(a.texte + (a.message ? " · " + a.message : ""))}">${esc(SHORT[a.action] || a.texte)} : ${STATE[a.etat] || esc(a.etat)}${a.t_fin && a.etat === "appliquee" ? ` à ${hms(a.t_fin)}` : ""}</span>` : "";
+      const inj = s ? `<span class="rsinj ${s.injecte ? "on" : ""}">Panne SW-SEC : ${s.injecte ? "injectée" : "non injectée"}</span>` : `<span class="rsinj">État de la VM inconnu</span>`;
+      return `<b class="rstitle">${icon("sliders")}Régie</b>${inj}${start}${btn("panne", "danger", "pulse")}${btn("retablir", "", "redo")}${lt}` +
+        (R.err ? `<span class="rslast echec" title="${esc(R.err)}">Refusée</span>` : "") +
+        `<button class="iconbtn" data-regie-full aria-label="Toutes les actions de la régie" title="Suspendre, arrêter…">${icon("sliders")}</button>`;
+    }
     if (R.mini && !R.ask) return head + env + last + err;
     return head + `<p class="rnote">Agit sur le réseau émulé de la VM. Le modèle n'en reçoit rien.</p>${env}
       <div class="ractions">${start}${btn("panne", "danger", "pulse")}${btn("retablir", "", "redo")}${flux}${btn("arreter", "", "x")}</div>
@@ -77,7 +86,8 @@
     if (d.regieOk) { send(d.regieOk, true, onChange); return true; }
     if ("regieCancel" in d) { R.ask = null; onChange(); return true; }
     if ("regieClose" in d) { R.open = false; R.ask = null; onChange(); return true; }
-    if ("regieMini" in d) { R.mini = !R.mini; onChange(); return true; }
+    if ("regieMini" in d) { if (R.full) R.full = false; else R.mini = !R.mini; onChange(); return true; }
+    if ("regieFull" in d) { R.full = true; R.mini = false; onChange(); return true; }
     return false;
   }
 

@@ -703,3 +703,64 @@ button.danger:not(:disabled) { color: #b91c1c; }
   .searchbox { flex: 1 1 auto; min-width: 0; }
   .hright .chip { max-width: 120px; }
 }
+
+/* ---------------------------------------------------------------- defense presentation mode */
+/* The audience sees the application: one bar at the bottom (no dock), no zoom toolbar, no second navigation. */
+body.present .dock { display: none; }
+body.present .presbar { bottom: 14px; }
+body.present .presmap { bottom: 74px; max-height: calc(100% - 100px); }
+body.present .presnotes { bottom: 74px; }
+body.present .viewctl .tools { display: none; }
+body.present #ctx .steps, body.present #ctx .navrow, body.present #ctx .pace, body.present #ctx .svcswitch, body.present #ctx .toggles,
+body.present #ctx .stext + .small.muted { display: none; }
+/* What the step shows, announced: recorded trial, planned path, recorded replay. */
+.pkind { flex: none; font-size: 12.5px; font-weight: 650; padding: 4px 10px; border-radius: 999px; background: #eef1f6; color: var(--ink-2); }
+.pkind.k-essai { background: #e6f6f4; color: #0f6b63; }
+.pkind.k-rejeu { background: var(--warn-soft); color: #9a4d00; }
+.pstat.warn { background: #fde8e8; color: #b91c1c; }
+.pdue { flex: none; font-size: 12px; color: var(--muted); padding: 4px 8px; border-radius: 999px; background: #f3f5f9; font-variant-numeric: tabular-nums; }
+.pdue.late { color: #9a4d00; background: var(--warn-soft); }
+/* Control room during the presentation: one compact line at the top of the views, the full card one click away. */
+.regiecard.strip[hidden] { display: none; }
+.regiecard.strip { top: 14px; left: auto; right: calc(var(--rp) + 16px); width: auto; max-width: calc(100% - var(--rp) - 330px);
+                   display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 12px; border-radius: 999px; white-space: nowrap; }
+.regiecard.strip .rstitle { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; }
+.regiecard.strip .rstitle svg { width: 16px; height: 16px; }
+.regiecard.strip .rsinj { font-size: 12.5px; padding: 3px 9px; border-radius: 99px; background: #eef1f6; color: var(--ink-2); }
+.regiecard.strip .rsinj.on { background: #fde8e8; color: #b91c1c; font-weight: 650; }
+.regiecard.strip > button:not(.iconbtn) { padding: 6px 12px; font-size: 13px; gap: 6px; border-radius: 999px; }
+.regiecard.strip > button svg { width: 15px; height: 15px; }
+.regiecard.strip > button.expect { box-shadow: 0 0 0 3px var(--accent-line); border-color: var(--accent); animation: expect 1.6s ease-in-out infinite; }
+.regiecard.strip > button.run { opacity: 1; border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent-2); }
+.regiecard.strip .iconbtn { width: 32px; height: 32px; border: 0; background: transparent; color: var(--muted); }
+.rslast { font-size: 12px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; }
+.rslast.appliquee { color: #146c36; } .rslast.echec, .rslast.non_confirmee, .rslast.sans_effet { color: #b91c1c; font-weight: 600; }
+body.present .regiecard:not(.strip) { top: 66px; left: auto; right: calc(var(--rp) + 16px); }
+/* Defense map: four chapters and the questions, the pre-flight check below. */
+.pmap.def { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pmap.def section:nth-child(3) { grid-column: auto; }
+.pmap.def section:nth-child(3) ol { grid-template-columns: 1fr; }
+.pmap ol button code { font: 600 11px var(--mono); color: var(--muted); margin-right: 6px; }
+.pmap ol button.cur code { color: #fff; }
+.pmap h4 small { color: var(--muted); font-weight: 500; }
+.pmap .pq h4 i { background: var(--ink-2); }
+.pmpf { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.pmpf span { font-size: 12px; padding: 3px 9px; border-radius: 99px; background: #eef1f6; color: var(--ink-2); }
+.pmpf .pf-ok { background: var(--ok-soft); color: #146c36; } .pmpf .pf-ko { background: #fde8e8; color: #b91c1c; }
+.pmpf .pf-warn { background: var(--warn-soft); color: #9a4d00; }
+@media (max-height: 820px) {
+  .pmap.def { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .pmap.def section:nth-child(3) { grid-column: auto; }
+  .pmap.def section:nth-child(3) ol { grid-template-columns: 1fr; }
+}
+@media (max-width: 1500px) { .regiecard.strip .rstitle span, .regiecard.strip .rstitle { font-size: 0; gap: 0; } .regiecard.strip .rstitle svg { width: 18px; height: 18px; } }
+body.present .pstat { max-width: 380px; }
+@media (max-width: 1100px) { body.present .pstat { display: inline-block; max-width: 260px; } }
+/* Live steps of the presentation: a wider network half (the causes and their column stay in view). */
+body.present[data-mode="duo"] .p3d { flex-basis: var(--split, 42%); }
+.unavline { margin-top: 8px; padding: 8px 12px; border-radius: 12px; background: #f6f3ff; border: 1px solid #e4dcff; font-size: 13px; }
+.unavline b { display: block; font-size: 13px; color: var(--short); }
+.unavline span { display: block; color: var(--ink); line-height: 1.4; }
+.unavline small { display: block; color: var(--muted); margin-top: 2px; }
+body.present .presbar .ptitle { flex: none; }
+body.present .presbar .pstat, body.present .presbar .pkind { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-/* Builds docs/presentation/PRESENTATION_MAP.md and PRESENTATION_SCRIPT.md from viewer/enterprise/presentation_script.js, so
- * that the documents never drift from what the viewer plays. --check: exit 1 when a document is out of date.
+/* Builds docs/presentation/PRESENTATION_MAP.md and PRESENTATION_SCRIPT.md (complete tour) and SOUTENANCE_SCRIPT.md
+ * (defense) from viewer/enterprise/presentation_script.js, so that the documents never drift from what the viewer
+ * plays. --check: exit 1 when a document is out of date.
  */
 "use strict";
 const fs = require("node:fs");
@@ -13,7 +14,8 @@ const OUT = path.join(ROOT, "docs", "presentation");
 const TRIAL = { park: "Parking", rec: "Paiement", cam: "Vidéosurveillance" };
 const SC = { parcours: "Parcours complet", paire: "Paire indiscernable", cible_reservee: "Cible jamais vue (test B)", insuffisante: "Entrée insuffisante" };
 const OBS = { a_jour: "données à jour", alerte: "première alerte après l'injection", hypothese: "changement d'hypothèse principale",
-              localisation: "cause injectée au rang 1", sain: "fenêtre saine après le rétablissement", delais: "délais du cycle" };
+              localisation: "cause injectée au rang 1", sain: "fenêtre sans alerte après le rétablissement", delais: "délais du cycle",
+              bilan: "délais du cycle et dernière fenêtre" };
 const ACT = { panne: "Injecter SW-SEC", retablir: "Rétablir", arreter: "Arrêter" };
 const VIEW = { "3d": "3D", "2d": "2D", duo: "combinée" };
 
@@ -64,7 +66,29 @@ function script() {
   return md;
 }
 
-const docs = { "PRESENTATION_MAP.md": map(), "PRESENTATION_SCRIPT.md": script() };
+function defense() {
+  const D = PR.DECKS.soutenance;
+  let md = `# SmartMall — script de la démonstration de soutenance\n\nGénéré depuis \`viewer/enterprise/presentation_script.js\` ` +
+    `par \`node scripts/build_presentation_docs.js\`. Touche P : soutenance ; adresse d'une étape : \`#presentation=<code>\` ` +
+    `(par exemple \`#presentation=D07\`). Les textes « À dire » sont ceux de la fenêtre présentateur ; ils ne s'affichent jamais ` +
+    `sur l'écran projeté.\n\n| Code | Étape | Contenu | Vue | Régie / observé |\n|---|---|---|---|---|\n`;
+  for (const s of D.SEQ) {
+    const extra = s.action ? `**régie** : ${ACT[s.action]}` : s.observe ? `observé : ${OBS[s.observe]}` : "";
+    md += `| ${s.code} | ${s.title} | ${PR.contentKind(s).id === "jumeau" ? "jumeau numérique · " : ""}${what(s)} | ${VIEW[s.view] || ""} | ${extra} |\n`;
+  }
+  D.CHAPTERS.forEach((c, ci) => {
+    md += `\n## ${ci + 1}. ${c.name}\n`;
+    for (const s of D.inChapter(ci)) {
+      md += `\n**${s.code} · ${s.title}**${s.action ? ` · *régie : ${ACT[s.action]}*` : ""}\n\n- À dire : ${s.say}\n- À faire : ${s.do}\n` +
+        (s.fallback ? `- Si besoin : ${s.fallback}\n` : "");
+    }
+  });
+  md += `\n## Pour les questions\n\nDepuis la carte (touche M), ces séquences de la visite complète :\n\n` +
+    D.QUESTIONS.map((q) => `- ${q.label} (\`#presentation=${PR.hashOf(q.index)}\`)`).join("\n") + "\n";
+  return md;
+}
+
+const docs = { "PRESENTATION_MAP.md": map(), "PRESENTATION_SCRIPT.md": script(), "SOUTENANCE_SCRIPT.md": defense() };
 if (require.main === module) {
   const check = process.argv.includes("--check");
   let stale = 0;

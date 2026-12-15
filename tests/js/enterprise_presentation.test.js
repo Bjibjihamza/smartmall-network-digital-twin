@@ -13,7 +13,7 @@ const DOCS = require("../../scripts/build_presentation_docs.js");
 const SRC = (f) => fs.readFileSync(path.join(__dirname, "../../viewer/enterprise", f), "utf8");
 const APP = SRC("app.js"), PRES = SRC("presentation.js"), SCR = SRC("presentation_script.js"), PRESENTER = SRC("presenter.html");
 const between = (src, a, b) => src.slice(src.indexOf(a), src.indexOf(b, src.indexOf(a)));
-const ENGINE = between(APP, "presentation mode (DT-05.2)", "// ---------------------------------------------------------------- actions");
+const ENGINE = between(APP, "presentation mode (DT-05.2", "// ---------------------------------------------------------------- actions");
 const REPLAYS = new Map([["parcours", 3], ["paire", 3], ["insuffisante", 1], ["cible_reservee", 1]]);   // windows of the 7.1 replay
 
 test("five chapters kept, each with its sequences, in order", () => {
@@ -64,7 +64,7 @@ test("next and previous walk the sequences and cross chapters; direct access by 
   assert.equal(PR.fromHash("x"), 0);
   for (let i = 0; i < PR.N; i++) assert.equal(PR.fromHash(PR.hashOf(i)), i);
   // the bar's buttons and keys go through presMove / presGo; the map lists every sequence
-  assert.match(ENGINE, /function presMove\(by\) \{ const i = PR\.clamp\(pres\.i \+ by\);/);
+  assert.match(ENGINE, /function presMove\(by\) \{\n    const D = DK\(\), i = D\.clamp\(pres\.i \+ by\)/);
   assert.match(ENGINE, /data-pres-seq="\$\{s\.index\}"/);
 });
 
@@ -118,7 +118,7 @@ test("live sequences read what really happened and never make it so", () => {
   r.events.push({ type: "alerte", t: 16, n: 9, cause: { cause: "F-NAT-R-EDGE-NAT_SRV-INFRA" } });
   assert.deepEqual(PR.liveStatus(S("premiere-alerte"), r, null, {}, hms), { done: true, text: "Première alerte à t16 · n° 9" });
   const cyc = { delays: [{ mesure: "localisation", disponible: false }] };
-  assert.equal(PR.liveStatus(S("localisation"), r, cyc, {}, hms).text, "Cause injectée pas encore au rang 1");
+  assert.equal(PR.liveStatus(S("localisation"), r, cyc, {}, hms).text, "Panne injectée pas encore classée 1re");
   cyc.delays[0] = { mesure: "localisation", disponible: true, n: 10 };
   assert.equal(PR.liveStatus(S("localisation"), r, cyc, {}, hms).done, true);
   // an alert before the injection does not count as the first alert
@@ -130,7 +130,7 @@ test("live sequences read what really happened and never make it so", () => {
   assert.equal(PR.liveStatus(S("retablissement"), r, null, { injecte: false }, hms).done, true);
   assert.equal(PR.liveStatus(S("nouvelles-fenetres"), r, null, {}, hms).done, false);
   r.events.push({ type: "sain", t: 64, n: 12 });
-  assert.equal(PR.liveStatus(S("nouvelles-fenetres"), r, null, {}, hms).text, "Fenêtre saine à t64 · n° 12");
+  assert.equal(PR.liveStatus(S("nouvelles-fenetres"), r, null, {}, hms).text, "Fenêtre sans alerte à t64 · n° 12");
   // liveStatus reads only: no assignment to its inputs
   assert.doesNotMatch(between(PRES, "function liveStatus", "return { CHAPTERS"), /(run|cycle|session|seq)\.\w+\s*=[^=]/);
 });
