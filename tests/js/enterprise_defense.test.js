@@ -28,7 +28,7 @@ test("two decks: the defense by default, the complete tour unchanged", () => {
   assert.equal(PR.deck(undefined), D);                                     // default deck
   assert.match(ENGINE, /function presEnter\(i, deckId\) \{\n    pres\.deck = deckId \|\| "soutenance";/);
   assert.deepEqual(D.CHAPTERS.map((c) => c.id), ["jumeau", "services", "direct", "secours"]);
-  assert.deepEqual(D.SEQ.map((s) => s.code), ["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10", "D11", "D12", "R1", "R2", "R3"]);
+  assert.deepEqual(D.SEQ.map((s) => s.code), ["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10", "D11", "R1", "R2", "R3"]);
   for (let i = 1; i < D.N; i++) assert.ok(D.SEQ[i].ci >= D.SEQ[i - 1].ci, "chapters are contiguous");
   for (const s of D.SEQ) {
     assert.ok(s.title.length <= 34, `${s.code}: short title`);
@@ -62,7 +62,7 @@ test("the defense steps refer to real features and show each service's strongest
 
 test("live steps: SW-SEC framed before the fault; only the two expected actions, only named", () => {
   const live = D.SEQ.filter((s) => s.live);
-  assert.deepEqual(live.map((s) => s.code), ["D07", "D08", "D09", "D10", "D11", "D12"]);
+  assert.deepEqual(live.map((s) => s.code), ["D07", "D08", "D09", "D10", "D11"]);
   for (const s of live) {
     assert.ok(s.frame && s.frame.ids.includes("SW-SEC"), `${s.code}: SW-SEC framed`);
     assert.ok(s.fallback, `${s.code}: fallback instruction`);
@@ -169,7 +169,7 @@ test("the replay fallback is entered on purpose and announced as a replay", () =
 
 test("live statuses read what happened, including refused or unconfirmed actions", () => {
   const hms = (t) => `t${t}`, run = (events, delays) => ({ events, delays: delays || [] });
-  const inj = S("d-injection"), ret = S("d-retablissement"), bil = S("d-bilan"), loc = S("d-localisation");
+  const inj = S("d-injection"), ret = S("d-retablissement"), loc = S("d-localisation");
   let r = run([{ type: "debut", t: 1 }]);
   assert.deepEqual(PR.liveStatus(inj, r, null, { injecte: false, action: { action: "panne", etat: "en_cours" } }, hms), { done: false, text: "Injecter SW-SEC : en cours…" });
   assert.deepEqual(PR.liveStatus(inj, r, null, { injecte: false, action: { action: "panne", etat: "non_confirmee" } }, hms), { done: false, warn: true, text: "Injecter SW-SEC : non confirmé par la VM" });
@@ -184,9 +184,12 @@ test("live statuses read what happened, including refused or unconfirmed actions
   const cyc = { delays: [{ mesure: "localisation", disponible: false }] };
   assert.deepEqual(PR.liveStatus(loc, r, cyc, {}, hms, { n: 12, type: "alerte" }), { done: false, text: "Panne injectée pas encore classée 1re · fenêtre n° 12 en alerte" });
   // the summary is complete only on a window without alert
+  // D11 also carries the cycle summary: the three measured delays, and an alert that came back is said
   const delays = { delays: [{ disponible: true }, { disponible: true }, { disponible: true }] };
-  assert.deepEqual(PR.liveStatus(bil, r, delays, {}, hms, { n: 15, type: "alerte" }), { done: false, text: "3 délais mesurés sur ce cycle · fenêtre n° 15 en alerte" });
-  assert.deepEqual(PR.liveStatus(bil, r, delays, {}, hms, { n: 16, type: "sain" }), { done: true, text: "3 délais mesurés sur ce cycle · fenêtre n° 16 sans alerte" });
+  assert.deepEqual(PR.liveStatus(ret, r, delays, { injecte: false }, hms, { n: 14, type: "sain" }), { done: true, text: "Fait à t40 · fenêtre sans alerte n° 14 · 3 délais mesurés sur ce cycle" });
+  const back = PR.liveStatus(ret, r, delays, { injecte: false }, hms, { n: 15, type: "alerte" });
+  assert.deepEqual(back, { done: true, text: "Fait à t40 · fenêtre sans alerte n° 14 · fenêtre n° 15 en alerte · 3 délais mesurés sur ce cycle" });
+  assert.equal(PR.waiting(ret, back), true);                                            // still followed while the alert persists
   // freshness: a stale or interrupted stream is a warning, never a result
   assert.equal(PR.freshness("a_jour"), null);
   assert.match(PR.freshness("perime"), /périmées/);
@@ -214,9 +217,12 @@ test("delayed detection, verdict at the summary and oral guidance follow the obs
   assert.equal(PR.windowsAfterInjection({ events: [] }, hist), null);
   assert.equal(PR.windowsAfterInjection(r, [{ n: 1, type: "sain" }]), null);           // window end unknown: not counted
   // summary: an alert that persists is reported, never ticked
-  const bil = S("d-bilan"), cyc = { delays: [{ disponible: true }] };
-  assert.deepEqual(PR.liveStatus(bil, r, cyc, {}, hms, { n: 20, type: "alerte" }), { done: false, text: "1 délai mesuré sur ce cycle · fenêtre n° 20 en alerte" });
+  const bil = S("d-retablissement");
+  assert.equal(bil.title, "Rétablissement et bilan du cycle");
+  assert.equal(S("d-bilan"), undefined);
   assert.match(bil.say, /encore en alerte, le dire/);
+  assert.match(bil.say, /trois délais mesurés de ce cycle/);
+  assert.match(bil.do, /revenir au diaporama/);
   assert.match(guide, /Alerte persistante au bilan/);
   // no oral line takes SW-SEC's rank, its presence in the Top-3 or the restoration for granted
   const oral = D.SEQ.filter((s) => s.live).map((s) => [s.say, s.do, s.fallback].join(" ")).join("\n");
@@ -305,5 +311,5 @@ test("the defense script document is generated and up to date", () => {
   const cur = fs.readFileSync(path.join(__dirname, "../../docs/presentation/SOUTENANCE_SCRIPT.md"), "utf8").replace(/\r\n/g, "\n");
   assert.equal(cur, DOCS["SOUTENANCE_SCRIPT.md"]);
   for (const s of D.SEQ) assert.ok(cur.includes(s.say), s.code);
-  assert.equal(main.length, 12);
+  assert.equal(main.length, 11);
 });

@@ -14,8 +14,7 @@ Généré depuis `viewer/enterprise/presentation_script.js` par `node scripts/bu
 | D08 | Injection de panne | direct · cadrage vue générale · 2D cadrée sur SW-SEC, PC-SEC, CAM-ENTREE, CAM-PARKING, CAM-GALERIE | combinée | **régie** : Injecter SW-SEC |
 | D09 | Détection | direct · cadrage vue générale · 2D cadrée sur SW-SEC, PC-SEC, CAM-ENTREE, CAM-PARKING, CAM-GALERIE | combinée | observé : première alerte après l'injection |
 | D10 | Localisation et impact | direct · cadrage vue générale · 2D cadrée sur SW-SEC, PC-SEC, CAM-ENTREE, CAM-PARKING, CAM-GALERIE | combinée | observé : cause injectée au rang 1 |
-| D11 | Rétablissement | direct · cadrage vue générale · 2D cadrée sur SW-SEC, PC-SEC, CAM-ENTREE, CAM-PARKING, CAM-GALERIE | combinée | **régie** : Rétablir |
-| D12 | Bilan du cycle | direct · cadrage vue générale · 2D cadrée sur SW-SEC, PC-SEC, CAM-ENTREE, CAM-PARKING, CAM-GALERIE | combinée | observé : délais du cycle et dernière fenêtre |
+| D11 | Rétablissement et bilan du cycle | direct · cadrage vue générale · 2D cadrée sur SW-SEC, PC-SEC, CAM-ENTREE, CAM-PARKING, CAM-GALERIE | combinée | **régie** : Rétablir |
 | R1 | Rejeu : avant la panne | rejeu « Parcours complet », fenêtre 1 | combinée |  |
 | R2 | Rejeu : la panne | rejeu « Parcours complet », fenêtre 2 | combinée |  |
 | R3 | Rejeu : après le rétablissement | rejeu « Parcours complet », fenêtre 3 | combinée |  |
@@ -80,17 +79,11 @@ Généré depuis `viewer/enterprise/presentation_script.js` par `node scripts/bu
 - À faire : Lire le Top-3 et les mesures non reçues ; ne rien annoncer avant que ce soit affiché.
 - Si besoin : SW-SEC pas au rang 1 : le dire, montrer s'il figure dans le Top-3 et à quel rang (ou qu'il n'y figure pas), rappeler que le modèle classe sans certitude, puis rétablir.
 
-**D11 · Rétablissement** · *régie : Rétablir*
+**D11 · Rétablissement et bilan du cycle** · *régie : Rétablir*
 
-- À dire : Je demande le rallumage de SW-SEC ; la régie dit quand la VM l'a appliqué. La fenêtre qui contient le rétablissement peut encore donner une alerte ; on attend les suivantes.
-- À faire : Cliquer « Rétablir » dans la régie, puis suivre les fenêtres suivantes.
-- Si besoin : Rétablissement non confirmé : cliquer de nouveau « Rétablir » ; s'il reste non confirmé, « Arrêter » démonte le réseau émulé.
-
-**D12 · Bilan du cycle**
-
-- À dire : Lire le verdict de la dernière fenêtre tel qu'il est : sans alerte, aucune panne détectée à nouveau, sur les mesures disponibles ; encore en alerte, le dire. Voici les délais mesurés de ce cycle. Je reviens à la présentation pour conclure.
-- À faire : Montrer les délais du cycle, puis revenir au diaporama (Alt+Tab).
-- Si besoin : La barre indique « fenêtre n° … en alerte » : attendre la fenêtre suivante ; si l'alerte persiste, le dire tel quel et conclure sans annoncer de retour à la normale.
+- À dire : Je demande le rallumage de SW-SEC ; la régie dit quand la VM l'a appliqué. La fenêtre du rétablissement peut encore donner une alerte. Lire le verdict de la dernière fenêtre tel qu'il est : sans alerte, aucune panne détectée à nouveau, sur les mesures disponibles ; encore en alerte, le dire. Puis les trois délais mesurés de ce cycle : détection, localisation, retour sans alerte.
+- À faire : Cliquer « Rétablir » dans la régie, suivre les fenêtres suivantes, montrer les délais du cycle, puis revenir au diaporama (Alt+Tab).
+- Si besoin : Rétablissement non confirmé : cliquer de nouveau « Rétablir » ; s'il reste non confirmé, « Arrêter » démonte le réseau émulé. La barre indique « fenêtre n° … en alerte » : attendre la fenêtre suivante ; si l'alerte persiste, le dire tel quel et conclure sans annoncer de retour à la normale.
 
 ## 4. Secours : rejeu enregistré
 

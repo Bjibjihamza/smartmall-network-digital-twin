@@ -3,12 +3,12 @@
 Pour le présentateur. La démonstration se place entre la diapositive 19 et la diapositive 20 et dure environ 6 minutes. Le texte à dire à chaque étape et sa consigne de secours sont dans [`SOUTENANCE_SCRIPT.md`](SOUTENANCE_SCRIPT.md), généré depuis le script de la présentation. Ce même texte s'affiche dans la fenêtre présentateur, jamais sur l'écran projeté.
 
 Deux présentations existent :
-- `P` ouvre la **Soutenance** : 12 étapes, plus un rejeu de secours de 3 étapes.
+- `P` ouvre la **Soutenance** : 11 étapes, plus un rejeu de secours de 3 étapes.
 - La **Visite complète** (53 séquences) s'ouvre depuis la carte (`M`, bouton « Visite complète ») ou par l'adresse `#presentation=visite`. Elle sert aux questions.
 
 ## Avant la soutenance
 
-1. La veille, faire un cycle complet : `.\smartmall.ps1 -Regie`, D01 à D12, puis `.\smartmall.ps1 -Arreter`. Ce dernier doit afficher « namespaces et bridges restants : 0 0 ».
+1. La veille, faire un cycle complet : `.\smartmall.ps1 -Regie`, D01 à D11, puis `.\smartmall.ps1 -Arreter`. Ce dernier doit afficher « namespaces et bridges restants : 0 0 ».
 2. Le jour même, 10 à 15 minutes avant la diapositive 19 :
    - démarrer la VM, puis lancer `.\smartmall.ps1 -Regie` ;
    - dans le navigateur, appuyer sur `P` pour arriver sur D01, puis sur `F` pour le plein écran ;
@@ -26,7 +26,7 @@ Deux présentations existent :
 
 | Touche | Effet |
 |---|---|
-| `Page suiv.` / `Page préc.` | Étape suivante ou précédente. Ces touches ne font jamais passer de D12 au rejeu de secours |
+| `Page suiv.` / `Page préc.` | Étape suivante ou précédente. Ces touches ne font jamais passer de D11 au rejeu de secours |
 | `Alt+1` … `Alt+4` | Jumeau (D01), services (D03), direct (D07), rejeu de secours (R1) |
 | `M` | Carte : les étapes, le rejeu de secours, les séquences pour les questions, les vérifications |
 | `N` | Fenêtre présentateur. En soutenance, aucune note ne s'affiche sur l'écran projeté |
@@ -50,8 +50,7 @@ La fenêtre présentateur offre aussi Précédent, Suivant, Reprendre et « Pass
 | D08 | Injection de panne | Régie : « Injecter SW-SEC » entouré | **clique « Injecter SW-SEC »** |
 | D09 | Détection | Première alerte, hypothèses classées | attend, lit |
 | D10 | Localisation et impact | Classement des causes ; mesures non reçues sous le verdict | lit |
-| D11 | Rétablissement | Régie : « Rétablir » entouré | **clique « Rétablir »** |
-| D12 | Bilan du cycle | Verdict de la dernière fenêtre (sans alerte ou en alerte) et délais de ce cycle | conclut, revient au diaporama |
+| D11 | Rétablissement et bilan du cycle | Régie : « Rétablir » entouré ; puis verdict de la dernière fenêtre (sans alerte ou en alerte) et les trois délais de ce cycle | **clique « Rétablir »**, conclut, revient au diaporama |
 
 La présentation n'envoie jamais d'action à la VM. Seuls les deux clics dans la régie agissent, et c'est le présentateur qui les fait. Pendant la présentation, la régie tient sur une ligne en haut des vues. Le bouton à droite de cette ligne ouvre la carte complète (suspendre, arrêter).
 
@@ -79,7 +78,7 @@ Pendant une attente en direct, la barre affiche l'échéance estimée de la proc
 | Détection tardive | D09 : « Pas encore d'alerte depuis l'injection · 1 fenêtre reçue », puis en rouge « Pas d'alerte après 2 fenêtres reçues depuis l'injection » | Pendant la première fenêtre, expliquer les fenêtres de 16 s. Quand la barre passe au rouge : le dire tel quel, rétablir, puis `Alt+4` |
 | Première hypothèse inattendue | D09 : une autre cause au rang 1 | C'est attendu : expliquer la différence entre détection et localisation |
 | SW-SEC pas au rang 1 | D10 : « Panne injectée pas encore classée 1re · fenêtre n° … » | Le dire, montrer s'il figure dans le Top-3 et à quel rang (ou qu'il n'y figure pas), rappeler que le modèle classe sans certitude, puis rétablir |
-| Alerte persistante au bilan | D12 : « … · fenêtre n° … en alerte », sans coche | Attendre la fenêtre suivante ; si l'alerte persiste, le dire tel quel et conclure sans annoncer de retour à la normale |
+| Alerte persistante au bilan | D11 : « … · fenêtre n° … en alerte », sans coche | Attendre la fenêtre suivante ; si l'alerte persiste, le dire tel quel et conclure sans annoncer de retour à la normale |
 | Rétablissement pas encore visible | D11 : « Fait à … · pas encore de fenêtre sans alerte » | Normal pendant 30 s environ : la fenêtre du rétablissement peut encore alerter |
 | Rétablissement non confirmé | Régie : « Rétablir : non confirmé par la VM » ou « échec » | Cliquer de nouveau « Rétablir ». S'il n'est toujours pas confirmé, ouvrir la régie complète et choisir « Arrêter » (avec confirmation), qui démonte le réseau émulé. En dernier recours, lancer `.\smartmall.ps1 -Arreter` dans le terminal |
 | Serveur injoignable | « Serveur injoignable » | Relancer `.\smartmall.ps1 -Regie` (ou `-Mode rejeu`), puis `P` et `Alt+4` |

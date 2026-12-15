@@ -11,7 +11,7 @@ Validation du 15 décembre 2026, sur l'application réelle et la VM SmartMall-En
 
 ## Contrôle visuel
 
-Les étapes D01 à D12 et R1 à R3 ont été inspectées à 1280×720 et à 1920×1080.
+Les étapes D01 à D11 et R1 à R3 ont été inspectées à 1280×720 et à 1920×1080.
 
 À 1280×720, la moitié 2D est trop étroite pour montrer à une taille lisible toutes les causes, de DSW-1 à SW-SEC. En présentation, elle cadre donc la cause classée première, dont le badge reste visible. Les autres rangs restent marqués dans la vue 3D et dans la liste des hypothèses. À 1920×1080, l'ensemble des causes reste cadré.
 

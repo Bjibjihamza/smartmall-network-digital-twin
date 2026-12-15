@@ -144,8 +144,12 @@
       if (!done) return { done: false, text: `Dans la régie : ${ACTION_TEXT[seq.action] || seq.action}` };
       const at = seq.action === "panne" ? panne : seq.action === "retablir" ? ret : last(seq.action);
       if (seq.action !== "retablir") return { done: true, text: `Fait à ${hms(at.t)}` };
-      const e = firstAfter("sain", ret.t);
-      return { done: true, text: `Fait à ${hms(at.t)} · ${e ? `fenêtre sans alerte n° ${e.n}` : "pas encore de fenêtre sans alerte"}` };
+      // restoration and cycle summary: the first window without alert, the latest verdict when an alert came back,
+      // and the delays the server measured on this cycle
+      const e = firstAfter("sain", ret.t), n = cycle ? cycle.delays.filter((x) => x.disponible).length : 0;
+      const back = e && latest && latest.n > e.n && ALERT.has(latest.type) ? verdict : "";
+      const dl = n ? ` · ${n} délai${n > 1 ? "s" : ""} mesuré${n > 1 ? "s" : ""} sur ce cycle` : "";
+      return { done: true, text: `Fait à ${hms(at.t)} · ${e ? `fenêtre sans alerte n° ${e.n}` : "pas encore de fenêtre sans alerte"}${back}${dl}` };
     }
     switch (seq.observe) {
       case "a_jour": {
@@ -171,11 +175,9 @@
         const e = firstAfter("sain", ret.t);
         return e ? { done: true, text: `Fenêtre sans alerte à ${hms(e.t)} · n° ${e.n}` } : { done: false, text: "Pas encore de fenêtre sans alerte depuis le rétablissement" };
       }
-      case "delais": case "bilan": {
+      case "delais": {
         const n = cycle ? cycle.delays.filter((x) => x.disponible).length : 0;
-        const head = n ? `${n} délai${n > 1 ? "s" : ""} mesuré${n > 1 ? "s" : ""} sur ce cycle` : "Aucun délai mesuré dans cette session";
-        if (seq.observe === "delais") return { done: n > 0, text: head };
-        return { done: n > 0 && !!latest && latest.type === "sain", text: head + verdict };
+        return { done: n > 0, text: n ? `${n} délai${n > 1 ? "s" : ""} mesuré${n > 1 ? "s" : ""} sur ce cycle` : "Aucun délai mesuré dans cette session" };
       }
       default: return null;
     }
@@ -194,7 +196,7 @@
   function waiting(seq, status) {
     if (!status) return false;
     if (!status.done) return true;
-    return seq.action === "retablir" && !/sans alerte n°/.test(status.text);
+    return seq.action === "retablir" && (!/sans alerte n°/.test(status.text) || / en alerte/.test(status.text));
   }
 
   // Freshness of the live data, as the server and the browser see it (SMSession phases): a warning, or null when

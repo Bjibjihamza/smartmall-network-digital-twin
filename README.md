@@ -209,7 +209,7 @@ The application is plain HTML/JavaScript served by the local Python server. It h
 - **Live:** start a session on the VM, inject or restore the SW-SEC fault, suspend, resume or stop it from the control room, and watch each window being diagnosed.
   - *Not suspected* never means *healthy*.
   - When data stops arriving, the screen says so (stale or interrupted) instead of showing an old result as current.
-- **Present:** `P` starts the defense demonstration: 12 steps (digital twin, payment, parking, video, then a live SW-SEC fault cycle), with a recorded-replay fallback and a presenter window ([defense guide](docs/presentation/GUIDE_SOUTENANCE.md)). The complete 53-sequence tour stays available from its map ([tour guide](docs/presentation/GUIDE_DEMONSTRATION.md)). No step ever acts on the VM: the presenter clicks the control room.
+- **Present:** `P` starts the defense demonstration: 11 steps (digital twin, payment, parking, video, then a live SW-SEC fault cycle), with a recorded-replay fallback and a presenter window ([defense guide](docs/presentation/GUIDE_SOUTENANCE.md)). The complete 53-sequence tour stays available from its map ([tour guide](docs/presentation/GUIDE_DEMONSTRATION.md)). No step ever acts on the VM: the presenter clicks the control room.
 
 ## Quick start
 

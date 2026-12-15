@@ -14,8 +14,7 @@ const OUT = path.join(ROOT, "docs", "presentation");
 const TRIAL = { park: "Parking", rec: "Paiement", cam: "Vidéosurveillance" };
 const SC = { parcours: "Parcours complet", paire: "Paire indiscernable", cible_reservee: "Cible jamais vue (test B)", insuffisante: "Entrée insuffisante" };
 const OBS = { a_jour: "données à jour", alerte: "première alerte après l'injection", hypothese: "changement d'hypothèse principale",
-              localisation: "cause injectée au rang 1", sain: "fenêtre sans alerte après le rétablissement", delais: "délais du cycle",
-              bilan: "délais du cycle et dernière fenêtre" };
+              localisation: "cause injectée au rang 1", sain: "fenêtre sans alerte après le rétablissement", delais: "délais du cycle" };
 const ACT = { panne: "Injecter SW-SEC", retablir: "Rétablir", arreter: "Arrêter" };
 const VIEW = { "3d": "3D", "2d": "2D", duo: "combinée" };
 
