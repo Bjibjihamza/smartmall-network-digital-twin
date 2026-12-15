@@ -198,6 +198,45 @@ test("live statuses read what happened, including refused or unconfirmed actions
   assert.doesNotMatch(fs.readFileSync(path.join(__dirname, "../../scripts/smartmall_server.py"), "utf8"), /"Fenêtre saine"/);
 });
 
+test("delayed detection, verdict at the summary and oral guidance follow the observations", () => {
+  const hms = (t) => `t${t}`, r = { events: [{ type: "debut", t: 1 }, { type: "panne", t: 10 }], delays: [] }, det = S("d-detection");
+  assert.deepEqual(PR.liveStatus(det, r, null, {}, hms, null, null), { done: false, text: "Pas encore d'alerte depuis l'injection" });
+  assert.deepEqual(PR.liveStatus(det, r, null, {}, hms, null, 1), { done: false, text: "Pas encore d'alerte depuis l'injection · 1 fenêtre reçue" });
+  assert.deepEqual(PR.liveStatus(det, r, null, {}, hms, null, 2), { done: false, warn: true, text: "Pas d'alerte après 2 fenêtres reçues depuis l'injection" });
+  // the same rule in the script, the guide and the application
+  assert.match(det.fallback, /Pas d'alerte après 2 fenêtres reçues depuis l'injection/);
+  const guide = fs.readFileSync(path.join(__dirname, "../../docs/presentation/GUIDE_SOUTENANCE.md"), "utf8");
+  assert.match(guide, /Pas d'alerte après 2 fenêtres reçues depuis l'injection/);
+  assert.doesNotMatch(guide + det.fallback, /attendre une fenêtre de plus|deux fenêtres à jour/);
+  assert.match(ENGINE, /PR\.windowsAfterInjection\(run, dg\.hist\)/);
+  const hist = [{ n: 1, type: "sain", t_fin: 5 }, { n: 2, type: "manquante" }, { n: 3, type: "sain", t_fin: 21 }, { n: 4, type: "sain", t_fin: 37 }];
+  assert.equal(PR.windowsAfterInjection(r, hist), 2);
+  assert.equal(PR.windowsAfterInjection({ events: [] }, hist), null);
+  assert.equal(PR.windowsAfterInjection(r, [{ n: 1, type: "sain" }]), null);           // window end unknown: not counted
+  // summary: an alert that persists is reported, never ticked
+  const bil = S("d-bilan"), cyc = { delays: [{ disponible: true }] };
+  assert.deepEqual(PR.liveStatus(bil, r, cyc, {}, hms, { n: 20, type: "alerte" }), { done: false, text: "1 délai mesuré sur ce cycle · fenêtre n° 20 en alerte" });
+  assert.match(bil.say, /encore en alerte, le dire/);
+  assert.match(guide, /Alerte persistante au bilan/);
+  // no oral line takes SW-SEC's rank, its presence in the Top-3 or the restoration for granted
+  const oral = D.SEQ.filter((s) => s.live).map((s) => [s.say, s.do, s.fallback].join(" ")).join("\n");
+  assert.doesNotMatch(oral, /Lire le rang de SW-SEC|montrer où il est classé|rang de SW-SEC dans le Top-3|^Aucune panne détectée à nouveau/m);
+  assert.match(S("d-localisation").fallback, /ou qu'il n'y figure pas/);
+  assert.match(S("d-retablissement").say, /la régie dit quand la VM l'a appliqué/);
+  assert.doesNotMatch(guide, /montrer le rang de SW-SEC dans le Top-3/);
+});
+
+test("narrow network half: the first-ranked cause is framed, at a readable scale", () => {
+  const fd = between(APP, "function frameDiag", "function renderReplayPanel");
+  assert.match(fd, /ids2d = presNarrowIds\(ids\)/);
+  assert.match(fd, /NET\.frameIds\(ids2d, st\.mode === "duo", 30\)/);
+  const nf = between(APP, "function presNarrowIds", "const presStillInjected");
+  assert.match(nf, /if \(!pres\.on \|\| st\.mode !== "duo"/);
+  assert.match(nf, /getBoundingClientRect\(\)\.width >= 700\) return ids;/);
+  assert.match(nf, /causes: dg\.out\.causes\.slice\(0, 1\)/);
+  assert.doesNotMatch(nf, /kmin|0\.[0-5]\d*\)/);                              // the readable minimum scale is kept
+});
+
 test("the next-window deadline is an estimate from the server's own figure", () => {
   const e = { etat: "a_jour", attendue_avant: 1000 };
   assert.deepEqual(PR.deadline(e, 991.4), { late: false, s: 9, text: "Prochaine fenêtre attendue d'ici 9 s (estimation)" });

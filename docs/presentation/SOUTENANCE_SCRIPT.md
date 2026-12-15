@@ -72,25 +72,25 @@ Généré depuis `viewer/enterprise/presentation_script.js` par `node scripts/bu
 
 - À dire : Une fenêtre est jugée anormale : c'est la détection. Identifier la cause est une autre tâche. La première hypothèse peut viser autre chose que SW-SEC ; explication possible, non démontrée : la panne ne couvre qu'une partie de cette fenêtre. On la lit telle quelle.
 - À faire : Attendre la première alerte ; lire les hypothèses telles qu'elles sont.
-- Si besoin : Pas d'alerte après deux fenêtres à jour : le dire, attendre une fenêtre de plus, puis rétablir et passer au rejeu.
+- Si besoin : La barre signale « Pas d'alerte après 2 fenêtres reçues depuis l'injection » : le dire tel quel, rétablir, puis passer au rejeu (Alt+4).
 
 **D10 · Localisation et impact**
 
-- À dire : Le modèle classe les causes candidates. Lire le rang de SW-SEC tel qu'il est affiché. Les mesures qui n'arrivent plus, vidéo et consultation par exemple, sont cohérentes avec la panne, mais une mesure absente ne prouve pas à elle seule qu'un service est tombé.
-- À faire : Lire le Top-3 et les mesures indisponibles ; ne pas annoncer de rang avant qu'il s'affiche.
-- Si besoin : SW-SEC pas au rang 1 : le dire, montrer où il est classé, rappeler que le modèle classe sans certitude, puis rétablir.
+- À dire : Le modèle classe les causes candidates. Lire le classement tel qu'il est affiché : SW-SEC y figure ou non, à un rang ou à un autre. Les mesures qui n'arrivent plus, vidéo et consultation par exemple, sont cohérentes avec la panne, mais une mesure absente ne prouve pas à elle seule qu'un service est tombé.
+- À faire : Lire le Top-3 et les mesures non reçues ; ne rien annoncer avant que ce soit affiché.
+- Si besoin : SW-SEC pas au rang 1 : le dire, montrer s'il figure dans le Top-3 et à quel rang (ou qu'il n'y figure pas), rappeler que le modèle classe sans certitude, puis rétablir.
 
 **D11 · Rétablissement** · *régie : Rétablir*
 
-- À dire : Je rallume SW-SEC. La fenêtre qui contient le rétablissement peut encore donner une alerte ; on attend les suivantes.
+- À dire : Je demande le rallumage de SW-SEC ; la régie dit quand la VM l'a appliqué. La fenêtre qui contient le rétablissement peut encore donner une alerte ; on attend les suivantes.
 - À faire : Cliquer « Rétablir » dans la régie, puis suivre les fenêtres suivantes.
 - Si besoin : Rétablissement non confirmé : cliquer de nouveau « Rétablir » ; s'il reste non confirmé, « Arrêter » démonte le réseau émulé.
 
 **D12 · Bilan du cycle**
 
-- À dire : Aucune panne détectée à nouveau, sur les mesures disponibles. Voici les délais mesurés de ce cycle, de l'injection à la détection et à la localisation. Je reviens à la présentation pour conclure.
+- À dire : Lire le verdict de la dernière fenêtre tel qu'il est : sans alerte, aucune panne détectée à nouveau, sur les mesures disponibles ; encore en alerte, le dire. Voici les délais mesurés de ce cycle. Je reviens à la présentation pour conclure.
 - À faire : Montrer les délais du cycle, puis revenir au diaporama (Alt+Tab).
-- Si besoin : Encore une alerte : attendre la fenêtre suivante ; si elle persiste, le dire tel quel.
+- Si besoin : La barre indique « fenêtre n° … en alerte » : attendre la fenêtre suivante ; si l'alerte persiste, le dire tel quel et conclure sans annoncer de retour à la normale.
 
 ## 4. Secours : rejeu enregistré
 

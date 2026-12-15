@@ -702,9 +702,9 @@
   // auto: a new window arrived (live) or the replay moved. The 3D view then moves only if the marked causes are not
   // already in view, and never after the presenter has zoomed or panned by hand (until "recentrer" or a new step).
   function frameDiag(animate, auto) {
-    const ids = DG.frame(dg.out), rect = roomy(DG.worldRect(ids));
+    const ids = DG.frame(dg.out), rect = roomy(DG.worldRect(ids)), ids2d = presNarrowIds(ids);
     const keep3d = auto && (M.manual || (ids.length && M.shows(DG.worldRect(ids), rect)));
-    if (ids.length) { NET.frameIds(ids, st.mode === "duo", 30); if (st.mode !== "2d" && !keep3d) M.zoomRect(rect, animate); }
+    if (ids.length) { NET.frameIds(ids2d, st.mode === "duo", 30); if (st.mode !== "2d" && !keep3d) M.zoomRect(rect, animate); }
     else {
       const pf = presLiveFrame();
       if (pf) { if (!(auto && NET.manual)) { if (pf.ids) NET.frameIds(pf.ids, st.mode === "duo", 30, 0, 0.8); else NET.reset(); } if (st.mode !== "2d" && !(auto && M.manual)) M.zoomTo(pf.zone || "all", animate); }
@@ -987,7 +987,7 @@
   function presLive(S) {
     if (!S.live || !(dg.on && dg.live)) return null;
     const runs = SS.sessions(dg.chrono), run = runs[runs.length - 1] || null, cy = run ? SS.cycles(run.delays) : [];
-    const s = PR.liveStatus(S, run, cy[cy.length - 1] || null, dg.session, hhmmss, presLatest());
+    const s = PR.liveStatus(S, run, cy[cy.length - 1] || null, dg.session, hhmmss, presLatest(), PR.windowsAfterInjection(run, dg.hist));
     const warn = PR.freshness(livePhase());
     return warn && !(s && s.warn) ? { done: false, warn: true, text: warn } : s;
   }
@@ -1010,6 +1010,14 @@
     if (!S || !S.unav || !u || !u.sources.length) return "";
     return `<div class="unavline${stale ? " dold" : ""}"><b>Mesures non reçues dans cette fenêtre</b><span>${u.sources.map((x) => esc(DG.SOURCES[x] || x)).join(" · ")}</span>` +
       `<small>Cohérent avec la panne ; une mesure absente ne prouve pas à elle seule l'arrêt d'un service.</small></div>`;
+  }
+  // Presentation with a narrow network half (1280×720): the 2D view frames the first-ranked cause only, so that its
+  // rank badge stays in view at a readable scale; the other ranks stay marked in the 3D view and in the list.
+  function presNarrowIds(ids) {
+    if (!pres.on || st.mode !== "duo" || !dg.out || !dg.out.causes || !dg.out.causes.length) return ids;
+    if ($("#net").getBoundingClientRect().width >= 700) return ids;
+    const top = DG.frame({ ...dg.out, causes: dg.out.causes.slice(0, 1) });
+    return top.length ? top : ids;
   }
   const presStillInjected = () => !!(pres.on && pres.vm && pres.vm.injecte && !(dg.on && dg.live));
   function renderPres() {

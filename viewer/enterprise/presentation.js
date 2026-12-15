@@ -123,10 +123,11 @@
   // ---- live sequences: what has really happened, from the timeline of the current session (SMSession.sessions)
   // run: the current session ({events, delays}); cycle: its latest injection cycle (SMSession.cycles); session: the
   // server's state (phase, injecte, action). hms: time formatter. latest: the latest received window ({n, type}) or
-  // null. Returns { done, text, warn? }; never changes anything.
+  // null. after: windows received since the latest injection, or null when unknown.
+  // Returns { done, text, warn? }; never changes anything.
   const ACTION_TEXT = { panne: "Injecter SW-SEC", retablir: "Rétablir", arreter: "Arrêter" };
   const ALERT = new Set(["alerte", "paire"]);
-  function liveStatus(seq, run, cycle, session, hms, latest) {
+  function liveStatus(seq, run, cycle, session, hms, latest, after) {
     const ev = run ? run.events : [];
     const last = (type, after) => ev.filter((e) => e.type === type && (after == null || e.t > after)).pop() || null;
     const firstAfter = (type, after) => ev.find((e) => e.type === type && e.t > after) || null;
@@ -154,8 +155,11 @@
       case "alerte": case "hypothese": {
         if (!panne) return { done: false, text: "Aucune panne injectée dans cette session" };
         const e = firstAfter(seq.observe, panne.t);
-        return e ? { done: true, text: `${seq.observe === "alerte" ? "Première alerte" : "Nouvelle hypothèse"} à ${hms(e.t)} · n° ${e.n}` }
-          : { done: false, text: seq.observe === "alerte" ? "Pas encore d'alerte depuis l'injection" : "Hypothèse principale inchangée pour l'instant" };
+        if (e) return { done: true, text: `${seq.observe === "alerte" ? "Première alerte" : "Nouvelle hypothèse"} à ${hms(e.t)} · n° ${e.n}` };
+        if (seq.observe !== "alerte") return { done: false, text: "Hypothèse principale inchangée pour l'instant" };
+        // delayed detection: after two windows received since the injection, the fallback instruction applies
+        if (after != null && after >= 2) return { done: false, warn: true, text: `Pas d'alerte après ${after} fenêtres reçues depuis l'injection` };
+        return { done: false, text: "Pas encore d'alerte depuis l'injection" + (after ? ` · ${after} fenêtre reçue` : "") };
       }
       case "localisation": {
         const d = cycle && cycle.delays.find((x) => x.mesure === "localisation");
@@ -175,6 +179,14 @@
       }
       default: return null;
     }
+  }
+
+  // Windows received that end after the latest injection of the session (the server times the delays the same
+  // way: window end against the injection, on the timeline's clock), or null when it cannot be counted.
+  function windowsAfterInjection(run, hist) {
+    const p = run ? run.events.filter((e) => e.type === "panne").pop() : null, H = (hist || []).filter((h) => h.type !== "manquante");
+    if (!p || !H.length || !H.every((h) => h.t_fin != null)) return null;
+    return H.filter((h) => h.t_fin > p.t).length;
   }
 
   // Whether a live step still waits for something the next windows may bring (its status not reached yet, or a
@@ -212,5 +224,5 @@
   return Object.assign({}, {
     CHAPTERS: visite.CHAPTERS, SEQ: visite.SEQ, N: visite.N, clamp: visite.clamp, firstOf: visite.firstOf, find: visite.find,
     inChapter: visite.inChapter, entryIndex: visite.entryIndex, leaving: visite.leaving, hashOf: visite.hashOf, fromHash: visite.fromHash,
-  }, { DECKS, deck, parseHash, deckHash, source, usage, contentKind, key, liveStatus, waiting, freshness, deadline });
+  }, { DECKS, deck, parseHash, deckHash, source, usage, contentKind, key, liveStatus, windowsAfterInjection, waiting, freshness, deadline });
 });

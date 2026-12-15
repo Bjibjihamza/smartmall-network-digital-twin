@@ -49,9 +49,9 @@ La fenêtre présentateur offre aussi Précédent, Suivant, Reprendre et « Pass
 | D07 | Le réseau en direct | Direct : données à jour, aucune panne détectée | vérifie, puis parle |
 | D08 | Injection de panne | Régie : « Injecter SW-SEC » entouré | **clique « Injecter SW-SEC »** |
 | D09 | Détection | Première alerte, hypothèses classées | attend, lit |
-| D10 | Localisation et impact | Rang de SW-SEC ; mesures indisponibles ouvertes | lit |
+| D10 | Localisation et impact | Classement des causes ; mesures non reçues sous le verdict | lit |
 | D11 | Rétablissement | Régie : « Rétablir » entouré | **clique « Rétablir »** |
-| D12 | Bilan du cycle | Fenêtre sans alerte et délais de ce cycle | conclut, revient au diaporama |
+| D12 | Bilan du cycle | Verdict de la dernière fenêtre (sans alerte ou en alerte) et délais de ce cycle | conclut, revient au diaporama |
 
 La présentation n'envoie jamais d'action à la VM. Seuls les deux clics dans la régie agissent, et c'est le présentateur qui les fait. Pendant la présentation, la régie tient sur une ligne en haut des vues. Le bouton à droite de cette ligne ouvre la carte complète (suspendre, arrêter).
 
@@ -76,9 +76,10 @@ Pendant une attente en direct, la barre affiche l'échéance estimée de la proc
 | VM indisponible avant la soutenance | Vérifications : connexion ✕ ; le lanceur annonce le rejeu seul | Jouer D01 à D06, puis `Alt+4` pour R1 à R3, en annonçant le rejeu |
 | Données périmées ou flux interrompu | Barre en rouge : « Données périmées… » ou « Flux interrompu : ne rien conclure » | Ne pas injecter. Attendre une fenêtre ; si rien ne vient, `Alt+4` |
 | Alerte en cours avant l'injection | D07 : « fenêtre n° … en alerte » | Attendre une fenêtre sans alerte (16 s) avant d'injecter |
-| Détection tardive | D09 : « Pas encore d'alerte depuis l'injection », puis l'échéance estimée | Expliquer les fenêtres de 16 s. Après deux fenêtres à jour sans alerte, le dire, rétablir, puis `Alt+4` |
+| Détection tardive | D09 : « Pas encore d'alerte depuis l'injection · 1 fenêtre reçue », puis en rouge « Pas d'alerte après 2 fenêtres reçues depuis l'injection » | Pendant la première fenêtre, expliquer les fenêtres de 16 s. Quand la barre passe au rouge : le dire tel quel, rétablir, puis `Alt+4` |
 | Première hypothèse inattendue | D09 : une autre cause au rang 1 | C'est attendu : expliquer la différence entre détection et localisation |
-| SW-SEC pas au rang 1 | D10 : « Panne injectée pas encore classée 1re · fenêtre n° … » | Le dire, montrer le rang de SW-SEC dans le Top-3, rappeler que le modèle classe sans certitude, puis rétablir |
+| SW-SEC pas au rang 1 | D10 : « Panne injectée pas encore classée 1re · fenêtre n° … » | Le dire, montrer s'il figure dans le Top-3 et à quel rang (ou qu'il n'y figure pas), rappeler que le modèle classe sans certitude, puis rétablir |
+| Alerte persistante au bilan | D12 : « … · fenêtre n° … en alerte », sans coche | Attendre la fenêtre suivante ; si l'alerte persiste, le dire tel quel et conclure sans annoncer de retour à la normale |
 | Rétablissement pas encore visible | D11 : « Fait à … · pas encore de fenêtre sans alerte » | Normal pendant 30 s environ : la fenêtre du rétablissement peut encore alerter |
 | Rétablissement non confirmé | Régie : « Rétablir : non confirmé par la VM » ou « échec » | Cliquer de nouveau « Rétablir ». S'il n'est toujours pas confirmé, ouvrir la régie complète et choisir « Arrêter » (avec confirmation), qui démonte le réseau émulé. En dernier recours, lancer `.\smartmall.ps1 -Arreter` dans le terminal |
 | Serveur injoignable | « Serveur injoignable » | Relancer `.\smartmall.ps1 -Regie` (ou `-Mode rejeu`), puis `P` et `Alt+4` |
